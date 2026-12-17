@@ -34,6 +34,8 @@ class SlimePainter extends CustomPainter {
     this.focusColor = const Color(0xFF8C7CFF),
     this.ringColor,
     this.ringWidth = 0,
+    this.inset = false,
+    this.surfaceOpacity = 1,
   }) : super(repaint: sim);
 
   final SlimeSim sim;
@@ -52,6 +54,12 @@ class SlimePainter extends CustomPainter {
   final Color? ringColor;
   final double ringWidth;
 
+  /// Paint a recessed well (inputs, tracks) instead of raised rubber.
+  final bool inset;
+
+  /// Fades the whole surface (0 = invisible, content stays visible).
+  final double surfaceOpacity;
+
   static const _white = Color(0xFFFFFFFF);
   static const _clear = Color(0x00FFFFFF);
 
@@ -65,13 +73,91 @@ class SlimePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (size.width <= 0 || size.height <= 0 || sim.size != size) return;
+    if (surfaceOpacity <= 0.002) return;
+    final fade = surfaceOpacity < 0.998;
+    if (fade) {
+      canvas.saveLayer((Offset.zero & size).inflate(48), Paint()..color = Color.fromRGBO(0, 0, 0, surfaceOpacity));
+    }
     final path = sim.outline;
     final lip = (size.shortestSide * 0.075).clamp(2.5, 8.0);
-    if (layer == SlimeLayer.back) {
+    if (inset) {
+      if (layer == SlimeLayer.back) _paintWell(canvas, size, path);
+    } else if (layer == SlimeLayer.back) {
       _paintBack(canvas, size, path, lip);
     } else {
       if (overlay) _paintFinish(canvas, size, path, lip, tint: true);
       _paintGlints(canvas, size, lip);
+    }
+    if (fade) canvas.restore();
+  }
+
+  // ------------------------------------------------------------------ well
+
+  /// A recessed channel pressed into the page: tinted floor, inner shadow
+  /// under the top-left edge and light catching the lower lip.
+  void _paintWell(Canvas canvas, Size size, Path path) {
+    final h = size.height;
+    _paintRings(canvas, path);
+    canvas.drawPath(path, Paint()..color = glow ? const Color(0x66000000) : color.deep.withValues(alpha: 0.075));
+    canvas.drawPath(path, Paint()..shader = _holoShader(size, glow ? 0.12 : 0.2));
+    canvas.save();
+    canvas.clipPath(path);
+    texture.paint(
+      canvas,
+      SlimeTextureContext(sim, size: size, color: color, alive: alive, dark: glow, strength: 0.5),
+    );
+    final bounds = (Offset.zero & size).inflate(30);
+    Path hole(Offset shift) => Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(bounds)
+      ..addPath(path, shift);
+    canvas.drawPath(
+      hole(const Offset(1.5, 3)),
+      Paint()
+        ..color = color.deep.withValues(alpha: glow ? 0.85 : 0.3)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.5),
+    );
+    canvas.drawPath(
+      hole(const Offset(0.4, 1)),
+      Paint()
+        ..color = color.deep.withValues(alpha: glow ? 0.6 : 0.22)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.8),
+    );
+    canvas.restore();
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.3
+        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [
+          color.deep.withValues(alpha: glow ? 0.4 : 0.14),
+          color.deep.withValues(alpha: 0),
+          (glow ? color.rim : _white).withValues(alpha: glow ? 0.22 : 0.95),
+        ], [0.0, 0.45, 1.0]),
+    );
+  }
+
+  void _paintRings(Canvas canvas, Path path) {
+    if (ringColor != null && ringWidth > 0) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = ringWidth * 2
+          ..strokeJoin = StrokeJoin.round
+          ..color = ringColor!,
+      );
+    }
+    if (focus) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 7
+          ..strokeJoin = StrokeJoin.round
+          ..color = focusColor.withValues(alpha: 0.75)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
+      );
     }
   }
 
@@ -99,28 +185,7 @@ class SlimePainter extends CustomPainter {
       );
     }
 
-    if (ringColor != null && ringWidth > 0) {
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = ringWidth * 2
-          ..strokeJoin = StrokeJoin.round
-          ..color = ringColor!,
-      );
-    }
-
-    if (focus) {
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 7
-          ..strokeJoin = StrokeJoin.round
-          ..color = focusColor.withValues(alpha: 0.75)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
-      );
-    }
+    _paintRings(canvas, path);
 
     // Thin dark contour just outside the edge, for definition on light pages.
     canvas.drawPath(
@@ -438,7 +503,9 @@ class SlimePainter extends CustomPainter {
       old.focus != focus ||
       old.focusColor != focusColor ||
       old.ringColor != ringColor ||
-      old.ringWidth != ringWidth;
+      old.ringWidth != ringWidth ||
+      old.inset != inset ||
+      old.surfaceOpacity != surfaceOpacity;
 }
 
 class _Run {

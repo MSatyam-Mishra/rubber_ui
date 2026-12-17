@@ -1,0 +1,139 @@
+import 'package:flutter/widgets.dart';
+import 'package:slime_ui/slime_ui.dart';
+
+/// One page of the gallery.
+@immutable
+class Demo {
+  const Demo({required this.name, required this.group, required this.description, required this.builder});
+
+  /// Component name, e.g. `Button`.
+  final String name;
+
+  /// Sidebar group, e.g. `Forms`.
+  final String group;
+
+  /// One or two sentences shown under the title.
+  final String description;
+
+  /// Builds the page body (usually a column of [DemoSection]s).
+  final WidgetBuilder builder;
+
+  /// URL-friendly id, e.g. `date-picker`.
+  String get slug => name.toLowerCase().replaceAll(' ', '-');
+}
+
+/// A titled block on a demo page.
+class DemoSection extends StatelessWidget {
+  const DemoSection({super.key, required this.title, this.description, required this.child});
+
+  final String title;
+  final String? description;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = SlimeTheme.of(context);
+    final type = theme.typography;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 44),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(title, style: type.h4),
+          if (description != null) ...[
+            const SizedBox(height: 4),
+            Text(description!, style: type.muted.copyWith(fontSize: 13.5)),
+          ],
+          const SizedBox(height: 16),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+/// Lays demo widgets out in a wrapping row with consistent spacing.
+class DemoWrap extends StatelessWidget {
+  const DemoWrap({super.key, required this.children, this.spacing = 14});
+
+  final List<Widget> children;
+  final double spacing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: spacing,
+      runSpacing: spacing,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: children,
+    );
+  }
+}
+
+/// Small muted caption, e.g. to print the current value of a control.
+class DemoCaption extends StatelessWidget {
+  const DemoCaption(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = SlimeTheme.of(context);
+    return Text(text, style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400));
+  }
+}
+
+/// Shown for components that are not built yet.
+class DemoPlaceholder extends StatelessWidget {
+  const DemoPlaceholder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const SlimeAlert(
+      title: Text('Coming soon'),
+      description: Text('This component is still being poured into its mold.'),
+    );
+  }
+}
+
+/// A custom texture: rows of little hearts floating upward.
+final SlimeTexture heartsTexture = SlimeTexture.custom((canvas, ctx) {
+  final w = ctx.size.width, h = ctx.size.height;
+  const gap = 24.0;
+  final rise = (ctx.time * 7) % (gap * 2);
+  final paint = Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: (ctx.darkRubber ? 0.3 : 0.6) * ctx.strength);
+  var row = 0;
+  for (var y = -rise; y < h + gap; y += gap, row++) {
+    final xo = row.isOdd ? gap / 2 : 0.0;
+    for (var x = xo - gap; x < w + gap; x += gap) {
+      canvas.drawPath(_heartPath(Offset(x + ctx.tilt.dx * 2, y + ctx.tilt.dy * 2), 4.5), paint);
+    }
+  }
+});
+
+Path _heartPath(Offset c, double s) {
+  return Path()
+    ..moveTo(c.dx, c.dy + s)
+    ..cubicTo(c.dx - s * 1.6, c.dy, c.dx - s * 0.9, c.dy - s * 1.4, c.dx, c.dy - s * 0.45)
+    ..cubicTo(c.dx + s * 0.9, c.dy - s * 1.4, c.dx + s * 1.6, c.dy, c.dx, c.dy + s)
+    ..close();
+}
+
+/// A layered texture: rising bubbles with a light dusting of glitter.
+final SlimeTexture bubblyGlitter = SlimeTexture.layered(const [
+  SlimeBubblesTexture(),
+  SlimeGlitterTexture(density: 0.6, stars: false),
+]);
+
+/// Textures offered in the settings bar: the built-ins plus two custom ones.
+final List<(String, SlimeTexture)> textureChoices = [
+  ...SlimeTexture.builtIns,
+  ('Hearts (custom)', heartsTexture),
+  ('Bubbles + glitter', bubblyGlitter),
+];
+
+String finishName(SlimeFinish f) => switch (f) {
+      SlimeFinish.glossy => 'Glossy',
+      SlimeFinish.satin => 'Satin',
+      SlimeFinish.matte => 'Matte',
+    };

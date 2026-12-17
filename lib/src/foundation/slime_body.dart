@@ -61,6 +61,8 @@ class SlimeBody extends StatefulWidget {
     this.ringWidth = 0,
     this.entrance = SlimeEntrance.none,
     this.entranceDelay = Duration.zero,
+    this.inset = false,
+    this.surfaceOpacity = 1,
   });
 
   final Widget? child;
@@ -110,6 +112,14 @@ class SlimeBody extends StatefulWidget {
 
   final SlimeEntrance entrance;
   final Duration entranceDelay;
+
+  /// Paint a recessed well (text fields, tracks, slots) instead of raised
+  /// rubber. The outline still wobbles.
+  final bool inset;
+
+  /// Fades the painted surface without fading [child] (0 = invisible). Use
+  /// it for ghost buttons and hover highlights.
+  final double surfaceOpacity;
 
   @override
   State<SlimeBody> createState() => _SlimeBodyState();
@@ -243,6 +253,8 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
         focusColor: theme.focusRing,
         ringColor: widget.ringColor,
         ringWidth: widget.ringWidth,
+        inset: widget.inset,
+        surfaceOpacity: widget.surfaceOpacity,
       ),
       foregroundPainter: SlimePainter(
         sim: _sim,
@@ -253,6 +265,8 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
         finish: finish,
         alive: _alive,
         overlay: widget.clipChild,
+        inset: widget.inset,
+        surfaceOpacity: widget.surfaceOpacity,
       ),
       child: content,
     );

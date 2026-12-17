@@ -1,11 +1,31 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:slime_ui_example/demos/registry.dart';
 import 'package:slime_ui_example/main.dart';
 
 void main() {
-  testWidgets('showcase builds', (tester) async {
+  testWidgets('gallery opens on the overview', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const ShowcaseApp());
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Slime UI'), findsOneWidget);
-    expect(find.text('Is it accessible?'), findsOneWidget);
+    expect(find.text('Textures & finishes'), findsOneWidget);
+  });
+
+  testWidgets('every gallery page builds without errors', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final demo in allDemos) {
+      await tester.pumpWidget(ShowcaseApp(key: ValueKey(demo.slug), initialDemo: demo.slug));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull, reason: 'page ${demo.name} threw');
+      expect(find.text(demo.description), findsOneWidget, reason: 'page ${demo.name} did not render');
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
   });
 }
