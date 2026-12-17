@@ -118,6 +118,7 @@ class SlimeAnchor extends StatefulWidget {
     this.onClose,
     this.shortcuts = const <ShortcutActivator, Intent>{},
     this.animate = true,
+    this.closeOnOutsideTap = true,
   });
 
   final SlimeAnchorOverlayBuilder overlayBuilder;
@@ -160,6 +161,9 @@ class SlimeAnchor extends StatefulWidget {
 
   /// Pop the panel open and closed (otherwise it appears instantly).
   final bool animate;
+
+  /// Close when the user taps outside the anchor and its panel(s).
+  final bool closeOnOutsideTap;
 
   @override
   State<SlimeAnchor> createState() => _SlimeAnchorState();
@@ -234,6 +238,7 @@ class _SlimeAnchorState extends State<SlimeAnchor> with SingleTickerProviderStat
             children: [
               TapRegion(
                 groupId: info.tapRegionGroupId,
+                onTapOutside: widget.closeOnOutsideTap ? (_) => _controller.close() : null,
                 child: Shortcuts(
                   shortcuts: <ShortcutActivator, Intent>{
                     const SingleActivator(LogicalKeyboardKey.escape): const DismissIntent(),

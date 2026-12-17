@@ -72,10 +72,11 @@ class _SlimeSeparatorState extends State<SlimeSeparator> with SingleTickerProvid
       child: horizontal ? const SizedBox(height: 10, width: double.infinity) : const SizedBox(width: 10, height: double.infinity),
     );
     if (widget.interactive) {
+      final line = groove;
       groove = LayoutBuilder(
         builder: (context, constraints) => MouseRegion(
           onEnter: (e) => _pluck(e.localPosition, constraints.biggest, e.delta),
-          child: groove,
+          child: line,
         ),
       );
     }

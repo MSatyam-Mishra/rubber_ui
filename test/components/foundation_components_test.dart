@@ -20,6 +20,12 @@ Widget _app(Widget child) => SlimeApp(
       home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
     );
 
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 20; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
 void main() {
   testWidgets('button presses, disables and shows a spinner while loading', (tester) async {
     var taps = 0;
@@ -114,8 +120,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Inside'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
+    await _frames(tester);
     expect(find.text('Inside'), findsNothing);
 
     await tester.tap(find.text('Open'));
@@ -123,8 +128,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Inside'), findsOneWidget);
     await tester.tapAt(const Offset(700, 500));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
+    await _frames(tester);
     expect(find.text('Inside'), findsNothing);
   });
 
@@ -168,13 +172,12 @@ void main() {
     final b = tester.getRect(find.byType(SlimeIndicatorTarget).last);
     expect(tester.getRect(blob).left, moreOrLessEquals(a.left, epsilon: 0.5));
     set(() => active = 'b');
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 60));
-    final moving = tester.getRect(blob);
-    expect(moving.width, greaterThan(a.width), reason: 'the blob stretches while it travels');
-    for (var i = 0; i < 60; i++) {
-      await tester.pump(const Duration(milliseconds: 32));
+    var widest = 0.0;
+    for (var i = 0; i < 90; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      widest = widest > tester.getRect(blob).width ? widest : tester.getRect(blob).width;
     }
+    expect(widest, greaterThan(b.width + 10), reason: 'the blob stretches while it travels');
     expect(tester.getRect(blob).left, moreOrLessEquals(b.left, epsilon: 0.5));
     expect(tester.getRect(blob).width, moreOrLessEquals(b.width, epsilon: 0.5));
   });
