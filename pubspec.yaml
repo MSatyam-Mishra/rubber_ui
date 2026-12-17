@@ -1,0 +1,19 @@
+name: slime_ui
+description: "Squishy, wobbly, holographic-rubber UI components for Flutter. No Material, no Cupertino: every surface is a soft body with real spring physics."
+version: 0.0.1
+homepage:
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
