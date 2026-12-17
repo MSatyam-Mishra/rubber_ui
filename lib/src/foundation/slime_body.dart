@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'slime_color.dart';
 import 'slime_painter.dart';
 import 'slime_physics.dart';
+import 'slime_surface.dart';
 import 'slime_theme.dart';
 
 /// What a [SlimeBody] does when it first appears.
@@ -50,7 +51,8 @@ class SlimeBody extends StatefulWidget {
     this.interactive = true,
     this.squishiness = 1,
     this.wobble,
-    this.glitter,
+    this.texture,
+    this.finish,
     this.alive,
     this.focused = false,
     this.clipChild = false,
@@ -83,8 +85,11 @@ class SlimeBody extends StatefulWidget {
   /// Overrides the theme's spring constants.
   final SlimeWobble? wobble;
 
-  /// Overrides the theme's glitter setting.
-  final bool? glitter;
+  /// Pattern inside the rubber. Overrides the theme's texture.
+  final SlimeTexture? texture;
+
+  /// Glossy, satin or matte. Overrides the theme's finish.
+  final SlimeFinish? finish;
 
   /// Overrides the theme's ambient animation setting.
   final bool? alive;
@@ -177,6 +182,7 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
     _sim.wobble = widget.wobble ?? theme.wobble;
     _sim.squishiness = widget.squishiness;
     _alive = !reduceMotion && (widget.alive ?? theme.alive);
+    _sim.ambient = _alive ? _sim.wobble.idle : 0;
     if (_alive) _wake();
   }
 
@@ -210,7 +216,8 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
     final theme = SlimeTheme.of(context);
     final color = widget.color ?? theme.surface;
     final radius = widget.circle ? double.infinity : (widget.borderRadius ?? theme.radius);
-    final glitter = widget.glitter ?? theme.glitter;
+    final texture = widget.texture ?? theme.texture;
+    final finish = widget.finish ?? theme.finish;
 
     Widget content = widget.child ?? const SizedBox.shrink();
     if (widget.padding != null) content = Padding(padding: widget.padding!, child: content);
@@ -228,7 +235,8 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
         layer: SlimeLayer.back,
         glow: theme.glow,
         elevation: widget.elevation,
-        glitter: glitter,
+        texture: texture,
+        finish: finish,
         alive: _alive,
         overlay: widget.clipChild,
         focus: widget.focused,
@@ -241,7 +249,8 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
         color: color,
         layer: SlimeLayer.front,
         glow: theme.glow,
-        glitter: glitter,
+        texture: texture,
+        finish: finish,
         alive: _alive,
         overlay: widget.clipChild,
       ),
@@ -411,7 +420,8 @@ class SlimePressable extends StatefulWidget {
     this.circle = false,
     this.focusNode,
     this.autofocus = false,
-    this.glitter,
+    this.texture,
+    this.finish,
     this.elevation = 1,
     this.squishiness = 1,
     this.semanticLabel,
@@ -425,7 +435,8 @@ class SlimePressable extends StatefulWidget {
   final bool circle;
   final FocusNode? focusNode;
   final bool autofocus;
-  final bool? glitter;
+  final SlimeTexture? texture;
+  final SlimeFinish? finish;
   final double elevation;
   final double squishiness;
   final String? semanticLabel;
@@ -476,7 +487,8 @@ class _SlimePressableState extends State<SlimePressable> {
               padding: widget.padding,
               borderRadius: widget.borderRadius,
               circle: widget.circle,
-              glitter: widget.glitter,
+              texture: widget.texture,
+              finish: widget.finish,
               elevation: widget.elevation,
               squishiness: widget.squishiness,
               interactive: _enabled,

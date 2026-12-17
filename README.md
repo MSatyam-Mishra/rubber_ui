@@ -3,9 +3,10 @@
 Squishy, wobbly, **holographic rubber** components for Flutter.
 
 - **No Material, no Cupertino.** Built on `package:flutter/widgets.dart` only.
-- **Glossy rubber look:** iridescent gradient, glitter and twinkling star sparkles, a thick glassy lip with an inset groove, white specular streaks, colored shadow (light theme) or neon glow (dark theme).
+- **Rubber look:** iridescent or two-tone gradient, a swappable texture inside (glitter, bubbles, sprinkles, polka, stripes, marble, grain, none, or your own), and a finish (glossy, satin or matte). Colored shadow in the light theme, neon glow in the dark theme.
 - **Real physics:** every surface is a soft body (a ring of springs around its outline plus a squash & stretch spring).
-  - **Hover:** the edge leans toward the cursor and the holographic sheen shifts.
+  - **Idle:** a gentle wobble while the theme is `alive`.
+  - **Hover:** the surface wiggles as the cursor arrives, the edge leans toward it, and the holographic sheen shifts.
   - **Press:** the surface squashes.
   - **Drag past an edge:** the rubber stretches after the pointer, and snaps back when you let go (or pull too far).
   - **Resize:** far edges trail behind and wobble into place.
@@ -20,7 +21,7 @@ Squishy, wobbly, **holographic rubber** components for Flutter.
 | Aspect Ratio | `SlimeAspectRatio` (springs to a new ratio) |
 | Avatar | `SlimeAvatar`, `SlimeAvatarGroup` |
 
-Foundation: `SlimeApp`, `SlimeTheme`, `SlimeBody`, `SlimePressable`, `SlimeColor`, `SlimeWobble`, `SlimeController`, `SlimeIcon`.
+Foundation: `SlimeApp`, `SlimeTheme`, `SlimeBody`, `SlimePressable`, `SlimeColor`, `SlimeTexture`, `SlimeFinish`, `SlimeWobble`, `SlimeController`, `SlimeIcon`.
 
 ## Quick start
 
@@ -74,10 +75,34 @@ SlimeColor.twoTone(Color(0xFFFFB199), Color(0xFF9CC9FF))   // two-color gradient
 SlimeColor.fromSeed(Color(0xFF39C6B5))              // full holographic set from one color
 ```
 
+## Textures & finishes
+
+Set them for the whole app on the theme, or per surface (`SlimeBody`, `SlimePressable`, `SlimeAvatar`, ...):
+
+```dart
+SlimeThemeData.light(texture: SlimeTexture.polka, finish: SlimeFinish.matte)
+
+SlimeBody(texture: SlimeTexture.bubbles, finish: SlimeFinish.satin, child: ...)
+```
+
+- **Finishes:** `glossy` (wet look: bright edge, glassy lip, white streaks, star glint), `satin` (soft diffused sheen), `matte` (no reflections, soft bevel only).
+- **Built-in textures:** `glitter`, `bubbles`, `sprinkles`, `polka`, `stripes`, `marble`, `grain`, `none`.
+- **Configure one:** `SlimeGlitterTexture(density: 2, stars: false)`, `SlimeStripesTexture(width: 6, gap: 6, angle: 0.8)`, `SlimePolkaTexture(spacing: 14, color: ...)`, `SlimeSprinklesTexture(colors: [...])`, ...
+- **Stack several:** `SlimeTexture.layered([SlimeTexture.bubbles, SlimeTexture.glitter])`
+- **Paint your own:** the canvas is already clipped to the rubber outline.
+
+```dart
+final hearts = SlimeTexture.custom((canvas, ctx) {
+  // ctx.size, ctx.time (for animation), ctx.tilt (pointer parallax), ctx.color,
+  // ctx.seed and ctx.memo(...) for random layouts that stay put between frames.
+});
+```
+
 ## Physics
 
 ```dart
 SlimeThemeData.dark(wobble: SlimeWobble.jelly)   // .firm, .rubber (default), .jelly, or your own constants
+SlimeWobble.rubber.copyWith(damping: 3, idle: 1) // tweak a preset: lower damping = longer wobble
 SlimeThemeData.light(alive: false)               // stop the ambient twinkle/sheen (interaction physics still run)
 ```
 

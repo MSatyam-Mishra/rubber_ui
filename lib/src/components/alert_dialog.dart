@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/slime_body.dart';
 import '../foundation/slime_color.dart';
+import '../foundation/slime_surface.dart';
 import '../foundation/slime_theme.dart';
 
 /// Shows a modal [SlimeAlertDialog] (or any widget) above the current page.
@@ -128,10 +129,10 @@ class _SlimeDialogTransition extends StatelessWidget {
           // Landed: squash, rebound and settle like a rubber ball.
           final q = (t - _land) / (1 - _land);
           final decay = math.exp(-4.2 * q) * (1 - q);
-          final squash = 0.13 * decay * math.cos(q * math.pi * 3.4);
+          final squash = 0.16 * decay * math.cos(q * math.pi * 3.4);
           sy = 1 - squash;
           sx = 1 + squash * 0.75;
-          dy = -16 * math.exp(-5 * q) * math.sin(q * math.pi * 2.2).abs() * (1 - q);
+          dy = -22 * math.exp(-5 * q) * math.sin(q * math.pi * 2.2).abs() * (1 - q);
         }
 
         final blur = (reversing ? t : (t / _land).clamp(0.0, 1.0)) * 5;
@@ -213,7 +214,7 @@ class SlimeAlertDialog extends StatelessWidget {
                   color: c,
                   elevation: 2,
                   borderRadius: theme.radius + 8,
-                  entrance: SlimeEntrance.jiggle,
+                  entrance: SlimeEntrance.splat,
                   entranceDelay: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.fromLTRB(26, 24, 26, 22),
                   child: Column(
@@ -319,7 +320,7 @@ class SlimeAlertDialogCancel extends StatelessWidget {
     return SlimePressable(
       autofocus: autofocus,
       color: color ?? theme.secondary,
-      glitter: false,
+      texture: SlimeTexture.none,
       onPressed: () {
         onPressed?.call();
         Navigator.of(context).pop(result);

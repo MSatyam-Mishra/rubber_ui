@@ -130,7 +130,7 @@ class _SlimeAccordionTile extends StatefulWidget {
 }
 
 class _SlimeAccordionTileState extends State<_SlimeAccordionTile> with SingleTickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 230, damping: 17);
+  static const _spring = SpringDescription(mass: 1, stiffness: 230, damping: 14);
 
   late final AnimationController _expand = AnimationController.unbounded(
     vsync: this,
@@ -146,7 +146,7 @@ class _SlimeAccordionTileState extends State<_SlimeAccordionTile> with SingleTic
       _expand.animateWith(
         SpringSimulation(_spring, _expand.value, widget.expanded ? 1 : 0, _expand.velocity, snapToEnd: true),
       );
-      _slime.jiggle(0.35);
+      _slime.jiggle(0.55);
     }
   }
 

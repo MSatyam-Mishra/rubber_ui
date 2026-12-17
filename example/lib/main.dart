@@ -5,6 +5,31 @@ import 'package:slime_ui/slime_ui.dart';
 
 void main() => runApp(const ShowcaseApp());
 
+/// Everything the header switches control.
+@immutable
+class ShowcaseSettings {
+  const ShowcaseSettings({
+    this.dark = true,
+    this.wobble = SlimeWobble.rubber,
+    this.texture = SlimeTexture.glitter,
+    this.finish = SlimeFinish.glossy,
+  });
+
+  final bool dark;
+  final SlimeWobble wobble;
+  final SlimeTexture texture;
+  final SlimeFinish finish;
+
+  ShowcaseSettings copyWith({bool? dark, SlimeWobble? wobble, SlimeTexture? texture, SlimeFinish? finish}) {
+    return ShowcaseSettings(
+      dark: dark ?? this.dark,
+      wobble: wobble ?? this.wobble,
+      texture: texture ?? this.texture,
+      finish: finish ?? this.finish,
+    );
+  }
+}
+
 class ShowcaseApp extends StatefulWidget {
   const ShowcaseApp({super.key});
 
@@ -13,39 +38,28 @@ class ShowcaseApp extends StatefulWidget {
 }
 
 class _ShowcaseAppState extends State<ShowcaseApp> {
-  bool _dark = true;
-  SlimeWobble _wobble = SlimeWobble.rubber;
+  ShowcaseSettings _settings = const ShowcaseSettings();
 
   @override
   Widget build(BuildContext context) {
-    final theme = _dark ? SlimeThemeData.dark(wobble: _wobble) : SlimeThemeData.light(wobble: _wobble);
+    final s = _settings;
+    final theme = s.dark
+        ? SlimeThemeData.dark(wobble: s.wobble, texture: s.texture, finish: s.finish)
+        : SlimeThemeData.light(wobble: s.wobble, texture: s.texture, finish: s.finish);
     return SlimeApp(
       title: 'Slime UI',
       debugShowCheckedModeBanner: false,
       theme: theme,
-      home: ShowcasePage(
-        dark: _dark,
-        wobble: _wobble,
-        onToggleDark: () => setState(() => _dark = !_dark),
-        onWobble: (w) => setState(() => _wobble = w),
-      ),
+      home: ShowcasePage(settings: s, onChanged: (next) => setState(() => _settings = next)),
     );
   }
 }
 
 class ShowcasePage extends StatelessWidget {
-  const ShowcasePage({
-    super.key,
-    required this.dark,
-    required this.wobble,
-    required this.onToggleDark,
-    required this.onWobble,
-  });
+  const ShowcasePage({super.key, required this.settings, required this.onChanged});
 
-  final bool dark;
-  final SlimeWobble wobble;
-  final VoidCallback onToggleDark;
-  final ValueChanged<SlimeWobble> onWobble;
+  final ShowcaseSettings settings;
+  final ValueChanged<ShowcaseSettings> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +71,13 @@ class ShowcasePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Header(dark: dark, wobble: wobble, onToggleDark: onToggleDark, onWobble: onWobble),
+              _Header(settings: settings, onChanged: onChanged),
+              const _Section(
+                title: 'Textures & finishes',
+                subtitle: 'The pattern inside the rubber can be anything: pick a built-in, configure one, layer several, '
+                    'or paint your own. Each finish changes how shiny the rubber is.',
+                child: _TexturesDemo(),
+              ),
               const _Section(
                 title: 'Accordion',
                 subtitle: 'Springs open with an overshoot; the bottom edge trails the growth and wobbles into place.',
@@ -80,7 +100,7 @@ class ShowcasePage extends StatelessWidget {
               ),
               const _Section(
                 title: 'Avatar',
-                subtitle: 'Images are encased in glossy rubber; initials sit on holographic discs. Hover the group to spread it.',
+                subtitle: 'Images are encased in rubber; initials sit on rubber discs. Hover the group to spread it.',
                 child: _AvatarDemo(),
               ),
               const _Section(
@@ -105,18 +125,41 @@ class ShowcasePage extends StatelessWidget {
 
 // ------------------------------------------------------------------ chrome
 
-class _Header extends StatelessWidget {
-  const _Header({required this.dark, required this.wobble, required this.onToggleDark, required this.onWobble});
+/// Textures offered in the header: the built-ins plus two custom ones.
+final List<(String, SlimeTexture)> _textureChoices = [
+  ...SlimeTexture.builtIns,
+  ('Hearts (custom)', heartsTexture),
+  ('Bubbles + glitter', bubblyGlitter),
+];
 
-  final bool dark;
-  final SlimeWobble wobble;
-  final VoidCallback onToggleDark;
-  final ValueChanged<SlimeWobble> onWobble;
+class _Header extends StatelessWidget {
+  const _Header({required this.settings, required this.onChanged});
+
+  final ShowcaseSettings settings;
+  final ValueChanged<ShowcaseSettings> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final theme = SlimeTheme.of(context);
     final type = theme.typography;
+    final s = settings;
+    Widget label(String text) => Padding(
+          padding: const EdgeInsets.only(right: 4),
+          child: SizedBox(
+            width: 62,
+            child: Text(text, style: type.small.copyWith(color: theme.mutedForeground)),
+          ),
+        );
+    Widget row(String name, List<Widget> pills) => Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [label(name), ...pills],
+          ),
+        );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -137,7 +180,7 @@ class _Header extends StatelessWidget {
                 children: [
                   Text('Slime UI', style: type.h1),
                   const SizedBox(height: 4),
-                  Text('Glossy, holographic rubber components for Flutter.', style: type.lead),
+                  Text('Squishy, wobbly rubber components for Flutter.', style: type.lead),
                 ],
               ),
             ),
@@ -145,35 +188,45 @@ class _Header extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          'Everything on this page is a soft body: hover it, press it, drag an edge outward and let go.',
+          'Everything on this page is a soft body: hover it, press it, drag an edge outward and let go. '
+          'The switches below re-skin the whole page.',
           style: type.muted,
         ),
-        const SizedBox(height: 18),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            _Pill(
-              label: dark ? 'Dark' : 'Light',
-              icon: dark ? SlimeIcons.moon : SlimeIcons.sun,
-              selected: true,
-              onPressed: onToggleDark,
-            ),
-            const SizedBox(width: 8),
-            Text('Wobble', style: type.small.copyWith(color: theme.mutedForeground)),
-            for (final (name, preset) in const [
-              ('Firm', SlimeWobble.firm),
-              ('Rubber', SlimeWobble.rubber),
-              ('Jelly', SlimeWobble.jelly),
-            ])
-              _Pill(label: name, selected: wobble == preset, onPressed: () => onWobble(preset)),
-          ],
-        ),
+        const SizedBox(height: 8),
+        row('Theme', [
+          _Pill(
+            label: s.dark ? 'Dark' : 'Light',
+            icon: s.dark ? SlimeIcons.moon : SlimeIcons.sun,
+            selected: true,
+            onPressed: () => onChanged(s.copyWith(dark: !s.dark)),
+          ),
+        ]),
+        row('Wobble', [
+          for (final (name, preset) in const [
+            ('Firm', SlimeWobble.firm),
+            ('Rubber', SlimeWobble.rubber),
+            ('Jelly', SlimeWobble.jelly),
+          ])
+            _Pill(label: name, selected: s.wobble == preset, onPressed: () => onChanged(s.copyWith(wobble: preset))),
+        ]),
+        row('Finish', [
+          for (final f in SlimeFinish.values)
+            _Pill(label: _finishName(f), selected: s.finish == f, onPressed: () => onChanged(s.copyWith(finish: f))),
+        ]),
+        row('Texture', [
+          for (final (name, t) in _textureChoices)
+            _Pill(label: name, selected: s.texture == t, onPressed: () => onChanged(s.copyWith(texture: t))),
+        ]),
       ],
     );
   }
 }
+
+String _finishName(SlimeFinish f) => switch (f) {
+      SlimeFinish.glossy => 'Glossy',
+      SlimeFinish.satin => 'Satin',
+      SlimeFinish.matte => 'Matte',
+    };
 
 class _Section extends StatelessWidget {
   const _Section({required this.title, required this.subtitle, required this.child});
@@ -215,7 +268,7 @@ class _Pill extends StatelessWidget {
     return SlimePressable(
       circle: true,
       color: selected ? theme.primary : theme.secondary,
-      glitter: selected,
+      texture: selected ? null : SlimeTexture.none,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
       onPressed: onPressed,
       child: Row(
@@ -589,6 +642,83 @@ class _MaterialsDemo extends StatelessWidget {
               ),
             ),
           ),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------------- textures & finishes
+
+/// A custom texture: rows of little hearts floating upward.
+final SlimeTexture heartsTexture = SlimeTexture.custom((canvas, ctx) {
+  final w = ctx.size.width, h = ctx.size.height;
+  const gap = 24.0;
+  final rise = (ctx.time * 7) % (gap * 2);
+  final paint = Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: (ctx.darkRubber ? 0.3 : 0.6) * ctx.strength);
+  var row = 0;
+  for (var y = -rise; y < h + gap; y += gap, row++) {
+    final xo = row.isOdd ? gap / 2 : 0.0;
+    for (var x = xo - gap; x < w + gap; x += gap) {
+      canvas.drawPath(_heartPath(Offset(x + ctx.tilt.dx * 2, y + ctx.tilt.dy * 2), 4.5), paint);
+    }
+  }
+});
+
+Path _heartPath(Offset c, double s) {
+  return Path()
+    ..moveTo(c.dx, c.dy + s)
+    ..cubicTo(c.dx - s * 1.6, c.dy, c.dx - s * 0.9, c.dy - s * 1.4, c.dx, c.dy - s * 0.45)
+    ..cubicTo(c.dx + s * 0.9, c.dy - s * 1.4, c.dx + s * 1.6, c.dy, c.dx, c.dy + s)
+    ..close();
+}
+
+/// A layered texture: rising bubbles with a light dusting of glitter.
+final SlimeTexture bubblyGlitter = SlimeTexture.layered(const [
+  SlimeBubblesTexture(),
+  SlimeGlitterTexture(density: 0.6, stars: false),
+]);
+
+class _TexturesDemo extends StatelessWidget {
+  const _TexturesDemo();
+
+  @override
+  Widget build(BuildContext context) {
+    final type = SlimeTheme.of(context).typography;
+    const colors = SlimeColor.palette;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final finish in SlimeFinish.values) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12, top: 6),
+            child: Text(_finishName(finish), style: type.large),
+          ),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              for (var i = 0; i < _textureChoices.length; i++)
+                SizedBox(
+                  width: 140,
+                  height: 82,
+                  child: SlimeBody(
+                    color: colors[i % colors.length],
+                    texture: _textureChoices[i].$2,
+                    finish: finish,
+                    padding: const EdgeInsets.all(12),
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Text(
+                        _textureChoices[i].$1,
+                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5, height: 1.2),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 18),
+        ],
       ],
     );
   }

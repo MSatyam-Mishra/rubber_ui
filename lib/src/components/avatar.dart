@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/slime_body.dart';
 import '../foundation/slime_color.dart';
+import '../foundation/slime_surface.dart';
 import '../foundation/slime_theme.dart';
 
 /// A round rubber avatar: shows [image] encased in glossy rubber, or
@@ -16,7 +17,8 @@ class SlimeAvatar extends StatelessWidget {
     this.size = 40,
     this.color,
     this.interactive = true,
-    this.glitter = true,
+    this.texture,
+    this.finish,
     this.semanticLabel,
   });
 
@@ -30,7 +32,9 @@ class SlimeAvatar extends StatelessWidget {
   final double size;
   final SlimeColor? color;
   final bool interactive;
-  final bool glitter;
+  /// Pattern inside the disc (defaults to the theme's texture).
+  final SlimeTexture? texture;
+  final SlimeFinish? finish;
   final String? semanticLabel;
 
   /// "Ada Lovelace" -> "AL", "plato" -> "PL".
@@ -83,7 +87,8 @@ class SlimeAvatar extends StatelessWidget {
           circle: true,
           color: c,
           clipChild: image != null,
-          glitter: glitter,
+          texture: texture,
+          finish: finish,
           interactive: interactive,
           elevation: 0.8,
           ringColor: group?.ringColor,
@@ -127,7 +132,7 @@ class SlimeAvatarGroup extends StatefulWidget {
 }
 
 class _SlimeAvatarGroupState extends State<SlimeAvatarGroup> with SingleTickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 260, damping: 14);
+  static const _spring = SpringDescription(mass: 1, stiffness: 260, damping: 11);
   late final AnimationController _spread = AnimationController.unbounded(vsync: this);
 
   void _to(double target) {
@@ -150,7 +155,7 @@ class _SlimeAvatarGroupState extends State<SlimeAvatarGroup> with SingleTickerPr
       final rest = items.length - max;
       items = [
         ...items.take(max),
-        SlimeAvatar(fallback: '+$rest', size: size, color: theme.secondary, glitter: false),
+        SlimeAvatar(fallback: '+$rest', size: size, color: theme.secondary, texture: SlimeTexture.none),
       ];
     }
     final n = items.length;

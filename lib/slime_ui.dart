@@ -15,4 +15,5 @@ export 'src/foundation/slime_color.dart';
 export 'src/foundation/slime_icons.dart';
 export 'src/foundation/slime_painter.dart' show SlimeClipper, SlimeLayer, SlimePainter;
 export 'src/foundation/slime_physics.dart';
+export 'src/foundation/slime_surface.dart';
 export 'src/foundation/slime_theme.dart';

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/slime_body.dart';
 import '../foundation/slime_color.dart';
+import '../foundation/slime_surface.dart';
 
 /// Displays content within a desired ratio, framed in wobbly rubber.
 ///
@@ -20,7 +21,8 @@ class SlimeAspectRatio extends StatefulWidget {
     this.borderRadius,
     this.morph = true,
     this.interactive = true,
-    this.glitter = false,
+    this.texture = SlimeTexture.none,
+    this.finish,
     this.elevation = 1,
   }) : assert(ratio > 0);
 
@@ -35,7 +37,9 @@ class SlimeAspectRatio extends StatefulWidget {
   /// Spring to a new ratio instead of jumping.
   final bool morph;
   final bool interactive;
-  final bool glitter;
+  /// Pattern inside the frame (only visible where the child is transparent).
+  final SlimeTexture texture;
+  final SlimeFinish? finish;
   final double elevation;
 
   @override
@@ -43,7 +47,7 @@ class SlimeAspectRatio extends StatefulWidget {
 }
 
 class _SlimeAspectRatioState extends State<SlimeAspectRatio> with SingleTickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 170, damping: 15);
+  static const _spring = SpringDescription(mass: 1, stiffness: 170, damping: 11);
 
   late final AnimationController _ratio = AnimationController.unbounded(vsync: this, value: widget.ratio);
   final SlimeController _slime = SlimeController();
@@ -54,7 +58,7 @@ class _SlimeAspectRatioState extends State<SlimeAspectRatio> with SingleTickerPr
     if (oldWidget.ratio != widget.ratio) {
       if (widget.morph) {
         _ratio.animateWith(SpringSimulation(_spring, _ratio.value, widget.ratio, _ratio.velocity, snapToEnd: true));
-        _slime.jiggle(0.5);
+        _slime.jiggle(0.75);
       } else {
         _ratio.value = widget.ratio;
       }
@@ -77,7 +81,8 @@ class _SlimeAspectRatioState extends State<SlimeAspectRatio> with SingleTickerPr
         color: widget.color,
         borderRadius: widget.borderRadius,
         clipChild: true,
-        glitter: widget.glitter,
+        texture: widget.texture,
+        finish: widget.finish,
         interactive: widget.interactive,
         elevation: widget.elevation,
         child: SizedBox.expand(child: widget.child),

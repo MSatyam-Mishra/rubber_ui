@@ -10,14 +10,16 @@ import 'package:flutter/foundation.dart';
 /// [tension] (so a poke travels around the edge as a wave) and slowed by
 /// [damping]. A separate spring drives the whole-body squash & stretch.
 @immutable
+@immutable
 class SlimeWobble {
   const SlimeWobble({
-    this.stiffness = 300,
-    this.damping = 6.5,
-    this.tension = 1300,
-    this.squashStiffness = 380,
-    this.squashDamping = 9,
-    this.stretch = 1.0,
+    this.stiffness = 230,
+    this.damping = 4.4,
+    this.tension = 1050,
+    this.squashStiffness = 300,
+    this.squashDamping = 6,
+    this.stretch = 1.15,
+    this.idle = 0.6,
   });
 
   final double stiffness;
@@ -29,28 +31,54 @@ class SlimeWobble {
   /// Multiplier for how far the rubber stretches when pulled or poked.
   final double stretch;
 
-  /// Bouncy rubber: quick, springy wobble. The default.
+  /// Amplitude (in logical pixels) of the gentle wobble a surface makes on
+  /// its own while the theme is `alive`. 0 = perfectly still at rest.
+  final double idle;
+
+  /// Bouncy rubber: springy, lively wobble. The default.
   static const SlimeWobble rubber = SlimeWobble();
 
   /// Soft jelly: slower, bigger and longer-lasting wobble.
   static const SlimeWobble jelly = SlimeWobble(
-    stiffness: 170,
-    damping: 3.6,
-    tension: 950,
-    squashStiffness: 230,
-    squashDamping: 5.2,
-    stretch: 1.35,
+    stiffness: 140,
+    damping: 2.6,
+    tension: 800,
+    squashStiffness: 190,
+    squashDamping: 3.6,
+    stretch: 1.5,
+    idle: 1.2,
   );
 
   /// Firm rubber: small, quickly settling wobble.
   static const SlimeWobble firm = SlimeWobble(
-    stiffness: 520,
-    damping: 15,
-    tension: 1800,
-    squashStiffness: 620,
-    squashDamping: 22,
+    stiffness: 480,
+    damping: 13,
+    tension: 1700,
+    squashStiffness: 560,
+    squashDamping: 19,
     stretch: 0.6,
+    idle: 0,
   );
+
+  SlimeWobble copyWith({
+    double? stiffness,
+    double? damping,
+    double? tension,
+    double? squashStiffness,
+    double? squashDamping,
+    double? stretch,
+    double? idle,
+  }) {
+    return SlimeWobble(
+      stiffness: stiffness ?? this.stiffness,
+      damping: damping ?? this.damping,
+      tension: tension ?? this.tension,
+      squashStiffness: squashStiffness ?? this.squashStiffness,
+      squashDamping: squashDamping ?? this.squashDamping,
+      stretch: stretch ?? this.stretch,
+      idle: idle ?? this.idle,
+    );
+  }
 
   @override
   bool operator ==(Object other) =>
@@ -60,66 +88,18 @@ class SlimeWobble {
       other.tension == tension &&
       other.squashStiffness == squashStiffness &&
       other.squashDamping == squashDamping &&
-      other.stretch == stretch;
+      other.stretch == stretch &&
+      other.idle == idle;
 
   @override
-  int get hashCode => Object.hash(stiffness, damping, tension, squashStiffness, squashDamping, stretch);
-}
-
-/// Pre-generated glitter for a surface: dots and four-point star sparkles,
-/// stored as fractions of the surface size so they survive resizes.
-class SlimeGlitter {
-  SlimeGlitter._(this.dots, this.stars)
-      : buffers = List.generate(6, (_) => Float32List(dots.length ~/ 5 * 2)),
-        counts = Int32List(6);
-
-  /// Stride 5: fx, fy, big (0/1), phase, frequency.
-  final Float32List dots;
-
-  /// Stride 6: fx, fy, size, phase, frequency, tint (0..1).
-  final Float32List stars;
-
-  /// Scratch buffers the painter reuses every frame (one per brightness/size bucket).
-  final List<Float32List> buffers;
-  final Int32List counts;
-
-  int get dotCount => dots.length ~/ 5;
-  int get starCount => stars.length ~/ 6;
-
-  static SlimeGlitter generate(int seed, Size size) {
-    final r = math.Random(seed);
-    final area = size.width * size.height;
-    final dotCount = (area / 160).round().clamp(8, 320);
-    final starCount = (area / 5200).round().clamp(1, 11);
-    final dots = Float32List(dotCount * 5);
-    for (var i = 0; i < dotCount; i++) {
-      final o = i * 5;
-      dots[o] = r.nextDouble();
-      dots[o + 1] = r.nextDouble();
-      dots[o + 2] = r.nextDouble() < 0.25 ? 1 : 0;
-      dots[o + 3] = r.nextDouble() * math.pi * 2;
-      dots[o + 4] = 0.8 + r.nextDouble() * 3.2;
-    }
-    final maxStar = (size.shortestSide * 0.16).clamp(2.5, 7.5);
-    final stars = Float32List(starCount * 6);
-    for (var i = 0; i < starCount; i++) {
-      final o = i * 6;
-      stars[o] = 0.06 + r.nextDouble() * 0.88;
-      stars[o + 1] = 0.1 + r.nextDouble() * 0.8;
-      stars[o + 2] = maxStar * (0.45 + r.nextDouble() * 0.55);
-      stars[o + 3] = r.nextDouble() * math.pi * 2;
-      stars[o + 4] = 0.6 + r.nextDouble() * 1.8;
-      stars[o + 5] = r.nextDouble();
-    }
-    return SlimeGlitter._(dots, stars);
-  }
+  int get hashCode => Object.hash(stiffness, damping, tension, squashStiffness, squashDamping, stretch, idle);
 }
 
 /// The soft-body simulation for one surface.
 ///
 /// It owns the deformed outline (a rounded rectangle whose edge is driven by
 /// a ring of springs), the whole-body squash spring, the hover "tilt" used by
-/// the holographic sheen, and the glitter layout. Painters listen to it.
+/// the holographic sheen, and a cache for texture layouts. Painters listen to it.
 class SlimeSim extends ChangeNotifier {
   SlimeSim({int seed = 0})
       : _seed = seed,
@@ -182,8 +162,11 @@ class SlimeSim extends ChangeNotifier {
   Offset _tilt = Offset.zero;
   Offset _tiltV = Offset.zero;
 
-  SlimeGlitter? _glitter;
-  Size _glitterSize = Size.zero;
+  final Map<Object, Object> _memo = <Object, Object>{};
+  double _memoArea = 0;
+
+  /// Amplitude of the idle wobble (set by the owner; 0 when not alive).
+  double ambient = 0;
 
   /// Seconds the simulation has been running (drives twinkle and sheen).
   double get time => _time;
@@ -191,7 +174,12 @@ class SlimeSim extends ChangeNotifier {
   /// Smoothed pointer position across the surface in -1..1 (0 = centre).
   Offset get tilt => _tilt;
 
-  SlimeGlitter? get glitter => _glitter;
+  /// Random seed of this surface (stable for its lifetime).
+  int get seed => _seed;
+
+  /// Caches a value (e.g. a texture's random layout) until the surface's
+  /// area changes by more than 30%.
+  T memo<T extends Object>(Object key, T Function() build) => _memo.putIfAbsent(key, build) as T;
 
   bool get isPressed => _pressed;
 
@@ -254,11 +242,10 @@ class SlimeSim extends ChangeNotifier {
       _sny[j] = _scratch[3];
     }
 
-    final ga = _glitterSize.width * _glitterSize.height;
-    final na = size.width * size.height;
-    if (_glitter == null || (na - ga).abs() > ga * 0.3) {
-      _glitter = SlimeGlitter.generate(_seed, size);
-      _glitterSize = size;
+    final area = size.width * size.height;
+    if ((area - _memoArea).abs() > _memoArea * 0.3) {
+      _memo.clear();
+      _memoArea = area;
     }
 
     _path = null;
@@ -370,8 +357,17 @@ class SlimeSim extends ChangeNotifier {
       p.addRRect(RRect.fromRectAndRadius(Offset.zero & _size, Radius.circular(_radius)));
       return _path = p;
     }
+    // Idle wobble: two slow travelling waves around the outline.
+    final amb = ambient * (_size.shortestSide / 60).clamp(0.6, 1.6) * squishiness;
+    final ph = (_seed % 997) / 997 * math.pi * 2;
     for (var j = 0; j < _m; j++) {
-      final d = _dispAt(j / _m);
+      final u = j / _m;
+      var d = _dispAt(u);
+      if (amb > 0) {
+        d += amb *
+            (0.6 * math.sin(math.pi * 4 * u + _time * 1.9 + ph) +
+                0.4 * math.sin(math.pi * 6 * u - _time * 1.3 + ph * 2));
+      }
       final x = _sx[j] + _snx[j] * d;
       final y = _sy[j] + _sny[j] * d;
       _px[j] = x;
@@ -390,7 +386,16 @@ class SlimeSim extends ChangeNotifier {
 
   void hover(Offset? position) {
     if (_hover == position) return;
+    final entering = _hover == null && position != null;
+    final leaving = _hover != null && position == null;
     _hover = position;
+    // A little wiggle when the cursor arrives or leaves.
+    if (entering && !_pressed) {
+      poke(position, -0.45);
+      jiggle(0.22);
+    } else if (leaving && !_pressed) {
+      jiggle(0.15);
+    }
     onWake?.call();
   }
 
@@ -398,8 +403,8 @@ class SlimeSim extends ChangeNotifier {
     _pressed = true;
     _snapped = false;
     _pointer = position;
-    _squashTarget = math.min(_size.height * 0.07, 4.5) * squishiness;
-    poke(position, 0.35);
+    _squashTarget = math.min(_size.height * 0.08, 5.5) * squishiness * wobble.stretch;
+    poke(position, 0.5);
   }
 
   void pointerMove(Offset position) {
@@ -418,8 +423,8 @@ class SlimeSim extends ChangeNotifier {
     _pressed = false;
     _pointer = null;
     _squashTarget = 0;
-    _squashV -= 25 * squishiness;
-    onWake?.call();
+    _squashV -= 45 * squishiness * wobble.stretch;
+    jiggle(0.3);
   }
 
   double _outsideDistance(Offset p) {
@@ -482,7 +487,7 @@ class SlimeSim extends ChangeNotifier {
     final shortest = _size.shortestSide;
     final hs = (shortest * 0.5).clamp(16.0, 70.0);
     final hInv = 1 / (2 * hs * hs);
-    final bulge = 2.0 * squishiness;
+    final bulge = 3.2 * squishiness * wobble.stretch;
     var pInv = 0.0, maxPull = 0.0;
     var anchor = Offset.zero;
     if (pointer != null) {

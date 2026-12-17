@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'slime_color.dart';
 import 'slime_physics.dart';
+import 'slime_surface.dart';
 
 /// Visual + physical configuration for every Slime UI widget below it.
 @immutable
@@ -23,7 +24,8 @@ class SlimeThemeData {
     this.radius = 16,
     this.wobble = SlimeWobble.rubber,
     this.alive = true,
-    this.glitter = true,
+    this.texture = SlimeTexture.glitter,
+    this.finish = SlimeFinish.glossy,
     this.fontFamily,
   });
 
@@ -33,6 +35,8 @@ class SlimeThemeData {
     SlimeWobble wobble = SlimeWobble.rubber,
     double radius = 16,
     bool alive = true,
+    SlimeTexture texture = SlimeTexture.glitter,
+    SlimeFinish finish = SlimeFinish.glossy,
     String? fontFamily,
   }) {
     return SlimeThemeData(
@@ -52,6 +56,8 @@ class SlimeThemeData {
       radius: radius,
       wobble: wobble,
       alive: alive,
+      texture: texture,
+      finish: finish,
       fontFamily: fontFamily,
     );
   }
@@ -62,6 +68,8 @@ class SlimeThemeData {
     SlimeWobble wobble = SlimeWobble.rubber,
     double radius = 16,
     bool alive = true,
+    SlimeTexture texture = SlimeTexture.glitter,
+    SlimeFinish finish = SlimeFinish.glossy,
     String? fontFamily,
   }) {
     return SlimeThemeData(
@@ -81,6 +89,8 @@ class SlimeThemeData {
       radius: radius,
       wobble: wobble,
       alive: alive,
+      texture: texture,
+      finish: finish,
       fontFamily: fontFamily,
     );
   }
@@ -119,8 +129,11 @@ class SlimeThemeData {
   /// sheen drift). Interaction physics run either way.
   final bool alive;
 
-  /// Whether surfaces show glitter and star sparkles by default.
-  final bool glitter;
+  /// Pattern painted inside surfaces by default (glitter, bubbles, ...).
+  final SlimeTexture texture;
+
+  /// How shiny surfaces are by default: glossy, satin or matte.
+  final SlimeFinish finish;
 
   final String? fontFamily;
 
@@ -155,7 +168,8 @@ class SlimeThemeData {
     double? radius,
     SlimeWobble? wobble,
     bool? alive,
-    bool? glitter,
+    SlimeTexture? texture,
+    SlimeFinish? finish,
     String? fontFamily,
   }) {
     return SlimeThemeData(
@@ -175,7 +189,8 @@ class SlimeThemeData {
       radius: radius ?? this.radius,
       wobble: wobble ?? this.wobble,
       alive: alive ?? this.alive,
-      glitter: glitter ?? this.glitter,
+      texture: texture ?? this.texture,
+      finish: finish ?? this.finish,
       fontFamily: fontFamily ?? this.fontFamily,
     );
   }
@@ -199,12 +214,13 @@ class SlimeThemeData {
       other.radius == radius &&
       other.wobble == wobble &&
       other.alive == alive &&
-      other.glitter == glitter &&
+      other.texture == texture &&
+      other.finish == finish &&
       other.fontFamily == fontFamily;
 
   @override
   int get hashCode => Object.hash(brightness, background, foreground, mutedForeground, primary, secondary, surface, info,
-      success, warning, destructive, focusRing, barrierColor, radius, wobble, alive, glitter, fontFamily);
+      success, warning, destructive, focusRing, barrierColor, radius, wobble, alive, Object.hash(texture, finish), fontFamily);
 }
 
 /// Basic text styles derived from a [SlimeThemeData].

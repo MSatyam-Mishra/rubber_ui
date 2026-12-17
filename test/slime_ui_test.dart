@@ -149,6 +149,36 @@ void main() {
     expect(find.text('+1'), findsOneWidget);
   });
 
+  testWidgets('every texture paints in every finish, light and dark', (tester) async {
+    final custom = SlimeTexture.custom((canvas, ctx) => canvas.drawCircle(Offset.zero, 3, Paint()));
+    final textures = [
+      for (final (_, t) in SlimeTexture.builtIns) t,
+      custom,
+      SlimeTexture.layered([SlimeTexture.bubbles, SlimeTexture.grain]),
+    ];
+    for (final dark in [false, true]) {
+      for (final finish in SlimeFinish.values) {
+        final base = dark ? SlimeThemeData.dark() : SlimeThemeData.light();
+        await tester.pumpWidget(app(
+          Wrap(children: [
+            for (final t in textures)
+              SizedBox(width: 120, height: 70, child: SlimeBody(texture: t, finish: finish)),
+            const SlimeAvatar(name: 'Ada Lovelace'),
+          ]),
+          theme: base.copyWith(finish: finish),
+        ));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(tester.takeException(), isNull);
+      }
+    }
+  });
+
+  test('wobble presets are ordered from firm to jelly', () {
+    expect(SlimeWobble.firm.damping, greaterThan(SlimeWobble.rubber.damping));
+    expect(SlimeWobble.rubber.damping, greaterThan(SlimeWobble.jelly.damping));
+    expect(SlimeWobble.jelly.idle, greaterThan(SlimeWobble.rubber.idle));
+  });
+
   testWidgets('alert renders title and description', (tester) async {
     await tester.pumpWidget(app(const SlimeAlert(
       variant: SlimeAlertVariant.destructive,
