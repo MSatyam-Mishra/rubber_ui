@@ -651,6 +651,51 @@ void main() {
       expect(sidebarWidth(tester), moreOrLessEquals(256, epsilon: 1));
     });
 
+    testWidgets('in the rail a custom header keeps its layout and items without an icon fold away', (tester) async {
+      await tester.pumpWidget(app(const SizedBox(
+        width: 900,
+        height: 500,
+        child: RubberSidebarLayout(
+          defaultCollapsed: true,
+          sidebar: RubberSidebar(
+            header: Row(children: [Text('Brand'), SizedBox(width: 8), Expanded(child: Text('A caption that wraps'))]),
+            footer: Text('Footer note'),
+            children: [
+              RubberSidebarGroup(
+                label: 'Pages',
+                collapsible: true,
+                initiallyExpanded: false,
+                children: [
+                  RubberSidebarItem(label: 'Home', icon: RubberIcon(RubberIcons.layers)),
+                  RubberSidebarItem(label: 'About', active: true),
+                ],
+              ),
+            ],
+          ),
+          child: SizedBox(),
+        ),
+      )));
+      await frames(tester);
+      expect(tester.takeException(), isNull);
+      expect(sidebarWidth(tester), moreOrLessEquals(64, epsilon: 1));
+      // Laid out full width (one line each) and clipped, not squeezed.
+      expect(tester.getSize(find.text('Brand')).height, lessThan(30));
+      expect(tester.getSize(find.text('Footer note')).height, lessThan(30));
+      double height(String label) =>
+          tester.getSize(find.ancestor(of: find.text(label), matching: find.byType(RubberSidebarItem))).height;
+      // The rail hides the group label, so its icon shows although the group
+      // is folded; the item without an icon folds away and lets go of the blob.
+      expect(height('Home'), greaterThan(30));
+      expect(height('About'), lessThan(1));
+      expect(tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active, isNull);
+
+      tester.state<RubberSidebarLayoutState>(find.byType(RubberSidebarLayout)).toggle();
+      await frames(tester);
+      expect(sidebarWidth(tester), moreOrLessEquals(256, epsilon: 1));
+      expect(find.text('Home'), findsNothing); // the folded group is folded again
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('controlled collapsed state reports changes', (tester) async {
       final changes = <bool>[];
       await tester.pumpWidget(app(SizedBox(

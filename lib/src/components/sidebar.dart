@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/physics.dart';
+import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -24,7 +25,8 @@ enum RubberSidebarItemSize { md, lg }
 /// Toggling [collapsed] (with a [RubberSidebarTrigger] or Ctrl/Cmd+B) springs
 /// the sidebar between [width] and [railWidth] like jelly: it overshoots,
 /// the rubber's far edge trails behind and wobbles, and item labels fade and
-/// slide away. Below [mobileBreakpoint] the sidebar becomes an overlay that
+/// slide away. Items without an icon fold away in the rail, and the header
+/// and footer keep their full-width layout, clipped. Below [mobileBreakpoint] the sidebar becomes an overlay that
 /// springs in over the content.
 class RubberSidebarLayout extends StatefulWidget {
   const RubberSidebarLayout({
@@ -385,10 +387,16 @@ class _RubberSidebarState extends State<RubberSidebar> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (widget.header != null)
-                    Padding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 6), child: widget.header),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+                      child: _MinWidth(minWidth: 200, slack: 8, child: widget.header!),
+                    ),
                   Expanded(child: ClipRect(child: scroll)),
                   if (widget.footer != null)
-                    Padding(padding: const EdgeInsets.fromLTRB(8, 6, 8, 0), child: widget.footer),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+                      child: _MinWidth(minWidth: 200, slack: 8, child: widget.footer!),
+                    ),
                 ],
               ),
             ),
@@ -400,11 +408,13 @@ class _RubberSidebarState extends State<RubberSidebar> {
 }
 
 /// Lays [child] out at least [minWidth] wide and clips it to the space it
-/// actually has, so rows never overflow while the sidebar shrinks.
+/// actually has (plus [slack] on each side, so shadows can show), so rows
+/// never squeeze or overflow while the sidebar shrinks to the icon rail.
 class _MinWidth extends StatelessWidget {
-  const _MinWidth({required this.minWidth, required this.child});
+  const _MinWidth({required this.minWidth, required this.child, this.slack = 0});
 
   final double minWidth;
+  final double slack;
   final Widget child;
 
   @override
@@ -414,16 +424,31 @@ class _MinWidth extends StatelessWidget {
         final w = math.max(constraints.maxWidth, minWidth);
         if (w == constraints.maxWidth) return child;
         return ClipRect(
+          clipper: _SideClip(slack),
           child: OverflowBox(
             alignment: AlignmentDirectional.centerStart,
             minWidth: w,
             maxWidth: w,
+            fit: OverflowBoxFit.deferToChild,
             child: child,
           ),
         );
       },
     );
   }
+}
+
+/// Clips only the sides, [slack] outside the box.
+class _SideClip extends CustomClipper<Rect> {
+  const _SideClip(this.slack);
+
+  final double slack;
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(-slack, -1e4, size.width + slack, size.height + 1e4);
+
+  @override
+  bool shouldReclip(_SideClip oldClipper) => oldClipper.slack != slack;
 }
 
 void _spring(AnimationController c, double target, BuildContext context) {
@@ -574,10 +599,13 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTick
     Widget items = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children);
     if (widget.collapsible) {
       items = AnimatedBuilder(
-        animation: _anim,
+        animation: Listenable.merge([_anim, progress]),
         child: items,
         builder: (context, child) {
-          final f = math.max(0.0, _anim.value);
+          // The rail hides the label, the only way to unfold the group, so
+          // the items show there however the group is folded.
+          final p = progress.value.clamp(0.0, 1.0);
+          final f = math.max(0.0, 1 - (1 - _anim.value) * p);
           if (f <= 0.001) return const SizedBox.shrink();
           return ClipRect(
             child: Align(
@@ -714,9 +742,12 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
     final sub = depth > 0;
     final hasItems = widget.items.isNotEmpty;
 
+    // A top-level item with no icon has nothing to show in the icon rail, so
+    // it folds away there.
+    final folds = !sub && widget.icon == null && layout != null;
     final claims = sub
         ? (widget.active || (widget._hasActiveChild && !_open)) && !rail
-        : widget.active || (widget._hasActiveChild && (!_open || rail));
+        : (widget.active || (widget._hasActiveChild && (!_open || rail))) && !(rail && folds);
     _report(claims);
 
     final lg = widget.size == RubberSidebarItemSize.lg && !sub;
@@ -844,7 +875,7 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
       padding: EdgeInsets.symmetric(vertical: sub ? 1 : 1.5),
       child: RubberIndicatorTarget(id: this, child: item),
     );
-    if (!hasItems) return item;
+    if (!hasItems) return folds ? _fold(item, progress, rail) : item;
 
     final guide = base.withValues(alpha: 0.16);
     final subList = AnimatedBuilder(
@@ -875,10 +906,33 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
         );
       },
     );
-    return Column(
+    final result = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [item, subList],
+    );
+    return folds ? _fold(result, progress, rail) : result;
+  }
+
+  /// Shrinks [child] to nothing as the sidebar becomes the icon rail.
+  static Widget _fold(Widget child, Animation<double> progress, bool rail) {
+    return ExcludeFocus(
+      excluding: rail,
+      child: AnimatedBuilder(
+        animation: progress,
+        child: child,
+        builder: (context, child) {
+          final p = progress.value.clamp(0.0, 1.0);
+          return ClipRect(
+            clipBehavior: p >= 0.999 ? Clip.none : Clip.hardEdge,
+            child: Align(
+              alignment: Alignment.topLeft,
+              heightFactor: p,
+              child: Opacity(opacity: p, child: child),
+            ),
+          );
+        },
+      ),
     );
   }
 }
