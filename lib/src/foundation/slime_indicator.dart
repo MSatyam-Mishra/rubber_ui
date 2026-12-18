@@ -221,9 +221,10 @@ class _SlimeIndicatorState extends State<SlimeIndicator> with SingleTickerProvid
     final box = target?.context.findRenderObject();
     if (target == null || stack is! RenderBox || box is! RenderBox) return null;
     if (!stack.attached || !box.attached || !stack.hasSize || !box.hasSize) return null;
-    final origin = box.localToGlobal(Offset.zero) - stack.localToGlobal(Offset.zero);
+    // Measure in the stack's own coordinates so ancestor transforms (a panel
+    // popping open, a dialog scaling in) don't skew the result.
+    final r = MatrixUtils.transformRect(box.getTransformTo(stack), Offset.zero & box.size);
     final i = widget.inflate;
-    final r = origin & box.size;
     return Rect.fromLTRB(r.left - i.left, r.top - i.top, r.right + i.right, r.bottom + i.bottom);
   }
 
@@ -294,7 +295,7 @@ class _SlimeIndicatorState extends State<SlimeIndicator> with SingleTickerProvid
       edge(_r, _r.target > _r.x);
       edge(_t, _t.target < _t.x);
       edge(_b, _b.target > _b.x);
-      _presence.step(h, 420, 2 * math.sqrt(420) * (_presence.target > 0.5 ? 0.42 : 1.0));
+      _presence.step(h, 420, 2 * math.sqrt(420) * (_presence.target > 0.5 ? 0.62 : 1.0));
     }
     if (_presence.target == 0 && _presence.x < 0.01) {
       _presence.snap(0);

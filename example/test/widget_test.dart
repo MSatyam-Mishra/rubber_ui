@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:slime_ui/slime_ui.dart';
 import 'package:slime_ui_example/demos/registry.dart';
 import 'package:slime_ui_example/main.dart';
 
@@ -24,6 +25,21 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull, reason: 'page ${demo.name} threw');
       expect(find.text(demo.description), findsOneWidget, reason: 'page ${demo.name} did not render');
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('every gallery page builds in a solid, colored light theme', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const settings = ShowcaseSettings(dark: false, scheme: SlimeScheme.sunset, gradient: false);
+    for (final demo in allDemos) {
+      await tester.pumpWidget(ShowcaseApp(key: ValueKey(demo.slug), initialDemo: demo.slug, initialSettings: settings));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull, reason: 'page ${demo.name} threw');
+      expect(SlimeTheme.of(tester.element(find.text(demo.description))).primary.isSolid, isTrue);
     }
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 2));

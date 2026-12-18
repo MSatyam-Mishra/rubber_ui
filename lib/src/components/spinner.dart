@@ -65,7 +65,7 @@ class _SlimeSpinnerState extends State<SlimeSpinner> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     final theme = SlimeTheme.of(context);
-    final color = widget.color ?? theme.primary;
+    final color = theme.resolve(widget.color ?? theme.primary);
     final size = widget.style == SlimeSpinnerStyle.dots ? Size(widget.size * 2.2, widget.size) : Size.square(widget.size);
     return Semantics(
       label: widget.semanticLabel,

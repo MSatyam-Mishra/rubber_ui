@@ -73,9 +73,13 @@ class _SlimeSeparatorState extends State<SlimeSeparator> with SingleTickerProvid
     );
     if (widget.interactive) {
       final line = groove;
-      groove = LayoutBuilder(
-        builder: (context, constraints) => MouseRegion(
-          onEnter: (e) => _pluck(e.localPosition, constraints.biggest, e.delta),
+      // A Builder (not LayoutBuilder) so intrinsic sizing still works.
+      groove = Builder(
+        builder: (context) => MouseRegion(
+          onEnter: (e) {
+            final box = context.findRenderObject();
+            if (box is RenderBox && box.hasSize) _pluck(e.localPosition, box.size, e.delta);
+          },
           child: line,
         ),
       );

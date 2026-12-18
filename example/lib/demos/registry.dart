@@ -1,5 +1,6 @@
 import '../gallery.dart';
 import 'overview_demo.dart';
+import 'theming_demo.dart';
 import 'button_demo.dart';
 import 'button_group_demo.dart';
 import 'toggle_demo.dart';
@@ -48,6 +49,7 @@ import 'hover_card_demo.dart';
 import 'tooltip_demo.dart';
 import 'sonner_demo.dart';
 import 'toast_demo.dart';
+import 'bottom_navigation_demo.dart';
 import 'breadcrumb_demo.dart';
 import 'command_demo.dart';
 import 'context_menu_demo.dart';
@@ -63,6 +65,7 @@ import 'resizable_demo.dart';
 /// Every gallery page, in sidebar order.
 const List<Demo> allDemos = [
   overviewDemo,
+  themingDemo,
   buttonDemo,
   buttonGroupDemo,
   toggleDemo,
@@ -111,6 +114,7 @@ const List<Demo> allDemos = [
   tooltipDemo,
   sonnerDemo,
   toastDemo,
+  bottomNavigationDemo,
   breadcrumbDemo,
   commandDemo,
   contextMenuDemo,

@@ -98,8 +98,9 @@ class SlimePainter extends CustomPainter {
   void _paintWell(Canvas canvas, Size size, Path path) {
     final h = size.height;
     _paintRings(canvas, path);
-    canvas.drawPath(path, Paint()..color = glow ? const Color(0x66000000) : color.deep.withValues(alpha: 0.075));
-    canvas.drawPath(path, Paint()..shader = _holoShader(size, glow ? 0.12 : 0.2));
+    // On dark pages the floor is lifted slightly so the recess reads against the page.
+    canvas.drawPath(path, Paint()..color = glow ? color.rim.withValues(alpha: 0.07) : color.deep.withValues(alpha: 0.075));
+    canvas.drawPath(path, Paint()..shader = _holoShader(size, glow ? 0.3 : 0.2));
     canvas.save();
     canvas.clipPath(path);
     texture.paint(
@@ -132,7 +133,7 @@ class SlimePainter extends CustomPainter {
         ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [
           color.deep.withValues(alpha: glow ? 0.4 : 0.14),
           color.deep.withValues(alpha: 0),
-          (glow ? color.rim : _white).withValues(alpha: glow ? 0.22 : 0.95),
+          (glow ? color.rim : _white).withValues(alpha: glow ? 0.34 : 0.95),
         ], [0.0, 0.45, 1.0]),
     );
   }

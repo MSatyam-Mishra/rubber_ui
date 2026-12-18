@@ -224,7 +224,7 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     final theme = SlimeTheme.of(context);
-    final color = widget.color ?? theme.surface;
+    final color = theme.resolve(widget.color ?? theme.surface);
     final radius = widget.circle ? double.infinity : (widget.borderRadius ?? theme.radius);
     final texture = widget.texture ?? theme.texture;
     final finish = widget.finish ?? theme.finish;

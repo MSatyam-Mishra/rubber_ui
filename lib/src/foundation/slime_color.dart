@@ -76,6 +76,30 @@ class SlimeColor {
     );
   }
 
+  /// Solid mode: one flat color, no gradient. The rubber still gets its
+  /// glossy rim, highlights, texture and depth (unless the finish is matte).
+  factory SlimeColor.solid(Color color, {Color? on, double opacity = 0.94}) {
+    final hsl = HSLColor.fromColor(color);
+    return SlimeColor(
+      colors: [color, color],
+      rim: hsl.withLightness((hsl.lightness + 0.32).clamp(0.0, 0.97)).withSaturation((hsl.saturation * 0.6).clamp(0.0, 1.0)).toColor(),
+      deep: hsl.withLightness((hsl.lightness - 0.38).clamp(0.05, 1.0)).toColor(),
+      on: on ?? _contentColorFor(color),
+      opacity: opacity,
+    );
+  }
+
+  /// Whether every gradient stop is the same color.
+  bool get isSolid => colors.every((c) => c == colors.first);
+
+  /// This rubber without its gradient: flat [color] (by default [base]),
+  /// keeping the rim, depth, ink, glitter and opacity.
+  SlimeColor toSolid([Color? color]) {
+    if (color == null && isSolid) return this;
+    final c = color ?? base;
+    return copyWith(colors: [c, c]);
+  }
+
   static Color _contentColorFor(Color c) {
     if (c.computeLuminance() > 0.38) {
       final hsl = HSLColor.fromColor(c);

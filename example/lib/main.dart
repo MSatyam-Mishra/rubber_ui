@@ -6,6 +6,15 @@ import 'gallery.dart';
 
 void main() => runApp(const ShowcaseApp());
 
+/// The route the app was opened at: the platform's default route, or on the
+/// web the URL fragment (#/switch?light), which some setups don't forward.
+String startRoute() {
+  final route = WidgetsBinding.instance.platformDispatcher.defaultRouteName;
+  if (route != '/' && route.isNotEmpty) return route;
+  final fragment = Uri.base.fragment;
+  return fragment.isEmpty ? route : fragment;
+}
+
 /// Everything the settings bar controls.
 @immutable
 class ShowcaseSettings {
@@ -14,28 +23,44 @@ class ShowcaseSettings {
     this.wobble = SlimeWobble.rubber,
     this.texture = SlimeTexture.glitter,
     this.finish = SlimeFinish.glossy,
+    this.scheme = SlimeScheme.holo,
+    this.gradient = true,
   });
 
   final bool dark;
   final SlimeWobble wobble;
   final SlimeTexture texture;
   final SlimeFinish finish;
+  final SlimeScheme scheme;
+  final bool gradient;
 
-  ShowcaseSettings copyWith({bool? dark, SlimeWobble? wobble, SlimeTexture? texture, SlimeFinish? finish}) {
+  ShowcaseSettings copyWith({
+    bool? dark,
+    SlimeWobble? wobble,
+    SlimeTexture? texture,
+    SlimeFinish? finish,
+    SlimeScheme? scheme,
+    bool? gradient,
+  }) {
     return ShowcaseSettings(
       dark: dark ?? this.dark,
       wobble: wobble ?? this.wobble,
       texture: texture ?? this.texture,
       finish: finish ?? this.finish,
+      scheme: scheme ?? this.scheme,
+      gradient: gradient ?? this.gradient,
     );
   }
 }
 
 class ShowcaseApp extends StatefulWidget {
-  const ShowcaseApp({super.key, this.initialDemo});
+  const ShowcaseApp({super.key, this.initialDemo, this.initialSettings});
 
   /// Slug of the page to open first (defaults to the URL path, then Overview).
   final String? initialDemo;
+
+  /// Settings to start with (defaults to the URL options, then dark holo).
+  final ShowcaseSettings? initialSettings;
 
   @override
   State<ShowcaseApp> createState() => _ShowcaseAppState();
@@ -47,25 +72,52 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
   @override
   void initState() {
     super.initState();
-    // `?light` in the URL (web) starts in light mode, handy for screenshots.
-    final route = WidgetsBinding.instance.platformDispatcher.defaultRouteName;
-    if (route.contains('light')) _settings = _settings.copyWith(dark: false);
+    if (widget.initialSettings != null) {
+      _settings = widget.initialSettings!;
+      return;
+    }
+    // URL options (web), handy for screenshots: #/button?light&scheme=ocean&solid
+    final query = Uri.tryParse(startRoute())?.queryParameters ?? const <String, String>{};
+    final scheme = SlimeScheme.values.where((s) => s.name == query['scheme']).firstOrNull;
+    _settings = _settings.copyWith(
+      dark: query.containsKey('light') ? false : null,
+      gradient: query.containsKey('solid') ? false : null,
+      scheme: scheme,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final s = _settings;
     final theme = s.dark
-        ? SlimeThemeData.dark(wobble: s.wobble, texture: s.texture, finish: s.finish)
-        : SlimeThemeData.light(wobble: s.wobble, texture: s.texture, finish: s.finish);
+        ? SlimeThemeData.dark(
+            scheme: s.scheme,
+            gradient: s.gradient,
+            wobble: s.wobble,
+            texture: s.texture,
+            finish: s.finish,
+          )
+        : SlimeThemeData.light(
+            scheme: s.scheme,
+            gradient: s.gradient,
+            wobble: s.wobble,
+            texture: s.texture,
+            finish: s.finish,
+          );
     return SlimeApp(
       title: 'Slime UI',
       debugShowCheckedModeBanner: false,
       theme: theme,
-      home: GalleryShell(
-        settings: s,
-        onChanged: (next) => setState(() => _settings = next),
-        initialDemo: widget.initialDemo,
+      home: ShowcaseControls(
+        scheme: s.scheme,
+        gradient: s.gradient,
+        onScheme: (v) => setState(() => _settings = _settings.copyWith(scheme: v)),
+        onGradient: (v) => setState(() => _settings = _settings.copyWith(gradient: v)),
+        child: GalleryShell(
+          settings: s,
+          onChanged: (next) => setState(() => _settings = next),
+          initialDemo: widget.initialDemo,
+        ),
       ),
     );
   }
@@ -90,11 +142,7 @@ class _GalleryShellState extends State<GalleryShell> {
   @override
   void initState() {
     super.initState();
-    var slug = widget.initialDemo;
-    if (slug == null) {
-      final route = WidgetsBinding.instance.platformDispatcher.defaultRouteName;
-      slug = Uri.tryParse(route)?.pathSegments.where((s) => s.isNotEmpty).firstOrNull;
-    }
+    final slug = widget.initialDemo ?? Uri.tryParse(startRoute())?.pathSegments.where((s) => s.isNotEmpty).firstOrNull;
     _index = slug == null ? 0 : allDemos.indexWhere((d) => d.slug == slug);
     if (_index < 0) _index = 0;
   }
@@ -130,7 +178,10 @@ class _GalleryShellState extends State<GalleryShell> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(width: 236, child: _Nav(selected: _index, onSelect: _select)),
+        SizedBox(
+          width: 236,
+          child: _Nav(selected: _index, onSelect: _select),
+        ),
         Expanded(child: page),
       ],
     );
@@ -156,7 +207,10 @@ class _Nav extends StatelessWidget {
         children.add(
           Padding(
             padding: EdgeInsets.fromLTRB(14, children.isEmpty ? 0 : 18, 0, 6),
-            child: Text(group.toUpperCase(), style: type.small.copyWith(color: theme.mutedForeground, letterSpacing: 1.1, fontSize: 11)),
+            child: Text(
+              group.toUpperCase(),
+              style: type.small.copyWith(color: theme.mutedForeground, letterSpacing: 1.1, fontSize: 11),
+            ),
           ),
         );
       }
@@ -330,30 +384,31 @@ class _SettingsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = SlimeTheme.of(context);
     final s = settings;
-    Widget pill(String label, bool selected, VoidCallback onPressed, {SlimeIcons? icon}) => SlimeButton(
+    Widget pill(String label, bool selected, VoidCallback onPressed, {SlimeIcons? icon, Widget? leading}) =>
+        SlimeButton(
           size: SlimeButtonSize.sm,
           pill: true,
           variant: selected ? SlimeButtonVariant.primary : SlimeButtonVariant.ghost,
-          leading: icon == null ? null : SlimeIcon(icon),
+          leading: leading ?? (icon == null ? null : SlimeIcon(icon)),
           onPressed: onPressed,
           child: Text(label),
         );
     Widget row(String name, List<Widget> pills) => Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 64,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(name, style: theme.typography.small.copyWith(color: theme.mutedForeground)),
-                ),
-              ),
-              Expanded(child: Wrap(spacing: 6, runSpacing: 6, children: pills)),
-            ],
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 64,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(name, style: theme.typography.small.copyWith(color: theme.mutedForeground)),
+            ),
           ),
-        );
+          Expanded(child: Wrap(spacing: 6, runSpacing: 6, children: pills)),
+        ],
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -368,7 +423,23 @@ class _SettingsBar extends StatelessWidget {
           ])
             pill(name, s.wobble == preset, () => onChanged(s.copyWith(wobble: preset))),
           const SizedBox(width: 18),
-          for (final f in SlimeFinish.values) pill(finishName(f), s.finish == f, () => onChanged(s.copyWith(finish: f))),
+          for (final f in SlimeFinish.values)
+            pill(finishName(f), s.finish == f, () => onChanged(s.copyWith(finish: f))),
+        ]),
+        row('Color', [
+          for (final scheme in SlimeScheme.values)
+            pill(
+              scheme.label,
+              s.scheme == scheme,
+              () => onChanged(s.copyWith(scheme: scheme)),
+              leading: ColorSwatchDot(
+                color: SlimeThemeData.light(scheme: scheme, gradient: s.gradient).primary,
+              ),
+            ),
+        ]),
+        row('Fill', [
+          pill('Gradient', s.gradient, () => onChanged(s.copyWith(gradient: true))),
+          pill('Solid', !s.gradient, () => onChanged(s.copyWith(gradient: false))),
         ]),
         row('Texture', [
           for (final (name, t) in textureChoices) pill(name, s.texture == t, () => onChanged(s.copyWith(texture: t))),

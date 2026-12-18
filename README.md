@@ -11,7 +11,9 @@ Squishy, wobbly, **holographic rubber** components for Flutter.
   - **Drag past an edge:** the rubber stretches after the pointer, and snaps back when you let go (or pull too far).
   - **Resize:** far edges trail behind and wobble into place.
 
-## Components (so far)
+## Components
+
+All 60, each with a page in the example gallery.
 
 | Component | Widgets |
 |---|---|
@@ -20,8 +22,72 @@ Squishy, wobbly, **holographic rubber** components for Flutter.
 | Alert Dialog | `showSlimeAlertDialog`, `SlimeAlertDialog`, `SlimeAlertDialogAction`, `SlimeAlertDialogCancel` |
 | Aspect Ratio | `SlimeAspectRatio` (springs to a new ratio) |
 | Avatar | `SlimeAvatar`, `SlimeAvatarGroup` |
+| Badge | `SlimeBadge` |
+| Bottom Navigation | `SlimeBottomNavBar`, `SlimeBottomNavItem`, `SlimeBottomNavAction` (floating or docked; labels always, selected or never; badges; center action) |
+| Breadcrumb | `SlimeBreadcrumb`, `SlimeBreadcrumbItem` |
+| Button | `SlimeButton` (`primary`, `secondary`, `outline`, `ghost`, `destructive`, `link`; `sm`, `md`, `lg`, `icon`; loading, pill) |
+| Button Group | `SlimeButtonGroup`, `SlimeButtonGroupSeparator`, `SlimeButtonGroupText` |
+| Calendar | `SlimeCalendar` (single, multiple, range) |
+| Card | `SlimeCard` |
+| Carousel | `SlimeCarousel`, `SlimeCarouselController` |
+| Chart | `SlimeBarChart`, `SlimeLineChart`, `SlimeAreaChart`, `SlimePieChart` |
+| Checkbox | `SlimeCheckbox` (tristate) |
+| Collapsible | `SlimeCollapsible` |
+| Combobox | `SlimeCombobox`, `SlimeComboboxItem` |
+| Command | `SlimeCommand`, `SlimeCommandItem`, `SlimeCommandGroup`, `showSlimeCommandDialog` |
+| Context Menu | `SlimeContextMenu` |
+| Data Table | `SlimeDataTable`, `SlimeDataTableColumn`, `SlimeDataTableAction` (sort, filter, select, paginate) |
+| Date Picker | `SlimeDatePicker`, `SlimeDateRangePicker` |
+| Dialog | `showSlimeDialog`, `SlimeDialog`, `SlimeDialogClose` |
+| Drawer | `showSlimeDrawer`, `SlimeDrawer` (drag to dismiss) |
+| Dropdown Menu | `SlimeDropdownMenu` |
+| Empty | `SlimeEmpty` |
+| Field | `SlimeField`, `SlimeFieldSet`, `SlimeFieldGroup` |
+| Form | `SlimeForm`, `SlimeFormField`, `SlimeTextFormField` |
+| Hover Card | `SlimeHoverCard` |
+| Input | `SlimeInput` |
+| Input Group | `SlimeInputGroup`, `SlimeInputGroupAddon`, `SlimeInputGroupText`, `SlimeInputGroupButton` |
+| Input OTP | `SlimeInputOtp` |
+| Item | `SlimeItem`, `SlimeItemGroup` |
+| Kbd | `SlimeKbd`, `SlimeKbdGroup` |
+| Label | `SlimeLabel` |
+| Menubar | `SlimeMenubar`, `SlimeMenubarMenu` |
+| Native Select | `SlimeNativeSelect`, `SlimeNativeSelectOption`, `SlimeNativeSelectGroup` |
+| Navigation Menu | `SlimeNavigationMenu`, `SlimeNavigationMenuItem`, `SlimeNavigationMenuLink` |
+| Pagination | `SlimePagination` |
+| Popover | `SlimePopover` |
+| Progress | `SlimeProgress` (determinate and indeterminate) |
+| Radio Group | `SlimeRadioGroup`, `SlimeRadioGroupItem` |
+| Resizable | `SlimeResizablePanelGroup`, `SlimeResizablePanel`, `SlimeResizableHandle` |
+| Scroll Area | `SlimeScrollArea` (rubber-band overscroll) |
+| Select | `SlimeSelect`, `SlimeSelectItem`, `SlimeSelectGroup` |
+| Separator | `SlimeSeparator` (twangs where the pointer crosses) |
+| Sheet | `showSlimeSheet`, `SlimeSheet`, `SlimeSheetHandle` (any side) |
+| Sidebar | `SlimeSidebarLayout`, `SlimeSidebar`, `SlimeSidebarGroup`, `SlimeSidebarItem`, `SlimeSidebarTrigger` |
+| Skeleton | `SlimeSkeleton` |
+| Slider | `SlimeSlider`, `SlimeSliderRange` |
+| Sonner | `SlimeSonner.show / success / error / info / warning / loading / custom / dismiss`, `SlimeToasterConfig` |
+| Spinner | `SlimeSpinner` (`ring`, `dots`) |
+| Switch | `SlimeSwitch` |
+| Table | `SlimeTable`, `SlimeTableColumn`, `SlimeTableRow` |
+| Tabs | `SlimeTabs`, `SlimeTabsItem` |
+| Textarea | `SlimeTextarea` (auto-grow) |
+| Toast (legacy) | `SlimeToast.show / dismiss` |
+| Toggle | `SlimeToggle` |
+| Toggle Group | `SlimeToggleGroup`, `SlimeToggleGroupItem` (single or multiple) |
+| Tooltip | `SlimeTooltip` |
+| Typography | `SlimeHeading`, `SlimeParagraph`, `SlimeLead`, `SlimeLarge`, `SlimeSmall`, `SlimeMuted`, `SlimeBlockquote`, `SlimeInlineCode`, `SlimeList` |
 
-Foundation: `SlimeApp`, `SlimeTheme`, `SlimeBody`, `SlimePressable`, `SlimeColor`, `SlimeTexture`, `SlimeFinish`, `SlimeWobble`, `SlimeController`, `SlimeIcon`.
+Menus (dropdown, context menu, menubar) share `SlimeMenuItem`, `SlimeMenuCheckboxItem`, `SlimeMenuRadioGroup`, `SlimeMenuRadioItem`, `SlimeMenuLabel`, `SlimeMenuGroup`, `SlimeMenuSeparator` and `SlimeSubmenu`, with keyboard navigation and typeahead.
+
+### Foundation
+
+- `SlimeApp`, `SlimeTheme`, `SlimeColor`, `SlimeTexture`, `SlimeFinish`, `SlimeWobble`.
+- `SlimeBody`: the soft-body surface everything is built from. `inset: true` paints a sunken well (inputs, tracks, checkboxes); `surfaceOpacity` fades the rubber in and out (ghost and outline buttons).
+- `SlimePressable`, `SlimeController` (`jiggle()`, `splat()`, `poke()`).
+- `SlimeIndicator` and `SlimeIndicatorTarget`: a gooey blob that slides between items, stretching as it goes. Tabs, toggle groups, menus, navigation, the sidebar, the calendar and pagination all use it.
+- `SlimeAnchor`, `SlimePanel` and `SlimePlacement`: floating panels that pop out of their trigger with an elastic overshoot, flip and clamp to the screen, and close on Escape or an outside tap. Popovers, tooltips, hover cards, selects, comboboxes and menus all use them.
+- `SlimeIcon` with about 70 built-in `SlimeIcons`, drawn with paths (no icon font).
 
 ## Quick start
 
@@ -40,7 +106,7 @@ void main() => runApp(
         theme: SlimeThemeData.dark(),
         home: Builder(
           builder: (context) => Center(
-            child: SlimePressable(
+            child: SlimeButton(
               onPressed: () => showSlimeAlertDialog<bool>(
                 context: context,
                 builder: (_) => const SlimeAlertDialog(
@@ -62,18 +128,40 @@ void main() => runApp(
 
 `SlimeApp` wraps `WidgetsApp` and provides the theme, text and icon defaults, a `Navigator` and an `Overlay`. You can use your own `WidgetsApp` instead and put a `SlimeTheme` above it.
 
-## Materials
+## Colors and themes
 
-Every surface takes a `SlimeColor`:
+**Color any component.** Every surface takes a `SlimeColor`:
 
 ```dart
-SlimeColor.holo                                     // lavender / blue / sky / pink (the signature look)
-SlimeColor.lime, .ocean, .honey, .cherry, .grape, .bubblegum
-SlimeColor.frost, .lilac                            // light surfaces
-SlimeColor.nebula, .dusk                            // dark surfaces
-SlimeColor.twoTone(Color(0xFFFFB199), Color(0xFF9CC9FF))   // two-color gradient mode
-SlimeColor.fromSeed(Color(0xFF39C6B5))              // full holographic set from one color
+SlimeButton(color: SlimeColor.lime, ...)                                       // a preset
+SlimeButton(color: SlimeColor.twoTone(Color(0xFFFFB199), Color(0xFF9CC9FF)), ...) // two-color gradient
+SlimeButton(color: SlimeColor.fromSeed(Color(0xFF39C6B5)), ...)                // holographic set from one color
+SlimeButton(color: SlimeColor.solid(Color(0xFFFF8FC0)), ...)                   // one flat color, no gradient
+SlimeButton(color: SlimeColor.grape.toSolid(), ...)                            // any rubber, flattened
 ```
+
+Presets: `holo` (the signature lavender / blue / sky / pink), `lime`, `ocean`, `honey`, `cherry`, `grape`, `bubblegum`, plus `frost` and `lilac` (light surfaces) and `nebula` and `dusk` (dark surfaces).
+
+**Color the whole kit.** A `SlimeScheme` tints everything: the page, surfaces, quiet controls, text and focus ring. There are eight: `holo` (default), `ocean`, `mint`, `sunset`, `cherry`, `grape`, `lemon` and `mono`. Each works in light and dark.
+
+```dart
+SlimeThemeData.light(scheme: SlimeScheme.ocean)
+SlimeThemeData.dark(scheme: SlimeScheme.sunset, primary: SlimeColor.cherry) // swap just the accent
+```
+
+**Your own colors.** `fromSeed` grows a full theme from one brand color; `accent` steers where the gradient goes.
+
+```dart
+SlimeThemeData.fromSeed(Color(0xFFE11D48), accent: Color(0xFFF59E0B), brightness: Brightness.dark)
+```
+
+**Gradient or solid.** `gradient: false` makes every rubber one flat color, including colors you give a single component. The gloss, rim, texture and wobble stay.
+
+```dart
+SlimeThemeData.light(scheme: SlimeScheme.mint, gradient: false)
+```
+
+The gallery's **Theming** page shows all of this, and its settings bar switches scheme and fill live.
 
 ## Textures & finishes
 
@@ -110,11 +198,11 @@ Wrap anything in a `SlimeBody` to make it rubber. Use a `SlimeController` to tri
 
 ## Example
 
+The example is a gallery with a page per component, plus switches for theme, wobble, texture and finish that re-skin every page.
+
 ```sh
 cd example
-flutter run -d windows   # or: -d chrome
+flutter run -d windows   # or: -d chrome, -d macos, -d linux
 ```
 
-## Roadmap
-
-Next up: Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Data Table, Date Picker, Dialog, Drawer, Dropdown Menu, Empty, Field, Form, Hover Card, Input, Input Group, Input OTP, Item, Kbd, Label, Menubar, Native Select, Navigation Menu, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Sonner, Spinner, Switch, Table, Tabs, Textarea, Toggle, Toggle Group, Tooltip, Typography.
+On the web, `#/<component>` opens a page directly (for example `#/data-table`). Options: `?light` starts in the light theme, `scheme=<name>` picks a color scheme, and `solid` turns gradients off (`#/calendar?light&scheme=mint&solid`).

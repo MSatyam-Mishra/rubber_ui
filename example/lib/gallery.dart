@@ -137,3 +137,53 @@ String finishName(SlimeFinish f) => switch (f) {
       SlimeFinish.satin => 'Satin',
       SlimeFinish.matte => 'Matte',
     };
+
+/// Lets a gallery page read and change the gallery-wide color settings.
+class ShowcaseControls extends InheritedWidget {
+  const ShowcaseControls({
+    super.key,
+    required this.scheme,
+    required this.gradient,
+    required this.onScheme,
+    required this.onGradient,
+    required super.child,
+  });
+
+  final SlimeScheme scheme;
+  final bool gradient;
+  final ValueChanged<SlimeScheme> onScheme;
+  final ValueChanged<bool> onGradient;
+
+  static ShowcaseControls? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ShowcaseControls>();
+
+  @override
+  bool updateShouldNotify(ShowcaseControls oldWidget) =>
+      oldWidget.scheme != scheme || oldWidget.gradient != gradient;
+}
+
+/// A small flat dot showing a rubber's gradient (or its one color when solid).
+class ColorSwatchDot extends StatelessWidget {
+  const ColorSwatchDot({super.key, required this.color, this.size = 14});
+
+  final SlimeColor color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final solid = color.isSolid;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: solid ? color.colors.first : null,
+        gradient: solid
+            ? null
+            : LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: color.colors),
+        border: Border.all(color: color.rim.withValues(alpha: 0.9), width: 1.2),
+        boxShadow: [BoxShadow(color: color.deep.withValues(alpha: 0.35), blurRadius: 3, offset: const Offset(0, 1))],
+      ),
+    );
+  }
+}

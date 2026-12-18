@@ -21,7 +21,8 @@ class SlimePopover extends StatelessWidget {
   const SlimePopover({
     super.key,
     required this.builder,
-    required this.content,
+    this.content,
+    this.contentBuilder,
     this.controller,
     this.side = SlimeSide.bottom,
     this.align = SlimeAlign.center,
@@ -32,13 +33,17 @@ class SlimePopover extends StatelessWidget {
     this.onOpen,
     this.onClose,
     this.autofocus = true,
-  });
+  }) : assert(content != null || contentBuilder != null, 'Give content or contentBuilder.');
 
   /// Builds the trigger; call `controller.toggle()` from it.
   final Widget Function(BuildContext context, MenuController controller) builder;
 
   /// What goes inside the panel.
-  final Widget content;
+  final Widget? content;
+
+  /// Builds the panel content with the popover's controller, so the content
+  /// can close it (e.g. a menu of actions). Used instead of [content].
+  final Widget Function(BuildContext context, MenuController controller)? contentBuilder;
   final MenuController? controller;
   final SlimeSide side;
   final SlimeAlign align;
@@ -73,7 +78,7 @@ class SlimePopover extends StatelessWidget {
             width: width,
             color: color,
             padding: padding,
-            child: content,
+            child: contentBuilder?.call(context, controller) ?? content!,
           ),
         ),
       ),
