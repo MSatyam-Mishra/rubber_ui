@@ -30,5 +30,3 @@ migrate_working_dir/
 /build/
 /coverage/
 
-# Flutter SDK fetched by tool/vercel_build.sh
-/.flutter-sdk/

@@ -40,6 +40,16 @@ after the page opens it with those theme settings:
 `#/components/button?dark&scheme=ocean&texture=bubbles` (also `light` and
 `solid`).
 
+### Deploy on Vercel
+
+Import the GitHub repo on Vercel and set the project's **Root Directory** to
+`documentation`. `vercel.json` takes it from there: `tool/vercel_build.sh`
+installs the pinned Flutter (keep `FLUTTER_VERSION` in step with yours),
+builds the site and serves `build/web`. Every push then deploys: `main` to
+production, other branches as previews. The docs read `../lib` and
+`../example`, so leave Vercel's "Include files outside the root directory"
+setting on (the default).
+
 ## Regenerate the code and API data
 
 The Code tabs and API tables come from generated files in `lib/generated/`.

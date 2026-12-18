@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# Builds the documentation website on Vercel (wired up in vercel.json).
+# Builds the documentation website on Vercel (wired up in ../vercel.json).
+# The Vercel project's Root Directory is `documentation`, so run from there:
 #
 #   bash tool/vercel_build.sh install   # fetch the pinned Flutter SDK
-#   bash tool/vercel_build.sh build     # build documentation/ for the web
+#   bash tool/vercel_build.sh build     # build the site for the web
 #
-# The site lands in documentation/build/web, which Vercel serves.
+# The site lands in build/web, which Vercel serves.
 set -euo pipefail
 
 # Keep in step with the Flutter you develop on (`flutter --version`),
 # or override it with a FLUTTER_VERSION environment variable in Vercel.
 FLUTTER_VERSION="${FLUTTER_VERSION:-3.50.0}"
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-FLUTTER_DIR="${FLUTTER_DIR:-$ROOT/.flutter-sdk}"
+DOCS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+FLUTTER_DIR="${FLUTTER_DIR:-$DOCS/.flutter-sdk}"
 FLUTTER="$FLUTTER_DIR/bin/flutter"
 
 install_flutter() {
@@ -38,7 +39,7 @@ install_flutter() {
 }
 
 build_web() {
-  cd "$ROOT/documentation"
+  cd "$DOCS"
   "$FLUTTER" pub get
   "$FLUTTER" build web --release
 }
