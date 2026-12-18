@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -23,7 +23,7 @@ class _ToastDemo extends StatefulWidget {
 class _ToastDemoState extends State<_ToastDemo> {
   bool _top = false;
 
-  SlimeToastPosition get _position => _top ? SlimeToastPosition.topRight : SlimeToastPosition.bottomRight;
+  RubberToastPosition get _position => _top ? RubberToastPosition.topRight : RubberToastPosition.bottomRight;
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +32,8 @@ class _ToastDemoState extends State<_ToastDemo> {
       children: [
         const Padding(
           padding: EdgeInsets.only(bottom: 36),
-          child: SlimeAlert(
-            variant: SlimeAlertVariant.info,
+          child: RubberAlert(
+            variant: RubberAlertVariant.info,
             title: Text('Toast is legacy'),
             description: Text(
               'It is kept for apps moving over from older code. For new work prefer Sonner: it stacks several '
@@ -46,9 +46,9 @@ class _ToastDemoState extends State<_ToastDemo> {
           description: 'Just a description. A new toast replaces the one on screen.',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeButton(
-              variant: SlimeButtonVariant.outline,
-              onPressed: () => SlimeToast.show(
+            child: RubberButton(
+              variant: RubberButtonVariant.outline,
+              onPressed: () => RubberToast.show(
                 context,
                 description: 'Your message has been sent.',
                 position: _position,
@@ -61,9 +61,9 @@ class _ToastDemoState extends State<_ToastDemo> {
           title: 'With title',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeButton(
-              variant: SlimeButtonVariant.outline,
-              onPressed: () => SlimeToast.show(
+            child: RubberButton(
+              variant: RubberButtonVariant.outline,
+              onPressed: () => RubberToast.show(
                 context,
                 title: 'Uh oh! Something went wrong.',
                 description: 'There was a problem with your request.',
@@ -78,15 +78,15 @@ class _ToastDemoState extends State<_ToastDemo> {
           description: 'The action button closes the toast after running.',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeButton(
-              variant: SlimeButtonVariant.outline,
-              onPressed: () => SlimeToast.show(
+            child: RubberButton(
+              variant: RubberButtonVariant.outline,
+              onPressed: () => RubberToast.show(
                 context,
                 title: 'Scheduled: Catch up',
                 description: 'Friday, February 10, 2023 at 5:57 PM',
-                action: SlimeToastAction(
+                action: RubberToastAction(
                   label: 'Undo',
-                  onPressed: () => SlimeToast.show(
+                  onPressed: () => RubberToast.show(
                     context,
                     description: 'Catch up was unscheduled.',
                     position: _position,
@@ -102,14 +102,14 @@ class _ToastDemoState extends State<_ToastDemo> {
           title: 'Destructive',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeButton(
-              variant: SlimeButtonVariant.outline,
-              onPressed: () => SlimeToast.show(
+            child: RubberButton(
+              variant: RubberButtonVariant.outline,
+              onPressed: () => RubberToast.show(
                 context,
-                variant: SlimeToastVariant.destructive,
+                variant: RubberToastVariant.destructive,
                 title: 'Uh oh! Something went wrong.',
                 description: 'There was a problem with your request.',
-                action: SlimeToastAction(label: 'Try again', onPressed: () {}),
+                action: RubberToastAction(label: 'Try again', onPressed: () {}),
                 position: _position,
               ),
               child: const Text('Show toast'),
@@ -121,7 +121,7 @@ class _ToastDemoState extends State<_ToastDemo> {
           description: 'Legacy toasts live in the top-right or bottom-right corner.',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeCheckbox(
+            child: RubberCheckbox(
               value: _top,
               onChanged: (v) => setState(() => _top = v ?? false),
               label: const Text('Show at the top right'),

@@ -4,25 +4,25 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:slime_ui/src/components/breadcrumb.dart';
-import 'package:slime_ui/src/components/button.dart';
-import 'package:slime_ui/src/components/button_group.dart';
-import 'package:slime_ui/src/components/checkbox.dart';
-import 'package:slime_ui/src/components/field.dart';
-import 'package:slime_ui/src/components/form.dart';
-import 'package:slime_ui/src/components/input.dart';
-import 'package:slime_ui/src/components/pagination.dart';
-import 'package:slime_ui/src/components/resizable.dart';
-import 'package:slime_ui/src/components/scroll_area.dart';
-import 'package:slime_ui/src/components/tabs.dart';
-import 'package:slime_ui/src/foundation/slime_app.dart';
-import 'package:slime_ui/src/foundation/slime_body.dart';
-import 'package:slime_ui/src/foundation/slime_icons.dart';
-import 'package:slime_ui/src/foundation/slime_indicator.dart';
-import 'package:slime_ui/src/foundation/slime_theme.dart';
+import 'package:rubber_ui/src/components/breadcrumb.dart';
+import 'package:rubber_ui/src/components/button.dart';
+import 'package:rubber_ui/src/components/button_group.dart';
+import 'package:rubber_ui/src/components/checkbox.dart';
+import 'package:rubber_ui/src/components/field.dart';
+import 'package:rubber_ui/src/components/form.dart';
+import 'package:rubber_ui/src/components/input.dart';
+import 'package:rubber_ui/src/components/pagination.dart';
+import 'package:rubber_ui/src/components/resizable.dart';
+import 'package:rubber_ui/src/components/scroll_area.dart';
+import 'package:rubber_ui/src/components/tabs.dart';
+import 'package:rubber_ui/src/foundation/rubber_app.dart';
+import 'package:rubber_ui/src/foundation/rubber_body.dart';
+import 'package:rubber_ui/src/foundation/rubber_icons.dart';
+import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
+import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
-Widget app(Widget child) => SlimeApp(
-      theme: SlimeThemeData.light(alive: false),
+Widget app(Widget child) => RubberApp(
+      theme: RubberThemeData.light(alive: false),
       home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
     );
 
@@ -32,16 +32,16 @@ Future<void> frames(WidgetTester t, [int n = 20]) async {
   }
 }
 
-/// Horizontal translation of the shake transform of the [SlimeField] that
+/// Horizontal translation of the shake transform of the [RubberField] that
 /// contains [text].
 double shakeOffset(WidgetTester tester, String text) {
-  final field = find.ancestor(of: find.text(text), matching: find.byType(SlimeField)).first;
+  final field = find.ancestor(of: find.text(text), matching: find.byType(RubberField)).first;
   final transform = tester.widget<Transform>(find.descendant(of: field, matching: find.byType(Transform)).first);
   return transform.transform.getTranslation().x;
 }
 
 void main() {
-  group('SlimeField', () {
+  group('RubberField', () {
     testWidgets('shows label and description, drops in the error and shakes', (tester) async {
       String? error;
       late StateSetter set;
@@ -51,12 +51,12 @@ void main() {
         width: 320,
         child: StatefulBuilder(builder: (context, setState) {
           set = setState;
-          return SlimeField(
+          return RubberField(
             label: const Text('Email'),
             description: const Text('We never share it.'),
             error: error,
             focusNode: focus,
-            child: SlimeInput(focusNode: focus),
+            child: RubberInput(focusNode: focus),
           );
         }),
       )));
@@ -92,22 +92,22 @@ void main() {
       await tester.pumpWidget(app(SizedBox(
         width: 400,
         child: StatefulBuilder(
-          builder: (context, setState) => SlimeFieldSet(
+          builder: (context, setState) => RubberFieldSet(
             legend: const Text('Notifications'),
             description: const Text('Pick what we send you.'),
             children: [
-              SlimeField(
-                orientation: SlimeFieldOrientation.horizontal,
+              RubberField(
+                orientation: RubberFieldOrientation.horizontal,
                 label: const Text('Weekly digest'),
                 onLabelTap: () => setState(() => checked = !checked),
-                child: SlimeCheckbox(value: checked, onChanged: (v) => setState(() => checked = v ?? false)),
+                child: RubberCheckbox(value: checked, onChanged: (v) => setState(() => checked = v ?? false)),
               ),
-              const SlimeField(
-                orientation: SlimeFieldOrientation.horizontal,
+              const RubberField(
+                orientation: RubberFieldOrientation.horizontal,
                 trailingControl: true,
                 labelWidth: 100,
                 label: Text('Name'),
-                child: SlimeInput(),
+                child: RubberInput(),
               ),
             ],
           ),
@@ -117,35 +117,35 @@ void main() {
       await tester.tap(find.text('Weekly digest'));
       await tester.pump(const Duration(milliseconds: 600));
       expect(checked, isTrue);
-      expect(tester.getTopLeft(find.text('Name')).dx, lessThan(tester.getTopLeft(find.byType(SlimeInput)).dx));
+      expect(tester.getTopLeft(find.text('Name')).dx, lessThan(tester.getTopLeft(find.byType(RubberInput)).dx));
       expect(tester.takeException(), isNull);
     });
   });
 
-  group('SlimeForm', () {
+  group('RubberForm', () {
     testWidgets('failed submit shows errors and shakes, valid submit saves', (tester) async {
-      final key = GlobalKey<SlimeFormState>();
+      final key = GlobalKey<RubberFormState>();
       var submitted = 0;
       String? savedName;
       bool? savedTerms;
       await tester.pumpWidget(app(SizedBox(
         width: 360,
-        child: SlimeForm(
+        child: RubberForm(
           key: key,
           onSubmit: () => submitted++,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SlimeTextFormField(
+              RubberTextFormField(
                 label: const Text('Username'),
                 validator: (v) => (v ?? '').length < 2 ? 'Too short.' : null,
                 onSaved: (v) => savedName = v,
               ),
-              SlimeFormField<bool>(
+              RubberFormField<bool>(
                 initialValue: false,
                 validator: (v) => v == true ? null : 'Accept the terms.',
                 onSaved: (v) => savedTerms = v,
-                builder: (field) => SlimeCheckbox(
+                builder: (field) => RubberCheckbox(
                   value: field.value ?? false,
                   invalid: field.hasError,
                   label: const Text('Terms'),
@@ -192,22 +192,22 @@ void main() {
       expect(find.text('duck'), findsNothing);
     });
 
-    testWidgets('autovalidate on user interaction and SlimeForm.of', (tester) async {
+    testWidgets('autovalidate on user interaction and RubberForm.of', (tester) async {
       var submitted = false;
       await tester.pumpWidget(app(SizedBox(
         width: 360,
-        child: SlimeForm(
+        child: RubberForm(
           autovalidateMode: AutovalidateMode.onUserInteraction,
           onSubmit: () => submitted = true,
           child: Builder(
             builder: (context) => Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SlimeTextFormField(
+                RubberTextFormField(
                   initialValue: 'ok',
                   validator: (v) => (v ?? '').contains('@') ? null : 'Needs an @.',
                 ),
-                SlimeButton(onPressed: () => SlimeForm.of(context).submit(), child: const Text('Send')),
+                RubberButton(onPressed: () => RubberForm.of(context).submit(), child: const Text('Send')),
               ],
             ),
           ),
@@ -226,17 +226,17 @@ void main() {
     });
   });
 
-  group('SlimeTabs', () {
-    List<SlimeTabsItem<String>> items() => const [
-          SlimeTabsItem(value: 'account', label: Text('Account'), content: Text('Account content')),
-          SlimeTabsItem(value: 'password', label: Text('Password'), content: Text('Password content')),
-          SlimeTabsItem(value: 'billing', label: Text('Billing'), enabled: false, content: Text('Billing content')),
-          SlimeTabsItem(value: 'team', label: Text('Team'), content: Text('Team content')),
+  group('RubberTabs', () {
+    List<RubberTabsItem<String>> items() => const [
+          RubberTabsItem(value: 'account', label: Text('Account'), content: Text('Account content')),
+          RubberTabsItem(value: 'password', label: Text('Password'), content: Text('Password content')),
+          RubberTabsItem(value: 'billing', label: Text('Billing'), enabled: false, content: Text('Billing content')),
+          RubberTabsItem(value: 'team', label: Text('Team'), content: Text('Team content')),
         ];
 
     testWidgets('tap switches content, disabled tabs do nothing', (tester) async {
       final changes = <String>[];
-      await tester.pumpWidget(app(SlimeTabs<String>(items: items(), onChanged: changes.add)));
+      await tester.pumpWidget(app(RubberTabs<String>(items: items(), onChanged: changes.add)));
       await tester.pump();
       expect(find.text('Account content'), findsOneWidget);
       await tester.tap(find.text('Password'));
@@ -250,15 +250,15 @@ void main() {
       expect(changes, ['password']);
 
       // The blob sits on the active tab.
-      final blob = find.descendant(of: find.byType(SlimeIndicator), matching: find.byType(SlimeBody)).last;
-      final tab = find.ancestor(of: find.text('Password'), matching: find.byType(SlimeIndicatorTarget));
+      final blob = find.descendant(of: find.byType(RubberIndicator), matching: find.byType(RubberBody)).last;
+      final tab = find.ancestor(of: find.text('Password'), matching: find.byType(RubberIndicatorTarget));
       expect(tester.getRect(blob).center.dx, moreOrLessEquals(tester.getRect(tab).center.dx, epsilon: 1));
     });
 
     testWidgets('arrow keys, Home and End move between enabled tabs', (tester) async {
       String? value = 'account';
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeTabs<String>(
+        builder: (context, setState) => RubberTabs<String>(
           items: items(),
           value: value,
           onChanged: (v) => setState(() => value = v),
@@ -290,12 +290,12 @@ void main() {
 
     testWidgets('line variant and semantics', (tester) async {
       final semantics = tester.ensureSemantics();
-      await tester.pumpWidget(app(SlimeTabs<int>(
-        variant: SlimeTabsVariant.line,
+      await tester.pumpWidget(app(RubberTabs<int>(
+        variant: RubberTabsVariant.line,
         initialValue: 2,
         items: const [
-          SlimeTabsItem(value: 1, label: Text('One')),
-          SlimeTabsItem(value: 2, label: Text('Two')),
+          RubberTabsItem(value: 1, label: Text('One')),
+          RubberTabsItem(value: 2, label: Text('Two')),
         ],
       )));
       await frames(tester, 4);
@@ -311,20 +311,20 @@ void main() {
     });
   });
 
-  group('SlimeScrollArea', () {
+  group('RubberScrollArea', () {
     testWidgets('shows the thumb while scrolling and drags it', (tester) async {
       final controller = ScrollController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(app(SizedBox(
         width: 240,
         height: 200,
-        child: SlimeScrollArea(
+        child: RubberScrollArea(
           controller: controller,
           child: Column(children: [for (var i = 0; i < 40; i++) SizedBox(height: 30, child: Text('Tag $i'))]),
         ),
       )));
       await tester.pump();
-      final fade = find.descendant(of: find.byType(SlimeScrollArea), matching: find.byType(FadeTransition));
+      final fade = find.descendant(of: find.byType(RubberScrollArea), matching: find.byType(FadeTransition));
       expect(fade, findsOneWidget);
       expect(tester.widget<FadeTransition>(fade).opacity.value, 0);
 
@@ -334,7 +334,7 @@ void main() {
       expect(tester.widget<FadeTransition>(fade).opacity.value, greaterThan(0.9));
 
       // Drag the thumb down: the content follows.
-      final thumb = find.descendant(of: fade, matching: find.byType(SlimeBody)).last;
+      final thumb = find.descendant(of: fade, matching: find.byType(RubberBody)).last;
       final before = controller.offset;
       await tester.drag(thumb, const Offset(0, 40));
       await frames(tester);
@@ -354,7 +354,7 @@ void main() {
       await tester.pumpWidget(app(SizedBox(
         width: 300,
         height: 120,
-        child: SlimeScrollArea.builder(
+        child: RubberScrollArea.builder(
           scrollDirection: Axis.horizontal,
           builder: (context, controller) => ListView.builder(
             controller: controller,
@@ -381,17 +381,17 @@ void main() {
     });
   });
 
-  group('SlimeResizable', () {
+  group('RubberResizable', () {
     Widget group({ValueChanged<List<double>>? onLayout, Axis direction = Axis.horizontal}) => SizedBox(
           width: 414,
           height: 300,
-          child: SlimeResizablePanelGroup(
+          child: RubberResizablePanelGroup(
             direction: direction,
             onLayout: onLayout,
             children: const [
-              SlimeResizablePanel(defaultSize: 0.5, minSize: 0.25, child: Text('Left')),
-              SlimeResizableHandle(withHandle: true),
-              SlimeResizablePanel(defaultSize: 0.5, minSize: 0.2, child: Text('Right')),
+              RubberResizablePanel(defaultSize: 0.5, minSize: 0.25, child: Text('Left')),
+              RubberResizableHandle(withHandle: true),
+              RubberResizablePanel(defaultSize: 0.5, minSize: 0.2, child: Text('Right')),
             ],
           ),
         );
@@ -405,7 +405,7 @@ void main() {
       await tester.pump();
       expect(leftWidth(tester), moreOrLessEquals(200, epsilon: 0.5));
 
-      final handle = find.byType(SlimeResizableHandle);
+      final handle = find.byType(RubberResizableHandle);
       await tester.drag(handle, const Offset(60, 0));
       await frames(tester);
       expect(leftWidth(tester), moreOrLessEquals(260, epsilon: 1));
@@ -445,17 +445,17 @@ void main() {
       await tester.pumpWidget(app(const SizedBox(
         width: 414,
         height: 300,
-        child: SlimeResizablePanelGroup(
+        child: RubberResizablePanelGroup(
           children: [
-            SlimeResizablePanel(child: Text('One')),
-            SlimeResizableHandle(),
-            SlimeResizablePanel(
-              child: SlimeResizablePanelGroup(
+            RubberResizablePanel(child: Text('One')),
+            RubberResizableHandle(),
+            RubberResizablePanel(
+              child: RubberResizablePanelGroup(
                 direction: Axis.vertical,
                 children: [
-                  SlimeResizablePanel(defaultSize: 0.25, child: Text('Two')),
-                  SlimeResizableHandle(),
-                  SlimeResizablePanel(defaultSize: 0.75, child: Text('Three')),
+                  RubberResizablePanel(defaultSize: 0.25, child: Text('Two')),
+                  RubberResizableHandle(),
+                  RubberResizablePanel(defaultSize: 0.75, child: Text('Three')),
                 ],
               ),
             ),
@@ -466,7 +466,7 @@ void main() {
       final top = tester.getSize(find.ancestor(of: find.text('Two'), matching: find.byType(ClipRect)).first);
       expect(top.width, moreOrLessEquals(200, epsilon: 0.5));
       expect(top.height, moreOrLessEquals(71.5, epsilon: 0.5));
-      final inner = find.byType(SlimeResizableHandle).last;
+      final inner = find.byType(RubberResizableHandle).last;
       await tester.drag(inner, const Offset(0, 50));
       await frames(tester);
       expect(
@@ -476,7 +476,7 @@ void main() {
     });
   });
 
-  group('SlimeButtonGroup', () {
+  group('RubberButtonGroup', () {
     testWidgets('fuses segments into one bar and presses them', (tester) async {
       final pressed = <String>[];
       await tester.pumpWidget(app(SizedBox(
@@ -485,33 +485,33 @@ void main() {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SlimeButtonGroup(
+            RubberButtonGroup(
               children: [
-                SlimeButtonGroup(children: [
-                  SlimeButton(variant: SlimeButtonVariant.ghost, onPressed: () => pressed.add('back'), child: const Text('Back')),
+                RubberButtonGroup(children: [
+                  RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('back'), child: const Text('Back')),
                 ]),
-                SlimeButtonGroup(children: [
-                  SlimeButton(variant: SlimeButtonVariant.ghost, onPressed: () => pressed.add('archive'), child: const Text('Archive')),
-                  SlimeButton(variant: SlimeButtonVariant.ghost, onPressed: () => pressed.add('report'), child: const Text('Report')),
-                  const SlimeButtonGroupText(child: Text('or')),
-                  const SlimeButton(variant: SlimeButtonVariant.ghost, onPressed: null, child: Text('Off')),
+                RubberButtonGroup(children: [
+                  RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('archive'), child: const Text('Archive')),
+                  RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('report'), child: const Text('Report')),
+                  const RubberButtonGroupText(child: Text('or')),
+                  const RubberButton(variant: RubberButtonVariant.ghost, onPressed: null, child: Text('Off')),
                 ]),
               ],
             ),
             const SizedBox(height: 20),
             SizedBox(
               width: 300,
-              child: SlimeButtonGroup(children: [
-                const SlimeButtonGroupText(child: Text('https://')),
-                const Expanded(child: SlimeInput(placeholder: 'example.com')),
-                SlimeButton(variant: SlimeButtonVariant.ghost, onPressed: () => pressed.add('go'), child: const Text('Go')),
+              child: RubberButtonGroup(children: [
+                const RubberButtonGroupText(child: Text('https://')),
+                const Expanded(child: RubberInput(placeholder: 'example.com')),
+                RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('go'), child: const Text('Go')),
               ]),
             ),
             const SizedBox(height: 20),
-            SlimeButtonGroup(orientation: Axis.vertical, separators: false, children: [
-              SlimeButton(variant: SlimeButtonVariant.ghost, onPressed: () => pressed.add('up'), child: const Text('Up')),
-              const SlimeButtonGroupSeparator(),
-              SlimeButton(variant: SlimeButtonVariant.ghost, onPressed: () => pressed.add('down'), child: const Text('Down long')),
+            RubberButtonGroup(orientation: Axis.vertical, separators: false, children: [
+              RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('up'), child: const Text('Up')),
+              const RubberButtonGroupSeparator(),
+              RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('down'), child: const Text('Down long')),
             ]),
           ],
         ),
@@ -525,26 +525,26 @@ void main() {
       expect(pressed, ['back', 'archive', 'report', 'go', 'up', 'down']);
 
       // Two separate bars for the nested groups; segments of a bar share its height.
-      final archive = tester.getRect(find.ancestor(of: find.text('Archive'), matching: find.byType(SlimeButton)));
-      final report = tester.getRect(find.ancestor(of: find.text('Report'), matching: find.byType(SlimeButton)));
+      final archive = tester.getRect(find.ancestor(of: find.text('Archive'), matching: find.byType(RubberButton)));
+      final report = tester.getRect(find.ancestor(of: find.text('Report'), matching: find.byType(RubberButton)));
       expect(archive.height, report.height);
       expect(report.left, greaterThan(archive.right));
       // Vertical segments share the widest width.
-      final up = tester.getRect(find.ancestor(of: find.text('Up'), matching: find.byType(SlimeButton)));
-      final down = tester.getRect(find.ancestor(of: find.text('Down long'), matching: find.byType(SlimeButton)));
+      final up = tester.getRect(find.ancestor(of: find.text('Up'), matching: find.byType(RubberButton)));
+      final down = tester.getRect(find.ancestor(of: find.text('Down long'), matching: find.byType(RubberButton)));
       expect(up.width, down.width);
-      expect(find.byType(SlimeInput), findsOneWidget);
+      expect(find.byType(RubberInput), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
 
-  group('SlimeBreadcrumb', () {
+  group('RubberBreadcrumb', () {
     testWidgets('links work, the last item is the current page', (tester) async {
       final visited = <String>[];
-      await tester.pumpWidget(app(SlimeBreadcrumb(items: [
-        SlimeBreadcrumbItem(label: const Text('Home'), onPressed: () => visited.add('home')),
-        SlimeBreadcrumbItem(label: const Text('Components'), onPressed: () => visited.add('components')),
-        SlimeBreadcrumbItem(label: const Text('Breadcrumb'), onPressed: () => visited.add('current')),
+      await tester.pumpWidget(app(RubberBreadcrumb(items: [
+        RubberBreadcrumbItem(label: const Text('Home'), onPressed: () => visited.add('home')),
+        RubberBreadcrumbItem(label: const Text('Components'), onPressed: () => visited.add('components')),
+        RubberBreadcrumbItem(label: const Text('Breadcrumb'), onPressed: () => visited.add('current')),
       ])));
       await tester.tap(find.text('Home'));
       await tester.tap(find.text('Components'));
@@ -564,8 +564,8 @@ void main() {
 
     testWidgets('collapses the middle into an ellipsis popover', (tester) async {
       final visited = <String>[];
-      SlimeBreadcrumbItem item(String name) => SlimeBreadcrumbItem(label: Text(name), onPressed: () => visited.add(name));
-      await tester.pumpWidget(app(SlimeBreadcrumb(
+      RubberBreadcrumbItem item(String name) => RubberBreadcrumbItem(label: Text(name), onPressed: () => visited.add(name));
+      await tester.pumpWidget(app(RubberBreadcrumb(
         maxItems: 4,
         items: [item('Home'), item('Docs'), item('Guides'), item('Forms'), item('Fields'), item('Field')],
       )));
@@ -576,7 +576,7 @@ void main() {
       expect(find.text('Fields'), findsOneWidget);
       expect(find.text('Field'), findsOneWidget);
 
-      await tester.tap(find.byWidgetPredicate((w) => w is SlimeIcon && w.icon == SlimeIcons.moreHorizontal));
+      await tester.tap(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.moreHorizontal));
       await tester.pump();
       await frames(tester);
       expect(find.text('Docs'), findsOneWidget);
@@ -588,18 +588,18 @@ void main() {
     });
   });
 
-  group('SlimePagination', () {
+  group('RubberPagination', () {
     test('page items with ellipses', () {
-      expect(SlimePagination.pageItems(page: 1, pageCount: 5), [1, 2, 3, 4, 5]);
-      expect(SlimePagination.pageItems(page: 1, pageCount: 10), [1, 2, 3, 4, 5, null, 10]);
-      expect(SlimePagination.pageItems(page: 5, pageCount: 10), [1, null, 4, 5, 6, null, 10]);
-      expect(SlimePagination.pageItems(page: 10, pageCount: 10), [1, null, 6, 7, 8, 9, 10]);
-      expect(SlimePagination.pageItems(page: 4, pageCount: 10), [1, 2, 3, 4, 5, null, 10]);
-      expect(SlimePagination.pageItems(page: 10, pageCount: 20, siblingCount: 2, boundaryCount: 2), [1, 2, null, 8, 9, 10, 11, 12, null, 19, 20]);
-      expect(SlimePagination.pageItems(page: 1, pageCount: 1), [1]);
-      expect(SlimePagination.pageItems(page: 2, pageCount: 2), [1, 2]);
-      expect(SlimePagination.pageItems(page: 1, pageCount: 0), isEmpty);
-      expect(SlimePagination.pageItems(page: 3, pageCount: 7, siblingCount: 0, boundaryCount: 0), [null, 3, null]);
+      expect(RubberPagination.pageItems(page: 1, pageCount: 5), [1, 2, 3, 4, 5]);
+      expect(RubberPagination.pageItems(page: 1, pageCount: 10), [1, 2, 3, 4, 5, null, 10]);
+      expect(RubberPagination.pageItems(page: 5, pageCount: 10), [1, null, 4, 5, 6, null, 10]);
+      expect(RubberPagination.pageItems(page: 10, pageCount: 10), [1, null, 6, 7, 8, 9, 10]);
+      expect(RubberPagination.pageItems(page: 4, pageCount: 10), [1, 2, 3, 4, 5, null, 10]);
+      expect(RubberPagination.pageItems(page: 10, pageCount: 20, siblingCount: 2, boundaryCount: 2), [1, 2, null, 8, 9, 10, 11, 12, null, 19, 20]);
+      expect(RubberPagination.pageItems(page: 1, pageCount: 1), [1]);
+      expect(RubberPagination.pageItems(page: 2, pageCount: 2), [1, 2]);
+      expect(RubberPagination.pageItems(page: 1, pageCount: 0), isEmpty);
+      expect(RubberPagination.pageItems(page: 3, pageCount: 7, siblingCount: 0, boundaryCount: 0), [null, 3, null]);
 
       // Exhaustive sanity: the current page and both ends are always shown,
       // numbers ascend, and every gap (and only a gap) is an ellipsis.
@@ -607,7 +607,7 @@ void main() {
         for (var page = 1; page <= count; page++) {
           for (var siblings = 0; siblings <= 2; siblings++) {
             for (var boundary = 1; boundary <= 2; boundary++) {
-              final items = SlimePagination.pageItems(page: page, pageCount: count, siblingCount: siblings, boundaryCount: boundary);
+              final items = RubberPagination.pageItems(page: page, pageCount: count, siblingCount: siblings, boundaryCount: boundary);
               final reason = 'page $page of $count, siblings $siblings, boundary $boundary: $items';
               expect(items, contains(page), reason: reason);
               expect(items.first, 1, reason: reason);
@@ -632,7 +632,7 @@ void main() {
       await tester.pumpWidget(app(SizedBox(
         width: 700,
         child: StatefulBuilder(
-          builder: (context, setState) => SlimePagination(
+          builder: (context, setState) => RubberPagination(
             page: page,
             pageCount: 10,
             onChanged: (p) => setState(() => page = p),
@@ -646,7 +646,7 @@ void main() {
       await tester.tap(find.text('3'));
       await frames(tester);
       expect(page, 3);
-      final blob = find.descendant(of: find.byType(SlimeIndicator), matching: find.byType(SlimeBody)).last;
+      final blob = find.descendant(of: find.byType(RubberIndicator), matching: find.byType(RubberBody)).last;
       expect(tester.getRect(blob).center.dx, moreOrLessEquals(tester.getCenter(find.text('3')).dx, epsilon: 1));
       await tester.tap(find.text('Next'));
       await frames(tester);
@@ -664,7 +664,7 @@ void main() {
     testWidgets('keyboard activation and disabled state', (tester) async {
       var page = 2;
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimePagination(
+        builder: (context, setState) => RubberPagination(
           page: page,
           pageCount: 3,
           showPreviousNext: false,
@@ -678,7 +678,7 @@ void main() {
       await frames(tester);
       expect(page, 1);
 
-      await tester.pumpWidget(app(const SlimePagination(page: 2, pageCount: 3)));
+      await tester.pumpWidget(app(const RubberPagination(page: 2, pageCount: 3)));
       await tester.tap(find.text('3'));
       await frames(tester);
       expect(tester.takeException(), isNull);

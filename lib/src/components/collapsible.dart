@@ -1,9 +1,9 @@
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 
-/// Builds the always-visible part of a [SlimeCollapsible]. Call [toggle]
+/// Builds the always-visible part of a [RubberCollapsible]. Call [toggle]
 /// from a button to open or close the content.
-typedef SlimeCollapsibleBuilder = Widget Function(BuildContext context, bool open, VoidCallback toggle);
+typedef RubberCollapsibleBuilder = Widget Function(BuildContext context, bool open, VoidCallback toggle);
 
 /// A section that shows and hides its [child].
 ///
@@ -14,8 +14,8 @@ typedef SlimeCollapsibleBuilder = Widget Function(BuildContext context, bool ope
 /// Uncontrolled by default (starting at [initiallyOpen]); pass [open] and
 /// [onOpenChanged] to control it. It takes the available width, and hidden
 /// content leaves the focus order and the semantics tree.
-class SlimeCollapsible extends StatefulWidget {
-  const SlimeCollapsible({
+class RubberCollapsible extends StatefulWidget {
+  const RubberCollapsible({
     super.key,
     required this.builder,
     required this.child,
@@ -26,7 +26,7 @@ class SlimeCollapsible extends StatefulWidget {
   });
 
   /// Builds the trigger area (always visible, above the content).
-  final SlimeCollapsibleBuilder builder;
+  final RubberCollapsibleBuilder builder;
 
   /// The collapsible content.
   final Widget child;
@@ -45,10 +45,10 @@ class SlimeCollapsible extends StatefulWidget {
   final double gap;
 
   @override
-  State<SlimeCollapsible> createState() => _SlimeCollapsibleState();
+  State<RubberCollapsible> createState() => _RubberCollapsibleState();
 }
 
-class _SlimeCollapsibleState extends State<SlimeCollapsible> with SingleTickerProviderStateMixin {
+class _RubberCollapsibleState extends State<RubberCollapsible> with SingleTickerProviderStateMixin {
   static const _openSpring = SpringDescription(mass: 1, stiffness: 240, damping: 13);
   static const _closeSpring = SpringDescription(mass: 1, stiffness: 320, damping: 30);
 
@@ -67,7 +67,7 @@ class _SlimeCollapsibleState extends State<SlimeCollapsible> with SingleTickerPr
   }
 
   @override
-  void didUpdateWidget(SlimeCollapsible oldWidget) {
+  void didUpdateWidget(RubberCollapsible oldWidget) {
     super.didUpdateWidget(oldWidget);
     final was = oldWidget.open ?? _uncontrolled;
     if (widget.open != null && widget.open != was) _animate(widget.open!);

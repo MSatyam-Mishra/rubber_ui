@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -12,13 +12,13 @@ const Demo popoverDemo = Demo(
 );
 
 Widget _build(BuildContext context) {
-  final type = SlimeTheme.of(context).typography;
+  final type = RubberTheme.of(context).typography;
   Widget field(String label, String value) => Padding(
         padding: const EdgeInsets.only(top: 10),
         child: Row(
           children: [
-            SizedBox(width: 90, child: SlimeLabel(label)),
-            Expanded(child: SlimeInput(controller: TextEditingController(text: value))),
+            SizedBox(width: 90, child: RubberLabel(label)),
+            Expanded(child: RubberInput(controller: TextEditingController(text: value))),
           ],
         ),
       );
@@ -29,11 +29,11 @@ Widget _build(BuildContext context) {
         title: 'Dimensions form',
         child: Align(
           alignment: Alignment.centerLeft,
-          child: SlimePopover(
-            align: SlimeAlign.start,
+          child: RubberPopover(
+            align: RubberAlign.start,
             width: 330,
-            builder: (context, controller) => SlimeButton(
-              variant: SlimeButtonVariant.outline,
+            builder: (context, controller) => RubberButton(
+              variant: RubberButtonVariant.outline,
               onPressed: controller.toggle,
               child: const Text('Open popover'),
             ),
@@ -58,12 +58,12 @@ Widget _build(BuildContext context) {
         description: 'Panels flip to the other side when there is not enough room.',
         child: DemoWrap(
           children: [
-            for (final side in SlimeSide.values)
-              SlimePopover(
+            for (final side in RubberSide.values)
+              RubberPopover(
                 side: side,
                 width: 210,
-                builder: (context, controller) => SlimeButton(
-                  variant: SlimeButtonVariant.secondary,
+                builder: (context, controller) => RubberButton(
+                  variant: RubberButtonVariant.secondary,
                   onPressed: controller.toggle,
                   child: Text(side.name),
                 ),

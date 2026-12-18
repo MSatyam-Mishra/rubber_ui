@@ -3,15 +3,15 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'toggle.dart';
 
-/// Whether one or several items of a [SlimeToggleGroup] can be on.
-enum SlimeToggleGroupType {
+/// Whether one or several items of a [RubberToggleGroup] can be on.
+enum RubberToggleGroupType {
   /// At most one item is on (like radio buttons).
   single,
 
@@ -19,10 +19,10 @@ enum SlimeToggleGroupType {
   multiple,
 }
 
-/// One segment of a [SlimeToggleGroup].
+/// One segment of a [RubberToggleGroup].
 @immutable
-class SlimeToggleGroupItem<T> {
-  const SlimeToggleGroupItem({
+class RubberToggleGroupItem<T> {
+  const RubberToggleGroupItem({
     required this.value,
     this.icon,
     this.label,
@@ -41,55 +41,55 @@ class SlimeToggleGroupItem<T> {
 
 /// A row of toggles moulded into one rubber bar.
 ///
-/// In [SlimeToggleGroupType.single] mode the highlight is one rubber blob
+/// In [RubberToggleGroupType.single] mode the highlight is one rubber blob
 /// that slides from item to item like goo. In
-/// [SlimeToggleGroupType.multiple] mode each item pops its own rubber on
+/// [RubberToggleGroupType.multiple] mode each item pops its own rubber on
 /// and off with a splat.
 ///
 /// [value] holds the items that are on (at most one in single mode). The
 /// group is one Tab stop; the arrow keys move between items and Enter /
 /// Space toggles the focused one.
-class SlimeToggleGroup<T> extends StatefulWidget {
-  const SlimeToggleGroup({
+class RubberToggleGroup<T> extends StatefulWidget {
+  const RubberToggleGroup({
     super.key,
     required this.items,
     required this.value,
     required this.onChanged,
-    this.type = SlimeToggleGroupType.single,
-    this.variant = SlimeToggleVariant.standard,
-    this.size = SlimeToggleSize.md,
+    this.type = RubberToggleGroupType.single,
+    this.variant = RubberToggleVariant.standard,
+    this.size = RubberToggleSize.md,
     this.allowEmpty = true,
     this.color,
     this.semanticLabel,
   });
 
-  final List<SlimeToggleGroupItem<T>> items;
+  final List<RubberToggleGroupItem<T>> items;
 
   /// Values of the items that are on.
   final Set<T> value;
 
   /// Null disables the group.
   final ValueChanged<Set<T>>? onChanged;
-  final SlimeToggleGroupType type;
-  final SlimeToggleVariant variant;
-  final SlimeToggleSize size;
+  final RubberToggleGroupType type;
+  final RubberToggleVariant variant;
+  final RubberToggleSize size;
 
   /// Single mode: whether tapping the selected item turns it off.
   final bool allowEmpty;
 
   /// Rubber of the "on" highlight. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
   final String? semanticLabel;
 
   @override
-  State<SlimeToggleGroup<T>> createState() => _SlimeToggleGroupState<T>();
+  State<RubberToggleGroup<T>> createState() => _RubberToggleGroupState<T>();
 }
 
-({double height, double padding, double icon, double font, double gap}) _groupMetrics(SlimeToggleSize size) {
+({double height, double padding, double icon, double font, double gap}) _groupMetrics(RubberToggleSize size) {
   return switch (size) {
-    SlimeToggleSize.sm => (height: 28.0, padding: 9.0, icon: 15.0, font: 13.0, gap: 6.0),
-    SlimeToggleSize.md => (height: 32.0, padding: 11.0, icon: 16.0, font: 13.5, gap: 7.0),
-    SlimeToggleSize.lg => (height: 38.0, padding: 14.0, icon: 18.0, font: 14.5, gap: 8.0),
+    RubberToggleSize.sm => (height: 28.0, padding: 9.0, icon: 15.0, font: 13.0, gap: 6.0),
+    RubberToggleSize.md => (height: 32.0, padding: 11.0, icon: 16.0, font: 13.5, gap: 7.0),
+    RubberToggleSize.lg => (height: 38.0, padding: 14.0, icon: 18.0, font: 14.5, gap: 8.0),
   };
 }
 
@@ -101,7 +101,7 @@ class _ToggleGroupMoveIntent extends Intent {
   final _Move move;
 }
 
-class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
+class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
   static const Map<ShortcutActivator, Intent> _shortcuts = <ShortcutActivator, Intent>{
     SingleActivator(LogicalKeyboardKey.arrowRight): _ToggleGroupMoveIntent(_Move.next),
     SingleActivator(LogicalKeyboardKey.arrowDown): _ToggleGroupMoveIntent(_Move.next),
@@ -111,14 +111,14 @@ class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
     SingleActivator(LogicalKeyboardKey.end): _ToggleGroupMoveIntent(_Move.last),
   };
 
-  final SlimeController _blob = SlimeController();
-  final SlimeController _bar = SlimeController();
+  final RubberController _blob = RubberController();
+  final RubberController _bar = RubberController();
   final List<FocusNode> _nodes = [];
   int? _hovered;
   int? _focusVisible;
   int? _roving;
 
-  bool get _single => widget.type == SlimeToggleGroupType.single;
+  bool get _single => widget.type == RubberToggleGroupType.single;
   bool get _enabled => widget.onChanged != null;
 
   int? get _selectedIndex {
@@ -134,7 +134,7 @@ class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
   }
 
   @override
-  void didUpdateWidget(covariant SlimeToggleGroup<T> oldWidget) {
+  void didUpdateWidget(covariant RubberToggleGroup<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     _syncNodes();
     if (_single) {
@@ -154,7 +154,7 @@ class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
 
   void _syncNodes() {
     while (_nodes.length < widget.items.length) {
-      _nodes.add(FocusNode(debugLabel: 'SlimeToggleGroup item ${_nodes.length}'));
+      _nodes.add(FocusNode(debugLabel: 'RubberToggleGroup item ${_nodes.length}'));
     }
     while (_nodes.length > widget.items.length) {
       _nodes.removeLast().dispose();
@@ -216,7 +216,7 @@ class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
     _nodes[target].requestFocus();
   }
 
-  Widget _buildItem(SlimeThemeData theme, int i, SlimeColor barColor, SlimeColor fillColor) {
+  Widget _buildItem(RubberThemeData theme, int i, RubberColor barColor, RubberColor fillColor) {
     final m = _groupMetrics(widget.size);
     final item = widget.items[i];
     final on = widget.value.contains(item.value);
@@ -280,7 +280,7 @@ class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
       );
     }
 
-    content = SlimeIndicatorTarget(id: i, child: content);
+    content = RubberIndicatorTarget(id: i, child: content);
 
     return Semantics(
       container: true,
@@ -334,8 +334,8 @@ class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    final outline = widget.variant == SlimeToggleVariant.outline;
+    final theme = RubberTheme.of(context);
+    final outline = widget.variant == RubberToggleVariant.outline;
     final barColor = outline ? theme.surface : theme.secondary;
     final fillColor = widget.color ?? theme.primary;
     final radius = theme.radius * 0.55;
@@ -350,7 +350,7 @@ class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
       ],
     );
     if (_single) {
-      row = SlimeIndicator(
+      row = RubberIndicator(
         active: _selectedIndex,
         color: fillColor,
         borderRadius: radius,
@@ -369,10 +369,10 @@ class _SlimeToggleGroupState<T> extends State<SlimeToggleGroup<T>> {
       child: AnimatedOpacity(
         opacity: _enabled ? 1 : 0.5,
         duration: const Duration(milliseconds: 150),
-        child: SlimeBody(
+        child: RubberBody(
           controller: _bar,
           color: barColor,
-          texture: SlimeTexture.none,
+          texture: RubberTexture.none,
           padding: const EdgeInsets.all(3),
           borderRadius: radius + 3,
           elevation: outline ? 0.45 : 0.7,
@@ -393,7 +393,7 @@ class _PopFill extends StatefulWidget {
   const _PopFill({required this.on, required this.color, required this.radius, required this.child});
 
   final bool on;
-  final SlimeColor color;
+  final RubberColor color;
   final double radius;
   final Widget child;
 
@@ -448,12 +448,12 @@ class _PopFillState extends State<_PopFill> with SingleTickerProviderStateMixin 
                   opacity: reversing ? v : (v * 4).clamp(0.0, 1.0),
                   child: Transform.scale(
                     scale: scale,
-                    child: SlimeBody(
+                    child: RubberBody(
                       color: widget.color,
                       borderRadius: widget.radius,
                       interactive: false,
                       elevation: 0.8,
-                      entrance: _popped ? SlimeEntrance.splat : SlimeEntrance.none,
+                      entrance: _popped ? RubberEntrance.splat : RubberEntrance.none,
                     ),
                   ),
                 );

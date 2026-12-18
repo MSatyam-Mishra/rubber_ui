@@ -4,11 +4,11 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
-import 'slime_color.dart';
-import 'slime_physics.dart';
+import 'rubber_color.dart';
+import 'rubber_physics.dart';
 
 /// How shiny the rubber is.
-enum SlimeFinish {
+enum RubberFinish {
   /// Wet-look rubber: bright edge, thick glassy lip, white streaks, star glints.
   glossy,
 
@@ -19,14 +19,14 @@ enum SlimeFinish {
   matte,
 }
 
-/// What [SlimeTexture.paint] gets to work with. The canvas is already
+/// What [RubberTexture.paint] gets to work with. The canvas is already
 /// clipped to the rubber outline.
-class SlimeTextureContext {
-  SlimeTextureContext(this._sim, {required this.size, required this.color, required this.alive, required this.dark, required this.strength});
+class RubberTextureContext {
+  RubberTextureContext(this._sim, {required this.size, required this.color, required this.alive, required this.dark, required this.strength});
 
-  final SlimeSim _sim;
+  final RubberSim _sim;
   final Size size;
-  final SlimeColor color;
+  final RubberColor color;
 
   /// Whether ambient animation is on. When false, paint a still frame.
   final bool alive;
@@ -58,25 +58,25 @@ class SlimeTextureContext {
 /// A pattern painted inside the rubber (behind the content).
 ///
 /// Use a built-in ([glitter], [bubbles], [sprinkles], [polka], [stripes],
-/// [marble], [grain], [none]), configure one ([SlimeGlitterTexture],
-/// [SlimeStripesTexture], ...), stack several with [SlimeTexture.layered] or
-/// draw anything with [SlimeTexture.custom].
-abstract class SlimeTexture {
-  const SlimeTexture();
+/// [marble], [grain], [none]), configure one ([RubberGlitterTexture],
+/// [RubberStripesTexture], ...), stack several with [RubberTexture.layered] or
+/// draw anything with [RubberTexture.custom].
+abstract class RubberTexture {
+  const RubberTexture();
 
-  void paint(Canvas canvas, SlimeTextureContext context);
+  void paint(Canvas canvas, RubberTextureContext context);
 
-  static const SlimeTexture none = _NoTexture();
-  static const SlimeTexture glitter = SlimeGlitterTexture();
-  static const SlimeTexture bubbles = SlimeBubblesTexture();
-  static const SlimeTexture sprinkles = SlimeSprinklesTexture();
-  static const SlimeTexture polka = SlimePolkaTexture();
-  static const SlimeTexture stripes = SlimeStripesTexture();
-  static const SlimeTexture marble = SlimeMarbleTexture();
-  static const SlimeTexture grain = SlimeGrainTexture();
+  static const RubberTexture none = _NoTexture();
+  static const RubberTexture glitter = RubberGlitterTexture();
+  static const RubberTexture bubbles = RubberBubblesTexture();
+  static const RubberTexture sprinkles = RubberSprinklesTexture();
+  static const RubberTexture polka = RubberPolkaTexture();
+  static const RubberTexture stripes = RubberStripesTexture();
+  static const RubberTexture marble = RubberMarbleTexture();
+  static const RubberTexture grain = RubberGrainTexture();
 
   /// Every built-in texture, with a display name.
-  static const List<(String, SlimeTexture)> builtIns = [
+  static const List<(String, RubberTexture)> builtIns = [
     ('Glitter', glitter),
     ('Bubbles', bubbles),
     ('Sprinkles', sprinkles),
@@ -88,30 +88,30 @@ abstract class SlimeTexture {
   ];
 
   /// Paint your own pattern.
-  factory SlimeTexture.custom(void Function(Canvas canvas, SlimeTextureContext context) painter) = _CustomTexture;
+  factory RubberTexture.custom(void Function(Canvas canvas, RubberTextureContext context) painter) = _CustomTexture;
 
   /// Paint several textures on top of each other, first one at the bottom.
-  factory SlimeTexture.layered(List<SlimeTexture> layers) = _LayeredTexture;
+  factory RubberTexture.layered(List<RubberTexture> layers) = _LayeredTexture;
 }
 
-class _NoTexture extends SlimeTexture {
+class _NoTexture extends RubberTexture {
   const _NoTexture();
   @override
-  void paint(Canvas canvas, SlimeTextureContext context) {}
+  void paint(Canvas canvas, RubberTextureContext context) {}
 }
 
-class _CustomTexture extends SlimeTexture {
+class _CustomTexture extends RubberTexture {
   const _CustomTexture(this.painter);
-  final void Function(Canvas canvas, SlimeTextureContext context) painter;
+  final void Function(Canvas canvas, RubberTextureContext context) painter;
   @override
-  void paint(Canvas canvas, SlimeTextureContext context) => painter(canvas, context);
+  void paint(Canvas canvas, RubberTextureContext context) => painter(canvas, context);
 }
 
-class _LayeredTexture extends SlimeTexture {
+class _LayeredTexture extends RubberTexture {
   const _LayeredTexture(this.layers);
-  final List<SlimeTexture> layers;
+  final List<RubberTexture> layers;
   @override
-  void paint(Canvas canvas, SlimeTextureContext context) {
+  void paint(Canvas canvas, RubberTextureContext context) {
     for (final l in layers) {
       l.paint(canvas, context);
     }
@@ -123,15 +123,15 @@ const Color _white = Color(0xFFFFFFFF);
 // ----------------------------------------------------------------- glitter
 
 /// Twinkling glitter dots plus four-point star sparkles with a soft halo.
-class SlimeGlitterTexture extends SlimeTexture {
-  const SlimeGlitterTexture({this.density = 1, this.stars = true});
+class RubberGlitterTexture extends RubberTexture {
+  const RubberGlitterTexture({this.density = 1, this.stars = true});
 
   /// Multiplier for the number of dots and stars.
   final double density;
   final bool stars;
 
   @override
-  void paint(Canvas canvas, SlimeTextureContext ctx) {
+  void paint(Canvas canvas, RubberTextureContext ctx) {
     final size = ctx.size;
     final g = ctx.memo(this, () => _GlitterLayout(ctx.seed, size, density));
     final w = size.width, h = size.height, t = ctx.time, tilt = ctx.tilt;
@@ -232,12 +232,12 @@ class _GlitterLayout {
 // ----------------------------------------------------------------- bubbles
 
 /// Air bubbles trapped in the rubber, slowly rising and swaying.
-class SlimeBubblesTexture extends SlimeTexture {
-  const SlimeBubblesTexture({this.density = 1});
+class RubberBubblesTexture extends RubberTexture {
+  const RubberBubblesTexture({this.density = 1});
   final double density;
 
   @override
-  void paint(Canvas canvas, SlimeTextureContext ctx) {
+  void paint(Canvas canvas, RubberTextureContext ctx) {
     final size = ctx.size;
     final w = size.width, h = size.height, t = ctx.time;
     final b = ctx.memo(this, () {
@@ -284,8 +284,8 @@ class SlimeBubblesTexture extends SlimeTexture {
 // --------------------------------------------------------------- sprinkles
 
 /// Candy sprinkles suspended in the rubber.
-class SlimeSprinklesTexture extends SlimeTexture {
-  const SlimeSprinklesTexture({this.density = 1, this.colors = defaultColors});
+class RubberSprinklesTexture extends RubberTexture {
+  const RubberSprinklesTexture({this.density = 1, this.colors = defaultColors});
   final double density;
   final List<Color> colors;
 
@@ -299,7 +299,7 @@ class SlimeSprinklesTexture extends SlimeTexture {
   ];
 
   @override
-  void paint(Canvas canvas, SlimeTextureContext ctx) {
+  void paint(Canvas canvas, RubberTextureContext ctx) {
     final size = ctx.size;
     final w = size.width, h = size.height;
     final s = ctx.memo(this, () {
@@ -334,8 +334,8 @@ class SlimeSprinklesTexture extends SlimeTexture {
 // ------------------------------------------------------------------- polka
 
 /// A drifting grid of soft dots.
-class SlimePolkaTexture extends SlimeTexture {
-  const SlimePolkaTexture({this.spacing = 20, this.radius = 3.6, this.color, this.drift = true});
+class RubberPolkaTexture extends RubberTexture {
+  const RubberPolkaTexture({this.spacing = 20, this.radius = 3.6, this.color, this.drift = true});
   final double spacing;
   final double radius;
 
@@ -344,7 +344,7 @@ class SlimePolkaTexture extends SlimeTexture {
   final bool drift;
 
   @override
-  void paint(Canvas canvas, SlimeTextureContext ctx) {
+  void paint(Canvas canvas, RubberTextureContext ctx) {
     final w = ctx.size.width, h = ctx.size.height;
     final row = spacing * 0.866;
     final shift = drift ? (ctx.time * 6) % (spacing * 2) : 0.0;
@@ -372,8 +372,8 @@ class SlimePolkaTexture extends SlimeTexture {
 // ----------------------------------------------------------------- stripes
 
 /// Diagonal candy stripes that slowly scroll, like a barber pole.
-class SlimeStripesTexture extends SlimeTexture {
-  const SlimeStripesTexture({this.width = 9, this.gap = 13, this.angle = -0.6, this.color, this.drift = true});
+class RubberStripesTexture extends RubberTexture {
+  const RubberStripesTexture({this.width = 9, this.gap = 13, this.angle = -0.6, this.color, this.drift = true});
   final double width;
   final double gap;
 
@@ -383,7 +383,7 @@ class SlimeStripesTexture extends SlimeTexture {
   final bool drift;
 
   @override
-  void paint(Canvas canvas, SlimeTextureContext ctx) {
+  void paint(Canvas canvas, RubberTextureContext ctx) {
     final w = ctx.size.width, h = ctx.size.height;
     final diag = math.sqrt(w * w + h * h);
     final period = width + gap;
@@ -402,12 +402,12 @@ class SlimeStripesTexture extends SlimeTexture {
 // ------------------------------------------------------------------ marble
 
 /// Soft, slowly flowing marble veins.
-class SlimeMarbleTexture extends SlimeTexture {
-  const SlimeMarbleTexture({this.veins = 5});
+class RubberMarbleTexture extends RubberTexture {
+  const RubberMarbleTexture({this.veins = 5});
   final int veins;
 
   @override
-  void paint(Canvas canvas, SlimeTextureContext ctx) {
+  void paint(Canvas canvas, RubberTextureContext ctx) {
     final w = ctx.size.width, h = ctx.size.height, t = ctx.time;
     final v = ctx.memo(this, () {
       final r = math.Random(ctx.seed + 37);
@@ -455,12 +455,12 @@ class SlimeMarbleTexture extends SlimeTexture {
 // ------------------------------------------------------------------- grain
 
 /// Fine speckled grain, like matte silicone.
-class SlimeGrainTexture extends SlimeTexture {
-  const SlimeGrainTexture({this.density = 1});
+class RubberGrainTexture extends RubberTexture {
+  const RubberGrainTexture({this.density = 1});
   final double density;
 
   @override
-  void paint(Canvas canvas, SlimeTextureContext ctx) {
+  void paint(Canvas canvas, RubberTextureContext ctx) {
     final w = ctx.size.width, h = ctx.size.height;
     final g = ctx.memo(this, () {
       final r = math.Random(ctx.seed + 51);

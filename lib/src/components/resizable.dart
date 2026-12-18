@@ -5,17 +5,17 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// A pane of a [SlimeResizablePanelGroup].
+/// A pane of a [RubberResizablePanelGroup].
 ///
 /// Sizes are fractions of the space the group's panels share (the handles
 /// take a few pixels of their own): `defaultSize: 0.25` is a quarter.
-class SlimeResizablePanel extends StatelessWidget {
-  const SlimeResizablePanel({
+class RubberResizablePanel extends StatelessWidget {
+  const RubberResizablePanel({
     super.key,
     required this.child,
     this.defaultSize,
@@ -40,13 +40,13 @@ class SlimeResizablePanel extends StatelessWidget {
   Widget build(BuildContext context) => child;
 }
 
-/// A draggable divider between two [SlimeResizablePanel]s.
+/// A draggable divider between two [RubberResizablePanel]s.
 ///
 /// Drag it (or focus it and use the arrow keys, Home and End) to move space
 /// from one neighbour to the other. Past a panel's limit it resists like a
 /// rubber band and springs back with a wobble when released.
-class SlimeResizableHandle extends StatelessWidget {
-  const SlimeResizableHandle({super.key, this.withHandle = false, this.semanticLabel});
+class RubberResizableHandle extends StatelessWidget {
+  const RubberResizableHandle({super.key, this.withHandle = false, this.semanticLabel});
 
   /// Show a rubber grip pill in the middle; it stretches while dragged.
   final bool withHandle;
@@ -67,11 +67,11 @@ class SlimeResizableHandle extends StatelessWidget {
 /// ```dart
 /// SizedBox(
 ///   height: 200,
-///   child: SlimeResizablePanelGroup(
+///   child: RubberResizablePanelGroup(
 ///     children: const [
-///       SlimeResizablePanel(defaultSize: 0.5, child: Text('One')),
-///       SlimeResizableHandle(withHandle: true),
-///       SlimeResizablePanel(defaultSize: 0.5, minSize: 0.2, child: Text('Two')),
+///       RubberResizablePanel(defaultSize: 0.5, child: Text('One')),
+///       RubberResizableHandle(withHandle: true),
+///       RubberResizablePanel(defaultSize: 0.5, minSize: 0.2, child: Text('Two')),
 ///     ],
 ///   ),
 /// )
@@ -79,15 +79,15 @@ class SlimeResizableHandle extends StatelessWidget {
 ///
 /// The group fills the space it is given, so give it a bounded size. Groups
 /// can be nested inside panels.
-class SlimeResizablePanelGroup extends StatefulWidget {
-  const SlimeResizablePanelGroup({
+class RubberResizablePanelGroup extends StatefulWidget {
+  const RubberResizablePanelGroup({
     super.key,
     required this.children,
     this.direction = Axis.horizontal,
     this.onLayout,
   });
 
-  /// [SlimeResizablePanel]s with [SlimeResizableHandle]s between them.
+  /// [RubberResizablePanel]s with [RubberResizableHandle]s between them.
   final List<Widget> children;
 
   /// [Axis.horizontal] puts the panels side by side.
@@ -97,14 +97,14 @@ class SlimeResizablePanelGroup extends StatefulWidget {
   final ValueChanged<List<double>>? onLayout;
 
   @override
-  State<SlimeResizablePanelGroup> createState() => _SlimeResizablePanelGroupState();
+  State<RubberResizablePanelGroup> createState() => _RubberResizablePanelGroupState();
 }
 
 class _Pulse extends ChangeNotifier {
   void ping() => notifyListeners();
 }
 
-class _SlimeResizablePanelGroupState extends State<SlimeResizablePanelGroup> with SingleTickerProviderStateMixin {
+class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> with SingleTickerProviderStateMixin {
   static const double _handleExtent = 14;
   static const SpringDescription _spring = SpringDescription(mass: 1, stiffness: 420, damping: 15);
 
@@ -129,7 +129,7 @@ class _SlimeResizablePanelGroupState extends State<SlimeResizablePanelGroup> wit
   double _dragStart = 0;
   double _dragAccum = 0;
 
-  List<SlimeResizablePanel> get _panels => widget.children.whereType<SlimeResizablePanel>().toList();
+  List<RubberResizablePanel> get _panels => widget.children.whereType<RubberResizablePanel>().toList();
 
   @override
   void initState() {
@@ -138,9 +138,9 @@ class _SlimeResizablePanelGroupState extends State<SlimeResizablePanelGroup> wit
   }
 
   @override
-  void didUpdateWidget(SlimeResizablePanelGroup oldWidget) {
+  void didUpdateWidget(RubberResizablePanelGroup oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.children.whereType<SlimeResizablePanel>().length != _panels.length) {
+    if (oldWidget.children.whereType<RubberResizablePanel>().length != _panels.length) {
       _anim.stop();
       _springHandle = null;
       _dragHandle = null;
@@ -275,8 +275,8 @@ class _SlimeResizablePanelGroupState extends State<SlimeResizablePanelGroup> wit
   @override
   Widget build(BuildContext context) {
     assert(
-      widget.children.every((c) => c is SlimeResizablePanel || c is SlimeResizableHandle),
-      'SlimeResizablePanelGroup children must be SlimeResizablePanel or SlimeResizableHandle widgets.',
+      widget.children.every((c) => c is RubberResizablePanel || c is RubberResizableHandle),
+      'RubberResizablePanelGroup children must be RubberResizablePanel or RubberResizableHandle widgets.',
     );
     final panels = _panels;
     if (_sizes.length != panels.length) _sizes = _initialSizes();
@@ -286,12 +286,12 @@ class _SlimeResizablePanelGroupState extends State<SlimeResizablePanelGroup> wit
     final pairs = <(int, int)>[];
     var panelIndex = 0;
     for (final child in widget.children) {
-      if (child is SlimeResizablePanel) {
+      if (child is RubberResizablePanel) {
         final id = _PanelId(panelIndex);
         order.add(id);
         children.add(LayoutId(id: id, child: ClipRect(clipper: const _PanelClip(), child: child)));
         panelIndex++;
-      } else if (child is SlimeResizableHandle) {
+      } else if (child is RubberResizableHandle) {
         final id = _HandleId(pairs.length);
         final before = panelIndex - 1;
         final usable = before >= 0 && panelIndex < panels.length;
@@ -418,7 +418,7 @@ class _HandleScope extends InheritedWidget {
     required super.child,
   });
 
-  final _SlimeResizablePanelGroupState group;
+  final _RubberResizablePanelGroupState group;
   final Axis axis;
 
   /// Index of the handle's pair, or -1 when it has no panel on one side.
@@ -454,14 +454,14 @@ class _HandleView extends StatefulWidget {
 }
 
 class _HandleViewState extends State<_HandleView> {
-  final SlimeController _pill = SlimeController();
+  final RubberController _pill = RubberController();
   bool _hovered = false;
   bool _focused = false;
   bool _dragging = false;
 
   static const double _step = 0.05;
 
-  _SlimeResizablePanelGroupState get _group => widget.scope.group;
+  _RubberResizablePanelGroupState get _group => widget.scope.group;
   int get _index => widget.scope.index;
   bool get _enabled => _index >= 0;
 
@@ -485,7 +485,7 @@ class _HandleViewState extends State<_HandleView> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final horizontal = widget.scope.axis == Axis.horizontal;
     final active = _hovered || _dragging || _focused;
 
@@ -515,17 +515,17 @@ class _HandleViewState extends State<_HandleView> {
             child: child,
           );
         },
-        child: SlimeBody(
+        child: RubberBody(
           controller: _pill,
           circle: true,
           color: theme.secondary,
-          texture: SlimeTexture.none,
+          texture: RubberTexture.none,
           elevation: 0.8,
           focused: _focused,
           squishiness: 0.8,
           child: Center(
-            child: SlimeIcon(
-              horizontal ? SlimeIcons.gripVertical : SlimeIcons.gripHorizontal,
+            child: RubberIcon(
+              horizontal ? RubberIcons.gripVertical : RubberIcons.gripHorizontal,
               size: 9,
               strokeWidth: 1.7,
             ),

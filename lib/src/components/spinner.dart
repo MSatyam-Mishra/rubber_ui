@@ -3,11 +3,11 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_theme.dart';
 
-/// How a [SlimeSpinner] moves.
-enum SlimeSpinnerStyle {
+/// How a [RubberSpinner] moves.
+enum RubberSpinnerStyle {
   /// A rubber band that spins and stretches, thinning as it stretches.
   ring,
 
@@ -16,12 +16,12 @@ enum SlimeSpinnerStyle {
 }
 
 /// An indicator that shows something is loading.
-class SlimeSpinner extends StatefulWidget {
-  const SlimeSpinner({
+class RubberSpinner extends StatefulWidget {
+  const RubberSpinner({
     super.key,
     this.size = 20,
     this.color,
-    this.style = SlimeSpinnerStyle.ring,
+    this.style = RubberSpinnerStyle.ring,
     this.strokeWidth,
     this.semanticLabel = 'Loading',
   });
@@ -29,18 +29,18 @@ class SlimeSpinner extends StatefulWidget {
   final double size;
 
   /// Rubber color. Defaults to the theme's primary.
-  final SlimeColor? color;
-  final SlimeSpinnerStyle style;
+  final RubberColor? color;
+  final RubberSpinnerStyle style;
 
   /// Band thickness of the ring style. Defaults to 17% of [size].
   final double? strokeWidth;
   final String? semanticLabel;
 
   @override
-  State<SlimeSpinner> createState() => _SlimeSpinnerState();
+  State<RubberSpinner> createState() => _RubberSpinnerState();
 }
 
-class _SlimeSpinnerState extends State<SlimeSpinner> with SingleTickerProviderStateMixin {
+class _RubberSpinnerState extends State<RubberSpinner> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1300));
 
   @override
@@ -64,15 +64,15 @@ class _SlimeSpinnerState extends State<SlimeSpinner> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = theme.resolve(widget.color ?? theme.primary);
-    final size = widget.style == SlimeSpinnerStyle.dots ? Size(widget.size * 2.2, widget.size) : Size.square(widget.size);
+    final size = widget.style == RubberSpinnerStyle.dots ? Size(widget.size * 2.2, widget.size) : Size.square(widget.size);
     return Semantics(
       label: widget.semanticLabel,
       child: RepaintBoundary(
         child: CustomPaint(
           size: size,
-          painter: widget.style == SlimeSpinnerStyle.ring
+          painter: widget.style == RubberSpinnerStyle.ring
               ? _RingPainter(_c, color, widget.strokeWidth ?? widget.size * 0.17, theme.glow)
               : _DotsPainter(_c, color, theme.glow),
         ),
@@ -85,7 +85,7 @@ class _RingPainter extends CustomPainter {
   _RingPainter(this.anim, this.color, this.stroke, this.glow) : super(repaint: anim);
 
   final Animation<double> anim;
-  final SlimeColor color;
+  final RubberColor color;
   final double stroke;
   final bool glow;
 
@@ -172,7 +172,7 @@ class _DotsPainter extends CustomPainter {
   _DotsPainter(this.anim, this.color, this.glow) : super(repaint: anim);
 
   final Animation<double> anim;
-  final SlimeColor color;
+  final RubberColor color;
   final bool glow;
 
   @override

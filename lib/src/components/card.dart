@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A container of surface rubber with an optional header (title,
 /// description and a header action), content and footer.
@@ -16,8 +16,8 @@ import '../foundation/slime_theme.dart';
 ///
 /// Give the card a width (a [SizedBox], [ConstrainedBox] or [Expanded]):
 /// its sections stretch across it.
-class SlimeCard extends StatefulWidget {
-  const SlimeCard({
+class RubberCard extends StatefulWidget {
+  const RubberCard({
     super.key,
     this.title,
     this.description,
@@ -31,7 +31,7 @@ class SlimeCard extends StatefulWidget {
     this.texture,
     this.finish,
     this.squishy,
-    this.entrance = SlimeEntrance.none,
+    this.entrance = RubberEntrance.none,
     this.focusNode,
     this.semanticLabel,
   });
@@ -58,25 +58,25 @@ class SlimeCard extends StatefulWidget {
   final double gap;
 
   /// Rubber of the card. Defaults to the theme's surface.
-  final SlimeColor? color;
-  final SlimeTexture? texture;
-  final SlimeFinish? finish;
+  final RubberColor? color;
+  final RubberTexture? texture;
+  final RubberFinish? finish;
 
   /// Whether hover and press deform the card. Defaults to true only when
   /// [onPressed] is set.
   final bool? squishy;
 
   /// How the card lands when it first appears.
-  final SlimeEntrance entrance;
+  final RubberEntrance entrance;
   final FocusNode? focusNode;
   final String? semanticLabel;
 
   @override
-  State<SlimeCard> createState() => _SlimeCardState();
+  State<RubberCard> createState() => _RubberCardState();
 }
 
-class _SlimeCardState extends State<SlimeCard> {
-  final SlimeController _body = SlimeController();
+class _RubberCardState extends State<RubberCard> {
+  final RubberController _body = RubberController();
   bool _hovered = false;
   bool _focused = false;
 
@@ -90,7 +90,7 @@ class _SlimeCardState extends State<SlimeCard> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.surface;
 
     Widget? header;
@@ -140,7 +140,7 @@ class _SlimeCardState extends State<SlimeCard> {
       tween: Tween(end: lifted ? 1.6 : 1.0),
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutBack,
-      builder: (context, elevation, child) => SlimeBody(
+      builder: (context, elevation, child) => RubberBody(
         controller: _body,
         color: color,
         texture: widget.texture,

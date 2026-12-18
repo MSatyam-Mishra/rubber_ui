@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-import 'slime_theme.dart';
+import 'rubber_theme.dart';
 
-/// A [WidgetsApp] configured for Slime UI (no Material, no Cupertino).
+/// A [WidgetsApp] configured for Rubber UI (no Material, no Cupertino).
 ///
-/// Provides the [SlimeTheme], default text and icon styles, the page
+/// Provides the [RubberTheme], default text and icon styles, the page
 /// background, a [Navigator] and an [Overlay] (needed for dialogs).
-class SlimeApp extends StatelessWidget {
-  const SlimeApp({
+class RubberApp extends StatelessWidget {
+  const RubberApp({
     super.key,
     this.home,
     this.theme,
@@ -20,7 +20,7 @@ class SlimeApp extends StatelessWidget {
   });
 
   final Widget? home;
-  final SlimeThemeData? theme;
+  final RubberThemeData? theme;
   final String title;
   final Map<String, WidgetBuilder> routes;
   final String? initialRoute;
@@ -30,8 +30,8 @@ class SlimeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final data = theme ?? SlimeThemeData.light();
-    return SlimeTheme(
+    final data = theme ?? RubberThemeData.light();
+    return RubberTheme(
       data: data,
       child: WidgetsApp(
         title: title,

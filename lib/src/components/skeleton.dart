@@ -5,8 +5,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A loading placeholder: a rubber well pressed into the page, with a slow
 /// glossy shimmer band sweeping across it and a gentle breathing wobble.
@@ -18,13 +18,13 @@ import '../foundation/slime_theme.dart';
 ///
 /// ```dart
 /// Row(children: [
-///   SlimeSkeleton.circle(size: 48),
+///   RubberSkeleton.circle(size: 48),
 ///   SizedBox(width: 16),
-///   Expanded(child: SlimeSkeleton(height: 14)),
+///   Expanded(child: RubberSkeleton(height: 14)),
 /// ])
 /// ```
-class SlimeSkeleton extends StatefulWidget {
-  const SlimeSkeleton({
+class RubberSkeleton extends StatefulWidget {
+  const RubberSkeleton({
     super.key,
     this.width,
     this.height = 16,
@@ -36,7 +36,7 @@ class SlimeSkeleton extends StatefulWidget {
   });
 
   /// A round placeholder (avatars, icons).
-  const SlimeSkeleton.circle({
+  const RubberSkeleton.circle({
     super.key,
     double size = 40,
     this.color,
@@ -61,7 +61,7 @@ class SlimeSkeleton extends StatefulWidget {
   final bool circle;
 
   /// Tint of the well. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Shimmer and breathe. Off when the platform asks for reduced motion.
   final bool animate;
@@ -71,10 +71,10 @@ class SlimeSkeleton extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<SlimeSkeleton> createState() => _SlimeSkeletonState();
+  State<RubberSkeleton> createState() => _RubberSkeletonState();
 }
 
-class _SlimeSkeletonState extends State<SlimeSkeleton> with SingleTickerProviderStateMixin {
+class _RubberSkeletonState extends State<RubberSkeleton> with SingleTickerProviderStateMixin {
   // The controller only drives repaints; the painter reads the shared frame
   // clock so that every skeleton on screen stays in sync.
   late final AnimationController _tick = AnimationController(vsync: this, duration: const Duration(seconds: 1));
@@ -88,7 +88,7 @@ class _SlimeSkeletonState extends State<SlimeSkeleton> with SingleTickerProvider
   }
 
   @override
-  void didUpdateWidget(SlimeSkeleton oldWidget) {
+  void didUpdateWidget(RubberSkeleton oldWidget) {
     super.didUpdateWidget(oldWidget);
     _sync();
   }
@@ -109,7 +109,7 @@ class _SlimeSkeletonState extends State<SlimeSkeleton> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final view = MediaQuery.maybeSizeOf(context) ?? const Size(1200, 800);
     Widget result = RepaintBoundary(
       child: _SkeletonBox(
@@ -147,7 +147,7 @@ class _SkeletonBox extends LeafRenderObjectWidget {
   final double? width;
   final double? height;
   final double radius;
-  final SlimeColor color;
+  final RubberColor color;
   final bool glow;
   final bool animate;
   final Listenable repaint;
@@ -208,8 +208,8 @@ class _RenderSkeleton extends RenderBox {
     markNeedsPaint();
   }
 
-  SlimeColor _color;
-  set color(SlimeColor v) {
+  RubberColor _color;
+  set color(RubberColor v) {
     if (v == _color) return;
     _color = v;
     markNeedsPaint();

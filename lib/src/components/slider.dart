@@ -5,13 +5,13 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// The two ends of a [SlimeSliderRange], e.g. `(start: 20, end: 80)`.
-typedef SlimeSliderRangeValues = ({double start, double end});
+/// The two ends of a [RubberSliderRange], e.g. `(start: 20, end: 80)`.
+typedef RubberSliderRangeValues = ({double start, double end});
 
 /// A rubber slider for picking a value from a range.
 ///
@@ -23,8 +23,8 @@ typedef SlimeSliderRangeValues = ({double start, double end});
 ///
 /// Keyboard: arrows nudge by one step, Page Up / Page Down by ten, Home and
 /// End jump to the ends.
-class SlimeSlider extends StatelessWidget {
-  const SlimeSlider({
+class RubberSlider extends StatelessWidget {
+  const RubberSlider({
     super.key,
     required this.value,
     required this.onChanged,
@@ -69,10 +69,10 @@ class SlimeSlider extends StatelessWidget {
   final Axis axis;
 
   /// Rubber of the fill. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Rubber of the thumb. Defaults to frosted white rubber.
-  final SlimeColor? thumbColor;
+  final RubberColor? thumbColor;
 
   /// Thickness of the track.
   final double trackHeight;
@@ -120,9 +120,9 @@ class SlimeSlider extends StatelessWidget {
 /// A rubber slider with two thumbs that select a range.
 ///
 /// The raised fill stretches between the thumbs; each thumb is its own Tab
-/// stop and they cannot cross. Same physics as [SlimeSlider].
-class SlimeSliderRange extends StatelessWidget {
-  const SlimeSliderRange({
+/// stop and they cannot cross. Same physics as [RubberSlider].
+class RubberSliderRange extends StatelessWidget {
+  const RubberSliderRange({
     super.key,
     required this.values,
     required this.onChanged,
@@ -146,12 +146,12 @@ class SlimeSliderRange extends StatelessWidget {
     this.semanticFormatter,
   }) : assert(max > min);
 
-  final SlimeSliderRangeValues values;
+  final RubberSliderRangeValues values;
 
   /// Null disables the slider.
-  final ValueChanged<SlimeSliderRangeValues>? onChanged;
-  final ValueChanged<SlimeSliderRangeValues>? onChangeStart;
-  final ValueChanged<SlimeSliderRangeValues>? onChangeEnd;
+  final ValueChanged<RubberSliderRangeValues>? onChanged;
+  final ValueChanged<RubberSliderRangeValues>? onChangeStart;
+  final ValueChanged<RubberSliderRangeValues>? onChangeEnd;
   final double min;
   final double max;
 
@@ -161,8 +161,8 @@ class SlimeSliderRange extends StatelessWidget {
   /// Snap to this many equal steps between [min] and [max].
   final int? divisions;
   final Axis axis;
-  final SlimeColor? color;
-  final SlimeColor? thumbColor;
+  final RubberColor? color;
+  final RubberColor? thumbColor;
   final double trackHeight;
   final double thumbSize;
 
@@ -180,7 +180,7 @@ class SlimeSliderRange extends StatelessWidget {
     final changed = onChanged;
     final start = onChangeStart;
     final end = onChangeEnd;
-    SlimeSliderRangeValues pair(List<double> v) => (start: v[0], end: v[1]);
+    RubberSliderRangeValues pair(List<double> v) => (start: v[0], end: v[1]);
     return _SliderCore(
       values: [values.start, values.end],
       onChanged: changed == null ? null : (v) => changed(pair(v)),
@@ -267,8 +267,8 @@ class _SliderCore extends StatefulWidget {
   final double? step;
   final int? divisions;
   final Axis axis;
-  final SlimeColor? color;
-  final SlimeColor? thumbColor;
+  final RubberColor? color;
+  final RubberColor? thumbColor;
   final double trackHeight;
   final double thumbSize;
   final bool ticks;
@@ -297,7 +297,7 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
   final ValueNotifier<int> _frame = ValueNotifier<int>(0);
   final List<_Spring> _pos = [];
   final List<_Spring> _grab = [];
-  final List<SlimeController> _thumbs = [];
+  final List<RubberController> _thumbs = [];
   final List<FocusNode> _ownFocus = [];
   List<double> _live = [];
   final Set<int> _focusVisible = {};
@@ -339,7 +339,7 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
       ..clear()
       ..addAll([for (final _ in _live) _Spring(0)]);
     while (_thumbs.length < _live.length) {
-      _thumbs.add(SlimeController());
+      _thumbs.add(RubberController());
     }
   }
 
@@ -380,7 +380,7 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
     final given = i < widget.focusNodes.length ? widget.focusNodes[i] : null;
     if (given != null) return given;
     while (_ownFocus.length <= i) {
-      _ownFocus.add(FocusNode(debugLabel: 'SlimeSlider thumb ${_ownFocus.length}'));
+      _ownFocus.add(FocusNode(debugLabel: 'RubberSlider thumb ${_ownFocus.length}'));
     }
     return _ownFocus[i];
   }
@@ -643,7 +643,7 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
         : Rect.fromLTRB(track.left, _box.height - hi, track.right, _box.height - lo);
   }
 
-  Widget _buildThumb(SlimeThemeData theme, int i) {
+  Widget _buildThumb(RubberThemeData theme, int i) {
     final color = widget.color ?? theme.primary;
     final s = _stepSize ?? _span / 100;
     final label = i < widget.semanticLabels.length ? widget.semanticLabels[i] : null;
@@ -670,10 +670,10 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
             return null;
           }),
         },
-        child: SlimeBody(
+        child: RubberBody(
           controller: _thumbs[i],
           circle: true,
-          color: widget.thumbColor ?? SlimeColor.frost,
+          color: widget.thumbColor ?? RubberColor.frost,
           interactive: false,
           elevation: 1,
           squishiness: 0.8,
@@ -686,7 +686,7 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
     );
   }
 
-  Widget _buildStack(SlimeThemeData theme) {
+  Widget _buildStack(RubberThemeData theme) {
     final color = widget.color ?? theme.primary;
     final t = widget.thumbSize;
     final s = _stepSize;
@@ -696,11 +696,11 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
       children: [
         Positioned.fromRect(
           rect: _trackRect,
-          child: SlimeBody(
+          child: RubberBody(
             inset: true,
             circle: true,
             interactive: false,
-            texture: SlimeTexture.none,
+            texture: RubberTexture.none,
             elevation: 0,
             squishiness: 0.5,
             ringColor: _hovered && _enabled ? theme.focusRing.withValues(alpha: 0.28) : null,
@@ -713,7 +713,7 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
             final span = _fillSpan;
             return Positioned.fromRect(rect: _alongTrack(span.lo, span.hi), child: child!);
           },
-          child: SlimeBody(color: color, circle: true, interactive: false, elevation: 0.5, squishiness: 0.7),
+          child: RubberBody(color: color, circle: true, interactive: false, elevation: 0.5, squishiness: 0.7),
         ),
         if (widget.ticks && tickCount > 0 && tickCount <= 100)
           Positioned.fill(
@@ -755,7 +755,7 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final cross = math.max(widget.thumbSize, widget.trackHeight) + 8;
     return LayoutBuilder(
       builder: (context, constraints) {

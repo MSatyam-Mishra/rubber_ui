@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_theme.dart';
 import 'button.dart';
 
 /// Page navigation: previous, page numbers with ellipses, next.
@@ -18,8 +18,8 @@ import 'button.dart';
 ///
 /// Pages are 1-based. [siblingCount] numbers are shown on each side of the
 /// current page and [boundaryCount] at each end; the gaps become ellipses.
-class SlimePagination extends StatefulWidget {
-  const SlimePagination({
+class RubberPagination extends StatefulWidget {
+  const RubberPagination({
     super.key,
     required this.page,
     required this.pageCount,
@@ -55,13 +55,13 @@ class SlimePagination extends StatefulWidget {
   final String nextLabel;
 
   /// Rubber of the current-page blob. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
   final String semanticLabel;
 
   /// The page numbers to show, with null for an ellipsis.
   ///
   /// ```dart
-  /// SlimePagination.pageItems(page: 10, pageCount: 20) // [1, null, 9, 10, 11, null, 20]
+  /// RubberPagination.pageItems(page: 10, pageCount: 20) // [1, null, 9, 10, 11, null, 20]
   /// ```
   static List<int?> pageItems({
     required int page,
@@ -113,16 +113,16 @@ class SlimePagination extends StatefulWidget {
   }
 
   @override
-  State<SlimePagination> createState() => _SlimePaginationState();
+  State<RubberPagination> createState() => _RubberPaginationState();
 }
 
-class _SlimePaginationState extends State<SlimePagination> {
-  final SlimeController _blob = SlimeController();
+class _RubberPaginationState extends State<RubberPagination> {
+  final RubberController _blob = RubberController();
 
   bool get _enabled => widget.onChanged != null;
 
   @override
-  void didUpdateWidget(SlimePagination oldWidget) {
+  void didUpdateWidget(RubberPagination oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.page != widget.page) _blob.jiggle(0.5);
   }
@@ -135,11 +135,11 @@ class _SlimePaginationState extends State<SlimePagination> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.primary;
     final count = widget.pageCount;
     final page = widget.page;
-    final items = SlimePagination.pageItems(
+    final items = RubberPagination.pageItems(
       page: page,
       pageCount: count,
       siblingCount: widget.siblingCount,
@@ -171,18 +171,18 @@ class _SlimePaginationState extends State<SlimePagination> {
         Widget arrow({required bool next}) {
           final enabled = next ? canNext : canPrev;
           final label = next ? widget.nextLabel : widget.previousLabel;
-          final icon = SlimeIcon(next ? SlimeIcons.chevronRight : SlimeIcons.chevronLeft);
+          final icon = RubberIcon(next ? RubberIcons.chevronRight : RubberIcons.chevronLeft);
           void go() => _go(next ? page + 1 : page - 1);
           if (!labels) {
-            return SlimeButton.icon(
+            return RubberButton.icon(
               icon: icon,
-              variant: SlimeButtonVariant.ghost,
+              variant: RubberButtonVariant.ghost,
               semanticLabel: next ? 'Go to next page' : 'Go to previous page',
               onPressed: enabled ? go : null,
             );
           }
-          return SlimeButton(
-            variant: SlimeButtonVariant.ghost,
+          return RubberButton(
+            variant: RubberButtonVariant.ghost,
             leading: next ? null : icon,
             trailing: next ? icon : null,
             semanticLabel: next ? 'Go to next page' : 'Go to previous page',
@@ -199,7 +199,7 @@ class _SlimePaginationState extends State<SlimePagination> {
             numbers.add(const _PaginationEllipsis());
           } else {
             numbers.add(
-              SlimeIndicatorTarget(
+              RubberIndicatorTarget(
                 id: n,
                 child: _PageNumber(
                   page: n,
@@ -218,7 +218,7 @@ class _SlimePaginationState extends State<SlimePagination> {
             if (widget.showPreviousNext) ...[arrow(next: false), const SizedBox(width: 6)],
             Opacity(
               opacity: _enabled ? 1 : 0.5,
-              child: SlimeIndicator(
+              child: RubberIndicator(
                 active: page >= 1 && page <= count ? page : null,
                 controller: _blob,
                 color: color,
@@ -277,7 +277,7 @@ class _PageNumberState extends State<_PageNumber> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final radius = math.max(6.0, theme.radius * 0.7);
     final ink = widget.selected ? widget.activeInk : (_hovered && _enabled ? theme.foreground : theme.foreground.withValues(alpha: 0.8));
     final wash = _hovered && _enabled && !widget.selected;
@@ -354,13 +354,13 @@ class _PaginationEllipsis extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Semantics(
       label: 'More pages',
       child: SizedBox(
         width: 34,
         height: 38,
-        child: Center(child: SlimeIcon(SlimeIcons.moreHorizontal, size: 16, color: theme.mutedForeground)),
+        child: Center(child: RubberIcon(RubberIcons.moreHorizontal, size: 16, color: theme.mutedForeground)),
       ),
     );
   }

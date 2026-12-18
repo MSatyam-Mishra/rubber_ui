@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -42,9 +42,9 @@ class _LabelDemoState extends State<_LabelDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeLabel('Display name', focusNode: _name, required: true),
+                RubberLabel('Display name', focusNode: _name, required: true),
                 const SizedBox(height: 8),
-                SlimeInput(focusNode: _name, placeholder: 'Rubber Duck'),
+                RubberInput(focusNode: _name, placeholder: 'Rubber Duck'),
               ],
             ),
           ),
@@ -52,13 +52,13 @@ class _LabelDemoState extends State<_LabelDemo> {
             title: 'With a checkbox',
             child: Row(
               children: [
-                SlimeCheckbox(value: _terms, onChanged: (v) => setState(() => _terms = v ?? false)),
+                RubberCheckbox(value: _terms, onChanged: (v) => setState(() => _terms = v ?? false)),
                 const SizedBox(width: 10),
-                SlimeLabel('Accept terms and conditions', onTap: () => setState(() => _terms = !_terms)),
+                RubberLabel('Accept terms and conditions', onTap: () => setState(() => _terms = !_terms)),
               ],
             ),
           ),
-          const DemoSection(title: 'Disabled', child: SlimeLabel('Not available', disabled: true)),
+          const DemoSection(title: 'Disabled', child: RubberLabel('Not available', disabled: true)),
         ],
       ),
     );

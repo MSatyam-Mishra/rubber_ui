@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -13,12 +13,12 @@ const Demo sidebarDemo = Demo(
 
 Widget _build(BuildContext context) => const _SidebarDemo();
 
-typedef _Team = (String name, String plan, SlimeIcons icon, SlimeColor color);
+typedef _Team = (String name, String plan, RubberIcons icon, RubberColor color);
 
 const List<_Team> _teams = [
-  ('Acme Inc', 'Enterprise', SlimeIcons.command, SlimeColor.holo),
-  ('Acme Corp.', 'Startup', SlimeIcons.sparkles, SlimeColor.grape),
-  ('Evil Corp.', 'Free', SlimeIcons.globe, SlimeColor.ocean),
+  ('Acme Inc', 'Enterprise', RubberIcons.command, RubberColor.holo),
+  ('Acme Corp.', 'Startup', RubberIcons.sparkles, RubberColor.grape),
+  ('Evil Corp.', 'Free', RubberIcons.globe, RubberColor.ocean),
 ];
 
 /// Breadcrumbs for every page of the mini app.
@@ -60,16 +60,16 @@ class _SidebarDemoState extends State<_SidebarDemo> {
     });
   }
 
-  SlimeSidebarItem _item(String id, String label, SlimeIcons icon, {String? badge}) => SlimeSidebarItem(
+  RubberSidebarItem _item(String id, String label, RubberIcons icon, {String? badge}) => RubberSidebarItem(
         label: label,
-        icon: SlimeIcon(icon),
+        icon: RubberIcon(icon),
         badge: badge,
         active: _page == id,
         onPressed: () => _go(id),
       );
 
-  SlimeSidebarItem _sub(String id, String label) =>
-      SlimeSidebarItem(label: label, active: _page == id, onPressed: () => _go(id));
+  RubberSidebarItem _sub(String id, String label) =>
+      RubberSidebarItem(label: label, active: _page == id, onPressed: () => _go(id));
 
   @override
   Widget build(BuildContext context) {
@@ -85,18 +85,18 @@ class _SidebarDemoState extends State<_SidebarDemo> {
             children: [
               _Frame(
                 height: 560,
-                child: SlimeSidebarLayout(
+                child: RubberSidebarLayout(
                   onCollapsedChanged: (v) => setState(() => _collapsed = v),
-                  sidebar: SlimeSidebar(
+                  sidebar: RubberSidebar(
                     header: _TeamSwitcher(team: _team, onChanged: (i) => setState(() => _team = i)),
                     footer: const _UserMenu(),
                     children: [
-                      SlimeSidebarGroup(
+                      RubberSidebarGroup(
                         label: 'Platform',
                         children: [
-                          SlimeSidebarItem(
+                          RubberSidebarItem(
                             label: 'Playground',
-                            icon: const SlimeIcon(SlimeIcons.terminal),
+                            icon: const RubberIcon(RubberIcons.terminal),
                             initiallyOpen: true,
                             items: [
                               _sub('history', 'History'),
@@ -104,24 +104,24 @@ class _SidebarDemoState extends State<_SidebarDemo> {
                               _sub('playground-settings', 'Settings'),
                             ],
                           ),
-                          _item('models', 'Models', SlimeIcons.sparkles, badge: 'New'),
-                          _item('docs', 'Documentation', SlimeIcons.file),
-                          _item('settings', 'Settings', SlimeIcons.settings),
+                          _item('models', 'Models', RubberIcons.sparkles, badge: 'New'),
+                          _item('docs', 'Documentation', RubberIcons.file),
+                          _item('settings', 'Settings', RubberIcons.settings),
                         ],
                       ),
-                      SlimeSidebarGroup(
+                      RubberSidebarGroup(
                         label: 'Projects',
                         collapsible: true,
                         action: _TinyAction(
-                          icon: SlimeIcons.plus,
+                          icon: RubberIcons.plus,
                           semanticLabel: 'Add project',
                           onPressed: _extraProjects.length >= 3 ? null : _addProject,
                         ),
                         children: [
-                          _item('design', 'Design Engineering', SlimeIcons.layers),
-                          _item('sales', 'Sales & Marketing', SlimeIcons.chart),
-                          _item('travel', 'Travel', SlimeIcons.globe),
-                          for (final p in _extraProjects) _item(p, p, SlimeIcons.folder),
+                          _item('design', 'Design Engineering', RubberIcons.layers),
+                          _item('sales', 'Sales & Marketing', RubberIcons.chart),
+                          _item('travel', 'Travel', RubberIcons.globe),
+                          for (final p in _extraProjects) _item(p, p, RubberIcons.folder),
                         ],
                       ),
                     ],
@@ -137,7 +137,7 @@ class _SidebarDemoState extends State<_SidebarDemo> {
                 children: [
                   DemoCaption(_collapsed ? 'Collapsed to the icon rail.' : 'Expanded.'),
                   const DemoCaption('Toggle with the panel button or'),
-                  SlimeKbdGroup.keys(const ['Ctrl', 'B']),
+                  RubberKbdGroup.keys(const ['Ctrl', 'B']),
                 ],
               ),
             ],
@@ -145,29 +145,29 @@ class _SidebarDemoState extends State<_SidebarDemo> {
         ),
         DemoSection(
           title: 'Right side, starts as a rail',
-          description: 'side: SlimeSidebarSide.right with defaultCollapsed: true. The rail shows icons only; '
+          description: 'side: RubberSidebarSide.right with defaultCollapsed: true. The rail shows icons only; '
               'labels and badges slide back in as it expands.',
           child: _Frame(
             height: 320,
-            child: SlimeSidebarLayout(
-              side: SlimeSidebarSide.right,
+            child: RubberSidebarLayout(
+              side: RubberSidebarSide.right,
               defaultCollapsed: true,
               enableShortcut: false,
               width: 220,
-              sidebar: SlimeSidebar(
+              sidebar: RubberSidebar(
                 children: [
-                  SlimeSidebarGroup(
+                  RubberSidebarGroup(
                     label: 'Mail',
                     children: [
                       for (final (label, icon, badge) in const [
-                        ('Inbox', SlimeIcons.inbox, '12'),
-                        ('Starred', SlimeIcons.star, null),
-                        ('Sent', SlimeIcons.mail, null),
-                        ('Trash', SlimeIcons.trash, '3'),
+                        ('Inbox', RubberIcons.inbox, '12'),
+                        ('Starred', RubberIcons.star, null),
+                        ('Sent', RubberIcons.mail, null),
+                        ('Trash', RubberIcons.trash, '3'),
                       ])
-                        SlimeSidebarItem(
+                        RubberSidebarItem(
                           label: label,
-                          icon: SlimeIcon(icon),
+                          icon: RubberIcon(icon),
                           badge: badge,
                           active: _mailbox == label,
                           onPressed: () => setState(() => _mailbox = label),
@@ -178,7 +178,7 @@ class _SidebarDemoState extends State<_SidebarDemo> {
               ),
               child: Builder(
                 builder: (context) {
-                  final theme = SlimeTheme.of(context);
+                  final theme = RubberTheme.of(context);
                   return Padding(
                     padding: const EdgeInsets.all(14),
                     child: Column(
@@ -194,12 +194,12 @@ class _SidebarDemoState extends State<_SidebarDemo> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            const SlimeSidebarTrigger(),
+                            const RubberSidebarTrigger(),
                           ],
                         ),
                         const SizedBox(height: 12),
                         Expanded(
-                          child: SlimeBody(
+                          child: RubberBody(
                             inset: true,
                             interactive: false,
                             color: theme.surface,
@@ -235,7 +235,7 @@ class _Frame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final radius = BorderRadius.circular(theme.radius + 8);
     return DecoratedBox(
       position: DecorationPosition.foreground,
@@ -263,11 +263,11 @@ class _Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     final muted = type.muted.copyWith(fontSize: 13.5);
     Widget well(String label, String value) => Expanded(
-          child: SlimeBody(
+          child: RubberBody(
             inset: true,
             interactive: false,
             color: theme.surface,
@@ -289,9 +289,9 @@ class _Content extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(10, 10, 16, 4),
           child: Row(
             children: [
-              const SlimeSidebarTrigger(),
+              const RubberSidebarTrigger(),
               const SizedBox(width: 6),
-              SizedBox(height: 18, child: const SlimeSeparator(axis: Axis.vertical)),
+              SizedBox(height: 18, child: const RubberSeparator(axis: Axis.vertical)),
               const SizedBox(width: 12),
               Expanded(
                 child: Text.rich(
@@ -332,7 +332,7 @@ class _Content extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Expanded(
-                  child: SlimeBody(
+                  child: RubberBody(
                     inset: true,
                     interactive: false,
                     color: theme.surface,
@@ -376,12 +376,12 @@ class _Logo extends StatelessWidget {
     final color = team.$4;
     return SizedBox.square(
       dimension: size,
-      child: SlimeBody(
+      child: RubberBody(
         color: color,
         interactive: false,
         elevation: 0.6,
         borderRadius: size * 0.28,
-        child: Center(child: SlimeIcon(team.$3, size: size * 0.5, color: color.on)),
+        child: Center(child: RubberIcon(team.$3, size: size * 0.5, color: color.on)),
       ),
     );
   }
@@ -396,20 +396,20 @@ class _TeamSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final current = _teams[team];
-    return SlimePopover(
-      align: SlimeAlign.start,
+    return RubberPopover(
+      align: RubberAlign.start,
       width: 240,
       padding: const EdgeInsets.all(8),
-      builder: (context, controller) => SlimeSidebarItem(
+      builder: (context, controller) => RubberSidebarItem(
         label: current.$1,
         subtitle: current.$2,
-        size: SlimeSidebarItemSize.lg,
+        size: RubberSidebarItemSize.lg,
         icon: _Logo(team: current),
-        trailing: const SlimeIcon(SlimeIcons.chevronsUpDown),
+        trailing: const RubberIcon(RubberIcons.chevronsUpDown),
         onPressed: controller.toggle,
       ),
       contentBuilder: (context, controller) {
-        final type = SlimeTheme.of(context).typography;
+        final type = RubberTheme.of(context).typography;
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -419,11 +419,11 @@ class _TeamSwitcher extends StatelessWidget {
               child: Text('Teams', style: type.muted.copyWith(fontSize: 12, fontWeight: FontWeight.w600)),
             ),
             for (final (i, t) in _teams.indexed)
-              SlimeButton(
-                variant: i == team ? SlimeButtonVariant.secondary : SlimeButtonVariant.ghost,
+              RubberButton(
+                variant: i == team ? RubberButtonVariant.secondary : RubberButtonVariant.ghost,
                 expand: true,
                 leading: _Logo(team: t, size: 22),
-                trailing: i == team ? const SlimeIcon(SlimeIcons.check) : null,
+                trailing: i == team ? const RubberIcon(RubberIcons.check) : null,
                 onPressed: () {
                   controller.close();
                   onChanged(i);
@@ -442,24 +442,24 @@ class _UserMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SlimePopover(
-      side: SlimeSide.top,
-      align: SlimeAlign.start,
+    return RubberPopover(
+      side: RubberSide.top,
+      align: RubberAlign.start,
       width: 230,
       padding: const EdgeInsets.all(8),
-      builder: (context, controller) => SlimeSidebarItem(
+      builder: (context, controller) => RubberSidebarItem(
         label: 'shadcn',
         subtitle: 'm@example.com',
-        size: SlimeSidebarItemSize.lg,
-        icon: const SlimeAvatar(name: 'shadcn', size: 32, interactive: false),
-        trailing: const SlimeIcon(SlimeIcons.chevronsUpDown),
+        size: RubberSidebarItemSize.lg,
+        icon: const RubberAvatar(name: 'shadcn', size: 32, interactive: false),
+        trailing: const RubberIcon(RubberIcons.chevronsUpDown),
         onPressed: controller.toggle,
       ),
       contentBuilder: (context, controller) {
-        Widget entry(SlimeIcons icon, String label) => SlimeButton(
-              variant: SlimeButtonVariant.ghost,
+        Widget entry(RubberIcons icon, String label) => RubberButton(
+              variant: RubberButtonVariant.ghost,
               expand: true,
-              leading: SlimeIcon(icon),
+              leading: RubberIcon(icon),
               onPressed: controller.close,
               child: Align(alignment: Alignment.centerLeft, child: Text(label)),
             );
@@ -467,11 +467,11 @@ class _UserMenu extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            entry(SlimeIcons.user, 'Account'),
-            entry(SlimeIcons.creditCard, 'Billing'),
-            entry(SlimeIcons.bell, 'Notifications'),
-            const Padding(padding: EdgeInsets.symmetric(vertical: 4), child: SlimeSeparator()),
-            entry(SlimeIcons.logOut, 'Log out'),
+            entry(RubberIcons.user, 'Account'),
+            entry(RubberIcons.creditCard, 'Billing'),
+            entry(RubberIcons.bell, 'Notifications'),
+            const Padding(padding: EdgeInsets.symmetric(vertical: 4), child: RubberSeparator()),
+            entry(RubberIcons.logOut, 'Log out'),
           ],
         );
       },
@@ -483,7 +483,7 @@ class _UserMenu extends StatelessWidget {
 class _TinyAction extends StatelessWidget {
   const _TinyAction({required this.icon, required this.semanticLabel, required this.onPressed});
 
-  final SlimeIcons icon;
+  final RubberIcons icon;
   final String semanticLabel;
   final VoidCallback? onPressed;
 
@@ -501,7 +501,7 @@ class _TinyAction extends StatelessWidget {
           onTap: onPressed,
           child: Opacity(
             opacity: enabled ? 1 : 0.35,
-            child: Padding(padding: const EdgeInsets.all(4), child: SlimeIcon(icon)),
+            child: Padding(padding: const EdgeInsets.all(4), child: RubberIcon(icon)),
           ),
         ),
       ),

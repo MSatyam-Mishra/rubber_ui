@@ -2,14 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A groove pressed into the page that separates content.
 ///
 /// It behaves like a taut rubber cord: run the pointer across it and it
 /// wobbles where you crossed it.
-class SlimeSeparator extends StatefulWidget {
-  const SlimeSeparator({
+class RubberSeparator extends StatefulWidget {
+  const RubberSeparator({
     super.key,
     this.axis = Axis.horizontal,
     this.margin = 0,
@@ -33,10 +33,10 @@ class SlimeSeparator extends StatefulWidget {
   final Color? color;
 
   @override
-  State<SlimeSeparator> createState() => _SlimeSeparatorState();
+  State<RubberSeparator> createState() => _RubberSeparatorState();
 }
 
-class _SlimeSeparatorState extends State<SlimeSeparator> with SingleTickerProviderStateMixin {
+class _RubberSeparatorState extends State<RubberSeparator> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
   double _pluckAt = 0.5;
   double _direction = 1;
@@ -58,7 +58,7 @@ class _SlimeSeparatorState extends State<SlimeSeparator> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final horizontal = widget.axis == Axis.horizontal;
     Widget groove = CustomPaint(
       painter: _GroovePainter(

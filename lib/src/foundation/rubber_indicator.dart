@@ -4,14 +4,14 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import 'slime_body.dart';
-import 'slime_color.dart';
-import 'slime_surface.dart';
-import 'slime_theme.dart';
+import 'rubber_body.dart';
+import 'rubber_color.dart';
+import 'rubber_surface.dart';
+import 'rubber_theme.dart';
 
-/// A rubber blob that slides between [SlimeIndicatorTarget]s below it.
+/// A rubber blob that slides between [RubberIndicatorTarget]s below it.
 ///
-/// Mark the items with [SlimeIndicatorTarget] and set [active] to the id of
+/// Mark the items with [RubberIndicatorTarget] and set [active] to the id of
 /// the item to highlight. When [active] changes the blob travels to the new
 /// item: its leading edge races ahead while the trailing edge lags, so it
 /// stretches like goo, then catches up and wobbles into place. Setting
@@ -19,8 +19,8 @@ import 'slime_theme.dart';
 ///
 /// Used by tabs, toggle groups, menus, navigation, the sidebar, the calendar
 /// and pagination. The blob is painted behind [child] unless [foreground].
-class SlimeIndicator extends StatefulWidget {
-  const SlimeIndicator({
+class RubberIndicator extends StatefulWidget {
+  const RubberIndicator({
     super.key,
     required this.child,
     this.active,
@@ -41,13 +41,13 @@ class SlimeIndicator extends StatefulWidget {
 
   final Widget child;
 
-  /// Id of the [SlimeIndicatorTarget] to highlight, or null for none.
+  /// Id of the [RubberIndicatorTarget] to highlight, or null for none.
   final Object? active;
 
   /// Rubber of the blob. Defaults to the theme's primary.
-  final SlimeColor? color;
-  final SlimeTexture? texture;
-  final SlimeFinish? finish;
+  final RubberColor? color;
+  final RubberTexture? texture;
+  final RubberFinish? finish;
   final double? borderRadius;
 
   /// Capsule-shaped blob.
@@ -73,34 +73,34 @@ class SlimeIndicator extends StatefulWidget {
   final bool foreground;
 
   /// Jiggle / splat the blob from outside.
-  final SlimeController? controller;
+  final RubberController? controller;
 
   @override
-  State<SlimeIndicator> createState() => _SlimeIndicatorState();
+  State<RubberIndicator> createState() => _RubberIndicatorState();
 }
 
-/// Marks a widget that a [SlimeIndicator] can slide to.
-class SlimeIndicatorTarget extends StatefulWidget {
-  const SlimeIndicatorTarget({super.key, required this.id, required this.child});
+/// Marks a widget that a [RubberIndicator] can slide to.
+class RubberIndicatorTarget extends StatefulWidget {
+  const RubberIndicatorTarget({super.key, required this.id, required this.child});
 
   final Object id;
   final Widget child;
 
   @override
-  State<SlimeIndicatorTarget> createState() => _SlimeIndicatorTargetState();
+  State<RubberIndicatorTarget> createState() => _RubberIndicatorTargetState();
 }
 
 class _IndicatorScope extends InheritedWidget {
   const _IndicatorScope({required this.state, required super.child});
 
-  final _SlimeIndicatorState state;
+  final _RubberIndicatorState state;
 
   @override
   bool updateShouldNotify(_IndicatorScope oldWidget) => oldWidget.state != state;
 }
 
-class _SlimeIndicatorTargetState extends State<SlimeIndicatorTarget> {
-  _SlimeIndicatorState? _scope;
+class _RubberIndicatorTargetState extends State<RubberIndicatorTarget> {
+  _RubberIndicatorState? _scope;
 
   @override
   void didChangeDependencies() {
@@ -114,7 +114,7 @@ class _SlimeIndicatorTargetState extends State<SlimeIndicatorTarget> {
   }
 
   @override
-  void didUpdateWidget(SlimeIndicatorTarget oldWidget) {
+  void didUpdateWidget(RubberIndicatorTarget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.id != widget.id) {
       _scope?._unregister(oldWidget.id, this);
@@ -177,9 +177,9 @@ class _Edge {
   }
 }
 
-class _SlimeIndicatorState extends State<SlimeIndicator> with SingleTickerProviderStateMixin {
+class _RubberIndicatorState extends State<RubberIndicator> with SingleTickerProviderStateMixin {
   final GlobalKey _stackKey = GlobalKey();
-  final Map<Object, _SlimeIndicatorTargetState> _targets = {};
+  final Map<Object, _RubberIndicatorTargetState> _targets = {};
   final ValueNotifier<Rect> _rect = ValueNotifier(Rect.zero);
   late final Ticker _ticker = createTicker(_tick);
   final _l = _Edge(), _t = _Edge(), _r = _Edge(), _b = _Edge();
@@ -190,17 +190,17 @@ class _SlimeIndicatorState extends State<SlimeIndicator> with SingleTickerProvid
   Duration _last = Duration.zero;
   double _shownPresence = 0;
 
-  void _register(Object id, _SlimeIndicatorTargetState target) {
+  void _register(Object id, _RubberIndicatorTargetState target) {
     _targets[id] = target;
     if (id == widget.active) _scheduleMeasure();
   }
 
-  void _unregister(Object id, _SlimeIndicatorTargetState target) {
+  void _unregister(Object id, _RubberIndicatorTargetState target) {
     if (_targets[id] == target) _targets.remove(id);
   }
 
   @override
-  void didUpdateWidget(SlimeIndicator oldWidget) {
+  void didUpdateWidget(RubberIndicator oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.active != widget.active) _scheduleMeasure();
   }
@@ -350,10 +350,10 @@ class _SlimeIndicatorState extends State<SlimeIndicator> with SingleTickerProvid
         child: IgnorePointer(
           child: CustomSingleChildLayout(
             delegate: _RectLayout(_rect),
-            child: SlimeBody(
+            child: RubberBody(
               controller: widget.controller,
               interactive: false,
-              color: widget.color ?? SlimeTheme.of(context).primary,
+              color: widget.color ?? RubberTheme.of(context).primary,
               texture: widget.texture,
               finish: widget.finish,
               borderRadius: widget.borderRadius,

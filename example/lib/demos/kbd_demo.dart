@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -11,7 +11,7 @@ const Demo kbdDemo = Demo(
 );
 
 Widget _build(BuildContext context) {
-  final theme = SlimeTheme.of(context);
+  final theme = RubberTheme.of(context);
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -20,11 +20,11 @@ Widget _build(BuildContext context) {
         child: DemoWrap(
           spacing: 22,
           children: [
-            const SlimeKbd('Esc'),
-            const SlimeKbd.rich(child: SlimeIcon(SlimeIcons.command)),
-            SlimeKbdGroup.keys(const ['Ctrl', 'K']),
-            SlimeKbdGroup.keys(const ['Ctrl', 'Shift', 'P']),
-            SlimeKbdGroup.keys(const ['Alt', 'F4'], separator: null),
+            const RubberKbd('Esc'),
+            const RubberKbd.rich(child: RubberIcon(RubberIcons.command)),
+            RubberKbdGroup.keys(const ['Ctrl', 'K']),
+            RubberKbdGroup.keys(const ['Ctrl', 'Shift', 'P']),
+            RubberKbdGroup.keys(const ['Alt', 'F4'], separator: null),
           ],
         ),
       ),
@@ -35,9 +35,9 @@ Widget _build(BuildContext context) {
             style: theme.textStyle,
             children: [
               const TextSpan(text: 'Use '),
-              WidgetSpan(alignment: PlaceholderAlignment.middle, child: SlimeKbdGroup.keys(const ['Ctrl', 'B'])),
+              WidgetSpan(alignment: PlaceholderAlignment.middle, child: RubberKbdGroup.keys(const ['Ctrl', 'B'])),
               const TextSpan(text: ' to open the command palette, or '),
-              const WidgetSpan(alignment: PlaceholderAlignment.middle, child: SlimeKbd('/')),
+              const WidgetSpan(alignment: PlaceholderAlignment.middle, child: RubberKbd('/')),
               const TextSpan(text: ' to search.'),
             ],
           ),

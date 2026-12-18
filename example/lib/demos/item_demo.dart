@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -47,17 +47,17 @@ class _ItemDemoState extends State<_ItemDemo> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final (variant, name) in const [
-                  (SlimeItemVariant.plain, 'Plain item'),
-                  (SlimeItemVariant.outline, 'Outline item'),
-                  (SlimeItemVariant.muted, 'Muted item'),
+                  (RubberItemVariant.plain, 'Plain item'),
+                  (RubberItemVariant.outline, 'Outline item'),
+                  (RubberItemVariant.muted, 'Muted item'),
                 ]) ...[
-                  SlimeItem(
+                  RubberItem(
                     variant: variant,
                     title: Text(name),
                     description: const Text('A simple item with a title and a description.'),
-                    trailing: SlimeButton(
-                      size: SlimeButtonSize.sm,
-                      variant: SlimeButtonVariant.outline,
+                    trailing: RubberButton(
+                      size: RubberButtonSize.sm,
+                      variant: RubberButtonVariant.outline,
                       onPressed: () => _say('$name: action'),
                       child: const Text('Action'),
                     ),
@@ -70,16 +70,16 @@ class _ItemDemoState extends State<_ItemDemo> {
           ),
           DemoSection(
             title: 'Avatar and button',
-            child: SlimeItem(
-              variant: SlimeItemVariant.outline,
-              leading: const SlimeAvatar(name: 'Evil Rabbit', size: 42),
+            child: RubberItem(
+              variant: RubberItemVariant.outline,
+              leading: const RubberAvatar(name: 'Evil Rabbit', size: 42),
               title: const Text('Evil Rabbit'),
               description: const Text('Last seen 5 months ago'),
-              trailing: SlimeButton(
-                size: SlimeButtonSize.sm,
-                variant: _following ? SlimeButtonVariant.secondary : SlimeButtonVariant.primary,
+              trailing: RubberButton(
+                size: RubberButtonSize.sm,
+                variant: _following ? RubberButtonVariant.secondary : RubberButtonVariant.primary,
                 pill: true,
-                leading: SlimeIcon(_following ? SlimeIcons.check : SlimeIcons.plus),
+                leading: RubberIcon(_following ? RubberIcons.check : RubberIcons.plus),
                 onPressed: () => setState(() => _following = !_following),
                 child: Text(_following ? 'Following' : 'Follow'),
               ),
@@ -91,25 +91,25 @@ class _ItemDemoState extends State<_ItemDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeItem(
-                  variant: SlimeItemVariant.outline,
-                  size: SlimeItemSize.sm,
-                  icon: const SlimeIcon(SlimeIcons.circleCheck),
+                RubberItem(
+                  variant: RubberItemVariant.outline,
+                  size: RubberItemSize.sm,
+                  icon: const RubberIcon(RubberIcons.circleCheck),
                   title: const Text('Your profile has been verified.'),
-                  trailing: const SlimeIcon(SlimeIcons.chevronRight),
+                  trailing: const RubberIcon(RubberIcons.chevronRight),
                   onPressed: () => _say('Opened: profile'),
                 ),
                 const SizedBox(height: 12),
-                SlimeItem(
-                  icon: const SlimeIcon(SlimeIcons.creditCard),
+                RubberItem(
+                  icon: const RubberIcon(RubberIcons.creditCard),
                   title: const Text('Billing'),
                   description: const Text('Manage payment methods and invoices.'),
                   trailing: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SlimeBadge(variant: SlimeBadgeVariant.warning, child: Text('Due')),
+                      RubberBadge(variant: RubberBadgeVariant.warning, child: Text('Due')),
                       SizedBox(width: 10),
-                      SlimeIcon(SlimeIcons.chevronRight),
+                      RubberIcon(RubberIcons.chevronRight),
                     ],
                   ),
                   onPressed: () => _say('Opened: billing'),
@@ -120,20 +120,20 @@ class _ItemDemoState extends State<_ItemDemo> {
           DemoSection(
             title: 'Group',
             description: 'One container and one sliding highlight for the whole list.',
-            child: SlimeItemGroup(
+            child: RubberItemGroup(
               children: [
                 for (final (name, email) in _people)
-                  SlimeItem(
-                    leading: SlimeAvatar(name: name, size: 38),
+                  RubberItem(
+                    leading: RubberAvatar(name: name, size: 38),
                     title: Text(name),
                     description: Text(email),
                     onPressed: () => _say('Opened: $name'),
                     trailing: _invited.contains(name)
-                        ? const SlimeBadge(variant: SlimeBadgeVariant.success, child: Text('Invited'))
-                        : SlimeButton.icon(
-                            icon: const SlimeIcon(SlimeIcons.plus),
+                        ? const RubberBadge(variant: RubberBadgeVariant.success, child: Text('Invited'))
+                        : RubberButton.icon(
+                            icon: const RubberIcon(RubberIcons.plus),
                             semanticLabel: 'Invite $name',
-                            variant: SlimeButtonVariant.ghost,
+                            variant: RubberButtonVariant.ghost,
                             pill: true,
                             onPressed: () => setState(() => _invited.add(name)),
                           ),
@@ -143,18 +143,18 @@ class _ItemDemoState extends State<_ItemDemo> {
           ),
           DemoSection(
             title: 'Small, muted group',
-            child: SlimeItemGroup(
-              variant: SlimeItemVariant.muted,
+            child: RubberItemGroup(
+              variant: RubberItemVariant.muted,
               children: [
                 for (final (icon, name, detail) in const [
-                  (SlimeIcons.inbox, 'Inbox', '12 new'),
-                  (SlimeIcons.star, 'Starred', '3'),
-                  (SlimeIcons.file, 'Drafts', '1'),
-                  (SlimeIcons.trash, 'Trash', 'Empty'),
+                  (RubberIcons.inbox, 'Inbox', '12 new'),
+                  (RubberIcons.star, 'Starred', '3'),
+                  (RubberIcons.file, 'Drafts', '1'),
+                  (RubberIcons.trash, 'Trash', 'Empty'),
                 ])
-                  SlimeItem(
-                    size: SlimeItemSize.sm,
-                    icon: SlimeIcon(icon),
+                  RubberItem(
+                    size: RubberItemSize.sm,
+                    icon: RubberIcon(icon),
                     title: Text(name),
                     trailing: DemoCaption(detail),
                     onPressed: () => _say('Opened: $name'),

@@ -4,17 +4,17 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'command.dart';
 
-/// One option of a [SlimeCombobox].
+/// One option of a [RubberCombobox].
 @immutable
-class SlimeComboboxItem<T> {
-  const SlimeComboboxItem({
+class RubberComboboxItem<T> {
+  const RubberComboboxItem({
     required this.value,
     required this.label,
     this.icon,
@@ -38,17 +38,17 @@ class SlimeComboboxItem<T> {
 }
 
 /// A searchable picker: a rubber trigger that pops open a panel with a
-/// search field and a filtered list (a [SlimeCommand]).
+/// search field and a filtered list (a [RubberCommand]).
 ///
 /// Type to filter, move the highlight blob with the arrow keys and press
 /// Enter (or click) to pick. The picked option shows a check. In single mode
 /// the panel closes after picking (picking the selected option again clears
-/// it when [deselectable]); [SlimeCombobox.multiple] keeps the panel open
+/// it when [deselectable]); [RubberCombobox.multiple] keeps the panel open
 /// and shows the picks as small rubber chips with a remove button in the
 /// trigger. Focus returns to the trigger when the panel closes.
-class SlimeCombobox<T> extends StatefulWidget {
+class RubberCombobox<T> extends StatefulWidget {
   /// Picks a single value.
-  const SlimeCombobox({
+  const RubberCombobox({
     super.key,
     required this.items,
     this.value,
@@ -59,8 +59,8 @@ class SlimeCombobox<T> extends StatefulWidget {
     this.width = 220,
     this.panelWidth,
     this.maxHeight = 260,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.start,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.start,
     this.enabled = true,
     this.invalid = false,
     this.deselectable = true,
@@ -72,7 +72,7 @@ class SlimeCombobox<T> extends StatefulWidget {
        onValuesChanged = null;
 
   /// Picks any number of values, shown as chips in the trigger.
-  const SlimeCombobox.multiple({
+  const RubberCombobox.multiple({
     super.key,
     required this.items,
     this.values = const [],
@@ -83,8 +83,8 @@ class SlimeCombobox<T> extends StatefulWidget {
     this.width = 220,
     this.panelWidth,
     this.maxHeight = 260,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.start,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.start,
     this.enabled = true,
     this.invalid = false,
     this.heading,
@@ -95,7 +95,7 @@ class SlimeCombobox<T> extends StatefulWidget {
        onChanged = null,
        deselectable = true;
 
-  final List<SlimeComboboxItem<T>> items;
+  final List<RubberComboboxItem<T>> items;
 
   /// Single mode: the picked value (null shows the [placeholder]).
   final T? value;
@@ -110,7 +110,7 @@ class SlimeCombobox<T> extends StatefulWidget {
   /// Multiple mode: called with the new list. Null disables the combobox.
   final ValueChanged<List<T>>? onValuesChanged;
 
-  /// Whether this is a multiple-value combobox (see [SlimeCombobox.multiple]).
+  /// Whether this is a multiple-value combobox (see [RubberCombobox.multiple]).
   final bool multiple;
 
   /// Trigger text while nothing is picked.
@@ -130,8 +130,8 @@ class SlimeCombobox<T> extends StatefulWidget {
 
   /// Maximum height of the list before it scrolls.
   final double maxHeight;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
   final bool enabled;
 
   /// Draws a destructive ring (validation failed).
@@ -146,13 +146,13 @@ class SlimeCombobox<T> extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<SlimeCombobox<T>> createState() => _SlimeComboboxState<T>();
+  State<RubberCombobox<T>> createState() => _RubberComboboxState<T>();
 }
 
-class _SlimeComboboxState<T> extends State<SlimeCombobox<T>> {
+class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
   final MenuController _menu = MenuController();
-  final SlimeController _body = SlimeController();
-  final FocusScopeNode _panelScope = FocusScopeNode(debugLabel: 'SlimeCombobox panel');
+  final RubberController _body = RubberController();
+  final FocusScopeNode _panelScope = FocusScopeNode(debugLabel: 'RubberCombobox panel');
   FocusNode? _ownFocus;
   bool _hovered = false;
   bool _focused = false;
@@ -164,7 +164,7 @@ class _SlimeComboboxState<T> extends State<SlimeCombobox<T>> {
   bool _pointerInPanel = true;
   int _opens = 0;
 
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeCombobox'));
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberCombobox'));
 
   bool get _enabled => widget.enabled && (widget.multiple ? widget.onValuesChanged != null : widget.onChanged != null);
 
@@ -191,7 +191,7 @@ class _SlimeComboboxState<T> extends State<SlimeCombobox<T>> {
 
   bool _isSelected(T value) => widget.multiple ? widget.values.contains(value) : widget.value == value;
 
-  SlimeComboboxItem<T>? _itemFor(T value) {
+  RubberComboboxItem<T>? _itemFor(T value) {
     for (final item in widget.items) {
       if (item.value == value) return item;
     }
@@ -270,7 +270,7 @@ class _SlimeComboboxState<T> extends State<SlimeCombobox<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: _menu,
       side: widget.side,
       align: widget.align,
@@ -298,10 +298,10 @@ class _SlimeComboboxState<T> extends State<SlimeCombobox<T>> {
       },
       child: Listener(
         onPointerDown: (_) => _pointerInPanel = true,
-        child: SlimePanel(
+        child: RubberPanel(
           width: width,
           padding: const EdgeInsets.all(5),
-          child: SlimeCommand(
+          child: RubberCommand(
             // A fresh list (search text, highlight) every time it opens.
             key: ValueKey<int>(_opens),
             decorated: false,
@@ -310,11 +310,11 @@ class _SlimeComboboxState<T> extends State<SlimeCombobox<T>> {
             emptyText: widget.emptyText,
             maxHeight: widget.maxHeight,
             children: [
-              SlimeCommandGroup(
+              RubberCommandGroup(
                 heading: widget.heading,
                 items: [
                   for (final item in widget.items)
-                    SlimeCommandItem(
+                    RubberCommandItem(
                       label: item.label,
                       icon: item.icon,
                       keywords: item.keywords,
@@ -332,7 +332,7 @@ class _SlimeComboboxState<T> extends State<SlimeCombobox<T>> {
   }
 
   Widget _buildTrigger(BuildContext context, MenuController menu, Widget? child) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final open = menu.isOpen;
     final enabled = _enabled;
     final muted = theme.mutedForeground;
@@ -381,17 +381,17 @@ class _SlimeComboboxState<T> extends State<SlimeCombobox<T>> {
       children: [
         Expanded(child: content),
         const SizedBox(width: 8),
-        SlimeIcon(SlimeIcons.chevronsUpDown, size: 16, color: muted),
+        RubberIcon(RubberIcons.chevronsUpDown, size: 16, color: muted),
       ],
     );
 
     Widget body = TweenAnimationBuilder<double>(
       tween: Tween<double>(end: enabled && (_hovered || open) ? 1.0 : 0.55),
       duration: const Duration(milliseconds: 170),
-      builder: (context, opacity, child) => SlimeBody(
+      builder: (context, opacity, child) => RubberBody(
         controller: _body,
         color: theme.surface,
-        texture: SlimeTexture.none,
+        texture: RubberTexture.none,
         elevation: 0.6,
         surfaceOpacity: opacity,
         borderRadius: theme.radius * 0.75,
@@ -446,20 +446,20 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: reduceMotion ? 1 : 0.4, end: 1),
       duration: const Duration(milliseconds: 560),
       curve: Curves.elasticOut,
       builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
-      child: SlimeBody(
+      child: RubberBody(
         color: theme.secondary,
-        texture: SlimeTexture.none,
+        texture: RubberTexture.none,
         borderRadius: 8,
         elevation: 0.6,
         squishiness: 0.8,
-        entrance: SlimeEntrance.jiggle,
+        entrance: RubberEntrance.jiggle,
         padding: const EdgeInsets.fromLTRB(8, 2, 3, 2),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -476,7 +476,7 @@ class _Chip extends StatelessWidget {
                   cursor: onRemove != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
                   child: const Padding(
                     padding: EdgeInsets.all(3),
-                    child: SlimeIcon(SlimeIcons.close, size: 12, strokeWidth: 2.2),
+                    child: RubberIcon(RubberIcons.close, size: 12, strokeWidth: 2.2),
                   ),
                 ),
               ),

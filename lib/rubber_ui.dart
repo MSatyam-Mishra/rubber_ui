@@ -1,7 +1,7 @@
-/// Slime UI: squishy, wobbly, holographic-rubber components for Flutter.
+/// Rubber UI: squishy, wobbly, holographic-rubber components for Flutter.
 ///
 /// Built on `package:flutter/widgets.dart` only (no Material, no Cupertino).
-/// Every surface is a [SlimeBody]: a soft body with spring physics.
+/// Every surface is a [RubberBody]: a soft body with spring physics.
 library;
 
 export 'src/components/accordion.dart';
@@ -65,13 +65,13 @@ export 'src/components/toggle_group.dart';
 export 'src/components/toggle.dart';
 export 'src/components/tooltip.dart';
 export 'src/components/typography.dart';
-export 'src/foundation/slime_app.dart';
-export 'src/foundation/slime_body.dart';
-export 'src/foundation/slime_color.dart';
-export 'src/foundation/slime_icons.dart';
-export 'src/foundation/slime_indicator.dart';
-export 'src/foundation/slime_overlay.dart';
-export 'src/foundation/slime_painter.dart' show SlimeClipper, SlimeLayer, SlimePainter;
-export 'src/foundation/slime_physics.dart';
-export 'src/foundation/slime_surface.dart';
-export 'src/foundation/slime_theme.dart';
+export 'src/foundation/rubber_app.dart';
+export 'src/foundation/rubber_body.dart';
+export 'src/foundation/rubber_color.dart';
+export 'src/foundation/rubber_icons.dart';
+export 'src/foundation/rubber_indicator.dart';
+export 'src/foundation/rubber_overlay.dart';
+export 'src/foundation/rubber_painter.dart' show RubberClipper, RubberLayer, RubberPainter;
+export 'src/foundation/rubber_physics.dart';
+export 'src/foundation/rubber_surface.dart';
+export 'src/foundation/rubber_theme.dart';

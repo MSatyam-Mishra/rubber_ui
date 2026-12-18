@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'menu.dart';
 
 final Set<LogicalKeyboardKey> _modifiers = <LogicalKeyboardKey>{
@@ -26,11 +26,11 @@ bool _fromKeyboard() => HardwareKeyboard.instance.logicalKeysPressed.any((k) => 
 /// A horizontal rubber bar of menus, like a desktop application's menubar.
 ///
 /// ```dart
-/// SlimeMenubar(children: [
-///   SlimeMenubarMenu(label: const Text('File'), children: [
-///     SlimeMenuItem(shortcut: '⌘T', onSelected: () {}, child: const Text('New Tab')),
+/// RubberMenubar(children: [
+///   RubberMenubarMenu(label: const Text('File'), children: [
+///     RubberMenuItem(shortcut: '⌘T', onSelected: () {}, child: const Text('New Tab')),
 ///   ]),
-///   SlimeMenubarMenu(label: const Text('Edit'), children: [...]),
+///   RubberMenubarMenu(label: const Text('Edit'), children: [...]),
 /// ])
 /// ```
 ///
@@ -40,21 +40,21 @@ bool _fromKeyboard() => HardwareKeyboard.instance.logicalKeysPressed.any((k) => 
 /// single tab stop, ArrowLeft/Right move between triggers, Enter/Space/
 /// ArrowDown open a menu, and inside an open menu ArrowLeft/Right jump to the
 /// neighbouring menu.
-class SlimeMenubar extends StatefulWidget {
-  const SlimeMenubar({super.key, required this.children, this.color, this.semanticLabel});
+class RubberMenubar extends StatefulWidget {
+  const RubberMenubar({super.key, required this.children, this.color, this.semanticLabel});
 
-  /// Usually [SlimeMenubarMenu]s.
+  /// Usually [RubberMenubarMenu]s.
   final List<Widget> children;
 
   /// Rubber of the bar (defaults to the theme's surface).
-  final SlimeColor? color;
+  final RubberColor? color;
   final String? semanticLabel;
 
   @override
-  State<SlimeMenubar> createState() => _SlimeMenubarState();
+  State<RubberMenubar> createState() => _RubberMenubarState();
 }
 
-class _SlimeMenubarState extends State<SlimeMenubar> {
+class _RubberMenubarState extends State<RubberMenubar> {
   final MenuController _group = MenuController();
   final List<MenuController> _controllers = [];
   final List<FocusNode> _nodes = [];
@@ -71,7 +71,7 @@ class _SlimeMenubarState extends State<SlimeMenubar> {
   }
 
   @override
-  void didUpdateWidget(SlimeMenubar oldWidget) {
+  void didUpdateWidget(RubberMenubar oldWidget) {
     super.didUpdateWidget(oldWidget);
     _sync();
   }
@@ -79,7 +79,7 @@ class _SlimeMenubarState extends State<SlimeMenubar> {
   void _sync() {
     while (_controllers.length < widget.children.length) {
       _controllers.add(MenuController());
-      _nodes.add(FocusNode(debugLabel: 'SlimeMenubar trigger ${_nodes.length}'));
+      _nodes.add(FocusNode(debugLabel: 'RubberMenubar trigger ${_nodes.length}'));
     }
     while (_controllers.length > widget.children.length) {
       _controllers.removeLast();
@@ -98,7 +98,7 @@ class _SlimeMenubarState extends State<SlimeMenubar> {
 
   bool _enabled(int i) {
     final child = widget.children[i];
-    return child is! SlimeMenubarMenu || child.enabled;
+    return child is! RubberMenubarMenu || child.enabled;
   }
 
   void _opened(int i) {
@@ -203,7 +203,7 @@ class _SlimeMenubarState extends State<SlimeMenubar> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final active = _open ?? _hover ?? (_keyboard ? _focused : null);
     // A Wrap is a plain row while everything fits, and wraps the triggers
     // instead of overflowing on narrow screens.
@@ -222,16 +222,16 @@ class _SlimeMenubarState extends State<SlimeMenubar> {
           ),
       ],
     );
-    row = SlimeIndicator(
+    row = RubberIndicator(
       active: active,
       color: theme.secondary,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       borderRadius: theme.radius * 0.6,
       elevation: 0.6,
       surfaceOpacity: _open != null ? 1 : 0.7,
       child: row,
     );
-    Widget bar = SlimeBody(
+    Widget bar = RubberBody(
       color: widget.color ?? theme.surface,
       padding: const EdgeInsets.all(4),
       borderRadius: theme.radius * 0.8,
@@ -264,7 +264,7 @@ class _MenubarSlot extends InheritedWidget {
     required super.child,
   });
 
-  final _SlimeMenubarState bar;
+  final _RubberMenubarState bar;
   final int index;
   final bool open;
   final bool highlighted;
@@ -281,48 +281,48 @@ class _MenubarSlot extends InheritedWidget {
       oldWidget.tabStop != tabStop;
 }
 
-/// One menu of a [SlimeMenubar]: a trigger in the bar ([label]) and the
+/// One menu of a [RubberMenubar]: a trigger in the bar ([label]) and the
 /// rubber menu of [children] that drops from it.
-class SlimeMenubarMenu extends StatelessWidget {
-  const SlimeMenubarMenu({
+class RubberMenubarMenu extends StatelessWidget {
+  const RubberMenubarMenu({
     super.key,
     required this.label,
     required this.children,
     this.enabled = true,
     this.width,
     this.minWidth = 220,
-    this.shortcutStyle = SlimeMenuShortcutStyle.text,
+    this.shortcutStyle = RubberMenuShortcutStyle.text,
     this.onOpen,
     this.onClose,
   });
 
   final Widget label;
 
-  /// Menu entries ([SlimeMenuItem], [SlimeMenuCheckboxItem],
-  /// [SlimeMenuRadioGroup], [SlimeSubmenu], [SlimeMenuLabel],
-  /// [SlimeMenuSeparator], [SlimeMenuGroup]).
+  /// Menu entries ([RubberMenuItem], [RubberMenuCheckboxItem],
+  /// [RubberMenuRadioGroup], [RubberSubmenu], [RubberMenuLabel],
+  /// [RubberMenuSeparator], [RubberMenuGroup]).
   final List<Widget> children;
   final bool enabled;
 
   /// Fixed panel width; otherwise it sizes to its widest entry.
   final double? width;
   final double minWidth;
-  final SlimeMenuShortcutStyle shortcutStyle;
+  final RubberMenuShortcutStyle shortcutStyle;
   final VoidCallback? onOpen;
   final VoidCallback? onClose;
 
   @override
   Widget build(BuildContext context) {
     final slot = context.dependOnInheritedWidgetOfExactType<_MenubarSlot>();
-    assert(slot != null, 'SlimeMenubarMenu must be a child of a SlimeMenubar.');
+    assert(slot != null, 'RubberMenubarMenu must be a child of a RubberMenubar.');
     if (slot == null) return label;
     final bar = slot.bar;
     final i = slot.index;
-    return SlimeMenuAnchor(
+    return RubberMenuAnchor(
       controller: bar._controllers[i],
       returnFocus: bar._nodes[i],
-      side: SlimeSide.bottom,
-      align: SlimeAlign.start,
+      side: RubberSide.bottom,
+      align: RubberAlign.start,
       gap: 10,
       width: width,
       minWidth: minWidth,
@@ -351,7 +351,7 @@ class _MenubarTrigger extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final bar = slot.bar;
     final i = slot.index;
     final radius = theme.radius * 0.6;
@@ -397,7 +397,7 @@ class _MenubarTrigger extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
             onTap: enabled ? () => bar._toggle(i) : null,
-            child: SlimeIndicatorTarget(id: i, child: Opacity(opacity: enabled ? 1 : 0.5, child: content)),
+            child: RubberIndicatorTarget(id: i, child: Opacity(opacity: enabled ? 1 : 0.5, child: content)),
           ),
         ),
       ),

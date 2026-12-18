@@ -2,18 +2,18 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'separator.dart';
 
-/// Surface style of a [SlimeItem] (or of a [SlimeItemGroup]'s container).
+/// Surface style of a [RubberItem] (or of a [RubberItemGroup]'s container).
 ///
 /// (shadcn's "default" variant is called [plain] here, because `default` is
 /// a reserved word in Dart.)
-enum SlimeItemVariant {
+enum RubberItemVariant {
   /// No surface at rest; pressable items fade their rubber in on hover.
   plain,
 
@@ -24,8 +24,8 @@ enum SlimeItemVariant {
   muted,
 }
 
-/// Density of a [SlimeItem].
-enum SlimeItemSize {
+/// Density of a [RubberItem].
+enum RubberItemSize {
   /// Regular padding (shadcn's "default" size).
   md,
 
@@ -37,11 +37,11 @@ enum SlimeItemSize {
 /// actions.
 ///
 /// With [onPressed] it becomes a pressable rubber row: its surface fades in
-/// on hover and it squashes when pressed. Inside a [SlimeItemGroup] items
+/// on hover and it squashes when pressed. Inside a [RubberItemGroup] items
 /// have no surface of their own; the group slides one rubber highlight blob
 /// to whichever item is hovered, focused or pressed.
-class SlimeItem extends StatefulWidget {
-  const SlimeItem({
+class RubberItem extends StatefulWidget {
+  const RubberItem({
     super.key,
     this.leading,
     this.icon,
@@ -49,8 +49,8 @@ class SlimeItem extends StatefulWidget {
     this.description,
     this.trailing,
     this.onPressed,
-    this.variant = SlimeItemVariant.plain,
-    this.size = SlimeItemSize.md,
+    this.variant = RubberItemVariant.plain,
+    this.size = RubberItemSize.md,
     this.color,
     this.focusNode,
     this.autofocus = false,
@@ -74,23 +74,23 @@ class SlimeItem extends StatefulWidget {
   /// [trailing] still receive their own taps.
   final VoidCallback? onPressed;
 
-  /// Surface style when standalone. Ignored inside a [SlimeItemGroup].
-  final SlimeItemVariant variant;
-  final SlimeItemSize size;
+  /// Surface style when standalone. Ignored inside a [RubberItemGroup].
+  final RubberItemVariant variant;
+  final RubberItemSize size;
 
   /// Overrides the variant's rubber.
-  final SlimeColor? color;
+  final RubberColor? color;
   final FocusNode? focusNode;
   final bool autofocus;
   final String? semanticLabel;
 
   @override
-  State<SlimeItem> createState() => _SlimeItemState();
+  State<RubberItem> createState() => _RubberItemState();
 }
 
-class _SlimeItemState extends State<SlimeItem> {
-  final SlimeController _body = SlimeController();
-  _SlimeItemGroupState? _group;
+class _RubberItemState extends State<RubberItem> {
+  final RubberController _body = RubberController();
+  _RubberItemGroupState? _group;
   bool _hovered = false;
   bool _focused = false;
 
@@ -107,7 +107,7 @@ class _SlimeItemState extends State<SlimeItem> {
   }
 
   @override
-  void didUpdateWidget(SlimeItem oldWidget) {
+  void didUpdateWidget(RubberItem oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!_enabled && oldWidget.onPressed != null) {
       _hovered = false;
@@ -134,7 +134,7 @@ class _SlimeItemState extends State<SlimeItem> {
 
   ({EdgeInsets padding, double gap, double title, double description, double tile, double iconSize}) get _metrics =>
       switch (widget.size) {
-        SlimeItemSize.md => (
+        RubberItemSize.md => (
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
             gap: 14,
             title: 14.5,
@@ -142,7 +142,7 @@ class _SlimeItemState extends State<SlimeItem> {
             tile: 40,
             iconSize: 19,
           ),
-        SlimeItemSize.sm => (
+        RubberItemSize.sm => (
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             gap: 11,
             title: 14,
@@ -154,14 +154,14 @@ class _SlimeItemState extends State<SlimeItem> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final m = _metrics;
     final group = _group;
 
     Widget? media = widget.leading;
     if (widget.icon != null) {
       // On quiet secondary rubber the tile switches to surface for contrast.
-      final onMuted = (group?.widget.variant ?? widget.variant) == SlimeItemVariant.muted;
+      final onMuted = (group?.widget.variant ?? widget.variant) == RubberItemVariant.muted;
       media = _IconTile(
         size: m.tile,
         color: onMuted ? theme.surface : theme.secondary,
@@ -218,14 +218,14 @@ class _SlimeItemState extends State<SlimeItem> {
           child: visual,
         );
       }
-      visual = SlimeIndicatorTarget(id: this, child: visual);
+      visual = RubberIndicatorTarget(id: this, child: visual);
     } else {
       final variant = widget.variant;
-      final color = widget.color ?? (variant == SlimeItemVariant.muted ? theme.secondary : theme.surface);
+      final color = widget.color ?? (variant == RubberItemVariant.muted ? theme.secondary : theme.surface);
       final rest = switch (variant) {
-        SlimeItemVariant.plain => 0.0,
-        SlimeItemVariant.outline => 0.5,
-        SlimeItemVariant.muted => 1.0,
+        RubberItemVariant.plain => 0.0,
+        RubberItemVariant.outline => 0.5,
+        RubberItemVariant.muted => 1.0,
       };
       if (!_enabled && rest == 0) {
         visual = Padding(padding: m.padding, child: content);
@@ -234,16 +234,16 @@ class _SlimeItemState extends State<SlimeItem> {
         visual = TweenAnimationBuilder<double>(
           tween: Tween(end: target),
           duration: const Duration(milliseconds: 170),
-          builder: (context, o, child) => SlimeBody(
+          builder: (context, o, child) => RubberBody(
             controller: _body,
             color: color,
             padding: m.padding,
             borderRadius: theme.radius * 0.85,
-            texture: SlimeTexture.none,
+            texture: RubberTexture.none,
             elevation: switch (variant) {
-              SlimeItemVariant.plain => 0.8 * o,
-              SlimeItemVariant.outline => 0.35 + 0.45 * o,
-              SlimeItemVariant.muted => 0.7,
+              RubberItemVariant.plain => 0.8 * o,
+              RubberItemVariant.outline => 0.35 + 0.45 * o,
+              RubberItemVariant.muted => 0.7,
             },
             surfaceOpacity: o,
             // An invisible surface does not need to animate.
@@ -301,43 +301,43 @@ class _SlimeItemState extends State<SlimeItem> {
   }
 }
 
-/// A list of [SlimeItem]s separated by embossed grooves.
+/// A list of [RubberItem]s separated by embossed grooves.
 ///
 /// The group is one rubber container (see [variant]) and items inside it
 /// share a single rubber highlight that slides like goo to the hovered,
 /// focused or pressed item, so long lists stay cheap.
-class SlimeItemGroup extends StatefulWidget {
-  const SlimeItemGroup({
+class RubberItemGroup extends StatefulWidget {
+  const RubberItemGroup({
     super.key,
     required this.children,
-    this.variant = SlimeItemVariant.outline,
+    this.variant = RubberItemVariant.outline,
     this.separators = true,
     this.color,
     this.highlightColor,
   });
 
-  /// Usually [SlimeItem]s.
+  /// Usually [RubberItem]s.
   final List<Widget> children;
 
-  /// The container: [SlimeItemVariant.plain] has none, [SlimeItemVariant.outline]
-  /// is surface rubber, [SlimeItemVariant.muted] is quiet secondary rubber.
-  final SlimeItemVariant variant;
+  /// The container: [RubberItemVariant.plain] has none, [RubberItemVariant.outline]
+  /// is surface rubber, [RubberItemVariant.muted] is quiet secondary rubber.
+  final RubberItemVariant variant;
 
   /// Draw a groove between items.
   final bool separators;
 
   /// Overrides the container's rubber.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Rubber of the sliding highlight.
-  final SlimeColor? highlightColor;
+  final RubberColor? highlightColor;
 
   @override
-  State<SlimeItemGroup> createState() => _SlimeItemGroupState();
+  State<RubberItemGroup> createState() => _RubberItemGroupState();
 }
 
-class _SlimeItemGroupState extends State<SlimeItemGroup> {
-  final SlimeController _blob = SlimeController();
+class _RubberItemGroupState extends State<RubberItemGroup> {
+  final RubberController _blob = RubberController();
   Object? _hovered;
   Object? _focused;
   Object? _pressed;
@@ -397,7 +397,7 @@ class _SlimeItemGroupState extends State<SlimeItemGroup> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final variant = widget.variant;
     final children = widget.children;
 
@@ -407,26 +407,26 @@ class _SlimeItemGroupState extends State<SlimeItemGroup> {
       children: [
         for (var i = 0; i < children.length; i++) ...[
           if (i > 0 && widget.separators)
-            const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: SlimeSeparator()),
+            const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: RubberSeparator()),
           children[i],
         ],
       ],
     );
-    list = SlimeIndicator(
+    list = RubberIndicator(
       active: _active,
       controller: _blob,
-      color: widget.highlightColor ?? (variant == SlimeItemVariant.muted ? theme.surface : theme.secondary),
-      texture: SlimeTexture.none,
+      color: widget.highlightColor ?? (variant == RubberItemVariant.muted ? theme.surface : theme.secondary),
+      texture: RubberTexture.none,
       borderRadius: theme.radius * 0.7,
       elevation: 0.6,
       child: list,
     );
-    if (variant != SlimeItemVariant.plain) {
-      list = SlimeBody(
-        color: widget.color ?? (variant == SlimeItemVariant.muted ? theme.secondary : theme.surface),
-        texture: variant == SlimeItemVariant.muted ? SlimeTexture.none : null,
+    if (variant != RubberItemVariant.plain) {
+      list = RubberBody(
+        color: widget.color ?? (variant == RubberItemVariant.muted ? theme.secondary : theme.surface),
+        texture: variant == RubberItemVariant.muted ? RubberTexture.none : null,
         interactive: false,
-        elevation: variant == SlimeItemVariant.muted ? 0.6 : 0.9,
+        elevation: variant == RubberItemVariant.muted ? 0.6 : 0.9,
         padding: const EdgeInsets.all(6),
         child: list,
       );
@@ -441,7 +441,7 @@ class _SlimeItemGroupState extends State<SlimeItemGroup> {
 class _ItemGroupScope extends InheritedWidget {
   const _ItemGroupScope({required this.state, required super.child});
 
-  final _SlimeItemGroupState state;
+  final _RubberItemGroupState state;
 
   @override
   bool updateShouldNotify(_ItemGroupScope oldWidget) => oldWidget.state != state;
@@ -459,7 +459,7 @@ class _IconTile extends StatelessWidget {
   });
 
   final double size;
-  final SlimeColor color;
+  final RubberColor color;
   final bool glow;
   final double iconSize;
   final Widget child;
@@ -467,7 +467,7 @@ class _IconTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _TilePainter(SlimeTheme.of(context).resolve(color), glow),
+      painter: _TilePainter(RubberTheme.of(context).resolve(color), glow),
       child: SizedBox.square(
         dimension: size,
         child: Center(
@@ -481,7 +481,7 @@ class _IconTile extends StatelessWidget {
 class _TilePainter extends CustomPainter {
   _TilePainter(this.color, this.glow);
 
-  final SlimeColor color;
+  final RubberColor color;
   final bool glow;
 
   @override

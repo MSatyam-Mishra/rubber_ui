@@ -2,21 +2,21 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:slime_ui/src/components/button.dart';
-import 'package:slime_ui/src/components/combobox.dart';
-import 'package:slime_ui/src/components/command.dart';
-import 'package:slime_ui/src/components/hover_card.dart';
-import 'package:slime_ui/src/components/select.dart';
-import 'package:slime_ui/src/components/tooltip.dart';
-import 'package:slime_ui/src/foundation/slime_app.dart';
-import 'package:slime_ui/src/foundation/slime_body.dart';
-import 'package:slime_ui/src/foundation/slime_icons.dart';
-import 'package:slime_ui/src/foundation/slime_indicator.dart';
-import 'package:slime_ui/src/foundation/slime_overlay.dart';
-import 'package:slime_ui/src/foundation/slime_theme.dart';
+import 'package:rubber_ui/src/components/button.dart';
+import 'package:rubber_ui/src/components/combobox.dart';
+import 'package:rubber_ui/src/components/command.dart';
+import 'package:rubber_ui/src/components/hover_card.dart';
+import 'package:rubber_ui/src/components/select.dart';
+import 'package:rubber_ui/src/components/tooltip.dart';
+import 'package:rubber_ui/src/foundation/rubber_app.dart';
+import 'package:rubber_ui/src/foundation/rubber_body.dart';
+import 'package:rubber_ui/src/foundation/rubber_icons.dart';
+import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
+import 'package:rubber_ui/src/foundation/rubber_overlay.dart';
+import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
-Widget app(Widget child) => SlimeApp(
-  theme: SlimeThemeData.light(alive: false),
+Widget app(Widget child) => RubberApp(
+  theme: RubberThemeData.light(alive: false),
   home: Align(
     alignment: Alignment.topLeft,
     child: Padding(padding: const EdgeInsets.all(40), child: child),
@@ -39,31 +39,31 @@ Future<TestGesture> mouseAt(WidgetTester tester, Offset position) async {
 
 /// The rect of the highlight blob inside the open list.
 Rect blobRect(WidgetTester tester) =>
-    tester.getRect(find.descendant(of: find.byType(SlimeIndicator), matching: find.byType(SlimeBody)).first);
+    tester.getRect(find.descendant(of: find.byType(RubberIndicator), matching: find.byType(RubberBody)).first);
 
-const _fruits = <SlimeSelectEntry<String>>[
-  SlimeSelectGroup(
+const _fruits = <RubberSelectEntry<String>>[
+  RubberSelectGroup(
     label: 'Fruits',
     items: [
-      SlimeSelectItem(value: 'apple', label: 'Apple'),
-      SlimeSelectItem(value: 'banana', label: 'Banana'),
-      SlimeSelectItem(value: 'blueberry', label: 'Blueberry'),
-      SlimeSelectItem(value: 'grapes', label: 'Grapes', enabled: false),
-      SlimeSelectItem(value: 'pineapple', label: 'Pineapple'),
+      RubberSelectItem(value: 'apple', label: 'Apple'),
+      RubberSelectItem(value: 'banana', label: 'Banana'),
+      RubberSelectItem(value: 'blueberry', label: 'Blueberry'),
+      RubberSelectItem(value: 'grapes', label: 'Grapes', enabled: false),
+      RubberSelectItem(value: 'pineapple', label: 'Pineapple'),
     ],
   ),
-  SlimeSelectSeparator(),
-  SlimeSelectItem(value: 'tomato', label: 'Tomato'),
+  RubberSelectSeparator(),
+  RubberSelectItem(value: 'tomato', label: 'Tomato'),
 ];
 
 void main() {
-  group('SlimeTooltip', () {
+  group('RubberTooltip', () {
     testWidgets('shows after hovering for the wait duration and hides on exit', (tester) async {
       await tester.pumpWidget(
         app(
           const Padding(
             padding: EdgeInsets.only(top: 120),
-            child: SlimeTooltip(message: 'Add to library', child: SizedBox(width: 60, height: 40)),
+            child: RubberTooltip(message: 'Add to library', child: SizedBox(width: 60, height: 40)),
           ),
         ),
       );
@@ -88,10 +88,10 @@ void main() {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
         app(
-          SlimeTooltip(
+          RubberTooltip(
             message: 'Settings',
-            child: SlimeButton.icon(
-              icon: const SlimeIcon(SlimeIcons.settings),
+            child: RubberButton.icon(
+              icon: const RubberIcon(RubberIcons.settings),
               semanticLabel: 'Open settings',
               onPressed: () {},
             ),
@@ -99,7 +99,7 @@ void main() {
         ),
       );
       expect(
-        tester.getSemantics(find.byType(SlimeButton)),
+        tester.getSemantics(find.byType(RubberButton)),
         matchesSemantics(
           tooltip: 'Settings',
           isButton: true,
@@ -120,11 +120,11 @@ void main() {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SlimeTooltip(
+              RubberTooltip(
                 message: 'Bold',
-                child: SlimeButton(onPressed: () {}, child: const Text('B')),
+                child: RubberButton(onPressed: () {}, child: const Text('B')),
               ),
-              SlimeButton(onPressed: () {}, child: const Text('Other')),
+              RubberButton(onPressed: () {}, child: const Text('Other')),
             ],
           ),
         ),
@@ -153,7 +153,7 @@ void main() {
     testWidgets('long-press on touch shows it, and it hides after release', (tester) async {
       await tester.pumpWidget(
         app(
-          const SlimeTooltip(
+          const RubberTooltip(
             message: 'Touch tip',
             showDuration: Duration(milliseconds: 400),
             child: SizedBox(width: 80, height: 40),
@@ -175,9 +175,9 @@ void main() {
           const Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SlimeTooltip(message: 'Off', enabled: false, child: SizedBox(width: 60, height: 40)),
+              RubberTooltip(message: 'Off', enabled: false, child: SizedBox(width: 60, height: 40)),
               SizedBox(height: 30),
-              SlimeTooltip(message: 'On', waitDuration: Duration.zero, child: SizedBox(width: 60, height: 40)),
+              RubberTooltip(message: 'On', waitDuration: Duration.zero, child: SizedBox(width: 60, height: 40)),
             ],
           ),
         ),
@@ -197,12 +197,12 @@ void main() {
     });
   });
 
-  group('SlimeHoverCard', () {
+  group('RubberHoverCard', () {
     testWidgets('opens after the delay, survives the trip to the card, closes after leaving', (tester) async {
       final changes = <bool>[];
       await tester.pumpWidget(
         app(
-          SlimeHoverCard(
+          RubberHoverCard(
             onOpenChanged: changes.add,
             content: const SizedBox(width: 200, height: 80, child: Text('Profile card')),
             child: const SizedBox(width: 100, height: 30, child: Text('@flutterdev')),
@@ -236,7 +236,7 @@ void main() {
     testWidgets('a quick pass over the trigger does not open it', (tester) async {
       await tester.pumpWidget(
         app(
-          const SlimeHoverCard(
+          const RubberHoverCard(
             content: Text('Card'),
             child: SizedBox(width: 100, height: 30, child: Text('Link')),
           ),
@@ -251,13 +251,13 @@ void main() {
     });
   });
 
-  group('SlimeSelect', () {
+  group('RubberSelect', () {
     testWidgets('opens on tap, shows groups, picks with a tap and closes', (tester) async {
       String? value;
       await tester.pumpWidget(
         app(
           StatefulBuilder(
-            builder: (context, setState) => SlimeSelect<String>(
+            builder: (context, setState) => RubberSelect<String>(
               items: _fruits,
               value: value,
               placeholder: 'Select a fruit',
@@ -272,7 +272,7 @@ void main() {
       expect(find.text('Fruits'), findsOneWidget);
       expect(find.text('Banana'), findsOneWidget);
       // The panel is at least as wide as the trigger.
-      expect(tester.getSize(find.byType(SlimePanel)).width, greaterThanOrEqualTo(180));
+      expect(tester.getSize(find.byType(RubberPanel)).width, greaterThanOrEqualTo(180));
 
       await tester.tap(find.text('Banana'));
       await frames(tester);
@@ -283,7 +283,7 @@ void main() {
       // Reopen: the selected item has a check and the blob sits on it.
       await tester.tap(find.text('Banana'));
       await frames(tester, 30);
-      expect(find.byWidgetPredicate((w) => w is SlimeIcon && w.icon == SlimeIcons.check), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.check), findsOneWidget);
       final row = tester.getRect(find.text('Banana').last);
       final blob = blobRect(tester);
       expect(blob.top, lessThanOrEqualTo(row.top));
@@ -295,8 +295,8 @@ void main() {
 
     testWidgets('disabled items cannot be picked', (tester) async {
       String? value;
-      await tester.pumpWidget(app(SlimeSelect<String>(items: _fruits, onChanged: (v) => value = v)));
-      await tester.tap(find.byType(SlimeSelect<String>));
+      await tester.pumpWidget(app(RubberSelect<String>(items: _fruits, onChanged: (v) => value = v)));
+      await tester.tap(find.byType(RubberSelect<String>));
       await frames(tester);
       await tester.tap(find.text('Grapes'));
       await frames(tester);
@@ -309,7 +309,7 @@ void main() {
       await tester.pumpWidget(
         app(
           StatefulBuilder(
-            builder: (context, setState) => SlimeSelect<String>(
+            builder: (context, setState) => RubberSelect<String>(
               items: _fruits,
               value: value,
               autofocus: true,
@@ -359,12 +359,12 @@ void main() {
     });
 
     testWidgets('a disabled select does not open', (tester) async {
-      await tester.pumpWidget(app(SlimeSelect<String>(items: _fruits, enabled: false, onChanged: (_) {})));
-      await tester.tap(find.byType(SlimeSelect<String>));
+      await tester.pumpWidget(app(RubberSelect<String>(items: _fruits, enabled: false, onChanged: (_) {})));
+      await tester.tap(find.byType(RubberSelect<String>));
       await frames(tester);
       expect(find.text('Fruits'), findsNothing);
-      await tester.pumpWidget(app(const SlimeSelect<String>(items: _fruits)));
-      await tester.tap(find.byType(SlimeSelect<String>));
+      await tester.pumpWidget(app(const RubberSelect<String>(items: _fruits)));
+      await tester.tap(find.byType(RubberSelect<String>));
       await frames(tester);
       expect(find.text('Fruits'), findsNothing);
     });
@@ -374,8 +374,8 @@ void main() {
       await tester.pumpWidget(
         app(
           StatefulBuilder(
-            builder: (context, setState) => SlimeSelect<String>(
-              items: [for (var i = 0; i < 40; i++) SlimeSelectItem(value: 'item $i', label: 'Item $i')],
+            builder: (context, setState) => RubberSelect<String>(
+              items: [for (var i = 0; i < 40; i++) RubberSelectItem(value: 'item $i', label: 'Item $i')],
               value: value,
               maxHeight: 200,
               onChanged: (v) => setState(() => value = v),
@@ -383,10 +383,10 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byType(SlimeSelect<String>));
+      await tester.tap(find.byType(RubberSelect<String>));
       await frames(tester, 30);
       // The selected (last) item was scrolled into view.
-      final panel = tester.getRect(find.byType(SlimePanel));
+      final panel = tester.getRect(find.byType(RubberPanel));
       final last = tester.getRect(find.text('Item 39').last);
       expect(panel.contains(last.center), isTrue);
       await tester.tap(find.text('Item 39').last);
@@ -395,30 +395,30 @@ void main() {
     });
   });
 
-  group('SlimeCommand', () {
-    List<SlimeCommandEntry> entries(List<String> log) => [
-      SlimeCommandGroup(
+  group('RubberCommand', () {
+    List<RubberCommandEntry> entries(List<String> log) => [
+      RubberCommandGroup(
         heading: 'Suggestions',
         items: [
-          SlimeCommandItem(label: 'Calendar', onSelected: () => log.add('calendar')),
-          SlimeCommandItem(label: 'Search Emoji', keywords: const ['smile'], onSelected: () => log.add('emoji')),
-          SlimeCommandItem(label: 'Calculator', enabled: false, onSelected: () => log.add('calculator')),
+          RubberCommandItem(label: 'Calendar', onSelected: () => log.add('calendar')),
+          RubberCommandItem(label: 'Search Emoji', keywords: const ['smile'], onSelected: () => log.add('emoji')),
+          RubberCommandItem(label: 'Calculator', enabled: false, onSelected: () => log.add('calculator')),
         ],
       ),
-      const SlimeCommandSeparator(),
-      SlimeCommandGroup(
+      const RubberCommandSeparator(),
+      RubberCommandGroup(
         heading: 'Settings',
         items: [
-          SlimeCommandItem(label: 'Profile', onSelected: () => log.add('profile')),
-          SlimeCommandItem(label: 'Billing', onSelected: () => log.add('billing')),
-          SlimeCommandItem(label: 'Settings', onSelected: () => log.add('settings')),
+          RubberCommandItem(label: 'Profile', onSelected: () => log.add('profile')),
+          RubberCommandItem(label: 'Billing', onSelected: () => log.add('billing')),
+          RubberCommandItem(label: 'Settings', onSelected: () => log.add('settings')),
         ],
       ),
     ];
 
     testWidgets('filters by label and keywords, hides empty groups, shows the empty state', (tester) async {
       final log = <String>[];
-      await tester.pumpWidget(app(SizedBox(width: 420, child: SlimeCommand(children: entries(log)))));
+      await tester.pumpWidget(app(SizedBox(width: 420, child: RubberCommand(children: entries(log)))));
       await tester.pump();
       expect(find.text('Suggestions'), findsOneWidget);
       expect(find.text('Profile'), findsOneWidget);
@@ -444,7 +444,7 @@ void main() {
 
     testWidgets('arrow keys move the highlight (skipping disabled items), Enter runs', (tester) async {
       final log = <String>[];
-      await tester.pumpWidget(app(SizedBox(width: 420, child: SlimeCommand(autofocus: true, children: entries(log)))));
+      await tester.pumpWidget(app(SizedBox(width: 420, child: RubberCommand(autofocus: true, children: entries(log)))));
       await frames(tester);
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // Search Emoji
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // Profile (Calculator disabled)
@@ -472,7 +472,7 @@ void main() {
 
     testWidgets('clicking runs items; disabled items do nothing', (tester) async {
       final log = <String>[];
-      await tester.pumpWidget(app(SizedBox(width: 420, child: SlimeCommand(children: entries(log)))));
+      await tester.pumpWidget(app(SizedBox(width: 420, child: RubberCommand(children: entries(log)))));
       await tester.pump();
       await tester.tap(find.text('Calculator'));
       await tester.tap(find.text('Billing'));
@@ -485,8 +485,8 @@ void main() {
       await tester.pumpWidget(
         app(
           Builder(
-            builder: (context) => SlimeButton(
-              onPressed: () => showSlimeCommandDialog(context: context, children: entries(log)),
+            builder: (context) => RubberButton(
+              onPressed: () => showRubberCommandDialog(context: context, children: entries(log)),
               child: const Text('Open'),
             ),
           ),
@@ -504,28 +504,28 @@ void main() {
 
       await tester.tap(find.text('Open'));
       await frames(tester);
-      expect(find.byType(SlimeCommand), findsOneWidget);
+      expect(find.byType(RubberCommand), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await frames(tester);
-      expect(find.byType(SlimeCommand), findsNothing);
+      expect(find.byType(RubberCommand), findsNothing);
 
       // Barrier tap closes it as well.
       await tester.tap(find.text('Open'));
       await frames(tester);
       await tester.tapAt(const Offset(10, 590));
       await frames(tester);
-      expect(find.byType(SlimeCommand), findsNothing);
+      expect(find.byType(RubberCommand), findsNothing);
       expect(log, ['emoji']);
     });
   });
 
-  group('SlimeCombobox', () {
+  group('RubberCombobox', () {
     const frameworks = [
-      SlimeComboboxItem(value: 'next', label: 'Next.js'),
-      SlimeComboboxItem(value: 'svelte', label: 'SvelteKit'),
-      SlimeComboboxItem(value: 'nuxt', label: 'Nuxt.js'),
-      SlimeComboboxItem(value: 'remix', label: 'Remix'),
-      SlimeComboboxItem(value: 'astro', label: 'Astro'),
+      RubberComboboxItem(value: 'next', label: 'Next.js'),
+      RubberComboboxItem(value: 'svelte', label: 'SvelteKit'),
+      RubberComboboxItem(value: 'nuxt', label: 'Nuxt.js'),
+      RubberComboboxItem(value: 'remix', label: 'Remix'),
+      RubberComboboxItem(value: 'astro', label: 'Astro'),
     ];
 
     testWidgets('search + Enter picks, focus returns, picking again clears', (tester) async {
@@ -533,7 +533,7 @@ void main() {
       await tester.pumpWidget(
         app(
           StatefulBuilder(
-            builder: (context, setState) => SlimeCombobox<String>(
+            builder: (context, setState) => RubberCombobox<String>(
               items: frameworks,
               value: value,
               placeholder: 'Select framework...',
@@ -558,7 +558,7 @@ void main() {
       expect(find.text('SvelteKit'), findsOneWidget);
       final focus = FocusManager.instance.primaryFocus;
       expect(
-        focus?.context?.findAncestorWidgetOfExactType<SlimeCombobox<String>>(),
+        focus?.context?.findAncestorWidgetOfExactType<RubberCombobox<String>>(),
         isNotNull,
         reason: 'focus is back on the trigger',
       );
@@ -566,7 +566,7 @@ void main() {
       // Reopen with the keyboard: the picked item has a check; pick it again to clear.
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await frames(tester);
-      expect(find.byWidgetPredicate((w) => w is SlimeIcon && w.icon == SlimeIcons.check), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.check), findsOneWidget);
       await tester.tap(find.text('SvelteKit').last);
       await frames(tester);
       expect(value, isNull);
@@ -578,7 +578,7 @@ void main() {
       await tester.pumpWidget(
         app(
           StatefulBuilder(
-            builder: (context, setState) => SlimeCombobox<String>.multiple(
+            builder: (context, setState) => RubberCombobox<String>.multiple(
               items: frameworks,
               values: values,
               width: 320,
@@ -588,13 +588,13 @@ void main() {
         ),
       );
       expect(find.text('Next.js'), findsOneWidget, reason: 'chip');
-      await tester.tap(find.byType(SlimeCombobox<String>));
+      await tester.tap(find.byType(RubberCombobox<String>));
       await frames(tester);
       await tester.tap(find.text('Remix'));
       await frames(tester);
       expect(values, ['next', 'remix']);
       expect(find.byType(EditableText), findsOneWidget, reason: 'still open');
-      expect(find.byWidgetPredicate((w) => w is SlimeIcon && w.icon == SlimeIcons.check), findsNWidgets(2));
+      expect(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.check), findsNWidgets(2));
       await tester.tap(find.text('Next.js').last);
       await frames(tester);
       expect(values, ['remix']);
@@ -610,7 +610,7 @@ void main() {
     });
 
     testWidgets('disabled combobox does not open', (tester) async {
-      await tester.pumpWidget(app(const SlimeCombobox<String>(items: frameworks, placeholder: 'Pick')));
+      await tester.pumpWidget(app(const RubberCombobox<String>(items: frameworks, placeholder: 'Pick')));
       await tester.tap(find.text('Pick'));
       await frames(tester);
       expect(find.byType(EditableText), findsNothing);
@@ -621,11 +621,11 @@ void main() {
       await tester.pumpWidget(
         app(
           StatefulBuilder(
-            builder: (context, setState) => SlimeCombobox<String>(
+            builder: (context, setState) => RubberCombobox<String>(
               items: frameworks,
               value: value,
               width: 140,
-              side: SlimeSide.right,
+              side: RubberSide.right,
               placeholder: '+ Set status',
               onChanged: (v) => setState(() => value = v),
             ),
@@ -634,8 +634,8 @@ void main() {
       );
       await tester.tap(find.text('+ Set status'));
       await frames(tester);
-      final trigger = tester.getRect(find.byType(SlimeCombobox<String>));
-      expect(tester.getRect(find.byType(SlimePanel)).left, greaterThanOrEqualTo(trigger.right));
+      final trigger = tester.getRect(find.byType(RubberCombobox<String>));
+      expect(tester.getRect(find.byType(RubberPanel)).left, greaterThanOrEqualTo(trigger.right));
       await tester.tap(find.text('Astro'));
       await frames(tester);
       expect(value, 'astro');

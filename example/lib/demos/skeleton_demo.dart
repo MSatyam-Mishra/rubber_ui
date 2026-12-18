@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -49,7 +49,7 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
           title: 'Profile',
           child: Row(
             children: [
-              SlimeSkeleton.circle(size: 52),
+              RubberSkeleton.circle(size: 52),
               SizedBox(width: 16),
               Flexible(
                 child: SizedBox(
@@ -57,9 +57,9 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SlimeSkeleton(height: 15),
+                      RubberSkeleton(height: 15),
                       SizedBox(height: 10),
-                      FractionallySizedBox(widthFactor: 0.75, child: SlimeSkeleton(height: 15)),
+                      FractionallySizedBox(widthFactor: 0.75, child: RubberSkeleton(height: 15)),
                     ],
                   ),
                 ),
@@ -73,23 +73,23 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
             alignment: Alignment.centerLeft,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 340),
-              child: const SlimeCard(
+              child: const RubberCard(
                 padding: EdgeInsets.all(18),
                 gap: 14,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SlimeSkeleton(height: 150, borderRadius: 14),
+                    RubberSkeleton(height: 150, borderRadius: 14),
                     SizedBox(height: 16),
-                    SlimeSkeleton(height: 16),
+                    RubberSkeleton(height: 16),
                     SizedBox(height: 10),
-                    FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.6, child: SlimeSkeleton(height: 16)),
+                    FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.6, child: RubberSkeleton(height: 16)),
                     SizedBox(height: 18),
                     Row(
                       children: [
-                        SlimeSkeleton(width: 90, height: 32, circle: true),
+                        RubberSkeleton(width: 90, height: 32, circle: true),
                         SizedBox(width: 10),
-                        SlimeSkeleton(width: 70, height: 32, circle: true),
+                        RubberSkeleton(width: 70, height: 32, circle: true),
                       ],
                     ),
                   ],
@@ -108,20 +108,20 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Row(
                     children: [
-                      const SlimeSkeleton.circle(size: 40),
+                      const RubberSkeleton.circle(size: 40),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            FractionallySizedBox(widthFactor: 0.45 + 0.1 * (i % 3), child: const SlimeSkeleton(height: 13)),
+                            FractionallySizedBox(widthFactor: 0.45 + 0.1 * (i % 3), child: const RubberSkeleton(height: 13)),
                             const SizedBox(height: 8),
-                            FractionallySizedBox(widthFactor: 0.8 - 0.08 * (i % 2), child: const SlimeSkeleton(height: 11)),
+                            FractionallySizedBox(widthFactor: 0.8 - 0.08 * (i % 2), child: const RubberSkeleton(height: 11)),
                           ],
                         ),
                       ),
                       const SizedBox(width: 14),
-                      const SlimeSkeleton(width: 56, height: 26, circle: true),
+                      const RubberSkeleton(width: 56, height: 26, circle: true),
                     ],
                   ),
                 ),
@@ -136,16 +136,16 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
             children: [
               DemoWrap(
                 children: [
-                  SlimeButton(
-                    size: SlimeButtonSize.sm,
-                    variant: SlimeButtonVariant.secondary,
+                  RubberButton(
+                    size: RubberButtonSize.sm,
+                    variant: RubberButtonVariant.secondary,
                     onPressed: () => setState(() => _loading = !_loading),
                     child: Text(_loading ? 'Show content' : 'Show skeleton'),
                   ),
-                  SlimeButton(
-                    size: SlimeButtonSize.sm,
-                    variant: SlimeButtonVariant.outline,
-                    leading: const SlimeIcon(SlimeIcons.refresh),
+                  RubberButton(
+                    size: RubberButtonSize.sm,
+                    variant: RubberButtonVariant.outline,
+                    leading: const RubberIcon(RubberIcons.refresh),
                     onPressed: _reload,
                     child: const Text('Reload (2 s)'),
                   ),
@@ -174,7 +174,7 @@ class _ProfileSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       label: 'Loading profile',
-      child: const SlimeCard(
+      child: const RubberCard(
         padding: EdgeInsets.all(20),
         gap: 16,
         child: Column(
@@ -182,26 +182,26 @@ class _ProfileSkeleton extends StatelessWidget {
           children: [
             Row(
               children: [
-                SlimeSkeleton.circle(size: 48),
+                RubberSkeleton.circle(size: 48),
                 SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      FractionallySizedBox(widthFactor: 0.55, child: SlimeSkeleton(height: 15)),
+                      FractionallySizedBox(widthFactor: 0.55, child: RubberSkeleton(height: 15)),
                       SizedBox(height: 8),
-                      FractionallySizedBox(widthFactor: 0.35, child: SlimeSkeleton(height: 12)),
+                      FractionallySizedBox(widthFactor: 0.35, child: RubberSkeleton(height: 12)),
                     ],
                   ),
                 ),
               ],
             ),
             SizedBox(height: 18),
-            SlimeSkeleton(height: 13),
+            RubberSkeleton(height: 13),
             SizedBox(height: 8),
-            SlimeSkeleton(height: 13),
+            RubberSkeleton(height: 13),
             SizedBox(height: 8),
-            FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.7, child: SlimeSkeleton(height: 13)),
+            FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.7, child: RubberSkeleton(height: 13)),
           ],
         ),
       ),
@@ -214,17 +214,17 @@ class _Profile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimeCard(
+    final theme = RubberTheme.of(context);
+    return RubberCard(
       padding: const EdgeInsets.all(20),
       gap: 16,
-      entrance: SlimeEntrance.jiggle,
+      entrance: RubberEntrance.jiggle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              const SlimeAvatar(name: 'Ada Lovelace', size: 48),
+              const RubberAvatar(name: 'Ada Lovelace', size: 48),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -235,7 +235,7 @@ class _Profile extends StatelessWidget {
                   ],
                 ),
               ),
-              const SlimeBadge(variant: SlimeBadgeVariant.success, child: Text('Online')),
+              const RubberBadge(variant: RubberBadgeVariant.success, child: Text('Online')),
             ],
           ),
           const SizedBox(height: 16),

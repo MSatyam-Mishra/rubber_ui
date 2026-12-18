@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -42,20 +42,20 @@ class _CheckboxDemoState extends State<_CheckboxDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeCheckbox(
+              RubberCheckbox(
                 value: _terms,
                 onChanged: (v) => setState(() => _terms = v!),
                 label: const Text('Accept terms and conditions'),
                 description: const Text('You agree to our Terms of Service and Privacy Policy.'),
               ),
               const SizedBox(height: 16),
-              SlimeCheckbox(
+              RubberCheckbox(
                 value: _news,
                 onChanged: (v) => setState(() => _news = v!),
                 label: const Text('Send me the rubber newsletter'),
               ),
               const SizedBox(height: 16),
-              const SlimeCheckbox(value: true, onChanged: null, label: Text('Disabled (checked)')),
+              const RubberCheckbox(value: true, onChanged: null, label: Text('Disabled (checked)')),
             ],
           ),
         ),
@@ -65,7 +65,7 @@ class _CheckboxDemoState extends State<_CheckboxDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeCheckbox(
+              RubberCheckbox(
                 value: _all,
                 tristate: true,
                 onChanged: (v) => setState(() {
@@ -79,7 +79,7 @@ class _CheckboxDemoState extends State<_CheckboxDemo> {
               for (final k in _toppings.keys)
                 Padding(
                   padding: const EdgeInsets.only(left: 32, top: 12),
-                  child: SlimeCheckbox(
+                  child: RubberCheckbox(
                     value: _toppings[k],
                     onChanged: (v) => setState(() => _toppings[k] = v!),
                     label: Text(k),
@@ -93,10 +93,10 @@ class _CheckboxDemoState extends State<_CheckboxDemo> {
           child: DemoWrap(
             spacing: 18,
             children: [
-              SlimeCheckbox(value: true, onChanged: (_) {}, color: SlimeColor.lime, size: 18),
-              SlimeCheckbox(value: true, onChanged: (_) {}, color: SlimeColor.honey),
-              SlimeCheckbox(value: true, onChanged: (_) {}, color: SlimeColor.cherry, size: 28),
-              SlimeCheckbox(value: true, onChanged: (_) {}, color: SlimeColor.ocean, size: 34),
+              RubberCheckbox(value: true, onChanged: (_) {}, color: RubberColor.lime, size: 18),
+              RubberCheckbox(value: true, onChanged: (_) {}, color: RubberColor.honey),
+              RubberCheckbox(value: true, onChanged: (_) {}, color: RubberColor.cherry, size: 28),
+              RubberCheckbox(value: true, onChanged: (_) {}, color: RubberColor.ocean, size: 34),
             ],
           ),
         ),

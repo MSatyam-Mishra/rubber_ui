@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -25,7 +25,7 @@ class _EmptyDemoState extends State<_EmptyDemo> {
   final List<String> _projects = [];
   bool _caughtUp = true;
 
-  static const _catalog = ['Rubber duck', 'Bouncy ball', 'Jelly mould', 'Squeaky hammer', 'Glitter slime'];
+  static const _catalog = ['Rubber duck', 'Bouncy ball', 'Jelly mould', 'Squeaky hammer', 'Glitter rubber'];
 
   @override
   void dispose() {
@@ -35,7 +35,7 @@ class _EmptyDemoState extends State<_EmptyDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final query = _search.text.trim().toLowerCase();
     final results = [for (final c in _catalog) if (c.toLowerCase().contains(query)) c];
     return Column(
@@ -44,29 +44,29 @@ class _EmptyDemoState extends State<_EmptyDemo> {
         DemoSection(
           title: 'No projects yet',
           child: _projects.isEmpty
-              ? SlimeEmpty(
-                  media: const SlimeIcon(SlimeIcons.folder),
+              ? RubberEmpty(
+                  media: const RubberIcon(RubberIcons.folder),
                   title: const Text('No projects yet'),
                   description: const Text(
                     "You haven't created any projects yet. Get started by creating your first project.",
                   ),
                   actions: [
-                    SlimeButton(
-                      leading: const SlimeIcon(SlimeIcons.plus),
+                    RubberButton(
+                      leading: const RubberIcon(RubberIcons.plus),
                       onPressed: () => setState(() => _projects.add('Untitled project')),
                       child: const Text('Create project'),
                     ),
-                    SlimeButton(
-                      variant: SlimeButtonVariant.outline,
-                      leading: const SlimeIcon(SlimeIcons.download),
+                    RubberButton(
+                      variant: RubberButtonVariant.outline,
+                      leading: const RubberIcon(RubberIcons.download),
                       onPressed: () => setState(() => _projects.add('Imported project')),
                       child: const Text('Import project'),
                     ),
                   ],
-                  footer: SlimeButton(
-                    variant: SlimeButtonVariant.link,
-                    size: SlimeButtonSize.sm,
-                    trailing: const SlimeIcon(SlimeIcons.arrowRight),
+                  footer: RubberButton(
+                    variant: RubberButtonVariant.link,
+                    size: RubberButtonSize.sm,
+                    trailing: const RubberIcon(RubberIcons.arrowRight),
                     onPressed: () {},
                     child: const Text('Learn more'),
                   ),
@@ -77,17 +77,17 @@ class _EmptyDemoState extends State<_EmptyDemo> {
                     for (final p in _projects)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: SlimeItem(
-                          variant: SlimeItemVariant.outline,
-                          icon: const SlimeIcon(SlimeIcons.folder),
+                        child: RubberItem(
+                          variant: RubberItemVariant.outline,
+                          icon: const RubberIcon(RubberIcons.folder),
                           title: Text(p),
                           description: const Text('Created just now'),
                         ),
                       ),
-                    SlimeButton(
-                      variant: SlimeButtonVariant.ghost,
-                      size: SlimeButtonSize.sm,
-                      leading: const SlimeIcon(SlimeIcons.trash),
+                    RubberButton(
+                      variant: RubberButtonVariant.ghost,
+                      size: RubberButtonSize.sm,
+                      leading: const RubberIcon(RubberIcons.trash),
                       onPressed: () => setState(_projects.clear),
                       child: const Text('Delete all projects'),
                     ),
@@ -102,24 +102,24 @@ class _EmptyDemoState extends State<_EmptyDemo> {
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 360),
-                child: SlimeInput(
+                child: RubberInput(
                   controller: _search,
                   placeholder: 'Search toys...',
-                  leading: const SlimeIcon(SlimeIcons.search),
+                  leading: const RubberIcon(RubberIcons.search),
                   onChanged: (_) => setState(() {}),
                 ),
               ),
               const SizedBox(height: 16),
               if (results.isEmpty)
-                SlimeEmpty(
+                RubberEmpty(
                   outlined: true,
                   color: theme.secondary,
-                  media: const SlimeIcon(SlimeIcons.search),
+                  media: const RubberIcon(RubberIcons.search),
                   title: const Text('No results found'),
                   description: Text('Nothing matches "${_search.text.trim()}". Try a different search.'),
                   actions: [
-                    SlimeButton(
-                      variant: SlimeButtonVariant.secondary,
+                    RubberButton(
+                      variant: RubberButtonVariant.secondary,
                       onPressed: () => setState(_search.clear),
                       child: const Text('Clear search'),
                     ),
@@ -128,7 +128,7 @@ class _EmptyDemoState extends State<_EmptyDemo> {
               else
                 DemoWrap(
                   spacing: 8,
-                  children: [for (final r in results) SlimeBadge(variant: SlimeBadgeVariant.secondary, child: Text(r))],
+                  children: [for (final r in results) RubberBadge(variant: RubberBadgeVariant.secondary, child: Text(r))],
                 ),
             ],
           ),
@@ -139,27 +139,27 @@ class _EmptyDemoState extends State<_EmptyDemo> {
             alignment: Alignment.centerLeft,
             child: SizedBox(
               width: 340,
-              child: SlimeCard(
+              child: RubberCard(
                 title: const Text('Notifications'),
                 description: Text(_caughtUp ? 'Nothing new.' : 'You have 1 unread message.'),
-                action: SlimeButton.icon(
-                  icon: const SlimeIcon(SlimeIcons.refresh),
+                action: RubberButton.icon(
+                  icon: const RubberIcon(RubberIcons.refresh),
                   semanticLabel: 'Refresh',
-                  variant: SlimeButtonVariant.ghost,
+                  variant: RubberButtonVariant.ghost,
                   onPressed: () => setState(() => _caughtUp = !_caughtUp),
                 ),
                 child: _caughtUp
-                    ? SlimeEmpty(
+                    ? RubberEmpty(
                         compact: true,
-                        color: SlimeColor.lime,
-                        media: const SlimeIcon(SlimeIcons.bell),
+                        color: RubberColor.lime,
+                        media: const RubberIcon(RubberIcons.bell),
                         title: const Text("You're all caught up"),
                         description: const Text('New notifications will show up here.'),
                       )
-                    : const SlimeItem(
-                        variant: SlimeItemVariant.muted,
-                        size: SlimeItemSize.sm,
-                        icon: SlimeIcon(SlimeIcons.mail),
+                    : const RubberItem(
+                        variant: RubberItemVariant.muted,
+                        size: RubberItemSize.sm,
+                        icon: RubberIcon(RubberIcons.mail),
                         title: Text('A duck sent you a quack'),
                         description: Text('2 minutes ago'),
                       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -23,7 +23,7 @@ Widget _build(BuildContext context) {
       ),
       DemoSection(
         title: 'Materials',
-        description: 'Every surface takes a SlimeColor: holographic presets, two-tone gradients, or one seed color.',
+        description: 'Every surface takes a RubberColor: holographic presets, two-tone gradients, or one seed color.',
         child: _MaterialsDemo(),
       ),
     ],
@@ -35,12 +35,12 @@ class _TexturesDemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final type = SlimeTheme.of(context).typography;
-    const colors = SlimeColor.palette;
+    final type = RubberTheme.of(context).typography;
+    const colors = RubberColor.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final finish in SlimeFinish.values) ...[
+        for (final finish in RubberFinish.values) ...[
           Padding(
             padding: const EdgeInsets.only(bottom: 12, top: 6),
             child: Text(finishName(finish), style: type.large),
@@ -53,7 +53,7 @@ class _TexturesDemo extends StatelessWidget {
                 SizedBox(
                   width: 140,
                   height: 82,
-                  child: SlimeBody(
+                  child: RubberBody(
                     color: colors[i % colors.length],
                     texture: textureChoices[i].$2,
                     finish: finish,
@@ -81,17 +81,17 @@ class _MaterialsDemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final swatches = <(String, SlimeColor)>[
-      ('Holo', SlimeColor.holo),
-      ('Lime', SlimeColor.lime),
-      ('Ocean', SlimeColor.ocean),
-      ('Honey', SlimeColor.honey),
-      ('Cherry', SlimeColor.cherry),
-      ('Grape', SlimeColor.grape),
-      ('Bubblegum', SlimeColor.bubblegum),
-      ('Two-tone: peach / sky', SlimeColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF))),
-      ('Two-tone: mint / violet', SlimeColor.twoTone(const Color(0xFF9CF2D3), const Color(0xFFB59CFF))),
-      ('From seed: teal', SlimeColor.fromSeed(const Color(0xFF39C6B5))),
+    final swatches = <(String, RubberColor)>[
+      ('Holo', RubberColor.holo),
+      ('Lime', RubberColor.lime),
+      ('Ocean', RubberColor.ocean),
+      ('Honey', RubberColor.honey),
+      ('Cherry', RubberColor.cherry),
+      ('Grape', RubberColor.grape),
+      ('Bubblegum', RubberColor.bubblegum),
+      ('Two-tone: peach / sky', RubberColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF))),
+      ('Two-tone: mint / violet', RubberColor.twoTone(const Color(0xFF9CF2D3), const Color(0xFFB59CFF))),
+      ('From seed: teal', RubberColor.fromSeed(const Color(0xFF39C6B5))),
     ];
     return Wrap(
       spacing: 14,
@@ -101,7 +101,7 @@ class _MaterialsDemo extends StatelessWidget {
           SizedBox(
             width: 142,
             height: 92,
-            child: SlimeBody(
+            child: RubberBody(
               color: color,
               padding: const EdgeInsets.all(14),
               child: Align(

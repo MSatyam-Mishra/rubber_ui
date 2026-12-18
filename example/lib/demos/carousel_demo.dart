@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -22,7 +22,7 @@ class _CarouselDemo extends StatefulWidget {
 }
 
 class _CarouselDemoState extends State<_CarouselDemo> {
-  final SlimeCarouselController _api = SlimeCarouselController();
+  final RubberCarouselController _api = RubberCarouselController();
 
   @override
   void initState() {
@@ -40,7 +40,7 @@ class _CarouselDemoState extends State<_CarouselDemo> {
   }
 
   List<Widget> _cards({required double fontSize, int count = 5}) => [
-        for (var i = 0; i < count; i++) _SlideCard(number: i + 1, fontSize: fontSize, color: SlimeColor.palette[i % 7]),
+        for (var i = 0; i < count; i++) _SlideCard(number: i + 1, fontSize: fontSize, color: RubberColor.palette[i % 7]),
       ];
 
   @override
@@ -53,7 +53,7 @@ class _CarouselDemoState extends State<_CarouselDemo> {
           description: 'Drag with the mouse or a finger. Try pulling the first slide to the right.',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SizedBox(width: 360, child: SlimeCarousel(items: _cards(fontSize: 56))),
+            child: SizedBox(width: 360, child: RubberCarousel(items: _cards(fontSize: 56))),
           ),
         ),
         DemoSection(
@@ -63,7 +63,7 @@ class _CarouselDemoState extends State<_CarouselDemo> {
             alignment: Alignment.centerLeft,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 560),
-              child: SlimeCarousel(viewportFraction: 1 / 3, spacing: 12, items: _cards(fontSize: 34)),
+              child: RubberCarousel(viewportFraction: 1 / 3, spacing: 12, items: _cards(fontSize: 34)),
             ),
           ),
         ),
@@ -74,7 +74,7 @@ class _CarouselDemoState extends State<_CarouselDemo> {
             alignment: Alignment.centerLeft,
             child: SizedBox(
               width: 320,
-              child: SlimeCarousel(
+              child: RubberCarousel(
                 axis: Axis.vertical,
                 height: 190,
                 items: _cards(fontSize: 40),
@@ -92,7 +92,7 @@ class _CarouselDemoState extends State<_CarouselDemo> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SlimeCarousel(
+                  RubberCarousel(
                     controller: _api,
                     loop: true,
                     autoplay: const Duration(seconds: 3),
@@ -116,12 +116,12 @@ class _SlideCard extends StatelessWidget {
 
   final int number;
   final double fontSize;
-  final SlimeColor color;
+  final RubberColor color;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimeBody(
+    final theme = RubberTheme.of(context);
+    return RubberBody(
       color: color,
       squishiness: 0.8,
       child: Center(

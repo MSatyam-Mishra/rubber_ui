@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -18,10 +18,10 @@ Widget _build(BuildContext context) {
       DemoSection(
         title: 'Single',
         description: 'One panel open at a time.',
-        child: SlimeAccordion(
+        child: RubberAccordion(
           initialValue: {'accessible'},
           items: [
-            SlimeAccordionItem(
+            RubberAccordionItem(
               value: 'accessible',
               title: Text('Is it accessible?'),
               content: Text(
@@ -29,7 +29,7 @@ Widget _build(BuildContext context) {
                 'and works with Tab, Enter and Space.',
               ),
             ),
-            SlimeAccordionItem(
+            RubberAccordionItem(
               value: 'styled',
               title: Text('What is it made of?'),
               content: Text(
@@ -37,7 +37,7 @@ Widget _build(BuildContext context) {
                 'and white specular streaks. Hover a panel and watch the sheen shift with your cursor.',
               ),
             ),
-            SlimeAccordionItem(
+            RubberAccordionItem(
               value: 'animated',
               title: Text('Is it animated?'),
               content: Text(
@@ -51,15 +51,15 @@ Widget _build(BuildContext context) {
       DemoSection(
         title: 'Multiple',
         description: 'Any number of panels open at once.',
-        child: SlimeAccordion(
-          type: SlimeAccordionType.multiple,
+        child: RubberAccordion(
+          type: RubberAccordionType.multiple,
           items: [
-            SlimeAccordionItem(
+            RubberAccordionItem(
               value: 'shipping',
               title: Text('Shipping'),
               content: Text('Rubber ships flat and springs back to shape on arrival.'),
             ),
-            SlimeAccordionItem(
+            RubberAccordionItem(
               value: 'returns',
               title: Text('Returns'),
               content: Text('Return anything within 30 days, as long as it still bounces.'),

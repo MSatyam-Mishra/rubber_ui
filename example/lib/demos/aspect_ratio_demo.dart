@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -36,10 +36,10 @@ class _AspectRatioDemoState extends State<_AspectRatioDemo> {
           spacing: 8,
           children: [
             for (var i = 0; i < _ratios.length; i++)
-              SlimeButton(
-                size: SlimeButtonSize.sm,
+              RubberButton(
+                size: RubberButtonSize.sm,
                 pill: true,
-                variant: i == _index ? SlimeButtonVariant.primary : SlimeButtonVariant.secondary,
+                variant: i == _index ? RubberButtonVariant.primary : RubberButtonVariant.secondary,
                 onPressed: () => setState(() => _index = i),
                 child: Text(_ratios[i].$1),
               ),
@@ -49,7 +49,7 @@ class _AspectRatioDemoState extends State<_AspectRatioDemo> {
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 400),
-            child: SlimeAspectRatio(
+            child: RubberAspectRatio(
               ratio: ratio,
               child: Stack(
                 fit: StackFit.expand,
@@ -57,9 +57,9 @@ class _AspectRatioDemoState extends State<_AspectRatioDemo> {
                   const CustomPaint(painter: _ScenePainter()),
                   Align(
                     alignment: const Alignment(0, 0.72),
-                    child: SlimeBody(
+                    child: RubberBody(
                       circle: true,
-                      color: SlimeTheme.of(context).primary,
+                      color: RubberTheme.of(context).primary,
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                       child: Text(label, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                     ),

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -22,7 +22,7 @@ class _DatePickerDemo extends StatefulWidget {
 
 class _DatePickerDemoState extends State<_DatePickerDemo> {
   DateTime? _date;
-  SlimeCalendarRange? _range;
+  RubberCalendarRange? _range;
   DateTime? _due;
   DateTime? _birthday;
 
@@ -58,9 +58,9 @@ class _DatePickerDemoState extends State<_DatePickerDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeDatePicker(value: _date, onChanged: (d) => setState(() => _date = d)),
+              RubberDatePicker(value: _date, onChanged: (d) => setState(() => _date = d)),
               const SizedBox(height: 12),
-              const SlimeDatePicker(value: null, onChanged: null, placeholder: 'Disabled'),
+              const RubberDatePicker(value: null, onChanged: null, placeholder: 'Disabled'),
             ],
           ),
         ),
@@ -69,9 +69,9 @@ class _DatePickerDemoState extends State<_DatePickerDemo> {
           description: 'Two months side by side: the rubber band stretches from the first day you click to the second.',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeDateRangePicker(
+            child: RubberDateRangePicker(
               value: _range,
-              presets: SlimeDateRangePickerPreset.defaults,
+              presets: RubberDateRangePickerPreset.defaults,
               onChanged: (r) => setState(() => _range = r),
             ),
           ),
@@ -82,10 +82,10 @@ class _DatePickerDemoState extends State<_DatePickerDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeDatePicker(
+              RubberDatePicker(
                 value: _due,
                 placeholder: 'Pick a due date',
-                presets: SlimeDatePickerPreset.defaults,
+                presets: RubberDatePickerPreset.defaults,
                 minDate: today,
                 onChanged: (d) => setState(() => _due = d),
               ),
@@ -100,9 +100,9 @@ class _DatePickerDemoState extends State<_DatePickerDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SlimeLabel('Date of birth'),
+              const RubberLabel('Date of birth'),
               const SizedBox(height: 8),
-              SlimeDatePicker(
+              RubberDatePicker(
                 value: _birthday,
                 placeholder: 'Select your birthday',
                 yearPicker: true,

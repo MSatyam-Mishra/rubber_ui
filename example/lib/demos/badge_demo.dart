@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -27,7 +27,7 @@ class _BadgeDemoState extends State<_BadgeDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -36,12 +36,12 @@ class _BadgeDemoState extends State<_BadgeDemo> {
           title: 'Variants',
           child: DemoWrap(
             children: [
-              SlimeBadge(child: Text('Badge')),
-              SlimeBadge(variant: SlimeBadgeVariant.secondary, child: Text('Secondary')),
-              SlimeBadge(variant: SlimeBadgeVariant.outline, child: Text('Outline')),
-              SlimeBadge(variant: SlimeBadgeVariant.destructive, child: Text('Destructive')),
-              SlimeBadge(variant: SlimeBadgeVariant.success, child: Text('Success')),
-              SlimeBadge(variant: SlimeBadgeVariant.warning, child: Text('Warning')),
+              RubberBadge(child: Text('Badge')),
+              RubberBadge(variant: RubberBadgeVariant.secondary, child: Text('Secondary')),
+              RubberBadge(variant: RubberBadgeVariant.outline, child: Text('Outline')),
+              RubberBadge(variant: RubberBadgeVariant.destructive, child: Text('Destructive')),
+              RubberBadge(variant: RubberBadgeVariant.success, child: Text('Success')),
+              RubberBadge(variant: RubberBadgeVariant.warning, child: Text('Warning')),
             ],
           ),
         ),
@@ -49,30 +49,30 @@ class _BadgeDemoState extends State<_BadgeDemo> {
           title: 'With icons and numbers',
           child: DemoWrap(
             children: [
-              const SlimeBadge(
-                variant: SlimeBadgeVariant.success,
-                leading: SlimeIcon(SlimeIcons.circleCheck),
+              const RubberBadge(
+                variant: RubberBadgeVariant.success,
+                leading: RubberIcon(RubberIcons.circleCheck),
                 child: Text('Verified'),
               ),
-              const SlimeBadge(
-                variant: SlimeBadgeVariant.warning,
-                leading: SlimeIcon(SlimeIcons.star),
+              const RubberBadge(
+                variant: RubberBadgeVariant.warning,
+                leading: RubberIcon(RubberIcons.star),
                 child: Text('Featured'),
               ),
-              const SlimeBadge(
-                variant: SlimeBadgeVariant.secondary,
-                leading: SlimeIcon(SlimeIcons.clock),
+              const RubberBadge(
+                variant: RubberBadgeVariant.secondary,
+                leading: RubberIcon(RubberIcons.clock),
                 child: Text('Pending'),
               ),
-              const SlimeBadge(
-                variant: SlimeBadgeVariant.destructive,
-                leading: SlimeIcon(SlimeIcons.circleAlert),
+              const RubberBadge(
+                variant: RubberBadgeVariant.destructive,
+                leading: RubberIcon(RubberIcons.circleAlert),
                 child: Text('Failed'),
               ),
-              const SlimeBadge(child: Text('8')),
-              const SlimeBadge(variant: SlimeBadgeVariant.destructive, child: Text('99+')),
-              const SlimeBadge(variant: SlimeBadgeVariant.outline, child: Text('20+')),
-              SlimeBadge(color: SlimeColor.ocean, texture: heartsTexture, child: const Text('Custom')),
+              const RubberBadge(child: Text('8')),
+              const RubberBadge(variant: RubberBadgeVariant.destructive, child: Text('99+')),
+              const RubberBadge(variant: RubberBadgeVariant.outline, child: Text('20+')),
+              RubberBadge(color: RubberColor.ocean, texture: heartsTexture, child: const Text('Custom')),
             ],
           ),
         ),
@@ -87,16 +87,16 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                 children: [
                   Text('Inbox', style: type.large),
                   const SizedBox(width: 10),
-                  SlimeBadge(
-                    variant: _unread == 0 ? SlimeBadgeVariant.secondary : SlimeBadgeVariant.primary,
+                  RubberBadge(
+                    variant: _unread == 0 ? RubberBadgeVariant.secondary : RubberBadgeVariant.primary,
                     child: Text(_unread > 99 ? '99+' : '$_unread'),
                   ),
                   const SizedBox(width: 28),
                   Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      SlimeButton.icon(
-                        icon: const SlimeIcon(SlimeIcons.mail),
+                      RubberButton.icon(
+                        icon: const RubberIcon(RubberIcons.mail),
                         semanticLabel: 'Messages, $_unread unread',
                         onPressed: () => setState(() => _unread = 0),
                       ),
@@ -105,8 +105,8 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                           top: -7,
                           right: -9,
                           child: IgnorePointer(
-                            child: SlimeBadge(
-                              variant: SlimeBadgeVariant.destructive,
+                            child: RubberBadge(
+                              variant: RubberBadgeVariant.destructive,
                               ringColor: theme.background,
                               child: Text(_unread > 99 ? '99+' : '$_unread'),
                             ),
@@ -119,22 +119,22 @@ class _BadgeDemoState extends State<_BadgeDemo> {
               const SizedBox(height: 18),
               DemoWrap(
                 children: [
-                  SlimeButton(
-                    size: SlimeButtonSize.sm,
-                    leading: const SlimeIcon(SlimeIcons.plus),
+                  RubberButton(
+                    size: RubberButtonSize.sm,
+                    leading: const RubberIcon(RubberIcons.plus),
                     onPressed: () => setState(() => _unread++),
                     child: const Text('New message'),
                   ),
-                  SlimeButton(
-                    size: SlimeButtonSize.sm,
-                    variant: SlimeButtonVariant.secondary,
-                    leading: const SlimeIcon(SlimeIcons.minus),
+                  RubberButton(
+                    size: RubberButtonSize.sm,
+                    variant: RubberButtonVariant.secondary,
+                    leading: const RubberIcon(RubberIcons.minus),
                     onPressed: _unread == 0 ? null : () => setState(() => _unread--),
                     child: const Text('Read one'),
                   ),
-                  SlimeButton(
-                    size: SlimeButtonSize.sm,
-                    variant: SlimeButtonVariant.ghost,
+                  RubberButton(
+                    size: RubberButtonSize.sm,
+                    variant: RubberButtonVariant.ghost,
                     onPressed: _unread == 0 ? null : () => setState(() => _unread = 0),
                     child: const Text('Mark all read'),
                   ),
@@ -145,15 +145,15 @@ class _BadgeDemoState extends State<_BadgeDemo> {
         ),
         DemoSection(
           title: 'Notification dot',
-          description: 'SlimeBadge.dot pops in when it appears.',
+          description: 'RubberBadge.dot pops in when it appears.',
           child: DemoWrap(
             spacing: 22,
             children: [
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  SlimeButton.icon(
-                    icon: const SlimeIcon(SlimeIcons.bell),
+                  RubberButton.icon(
+                    icon: const RubberIcon(RubberIcons.bell),
                     semanticLabel: _ping ? 'Notifications, new' : 'Notifications',
                     onPressed: () => setState(() => _ping = false),
                   ),
@@ -161,35 +161,35 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                     const Positioned(
                       top: -2,
                       right: -2,
-                      child: IgnorePointer(child: SlimeBadge.dot(size: 12)),
+                      child: IgnorePointer(child: RubberBadge.dot(size: 12)),
                     ),
                 ],
               ),
-              SlimeButton(
-                size: SlimeButtonSize.sm,
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                size: RubberButtonSize.sm,
+                variant: RubberButtonVariant.outline,
                 onPressed: () => setState(() => _ping = !_ping),
                 child: Text(_ping ? 'Clear dot' : 'Ping'),
               ),
               const Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  SlimeAvatar(name: 'Ada Lovelace', size: 44),
+                  RubberAvatar(name: 'Ada Lovelace', size: 44),
                   Positioned(
                     right: 0,
                     bottom: 0,
-                    child: SlimeBadge.dot(variant: SlimeBadgeVariant.success, size: 12, semanticLabel: 'Online'),
+                    child: RubberBadge.dot(variant: RubberBadgeVariant.success, size: 12, semanticLabel: 'Online'),
                   ),
                 ],
               ),
               const Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  SlimeAvatar(name: 'Grace Hopper', size: 44),
+                  RubberAvatar(name: 'Grace Hopper', size: 44),
                   Positioned(
                     right: 0,
                     bottom: 0,
-                    child: SlimeBadge.dot(variant: SlimeBadgeVariant.warning, size: 12, semanticLabel: 'Away'),
+                    child: RubberBadge.dot(variant: RubberBadgeVariant.warning, size: 12, semanticLabel: 'Away'),
                   ),
                 ],
               ),
@@ -203,9 +203,9 @@ class _BadgeDemoState extends State<_BadgeDemo> {
             spacing: 10,
             children: [
               for (final tag in const ['Glitter', 'Bubbles', 'Jelly', 'Marble', 'Matte'])
-                SlimeBadge(
-                  variant: _tags.contains(tag) ? SlimeBadgeVariant.primary : SlimeBadgeVariant.outline,
-                  leading: _tags.contains(tag) ? const SlimeIcon(SlimeIcons.check) : null,
+                RubberBadge(
+                  variant: _tags.contains(tag) ? RubberBadgeVariant.primary : RubberBadgeVariant.outline,
+                  leading: _tags.contains(tag) ? const RubberIcon(RubberIcons.check) : null,
                   semanticLabel: '$tag filter',
                   onPressed: () => setState(() => _tags.contains(tag) ? _tags.remove(tag) : _tags.add(tag)),
                   child: Text(tag),

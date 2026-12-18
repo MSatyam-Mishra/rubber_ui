@@ -5,13 +5,13 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'kbd.dart';
 
 // Shared building blocks of the menus (dropdown menu, context menu,
@@ -19,18 +19,18 @@ import 'kbd.dart';
 // entries that go into it.
 
 /// How the `shortcut` of a menu item is drawn.
-enum SlimeMenuShortcutStyle {
+enum RubberMenuShortcutStyle {
   /// Muted, widely spaced text (`⇧⌘P`), like a native menu.
   text,
 
-  /// A little rubber keycap ([SlimeKbd]) per key.
+  /// A little rubber keycap ([RubberKbd]) per key.
   keycaps,
 }
 
 /// Called when the arrow keys try to leave a menu sideways: ArrowLeft in the
 /// top-level list, or ArrowRight on an entry without a submenu. Menubars use
 /// it to move to the neighbouring menu.
-typedef SlimeMenuExitCallback = void Function(TraversalDirection direction);
+typedef RubberMenuExitCallback = void Function(TraversalDirection direction);
 
 final Set<LogicalKeyboardKey> _modifierKeys = <LogicalKeyboardKey>{
   LogicalKeyboardKey.shiftLeft,
@@ -69,10 +69,10 @@ class _MenuRoot {
   FocusNode? returnFocus;
   FocusNode? listNode;
   bool openedByKeyboard = false;
-  SlimeMenuExitCallback? onExit;
-  SlimeMenuShortcutStyle shortcutStyle = SlimeMenuShortcutStyle.text;
-  SlimeColor? color;
-  SlimeColor? highlightColor;
+  RubberMenuExitCallback? onExit;
+  RubberMenuShortcutStyle shortcutStyle = RubberMenuShortcutStyle.text;
+  RubberColor? color;
+  RubberColor? highlightColor;
 
   /// Gives focus back to where it was before the menu opened (the trigger
   /// when it was opened from the keyboard), if focus is still in the menu.
@@ -110,31 +110,31 @@ class _MenuRootScope extends InheritedWidget {
   bool updateShouldNotify(_MenuRootScope oldWidget) => oldWidget.root != root;
 }
 
-/// Anchors a rubber menu (a [SlimeMenuList] of [children]) to a trigger.
+/// Anchors a rubber menu (a [RubberMenuList] of [children]) to a trigger.
 ///
-/// This is the engine behind [SlimeDropdownMenu], [SlimeContextMenu] and
-/// [SlimeMenubarMenu]; use it directly for custom triggers. The panel pops
+/// This is the engine behind [RubberDropdownMenu], [RubberContextMenu] and
+/// [RubberMenubarMenu]; use it directly for custom triggers. The panel pops
 /// out of the anchor like rubber, a goo blob follows the hovered or
 /// keyboard-highlighted entry, ArrowUp/Down/Home/End and type-ahead move it,
 /// Enter/Space select, Escape closes, ArrowRight/Left open and close
 /// submenus. Selecting an entry closes the whole menu tree. Focus moves into
 /// the menu while it is open and returns to where it was (the trigger, when
 /// opened from the keyboard) when it closes.
-class SlimeMenuAnchor extends StatefulWidget {
-  const SlimeMenuAnchor({
+class RubberMenuAnchor extends StatefulWidget {
+  const RubberMenuAnchor({
     super.key,
     required this.children,
     this.builder,
     this.child,
     this.controller,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.start,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.start,
     this.gap = 6,
     this.width,
     this.minWidth = 180,
     this.color,
     this.highlightColor,
-    this.shortcutStyle = SlimeMenuShortcutStyle.text,
+    this.shortcutStyle = RubberMenuShortcutStyle.text,
     this.returnFocus,
     this.onOpen,
     this.onClose,
@@ -144,17 +144,17 @@ class SlimeMenuAnchor extends StatefulWidget {
     this.semanticLabel,
   });
 
-  /// Menu entries: [SlimeMenuItem], [SlimeMenuCheckboxItem],
-  /// [SlimeMenuRadioGroup], [SlimeSubmenu], [SlimeMenuLabel],
-  /// [SlimeMenuSeparator], [SlimeMenuGroup] or any widget.
+  /// Menu entries: [RubberMenuItem], [RubberMenuCheckboxItem],
+  /// [RubberMenuRadioGroup], [RubberSubmenu], [RubberMenuLabel],
+  /// [RubberMenuSeparator], [RubberMenuGroup] or any widget.
   final List<Widget> children;
 
   /// Builds the trigger; call `controller.toggle()` / `controller.open()`.
   final RawMenuAnchorChildBuilder? builder;
   final Widget? child;
   final MenuController? controller;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
   final double gap;
 
   /// Fixed panel width; otherwise it sizes to its widest entry.
@@ -162,11 +162,11 @@ class SlimeMenuAnchor extends StatefulWidget {
   final double minWidth;
 
   /// Rubber of the panel (defaults to the theme's surface).
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Rubber of the highlight blob (defaults to the theme's secondary).
-  final SlimeColor? highlightColor;
-  final SlimeMenuShortcutStyle shortcutStyle;
+  final RubberColor? highlightColor;
+  final RubberMenuShortcutStyle shortcutStyle;
 
   /// Where focus goes when the menu is closed from the keyboard or by
   /// selecting an entry. Defaults to whatever had focus when it opened.
@@ -174,17 +174,17 @@ class SlimeMenuAnchor extends StatefulWidget {
   final VoidCallback? onOpen;
   final VoidCallback? onClose;
 
-  /// See [SlimeMenuExitCallback].
-  final SlimeMenuExitCallback? onKeyboardExit;
+  /// See [RubberMenuExitCallback].
+  final RubberMenuExitCallback? onKeyboardExit;
   final bool consumeOutsideTaps;
   final bool useRootOverlay;
   final String? semanticLabel;
 
   @override
-  State<SlimeMenuAnchor> createState() => _SlimeMenuAnchorState();
+  State<RubberMenuAnchor> createState() => _RubberMenuAnchorState();
 }
 
-class _SlimeMenuAnchorState extends State<SlimeMenuAnchor> {
+class _RubberMenuAnchorState extends State<RubberMenuAnchor> {
   final _MenuRoot _root = _MenuRoot();
   MenuController? _internal;
 
@@ -205,7 +205,7 @@ class _SlimeMenuAnchorState extends State<SlimeMenuAnchor> {
       ..shortcutStyle = widget.shortcutStyle
       ..color = widget.color
       ..highlightColor = widget.highlightColor;
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: _controller,
       side: widget.side,
       align: widget.align,
@@ -217,7 +217,7 @@ class _SlimeMenuAnchorState extends State<SlimeMenuAnchor> {
       builder: widget.builder,
       overlayBuilder: (context, controller) => _MenuRootScope(
         root: _root,
-        child: SlimeMenuList(
+        child: RubberMenuList(
           width: widget.width,
           minWidth: widget.minWidth,
           semanticLabel: widget.semanticLabel,
@@ -231,16 +231,16 @@ class _SlimeMenuAnchorState extends State<SlimeMenuAnchor> {
 
 // ------------------------------------------------------------------ list
 
-/// A rubber menu panel: wraps menu entries in a [SlimePanel] and highlights
-/// the hovered / keyboard-focused entry with ONE [SlimeIndicator] blob that
+/// A rubber menu panel: wraps menu entries in a [RubberPanel] and highlights
+/// the hovered / keyboard-focused entry with ONE [RubberIndicator] blob that
 /// slides between entries like goo.
 ///
-/// Normally built for you by [SlimeMenuAnchor] (and the dropdown, context
+/// Normally built for you by [RubberMenuAnchor] (and the dropdown, context
 /// menu and menubar on top of it); it can also be placed inline as a static
 /// menu. Keyboard: ArrowUp/Down, Home/End, type-ahead, Enter/Space to
 /// select, ArrowRight/Left for submenus, Escape/Tab to close.
-class SlimeMenuList extends StatefulWidget {
-  const SlimeMenuList({
+class RubberMenuList extends StatefulWidget {
+  const RubberMenuList({
     super.key,
     required this.children,
     this.width,
@@ -260,12 +260,12 @@ class SlimeMenuList extends StatefulWidget {
   final double minWidth;
 
   /// Rubber of the panel. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Rubber of the highlight blob. Defaults to the theme's secondary
   /// (destructive entries turn it cherry).
-  final SlimeColor? highlightColor;
-  final SlimeMenuShortcutStyle? shortcutStyle;
+  final RubberColor? highlightColor;
+  final RubberMenuShortcutStyle? shortcutStyle;
   final EdgeInsetsGeometry padding;
 
   /// Take keyboard focus when shown. Defaults to true inside a menu anchor
@@ -274,14 +274,14 @@ class SlimeMenuList extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<SlimeMenuList> createState() => _SlimeMenuListState();
+  State<RubberMenuList> createState() => _RubberMenuListState();
 }
 
-class _SlimeMenuListState extends State<SlimeMenuList> {
-  final FocusNode _node = FocusNode(debugLabel: 'SlimeMenuList');
+class _RubberMenuListState extends State<RubberMenuList> {
+  final FocusNode _node = FocusNode(debugLabel: 'RubberMenuList');
   final ScrollController _scroll = ScrollController();
   final GlobalKey _viewportKey = GlobalKey();
-  final SlimeController _blob = SlimeController();
+  final RubberController _blob = RubberController();
   final Set<_MenuEntryState> _entries = <_MenuEntryState>{};
   _MenuEntryState? _highlight;
   Timer? _graceTimer;
@@ -353,14 +353,14 @@ class _SlimeMenuListState extends State<SlimeMenuList> {
   /// Closes open submenus of this list except [keep]. Pointer moves get a
   /// short grace period so the pointer can travel diagonally to a submenu.
   void _closeSubmenusExcept(_MenuEntryState? keep, {required bool pointer}) {
-    final open = <_SlimeSubmenuState>[];
+    final open = <_RubberSubmenuState>[];
     for (final entry in _entries) {
-      if (entry is! _SlimeSubmenuState || entry == keep) continue;
+      if (entry is! _RubberSubmenuState || entry == keep) continue;
       entry.cancelScheduledOpen();
       if (entry.isOpen) open.add(entry);
     }
     if (open.isEmpty) {
-      if (keep is _SlimeSubmenuState) {
+      if (keep is _RubberSubmenuState) {
         _graceTimer?.cancel();
         _graceTimer = null;
       }
@@ -390,16 +390,16 @@ class _SlimeMenuListState extends State<SlimeMenuList> {
       return;
     }
     if (_highlight == entry) {
-      if (entry is _SlimeSubmenuState) entry.scheduleOpen();
+      if (entry is _RubberSubmenuState) entry.scheduleOpen();
       return;
     }
     _setHighlight(entry, pointer: true);
-    if (entry is _SlimeSubmenuState) entry.scheduleOpen();
+    if (entry is _RubberSubmenuState) entry.scheduleOpen();
   }
 
   void _pointerExit(_MenuEntryState entry) {
     if (_highlight != entry) return;
-    if (entry is _SlimeSubmenuState) {
+    if (entry is _RubberSubmenuState) {
       if (entry.isOpen) return; // stays lit while its submenu is open
       entry.cancelScheduledOpen();
     }
@@ -413,7 +413,7 @@ class _SlimeMenuListState extends State<SlimeMenuList> {
   }
 
   /// The pointer reached the panel of [trigger]'s submenu: keep it open.
-  void _childPanelEntered(_SlimeSubmenuState trigger) {
+  void _childPanelEntered(_RubberSubmenuState trigger) {
     _graceTimer?.cancel();
     _graceTimer = null;
     if (mounted && trigger.mounted && _highlight != trigger) setState(() => _highlight = trigger);
@@ -516,7 +516,7 @@ class _SlimeMenuListState extends State<SlimeMenuList> {
       if (items.isNotEmpty) _moveTo(items.last);
     } else if (key == LogicalKeyboardKey.arrowRight) {
       final h = _highlight;
-      if (h is _SlimeSubmenuState && h.entryEnabled) {
+      if (h is _RubberSubmenuState && h.entryEnabled) {
         h.openSubmenu(keyboard: true);
       } else {
         _root?.onExit?.call(TraversalDirection.right);
@@ -549,11 +549,11 @@ class _SlimeMenuListState extends State<SlimeMenuList> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final root = _root;
     final panelColor = widget.color ?? root?.color ?? theme.surface;
     final baseHighlight = widget.highlightColor ?? root?.highlightColor ?? theme.secondary;
-    final style = widget.shortcutStyle ?? root?.shortcutStyle ?? SlimeMenuShortcutStyle.text;
+    final style = widget.shortcutStyle ?? root?.shortcutStyle ?? RubberMenuShortcutStyle.text;
     final destructive = _highlight?.entryDestructive ?? false;
     final blobColor = destructive ? theme.destructive : baseHighlight;
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -566,10 +566,10 @@ class _SlimeMenuListState extends State<SlimeMenuList> {
     content = TweenAnimationBuilder<double>(
       tween: Tween<double>(end: destructive ? 1 : 0),
       duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 180),
-      builder: (context, t, child) => SlimeIndicator(
+      builder: (context, t, child) => RubberIndicator(
         active: _highlight,
-        color: SlimeColor.lerp(baseHighlight, theme.destructive, t),
-        texture: SlimeTexture.none,
+        color: RubberColor.lerp(baseHighlight, theme.destructive, t),
+        texture: RubberTexture.none,
         borderRadius: math.max(6.0, theme.radius * 0.6),
         elevation: 0.5,
         stiffness: 420,
@@ -601,7 +601,7 @@ class _SlimeMenuListState extends State<SlimeMenuList> {
         child: IntrinsicWidth(child: content),
       );
     }
-    Widget panel = SlimePanel(width: widget.width, padding: EdgeInsets.zero, color: panelColor, child: content);
+    Widget panel = RubberPanel(width: widget.width, padding: EdgeInsets.zero, color: panelColor, child: content);
     final link = _link;
     if (link != null) {
       panel = MouseRegion(onEnter: (_) => link.parent._childPanelEntered(link.trigger), child: panel);
@@ -624,10 +624,10 @@ class _MenuListScope extends InheritedWidget {
     required super.child,
   });
 
-  final _SlimeMenuListState list;
+  final _RubberMenuListState list;
   final _MenuEntryState? highlight;
-  final SlimeColor highlightColor;
-  final SlimeMenuShortcutStyle shortcutStyle;
+  final RubberColor highlightColor;
+  final RubberMenuShortcutStyle shortcutStyle;
 
   static _MenuListScope? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_MenuListScope>();
 
@@ -643,8 +643,8 @@ class _MenuListScope extends InheritedWidget {
 class _SubmenuLink extends InheritedWidget {
   const _SubmenuLink({required this.parent, required this.trigger, required this.keyboard, required super.child});
 
-  final _SlimeMenuListState parent;
-  final _SlimeSubmenuState trigger;
+  final _RubberMenuListState parent;
+  final _RubberSubmenuState trigger;
   final bool keyboard;
 
   static _SubmenuLink? maybeOf(BuildContext context) => context.getInheritedWidgetOfExactType<_SubmenuLink>();
@@ -655,10 +655,10 @@ class _SubmenuLink extends InheritedWidget {
 
 // --------------------------------------------------------------- entries
 
-/// An entry that registers with the enclosing [SlimeMenuList] so it can be
+/// An entry that registers with the enclosing [RubberMenuList] so it can be
 /// highlighted, traversed with the keyboard and activated.
 mixin _MenuEntryState<T extends StatefulWidget> on State<T> {
-  _SlimeMenuListState? _list;
+  _RubberMenuListState? _list;
 
   bool get entryEnabled;
   bool get entryDestructive => false;
@@ -719,7 +719,7 @@ class _MenuItemFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final scope = _MenuListScope.maybeOf(context);
     final list = scope?.list;
     final highlighted = scope != null && scope.highlight == entry;
@@ -729,7 +729,7 @@ class _MenuItemFrame extends StatelessWidget {
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     final tail = <Widget>[
-      if (shortcut != null) _MenuShortcut(shortcut!, style: scope?.shortcutStyle ?? SlimeMenuShortcutStyle.text),
+      if (shortcut != null) _MenuShortcut(shortcut!, style: scope?.shortcutStyle ?? RubberMenuShortcutStyle.text),
       if (shortcut != null && trailing != null) const SizedBox(width: 8),
       ?trailing,
     ];
@@ -756,7 +756,7 @@ class _MenuItemFrame extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 34),
       child: Padding(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7), child: row),
     );
-    row = SlimeIndicatorTarget(id: entry, child: Opacity(opacity: enabled ? 1 : 0.5, child: row));
+    row = RubberIndicatorTarget(id: entry, child: Opacity(opacity: enabled ? 1 : 0.5, child: row));
 
     void tap() {
       if (list != null) {
@@ -795,15 +795,15 @@ class _MenuItemFrame extends StatelessWidget {
 /// A menu entry that runs [onSelected] and closes the menu.
 ///
 /// ```dart
-/// SlimeMenuItem(
-///   leading: const SlimeIcon(SlimeIcons.user),
+/// RubberMenuItem(
+///   leading: const RubberIcon(RubberIcons.user),
 ///   shortcut: '⇧⌘P',
 ///   onSelected: () {},
 ///   child: const Text('Profile'),
 /// )
 /// ```
-class SlimeMenuItem extends StatefulWidget {
-  const SlimeMenuItem({
+class RubberMenuItem extends StatefulWidget {
+  const RubberMenuItem({
     super.key,
     required this.child,
     this.onSelected,
@@ -825,7 +825,7 @@ class SlimeMenuItem extends StatefulWidget {
   final Widget? leading;
 
   /// Keyboard shortcut hint, e.g. `⇧⌘P` or `Ctrl+K`. Drawn as muted text or
-  /// keycaps depending on the menu's [SlimeMenuShortcutStyle].
+  /// keycaps depending on the menu's [RubberMenuShortcutStyle].
   final String? shortcut;
 
   /// Anything else at the end of the row.
@@ -847,10 +847,10 @@ class SlimeMenuItem extends StatefulWidget {
   final String? textValue;
 
   @override
-  State<SlimeMenuItem> createState() => _SlimeMenuItemState();
+  State<RubberMenuItem> createState() => _RubberMenuItemState();
 }
 
-class _SlimeMenuItemState extends State<SlimeMenuItem> with _MenuEntryState<SlimeMenuItem> {
+class _RubberMenuItemState extends State<RubberMenuItem> with _MenuEntryState<RubberMenuItem> {
   @override
   bool get entryEnabled => widget.enabled;
 
@@ -886,8 +886,8 @@ class _SlimeMenuItemState extends State<SlimeMenuItem> with _MenuEntryState<Slim
 ///
 /// [value] null shows a dash (mixed). Stays open when toggled unless
 /// [closeOnSelect].
-class SlimeMenuCheckboxItem extends StatefulWidget {
-  const SlimeMenuCheckboxItem({
+class RubberMenuCheckboxItem extends StatefulWidget {
+  const RubberMenuCheckboxItem({
     super.key,
     required this.value,
     required this.onChanged,
@@ -911,10 +911,10 @@ class SlimeMenuCheckboxItem extends StatefulWidget {
   final String? textValue;
 
   @override
-  State<SlimeMenuCheckboxItem> createState() => _SlimeMenuCheckboxItemState();
+  State<RubberMenuCheckboxItem> createState() => _RubberMenuCheckboxItemState();
 }
 
-class _SlimeMenuCheckboxItemState extends State<SlimeMenuCheckboxItem> with _MenuEntryState<SlimeMenuCheckboxItem> {
+class _RubberMenuCheckboxItemState extends State<RubberMenuCheckboxItem> with _MenuEntryState<RubberMenuCheckboxItem> {
   @override
   bool get entryEnabled => widget.enabled && widget.onChanged != null;
 
@@ -943,9 +943,9 @@ class _SlimeMenuCheckboxItemState extends State<SlimeMenuCheckboxItem> with _Men
   }
 }
 
-/// A set of [SlimeMenuRadioItem]s of which one is selected.
-class SlimeMenuRadioGroup<T> extends StatelessWidget {
-  const SlimeMenuRadioGroup({super.key, required this.value, required this.onChanged, required this.children});
+/// A set of [RubberMenuRadioItem]s of which one is selected.
+class RubberMenuRadioGroup<T> extends StatelessWidget {
+  const RubberMenuRadioGroup({super.key, required this.value, required this.onChanged, required this.children});
 
   final T? value;
 
@@ -977,9 +977,9 @@ class _MenuRadioScope<T> extends InheritedWidget {
   bool updateShouldNotify(_MenuRadioScope<T> oldWidget) => oldWidget.value != value || oldWidget.onChanged != onChanged;
 }
 
-/// One choice of a [SlimeMenuRadioGroup]: a rubber dot pops in when selected.
-class SlimeMenuRadioItem<T> extends StatefulWidget {
-  const SlimeMenuRadioItem({
+/// One choice of a [RubberMenuRadioGroup]: a rubber dot pops in when selected.
+class RubberMenuRadioItem<T> extends StatefulWidget {
+  const RubberMenuRadioItem({
     super.key,
     required this.value,
     required this.child,
@@ -997,17 +997,17 @@ class SlimeMenuRadioItem<T> extends StatefulWidget {
   final String? textValue;
 
   @override
-  State<SlimeMenuRadioItem<T>> createState() => _SlimeMenuRadioItemState<T>();
+  State<RubberMenuRadioItem<T>> createState() => _RubberMenuRadioItemState<T>();
 }
 
-class _SlimeMenuRadioItemState<T> extends State<SlimeMenuRadioItem<T>> with _MenuEntryState<SlimeMenuRadioItem<T>> {
+class _RubberMenuRadioItemState<T> extends State<RubberMenuRadioItem<T>> with _MenuEntryState<RubberMenuRadioItem<T>> {
   _MenuRadioScope<T>? _group;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _group = context.dependOnInheritedWidgetOfExactType<_MenuRadioScope<T>>();
-    assert(_group != null, 'SlimeMenuRadioItem<$T> must be inside a SlimeMenuRadioGroup<$T>.');
+    assert(_group != null, 'RubberMenuRadioItem<$T> must be inside a RubberMenuRadioGroup<$T>.');
   }
 
   bool get _selected => _group?.value == widget.value;
@@ -1040,8 +1040,8 @@ class _SlimeMenuRadioItemState<T> extends State<SlimeMenuRadioItem<T>> with _Men
 }
 
 /// A small bold heading inside a menu ("My Account").
-class SlimeMenuLabel extends StatelessWidget {
-  const SlimeMenuLabel({super.key, required this.child, this.inset = false});
+class RubberMenuLabel extends StatelessWidget {
+  const RubberMenuLabel({super.key, required this.child, this.inset = false});
 
   final Widget child;
 
@@ -1064,8 +1064,8 @@ class SlimeMenuLabel extends StatelessWidget {
 }
 
 /// Groups related menu entries (purely structural).
-class SlimeMenuGroup extends StatelessWidget {
-  const SlimeMenuGroup({super.key, required this.children});
+class RubberMenuGroup extends StatelessWidget {
+  const RubberMenuGroup({super.key, required this.children});
 
   final List<Widget> children;
 
@@ -1081,14 +1081,14 @@ class SlimeMenuGroup extends StatelessWidget {
 
 /// A groove pressed into the menu panel. Like a taut rubber cord it twangs
 /// where the pointer crosses it.
-class SlimeMenuSeparator extends StatefulWidget {
-  const SlimeMenuSeparator({super.key});
+class RubberMenuSeparator extends StatefulWidget {
+  const RubberMenuSeparator({super.key});
 
   @override
-  State<SlimeMenuSeparator> createState() => _SlimeMenuSeparatorState();
+  State<RubberMenuSeparator> createState() => _RubberMenuSeparatorState();
 }
 
-class _SlimeMenuSeparatorState extends State<SlimeMenuSeparator> with SingleTickerProviderStateMixin {
+class _RubberMenuSeparatorState extends State<RubberMenuSeparator> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
   double _at = 0.5;
   double _direction = 1;
@@ -1113,7 +1113,7 @@ class _SlimeMenuSeparatorState extends State<SlimeMenuSeparator> with SingleTick
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final panel = theme.surface;
     return MouseRegion(
       onEnter: _pluck,
@@ -1195,8 +1195,8 @@ class _GroovePainter extends CustomPainter {
 /// Opens on hover (after a short delay), click, ArrowRight, Enter or Space;
 /// ArrowLeft closes it again. The pointer may cut diagonally across other
 /// entries on its way into the submenu without closing it.
-class SlimeSubmenu extends StatefulWidget {
-  const SlimeSubmenu({
+class RubberSubmenu extends StatefulWidget {
+  const RubberSubmenu({
     super.key,
     required this.label,
     required this.children,
@@ -1222,14 +1222,14 @@ class SlimeSubmenu extends StatefulWidget {
   final String? textValue;
 
   @override
-  State<SlimeSubmenu> createState() => _SlimeSubmenuState();
+  State<RubberSubmenu> createState() => _RubberSubmenuState();
 }
 
-class _SlimeSubmenuState extends State<SlimeSubmenu> with _MenuEntryState<SlimeSubmenu> {
+class _RubberSubmenuState extends State<RubberSubmenu> with _MenuEntryState<RubberSubmenu> {
   final MenuController _controller = MenuController();
   Timer? _openTimer;
   bool _keyboardOpen = false;
-  _SlimeMenuListState? _childList;
+  _RubberMenuListState? _childList;
 
   bool get isOpen => _controller.isOpen;
 
@@ -1280,13 +1280,13 @@ class _SlimeSubmenuState extends State<SlimeSubmenu> with _MenuEntryState<SlimeS
   @override
   Widget build(BuildContext context) {
     final list = _list;
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: _controller,
-      side: SlimeSide.right,
-      align: SlimeAlign.start,
+      side: RubberSide.right,
+      align: RubberAlign.start,
       gap: 8,
       overlayBuilder: (context, controller) {
-        Widget menu = SlimeMenuList(
+        Widget menu = RubberMenuList(
           width: widget.width,
           minWidth: widget.minWidth,
           color: list?.widget.color,
@@ -1304,7 +1304,7 @@ class _SlimeSubmenuState extends State<SlimeSubmenu> with _MenuEntryState<SlimeS
         leading: widget.leading,
         reserveLeading: widget.inset,
         expanded: controller.isOpen,
-        trailing: const SlimeIcon(SlimeIcons.chevronRight, size: 15),
+        trailing: const RubberIcon(RubberIcons.chevronRight, size: 15),
         child: widget.label,
       ),
     );
@@ -1374,13 +1374,13 @@ class _MenuShortcut extends StatelessWidget {
   const _MenuShortcut(this.text, {required this.style});
 
   final String text;
-  final SlimeMenuShortcutStyle style;
+  final RubberMenuShortcutStyle style;
 
   @override
   Widget build(BuildContext context) {
-    if (style == SlimeMenuShortcutStyle.keycaps) {
+    if (style == RubberMenuShortcutStyle.keycaps) {
       return ExcludeSemantics(
-        child: SlimeKbdGroup(keys: [for (final k in _splitKeys(text)) SlimeKbd(k)], separator: null),
+        child: RubberKbdGroup(keys: [for (final k in _splitKeys(text)) RubberKbd(k)], separator: null),
       );
     }
     final color = DefaultTextStyle.of(context).style.color;
@@ -1396,7 +1396,7 @@ class _MenuShortcut extends StatelessWidget {
   }
 }
 
-/// Check mark of a [SlimeMenuCheckboxItem]: pops in with an elastic
+/// Check mark of a [RubberMenuCheckboxItem]: pops in with an elastic
 /// overshoot and draws itself.
 class _MenuCheck extends StatefulWidget {
   const _MenuCheck({required this.value});
@@ -1502,7 +1502,7 @@ class _CheckPainter extends CustomPainter {
   bool shouldRepaint(_CheckPainter old) => old.color != color || old.dash != dash || old.anim != anim;
 }
 
-/// Dot of a [SlimeMenuRadioItem]: a glossy bead that pops in when selected.
+/// Dot of a [RubberMenuRadioItem]: a glossy bead that pops in when selected.
 class _MenuRadioDot extends StatefulWidget {
   const _MenuRadioDot({required this.selected});
 

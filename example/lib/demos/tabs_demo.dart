@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -41,11 +41,11 @@ class _TabsDemoState extends State<_TabsDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
 
     Widget card({required String title, required String description, required List<Widget> fields, required String action}) {
-      return SlimeBody(
+      return RubberBody(
         color: theme.surface,
         squishiness: 0.3,
         padding: const EdgeInsets.all(22),
@@ -57,11 +57,11 @@ class _TabsDemoState extends State<_TabsDemo> {
             const SizedBox(height: 4),
             Text(description, style: type.muted.copyWith(fontSize: 13.5)),
             const SizedBox(height: 18),
-            SlimeFieldGroup(spacing: 16, children: fields),
+            RubberFieldGroup(spacing: 16, children: fields),
             const SizedBox(height: 20),
             Align(
               alignment: Alignment.centerLeft,
-              child: SlimeButton(
+              child: RubberButton(
                 onPressed: () => setState(() => _saved = '$action at ${_clock()}'),
                 child: Text(action),
               ),
@@ -71,10 +71,10 @@ class _TabsDemoState extends State<_TabsDemo> {
       );
     }
 
-    final accountTabs = SlimeTabs<String>(
+    final accountTabs = RubberTabs<String>(
       expand: true,
       items: [
-        SlimeTabsItem(
+        RubberTabsItem(
           value: 'account',
           label: const Text('Account'),
           content: card(
@@ -82,12 +82,12 @@ class _TabsDemoState extends State<_TabsDemo> {
             description: "Make changes to your account here. Click save when you're done.",
             action: 'Save changes',
             fields: [
-              SlimeField(label: const Text('Name'), child: SlimeInput(controller: _name)),
-              SlimeField(label: const Text('Username'), child: SlimeInput(controller: _username)),
+              RubberField(label: const Text('Name'), child: RubberInput(controller: _name)),
+              RubberField(label: const Text('Username'), child: RubberInput(controller: _username)),
             ],
           ),
         ),
-        SlimeTabsItem(
+        RubberTabsItem(
           value: 'password',
           label: const Text('Password'),
           content: card(
@@ -95,22 +95,22 @@ class _TabsDemoState extends State<_TabsDemo> {
             description: "Change your password here. After saving, you'll be logged out.",
             action: 'Save password',
             fields: const [
-              SlimeField(label: Text('Current password'), child: SlimeInput(obscureText: true)),
-              SlimeField(label: Text('New password'), child: SlimeInput(obscureText: true)),
+              RubberField(label: Text('Current password'), child: RubberInput(obscureText: true)),
+              RubberField(label: Text('New password'), child: RubberInput(obscureText: true)),
             ],
           ),
         ),
       ],
     );
 
-    Widget panel(String title, String body, SlimeIcons icon) => SlimeBody(
+    Widget panel(String title, String body, RubberIcons icon) => RubberBody(
           color: theme.surface,
           squishiness: 0.3,
           padding: const EdgeInsets.all(20),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeIcon(icon, size: 22),
+              RubberIcon(icon, size: 22),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -149,25 +149,25 @@ class _TabsDemoState extends State<_TabsDemo> {
         ),
         DemoSection(
           title: 'With icons',
-          child: SlimeTabs<String>(
+          child: RubberTabs<String>(
             items: [
-              SlimeTabsItem(
+              RubberTabsItem(
                 value: 'preview',
-                icon: const SlimeIcon(SlimeIcons.eye),
+                icon: const RubberIcon(RubberIcons.eye),
                 label: const Text('Preview'),
-                content: panel('Preview', 'See the component exactly as your users will.', SlimeIcons.eye),
+                content: panel('Preview', 'See the component exactly as your users will.', RubberIcons.eye),
               ),
-              SlimeTabsItem(
+              RubberTabsItem(
                 value: 'code',
-                icon: const SlimeIcon(SlimeIcons.terminal),
+                icon: const RubberIcon(RubberIcons.terminal),
                 label: const Text('Code'),
-                content: panel('Code', 'Copy the snippet and drop it into your app.', SlimeIcons.terminal),
+                content: panel('Code', 'Copy the snippet and drop it into your app.', RubberIcons.terminal),
               ),
-              SlimeTabsItem(
+              RubberTabsItem(
                 value: 'settings',
-                icon: const SlimeIcon(SlimeIcons.settings),
+                icon: const RubberIcon(RubberIcons.settings),
                 label: const Text('Settings'),
-                content: panel('Settings', 'Tune the wobble, the texture and the finish.', SlimeIcons.settings),
+                content: panel('Settings', 'Tune the wobble, the texture and the finish.', RubberIcons.settings),
               ),
             ],
           ),
@@ -178,27 +178,27 @@ class _TabsDemoState extends State<_TabsDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeTabs<String>(
-                variant: SlimeTabsVariant.line,
+              RubberTabs<String>(
+                variant: RubberTabsVariant.line,
                 value: _report,
                 onChanged: (v) => setState(() => _report = v),
                 items: [
-                  SlimeTabsItem(
+                  RubberTabsItem(
                     value: 'overview',
                     label: const Text('Overview'),
-                    content: panel('Overview', 'Total revenue \$45,231.89, up 20.1% from last month.', SlimeIcons.chart),
+                    content: panel('Overview', 'Total revenue \$45,231.89, up 20.1% from last month.', RubberIcons.chart),
                   ),
-                  SlimeTabsItem(
+                  RubberTabsItem(
                     value: 'analytics',
                     label: const Text('Analytics'),
-                    content: panel('Analytics', '2,350 new subscribers this week.', SlimeIcons.layers),
+                    content: panel('Analytics', '2,350 new subscribers this week.', RubberIcons.layers),
                   ),
-                  SlimeTabsItem(
+                  RubberTabsItem(
                     value: 'reports',
                     label: const Text('Reports'),
-                    content: panel('Reports', 'Three reports are ready to download.', SlimeIcons.file),
+                    content: panel('Reports', 'Three reports are ready to download.', RubberIcons.file),
                   ),
-                  const SlimeTabsItem(value: 'billing', label: Text('Billing'), enabled: false, content: SizedBox()),
+                  const RubberTabsItem(value: 'billing', label: Text('Billing'), enabled: false, content: SizedBox()),
                 ],
               ),
               const SizedBox(height: 12),

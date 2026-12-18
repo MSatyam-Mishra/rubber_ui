@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -14,8 +14,8 @@ const Demo chartDemo = Demo(
 const _months = ['January', 'February', 'March', 'April', 'May', 'June'];
 
 const _visitors = [
-  SlimeChartSeries(name: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-  SlimeChartSeries(name: 'Mobile', values: [80, 200, 120, 190, 130, 140], color: SlimeColor.bubblegum),
+  RubberChartSeries(name: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+  RubberChartSeries(name: 'Mobile', values: [80, 200, 120, 190, 130, 140], color: RubberColor.bubblegum),
 ];
 
 String _short(String month) => month.substring(0, 3);
@@ -31,7 +31,7 @@ Widget _build(BuildContext context) {
           title: 'Bar Chart - Multiple',
           subtitle: 'January - June 2024',
           footer: 'Trending up by 5.2% this month',
-          child: SlimeBarChart(labels: _months, series: _visitors, labelFormatter: _short),
+          child: RubberBarChart(labels: _months, series: _visitors, labelFormatter: _short),
         ),
       ),
       DemoSection(
@@ -39,7 +39,7 @@ Widget _build(BuildContext context) {
         child: _ChartCard(
           title: 'Bar Chart - Stacked',
           subtitle: 'Total visitors per month',
-          child: SlimeBarChart(
+          child: RubberBarChart(
             labels: _months,
             series: _visitors,
             stacked: true,
@@ -55,7 +55,7 @@ Widget _build(BuildContext context) {
         child: _ChartCard(
           title: 'Line Chart - Multiple',
           subtitle: 'January - June 2024',
-          child: SlimeLineChart(labels: _months, series: _visitors, labelFormatter: _short),
+          child: RubberLineChart(labels: _months, series: _visitors, labelFormatter: _short),
         ),
       ),
       const DemoSection(
@@ -64,11 +64,11 @@ Widget _build(BuildContext context) {
         child: _ChartCard(
           title: 'Area Chart - Stacked',
           subtitle: 'Showing total visitors for the last 6 months',
-          child: SlimeAreaChart(
+          child: RubberAreaChart(
             labels: _months,
             series: [
-              SlimeChartSeries(name: 'Mobile', values: [80, 200, 120, 190, 130, 140], color: SlimeColor.ocean),
-              SlimeChartSeries(name: 'Desktop', values: [186, 305, 237, 73, 209, 214], color: SlimeColor.grape),
+              RubberChartSeries(name: 'Mobile', values: [80, 200, 120, 190, 130, 140], color: RubberColor.ocean),
+              RubberChartSeries(name: 'Desktop', values: [186, 305, 237, 73, 209, 214], color: RubberColor.grape),
             ],
             stacked: true,
             labelFormatter: _short,
@@ -83,14 +83,14 @@ Widget _build(BuildContext context) {
           subtitle: 'January - June 2024',
           footer: 'Showing total visitors for the last 6 months',
           center: true,
-          child: SlimePieChart(
+          child: RubberPieChart(
             centerLabel: 'Visitors',
             slices: [
-              SlimeChartSlice(label: 'Chrome', value: 275),
-              SlimeChartSlice(label: 'Safari', value: 200),
-              SlimeChartSlice(label: 'Firefox', value: 287),
-              SlimeChartSlice(label: 'Edge', value: 173),
-              SlimeChartSlice(label: 'Other', value: 190),
+              RubberChartSlice(label: 'Chrome', value: 275),
+              RubberChartSlice(label: 'Safari', value: 200),
+              RubberChartSlice(label: 'Firefox', value: 287),
+              RubberChartSlice(label: 'Edge', value: 173),
+              RubberChartSlice(label: 'Other', value: 190),
             ],
           ),
         ),
@@ -111,13 +111,13 @@ class _ChartCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     return Align(
       alignment: Alignment.centerLeft,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 620),
-        child: SlimeBody(
+        child: RubberBody(
           color: theme.surface,
           squishiness: 0.25,
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),

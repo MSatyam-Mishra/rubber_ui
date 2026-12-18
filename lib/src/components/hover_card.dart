@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
-import '../foundation/slime_overlay.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_overlay.dart';
 
 /// A rich preview card that pops out of a trigger when it is hovered.
 ///
@@ -14,20 +14,20 @@ import '../foundation/slime_overlay.dart';
 /// place; it also closes on an outside tap or Escape.
 ///
 /// ```dart
-/// SlimeHoverCard(
+/// RubberHoverCard(
 ///   content: const Text('The cross-platform UI toolkit.'),
-///   child: SlimeButton(variant: SlimeButtonVariant.link, onPressed: () {}, child: const Text('@flutterdev')),
+///   child: RubberButton(variant: RubberButtonVariant.link, onPressed: () {}, child: const Text('@flutterdev')),
 /// )
 /// ```
-class SlimeHoverCard extends StatefulWidget {
-  const SlimeHoverCard({
+class RubberHoverCard extends StatefulWidget {
+  const RubberHoverCard({
     super.key,
     required this.child,
     required this.content,
     this.openDelay = const Duration(milliseconds: 600),
     this.closeDelay = const Duration(milliseconds: 300),
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.center,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.center,
     this.gap = 8,
     this.width = 320,
     this.padding = const EdgeInsets.all(18),
@@ -48,8 +48,8 @@ class SlimeHoverCard extends StatefulWidget {
 
   /// How long the card stays after the pointer leaves the trigger and card.
   final Duration closeDelay;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
 
   /// Space between the trigger and the card.
   final double gap;
@@ -59,7 +59,7 @@ class SlimeHoverCard extends StatefulWidget {
   final EdgeInsetsGeometry padding;
 
   /// Rubber of the card. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// When false the card never opens.
   final bool enabled;
@@ -71,10 +71,10 @@ class SlimeHoverCard extends StatefulWidget {
   final ValueChanged<bool>? onOpenChanged;
 
   @override
-  State<SlimeHoverCard> createState() => _SlimeHoverCardState();
+  State<RubberHoverCard> createState() => _RubberHoverCardState();
 }
 
-class _SlimeHoverCardState extends State<SlimeHoverCard> {
+class _RubberHoverCardState extends State<RubberHoverCard> {
   MenuController? _ownController;
   Timer? _timer;
   bool _overTrigger = false;
@@ -144,7 +144,7 @@ class _SlimeHoverCardState extends State<SlimeHoverCard> {
 
   @override
   Widget build(BuildContext context) {
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: _menu,
       side: widget.side,
       align: widget.align,
@@ -174,7 +174,7 @@ class _SlimeHoverCardState extends State<SlimeHoverCard> {
         child: Semantics(
           container: true,
           explicitChildNodes: true,
-          child: SlimePanel(width: widget.width, color: widget.color, padding: widget.padding, child: widget.content),
+          child: RubberPanel(width: widget.width, color: widget.color, padding: widget.padding, child: widget.content),
         ),
       ),
       child: Focus(

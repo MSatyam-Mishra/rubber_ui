@@ -4,46 +4,46 @@ import 'dart:ui' as ui;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// One named series of values for [SlimeBarChart], [SlimeLineChart] and
-/// [SlimeAreaChart] (one value per category label).
+/// One named series of values for [RubberBarChart], [RubberLineChart] and
+/// [RubberAreaChart] (one value per category label).
 @immutable
-class SlimeChartSeries {
-  const SlimeChartSeries({required this.name, required this.values, this.color});
+class RubberChartSeries {
+  const RubberChartSeries({required this.name, required this.values, this.color});
 
   final String name;
   final List<double> values;
 
-  /// Rubber of the series. Defaults to [SlimeColor.palette] in order.
-  final SlimeColor? color;
+  /// Rubber of the series. Defaults to [RubberColor.palette] in order.
+  final RubberColor? color;
 }
 
-/// One piece of a [SlimePieChart].
+/// One piece of a [RubberPieChart].
 @immutable
-class SlimeChartSlice {
-  const SlimeChartSlice({required this.label, required this.value, this.color});
+class RubberChartSlice {
+  const RubberChartSlice({required this.label, required this.value, this.color});
 
   final String label;
   final double value;
 
-  /// Rubber of the slice. Defaults to [SlimeColor.palette] in order.
-  final SlimeColor? color;
+  /// Rubber of the slice. Defaults to [RubberColor.palette] in order.
+  final RubberColor? color;
 }
 
 /// Formats a value for axes, tooltips and centre labels.
-typedef SlimeChartFormatter = String Function(double value);
+typedef RubberChartFormatter = String Function(double value);
 
 /// Glossy rubber columns that grow in with an elastic overshoot and jiggle.
 ///
 /// Several [series] make grouped bars, or stacked ones with [stacked].
 /// Hovering a category makes its bars bulge and shows a small rubber
 /// tooltip with the values. Grid lines are drawn as subtle grooves.
-class SlimeBarChart extends StatelessWidget {
-  const SlimeBarChart({
+class RubberBarChart extends StatelessWidget {
+  const RubberBarChart({
     super.key,
     required this.labels,
     required this.series,
@@ -62,7 +62,7 @@ class SlimeBarChart extends StatelessWidget {
 
   /// Category labels along the x axis.
   final List<String> labels;
-  final List<SlimeChartSeries> series;
+  final List<RubberChartSeries> series;
 
   /// Stack the series on top of each other instead of side by side.
   final bool stacked;
@@ -74,7 +74,7 @@ class SlimeBarChart extends StatelessWidget {
   final bool showYAxis;
   final bool showLegend;
   final bool showTooltip;
-  final SlimeChartFormatter? valueFormatter;
+  final RubberChartFormatter? valueFormatter;
 
   /// Shortens category labels on the axis (e.g. "January" -> "Jan").
   final String Function(String label)? labelFormatter;
@@ -106,8 +106,8 @@ class SlimeBarChart extends StatelessWidget {
 
 /// Glossy rubber lines with rubber dots that pop when their category is
 /// hovered. The line rises into place with a jelly wave.
-class SlimeLineChart extends StatelessWidget {
-  const SlimeLineChart({
+class RubberLineChart extends StatelessWidget {
+  const RubberLineChart({
     super.key,
     required this.labels,
     required this.series,
@@ -125,7 +125,7 @@ class SlimeLineChart extends StatelessWidget {
   });
 
   final List<String> labels;
-  final List<SlimeChartSeries> series;
+  final List<RubberChartSeries> series;
   final double height;
 
   /// Smooth (monotone) curves instead of straight segments.
@@ -137,7 +137,7 @@ class SlimeLineChart extends StatelessWidget {
   final bool showYAxis;
   final bool showLegend;
   final bool showTooltip;
-  final SlimeChartFormatter? valueFormatter;
+  final RubberChartFormatter? valueFormatter;
   final String Function(String label)? labelFormatter;
   final bool animate;
   final String? semanticLabel;
@@ -163,10 +163,10 @@ class SlimeLineChart extends StatelessWidget {
       );
 }
 
-/// Like [SlimeLineChart] with a holographic gradient fill under each line.
+/// Like [RubberLineChart] with a holographic gradient fill under each line.
 /// Set [stacked] to pile the series up.
-class SlimeAreaChart extends StatelessWidget {
-  const SlimeAreaChart({
+class RubberAreaChart extends StatelessWidget {
+  const RubberAreaChart({
     super.key,
     required this.labels,
     required this.series,
@@ -185,7 +185,7 @@ class SlimeAreaChart extends StatelessWidget {
   });
 
   final List<String> labels;
-  final List<SlimeChartSeries> series;
+  final List<RubberChartSeries> series;
   final bool stacked;
   final double height;
   final bool curved;
@@ -194,7 +194,7 @@ class SlimeAreaChart extends StatelessWidget {
   final bool showYAxis;
   final bool showLegend;
   final bool showTooltip;
-  final SlimeChartFormatter? valueFormatter;
+  final RubberChartFormatter? valueFormatter;
   final String Function(String label)? labelFormatter;
   final bool animate;
   final String? semanticLabel;
@@ -223,8 +223,8 @@ class SlimeAreaChart extends StatelessWidget {
 /// A pie or donut of rubber segments. Hovering a segment springs it outward
 /// with a wobble and shows its value; the donut can show a centre label
 /// (the total by default).
-class SlimePieChart extends StatefulWidget {
-  const SlimePieChart({
+class RubberPieChart extends StatefulWidget {
+  const RubberPieChart({
     super.key,
     required this.slices,
     this.donut = true,
@@ -239,7 +239,7 @@ class SlimePieChart extends StatefulWidget {
     this.semanticLabel,
   });
 
-  final List<SlimeChartSlice> slices;
+  final List<RubberChartSlice> slices;
 
   /// Cut a hole in the middle.
   final bool donut;
@@ -257,12 +257,12 @@ class SlimePieChart extends StatefulWidget {
   final String? centerLabel;
   final bool showLegend;
   final bool showTooltip;
-  final SlimeChartFormatter? valueFormatter;
+  final RubberChartFormatter? valueFormatter;
   final bool animate;
   final String? semanticLabel;
 
   @override
-  State<SlimePieChart> createState() => _SlimePieChartState();
+  State<RubberPieChart> createState() => _RubberPieChartState();
 }
 
 // ================================================================ shared
@@ -299,10 +299,10 @@ double _elastic(double t) => t >= 1 ? 1 : (t <= 0 ? 0 : 1 - math.exp(-5 * t) * m
 
 List<double> _stops(int n) => [for (var i = 0; i < n; i++) n == 1 ? 0.0 : i / (n - 1)];
 
-double _shineOf(SlimeFinish f) => switch (f) {
-      SlimeFinish.glossy => 1.0,
-      SlimeFinish.satin => 0.45,
-      SlimeFinish.matte => 0.0,
+double _shineOf(RubberFinish f) => switch (f) {
+      RubberFinish.glossy => 1.0,
+      RubberFinish.satin => 0.45,
+      RubberFinish.matte => 0.0,
     };
 
 /// Springs (one per category / slice) that bulge towards 1 when hovered.
@@ -382,11 +382,11 @@ class _ChartTooltip extends StatelessWidget {
   const _ChartTooltip({this.title, required this.rows});
 
   final String? title;
-  final List<(String, SlimeColor, String)> rows;
+  final List<(String, RubberColor, String)> rows;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final base = theme.textStyle.copyWith(fontSize: 12.5, height: 1.25);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
@@ -396,12 +396,12 @@ class _ChartTooltip extends StatelessWidget {
         opacity: (v * 3).clamp(0.0, 1.0),
         child: Transform.scale(scale: 0.7 + 0.3 * v, child: child),
       ),
-      child: SlimeBody(
+      child: RubberBody(
         color: theme.surface,
         interactive: false,
         elevation: 1.6,
         borderRadius: 10,
-        texture: SlimeTexture.none,
+        texture: RubberTexture.none,
         padding: const EdgeInsets.fromLTRB(10, 7, 12, 8),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -474,11 +474,11 @@ Widget _floatingTooltip(Offset anchor, Widget tooltip) => Positioned.fill(
 class _ChartLegend extends StatelessWidget {
   const _ChartLegend({required this.entries});
 
-  final List<(String, SlimeColor)> entries;
+  final List<(String, RubberColor)> entries;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: 18,
@@ -501,7 +501,7 @@ class _ChartLegend extends StatelessWidget {
 class _SwatchPainter extends CustomPainter {
   const _SwatchPainter(this.color, this.dark, this.shine);
 
-  final SlimeColor color;
+  final RubberColor color;
   final bool dark;
   final double shine;
 
@@ -525,7 +525,7 @@ class _SwatchPainter extends CustomPainter {
 void _paintRubber(
   Canvas canvas,
   RRect rr,
-  SlimeColor color, {
+  RubberColor color, {
   required bool dark,
   double shine = 1,
   double opacity = 1,
@@ -645,7 +645,7 @@ class _CartesianChart extends StatefulWidget {
 
   final _ChartKind kind;
   final List<String> labels;
-  final List<SlimeChartSeries> series;
+  final List<RubberChartSeries> series;
   final bool stacked;
   final double height;
   final double maxBarWidth;
@@ -653,7 +653,7 @@ class _CartesianChart extends StatefulWidget {
   final bool showYAxis;
   final bool showLegend;
   final bool showTooltip;
-  final SlimeChartFormatter? valueFormatter;
+  final RubberChartFormatter? valueFormatter;
   final String Function(String label)? labelFormatter;
   final bool animate;
   final String? semanticLabel;
@@ -768,10 +768,10 @@ class _CartesianChartState extends State<_CartesianChart> with TickerProviderSta
     _hover.hover(i);
   }
 
-  SlimeColor _colorOf(int s) {
-    final theme = SlimeTheme.of(context);
+  RubberColor _colorOf(int s) {
+    final theme = RubberTheme.of(context);
     // The first series wears the theme's own rubber; the rest cycle the palette.
-    return theme.resolve(widget.series[s].color ?? (s == 0 ? theme.primary : SlimeColor.palette[s % SlimeColor.palette.length]));
+    return theme.resolve(widget.series[s].color ?? (s == 0 ? theme.primary : RubberColor.palette[s % RubberColor.palette.length]));
   }
 
   double _value(int s, int i) {
@@ -809,7 +809,7 @@ class _CartesianChartState extends State<_CartesianChart> with TickerProviderSta
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final muted = theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w500, fontSize: 11.5);
     final chart = LayoutBuilder(builder: (context, constraints) {
       final w = constraints.maxWidth.isFinite ? constraints.maxWidth : 480.0;
@@ -849,7 +849,7 @@ class _CartesianChartState extends State<_CartesianChart> with TickerProviderSta
                 showDots: widget.showDots,
                 dark: theme.glow,
                 shine: _shineOf(theme.finish),
-                glitter: theme.texture != SlimeTexture.none,
+                glitter: theme.texture != RubberTexture.none,
                 shade: theme.glow ? const Color(0x99000000) : theme.surface.deep.withValues(alpha: 0.16),
                 light: theme.glow ? theme.surface.rim.withValues(alpha: 0.1) : const Color(0xCCFFFFFF),
                 slot: theme.glow ? const Color(0x14FFFFFF) : theme.surface.deep.withValues(alpha: 0.06),
@@ -975,7 +975,7 @@ class _CartesianPainter extends CustomPainter {
   final _HoverSprings hover;
   final _ChartKind kind;
   final List<List<double>> values;
-  final List<SlimeColor> colors;
+  final List<RubberColor> colors;
   final bool stacked;
   final double maxBarWidth;
   final bool showGrid;
@@ -1072,7 +1072,7 @@ class _CartesianPainter extends CustomPainter {
 
   /// A glossy rubber column: shadow, holographic body, cylinder shading,
   /// lip, a vertical highlight streak, a glint and a sprinkle of glitter.
-  void _paintBar(Canvas canvas, Rect rect, SlimeColor color, int seed, {required bool roundTop, required bool roundBottom}) {
+  void _paintBar(Canvas canvas, Rect rect, RubberColor color, int seed, {required bool roundTop, required bool roundBottom}) {
     if (rect.height < 0.5 || rect.width < 1) return;
     const white = Color(0xFFFFFFFF);
     final w = rect.width;
@@ -1297,7 +1297,7 @@ class _CartesianPainter extends CustomPainter {
     }
   }
 
-  void _paintGlossyLine(Canvas canvas, Path path, SlimeColor color, double width) {
+  void _paintGlossyLine(Canvas canvas, Path path, RubberColor color, double width) {
     final plot = geo.plot;
     Paint stroke(double w) => Paint()
       ..style = PaintingStyle.stroke
@@ -1341,7 +1341,7 @@ class _CartesianPainter extends CustomPainter {
     }
   }
 
-  void _paintAreaFill(Canvas canvas, Path fill, SlimeColor color) {
+  void _paintAreaFill(Canvas canvas, Path fill, RubberColor color) {
     final plot = geo.plot;
     final bounds = plot.inflate(20);
     canvas.saveLayer(bounds, Paint());
@@ -1391,7 +1391,7 @@ class _CartesianPainter extends CustomPainter {
 
 // ================================================================== pie
 
-class _SlimePieChartState extends State<SlimePieChart> with TickerProviderStateMixin {
+class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStateMixin {
   late final AnimationController _grow = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
   late final _HoverSprings _hover = _HoverSprings(this);
   int? _hovered;
@@ -1414,7 +1414,7 @@ class _SlimePieChartState extends State<SlimePieChart> with TickerProviderStateM
   }
 
   @override
-  void didUpdateWidget(SlimePieChart oldWidget) {
+  void didUpdateWidget(RubberPieChart oldWidget) {
     super.didUpdateWidget(oldWidget);
     var same = oldWidget.slices.length == widget.slices.length;
     for (var i = 0; same && i < widget.slices.length; i++) {
@@ -1438,9 +1438,9 @@ class _SlimePieChartState extends State<SlimePieChart> with TickerProviderStateM
     super.dispose();
   }
 
-  SlimeColor _colorOf(int i) {
-    final theme = SlimeTheme.of(context);
-    return theme.resolve(widget.slices[i].color ?? (i == 0 ? theme.primary : SlimeColor.palette[i % SlimeColor.palette.length]));
+  RubberColor _colorOf(int i) {
+    final theme = RubberTheme.of(context);
+    return theme.resolve(widget.slices[i].color ?? (i == 0 ? theme.primary : RubberColor.palette[i % RubberColor.palette.length]));
   }
 
   String _fmt(double v) => widget.valueFormatter?.call(v) ?? _formatNumber(v);
@@ -1476,7 +1476,7 @@ class _SlimePieChartState extends State<SlimePieChart> with TickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final total = _total;
     _hover.resize(widget.slices.length);
     final s = widget.size;
@@ -1591,7 +1591,7 @@ class _PiePainter extends CustomPainter {
   final Animation<double> grow;
   final _HoverSprings hover;
   final List<double> values;
-  final List<SlimeColor> colors;
+  final List<RubberColor> colors;
   final bool donut;
   final double innerRadius;
   final bool dark;

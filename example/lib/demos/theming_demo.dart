@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -28,12 +28,12 @@ class _ThemingDemoState extends State<_ThemingDemo> {
   @override
   Widget build(BuildContext context) {
     final controls = ShowcaseControls.maybeOf(context);
-    final page = SlimeTheme.of(context);
-    final scheme = controls?.scheme ?? SlimeScheme.holo;
+    final page = RubberTheme.of(context);
+    final scheme = controls?.scheme ?? RubberScheme.holo;
     final gradient = controls?.gradient ?? true;
 
     // A theme like the gallery's, for a preview card.
-    SlimeThemeData preview(SlimeThemeData Function(Brightness brightness) make) {
+    RubberThemeData preview(RubberThemeData Function(Brightness brightness) make) {
       return make(page.brightness).copyWith(
         wobble: page.wobble,
         texture: page.texture,
@@ -42,10 +42,10 @@ class _ThemingDemoState extends State<_ThemingDemo> {
       );
     }
 
-    SlimeThemeData schemed(SlimeScheme s, bool g) => preview(
+    RubberThemeData schemed(RubberScheme s, bool g) => preview(
           (b) => b == Brightness.dark
-              ? SlimeThemeData.dark(scheme: s, gradient: g)
-              : SlimeThemeData.light(scheme: s, gradient: g),
+              ? RubberThemeData.dark(scheme: s, gradient: g)
+              : RubberThemeData.light(scheme: s, gradient: g),
         );
 
     return Column(
@@ -53,31 +53,31 @@ class _ThemingDemoState extends State<_ThemingDemo> {
       children: [
         DemoSection(
           title: 'Color any component',
-          description: 'Pass a SlimeColor: a preset, a two-tone gradient, a full set grown from one seed color, '
+          description: 'Pass a RubberColor: a preset, a two-tone gradient, a full set grown from one seed color, '
               'or one flat solid color.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DemoWrap(
                 children: [
-                  SlimeButton(color: SlimeColor.lime, onPressed: () {}, child: const Text('Preset')),
-                  SlimeButton(
-                    color: SlimeColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF)),
+                  RubberButton(color: RubberColor.lime, onPressed: () {}, child: const Text('Preset')),
+                  RubberButton(
+                    color: RubberColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF)),
                     onPressed: () {},
                     child: const Text('Two-tone'),
                   ),
-                  SlimeButton(
-                    color: SlimeColor.fromSeed(const Color(0xFF39C6B5)),
+                  RubberButton(
+                    color: RubberColor.fromSeed(const Color(0xFF39C6B5)),
                     onPressed: () {},
                     child: const Text('From a seed'),
                   ),
-                  SlimeButton(
-                    color: SlimeColor.solid(const Color(0xFFFF8FC0)),
+                  RubberButton(
+                    color: RubberColor.solid(const Color(0xFFFF8FC0)),
                     onPressed: () {},
                     child: const Text('Solid'),
                   ),
-                  SlimeButton(
-                    color: SlimeColor.grape.toSolid(),
+                  RubberButton(
+                    color: RubberColor.grape.toSolid(),
                     onPressed: () {},
                     child: const Text('Preset, flattened'),
                   ),
@@ -87,19 +87,19 @@ class _ThemingDemoState extends State<_ThemingDemo> {
               DemoWrap(
                 spacing: 18,
                 children: [
-                  SlimeSwitch(value: _on, color: SlimeColor.ocean, onChanged: (v) => setState(() => _on = v)),
-                  SlimeCheckbox(
+                  RubberSwitch(value: _on, color: RubberColor.ocean, onChanged: (v) => setState(() => _on = v)),
+                  RubberCheckbox(
                     value: _checked,
-                    color: SlimeColor.honey,
+                    color: RubberColor.honey,
                     onChanged: (v) => setState(() => _checked = v ?? false),
                   ),
-                  const SlimeBadge(color: SlimeColor.bubblegum, child: Text('Badge')),
-                  const SizedBox(width: 150, child: SlimeProgress(value: 0.62, color: SlimeColor.cherry)),
+                  const RubberBadge(color: RubberColor.bubblegum, child: Text('Badge')),
+                  const SizedBox(width: 150, child: RubberProgress(value: 0.62, color: RubberColor.cherry)),
                   SizedBox(
                     width: 170,
-                    child: SlimeSlider(
+                    child: RubberSlider(
                       value: _slider,
-                      color: SlimeColor.lime,
+                      color: RubberColor.lime,
                       onChanged: (v) => setState(() => _slider = v),
                     ),
                   ),
@@ -107,18 +107,18 @@ class _ThemingDemoState extends State<_ThemingDemo> {
               ),
               const SizedBox(height: 16),
               const _Code(
-                "SlimeButton(color: SlimeColor.lime, ...)\n"
-                "SlimeButton(color: SlimeColor.twoTone(Color(0xFFFFB199), Color(0xFF9CC9FF)), ...)\n"
-                "SlimeButton(color: SlimeColor.fromSeed(Color(0xFF39C6B5)), ...)\n"
-                "SlimeButton(color: SlimeColor.solid(Color(0xFFFF8FC0)), ...)\n"
-                "SlimeSwitch(color: SlimeColor.ocean, ...)",
+                "RubberButton(color: RubberColor.lime, ...)\n"
+                "RubberButton(color: RubberColor.twoTone(Color(0xFFFFB199), Color(0xFF9CC9FF)), ...)\n"
+                "RubberButton(color: RubberColor.fromSeed(Color(0xFF39C6B5)), ...)\n"
+                "RubberButton(color: RubberColor.solid(Color(0xFFFF8FC0)), ...)\n"
+                "RubberSwitch(color: RubberColor.ocean, ...)",
               ),
             ],
           ),
         ),
         DemoSection(
           title: 'Color themes',
-          description: 'A SlimeScheme tints everything: the page, surfaces, quiet controls, text and the focus ring. '
+          description: 'A RubberScheme tints everything: the page, surfaces, quiet controls, text and the focus ring. '
               'Each works in light and dark. Use one here to recolor the whole gallery.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,7 +127,7 @@ class _ThemingDemoState extends State<_ThemingDemo> {
                 spacing: 12,
                 runSpacing: 12,
                 children: [
-                  for (final s in SlimeScheme.values)
+                  for (final s in RubberScheme.values)
                     _ThemeCard(
                       theme: schemed(s, gradient),
                       title: s.label,
@@ -138,10 +138,10 @@ class _ThemingDemoState extends State<_ThemingDemo> {
               ),
               const SizedBox(height: 16),
               const _Code(
-                "SlimeApp(\n"
+                "RubberApp(\n"
                 "  theme: dark\n"
-                "      ? SlimeThemeData.dark(scheme: SlimeScheme.ocean)\n"
-                "      : SlimeThemeData.light(scheme: SlimeScheme.ocean),\n"
+                "      ? RubberThemeData.dark(scheme: RubberScheme.ocean)\n"
+                "      : RubberThemeData.light(scheme: RubberScheme.ocean),\n"
                 "  home: ...,\n"
                 ")",
               ),
@@ -170,13 +170,13 @@ class _ThemingDemoState extends State<_ThemingDemo> {
                 ],
               ),
               const SizedBox(height: 16),
-              const _Code("SlimeThemeData.dark(scheme: SlimeScheme.sunset, gradient: false)"),
+              const _Code("RubberThemeData.dark(scheme: RubberScheme.sunset, gradient: false)"),
             ],
           ),
         ),
         DemoSection(
           title: 'Your own colors',
-          description: 'SlimeThemeData.fromSeed grows a whole theme from one brand color; an accent steers where the '
+          description: 'RubberThemeData.fromSeed grows a whole theme from one brand color; an accent steers where the '
               'gradient goes. A greyish seed gives a greyish theme.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -193,7 +193,7 @@ class _ThemingDemoState extends State<_ThemingDemo> {
                   ])
                     _ThemeCard(
                       theme: preview(
-                        (b) => SlimeThemeData.fromSeed(seed, accent: accent, brightness: b, gradient: gradient),
+                        (b) => RubberThemeData.fromSeed(seed, accent: accent, brightness: b, gradient: gradient),
                       ),
                       title: name,
                     ),
@@ -201,7 +201,7 @@ class _ThemingDemoState extends State<_ThemingDemo> {
               ),
               const SizedBox(height: 16),
               const _Code(
-                "SlimeThemeData.fromSeed(\n"
+                "RubberThemeData.fromSeed(\n"
                 "  Color(0xFFE11D48),\n"
                 "  accent: Color(0xFFF59E0B),\n"
                 "  brightness: Brightness.dark,\n"
@@ -221,7 +221,7 @@ class _ThemingDemoState extends State<_ThemingDemo> {
 class _ThemeCard extends StatefulWidget {
   const _ThemeCard({required this.theme, required this.title, this.inUse = false, this.onUse, this.wide = false});
 
-  final SlimeThemeData theme;
+  final RubberThemeData theme;
   final String title;
   final bool inUse;
   final VoidCallback? onUse;
@@ -239,7 +239,7 @@ class _ThemeCardState extends State<_ThemeCard> {
     final t = widget.theme;
     final type = t.typography;
     final border = widget.inUse ? t.focusRing : t.foreground.withValues(alpha: 0.1);
-    return SlimeTheme(
+    return RubberTheme(
       data: t,
       child: DefaultTextStyle(
         style: t.textStyle,
@@ -266,11 +266,11 @@ class _ThemeCardState extends State<_ThemeCard> {
                       style: type.large.copyWith(fontSize: 14.5),
                     ),
                   ),
-                  if (widget.inUse) SlimeIcon(SlimeIcons.circleCheck, size: 17, color: t.focusRing),
+                  if (widget.inUse) RubberIcon(RubberIcons.circleCheck, size: 17, color: t.focusRing),
                 ],
               ),
               const SizedBox(height: 10),
-              SlimeBody(
+              RubberBody(
                 color: t.surface,
                 squishiness: 0.3,
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
@@ -283,20 +283,20 @@ class _ThemeCardState extends State<_ThemeCard> {
                     Row(
                       children: [
                         if (widget.onUse == null)
-                          SlimeButton(size: SlimeButtonSize.sm, onPressed: () {}, child: const Text('Button'))
+                          RubberButton(size: RubberButtonSize.sm, onPressed: () {}, child: const Text('Button'))
                         else
-                          SlimeButton(
-                            size: SlimeButtonSize.sm,
-                            variant: widget.inUse ? SlimeButtonVariant.secondary : SlimeButtonVariant.primary,
+                          RubberButton(
+                            size: RubberButtonSize.sm,
+                            variant: widget.inUse ? RubberButtonVariant.secondary : RubberButtonVariant.primary,
                             onPressed: widget.inUse ? null : widget.onUse,
                             child: Text(widget.inUse ? 'In use' : 'Use'),
                           ),
                         const Spacer(),
-                        SlimeSwitch(value: _on, size: SlimeSwitchSize.sm, onChanged: (v) => setState(() => _on = v)),
+                        RubberSwitch(value: _on, size: RubberSwitchSize.sm, onChanged: (v) => setState(() => _on = v)),
                       ],
                     ),
                     const SizedBox(height: 12),
-                    const SlimeProgress(value: 0.62, height: 10),
+                    const RubberProgress(value: 0.62, height: 10),
                   ],
                 ),
               ),
@@ -316,7 +316,7 @@ class _Code extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

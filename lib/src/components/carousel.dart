@@ -6,16 +6,16 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_theme.dart';
 import 'button.dart';
 
-/// Drives a [SlimeCarousel] from outside and reports its current slide.
+/// Drives a [RubberCarousel] from outside and reports its current slide.
 ///
 /// Listen to it to rebuild when the slide changes ("Slide 2 of 5").
-class SlimeCarouselController extends ChangeNotifier {
-  _SlimeCarouselState? _state;
+class RubberCarouselController extends ChangeNotifier {
+  _RubberCarouselState? _state;
   int _page = 0;
 
   /// Index of the current snap position (the first visible slide).
@@ -49,8 +49,8 @@ class SlimeCarouselController extends ChangeNotifier {
 /// the first or last slide stretches the content like rubber and it springs
 /// back with a wobble. The dots below share one rubber blob that slides from
 /// dot to dot.
-class SlimeCarousel extends StatefulWidget {
-  const SlimeCarousel({
+class RubberCarousel extends StatefulWidget {
+  const RubberCarousel({
     super.key,
     required this.items,
     this.controller,
@@ -71,7 +71,7 @@ class SlimeCarousel extends StatefulWidget {
   }) : assert(viewportFraction > 0 && viewportFraction <= 1);
 
   final List<Widget> items;
-  final SlimeCarouselController? controller;
+  final RubberCarouselController? controller;
 
   /// Horizontal or vertical carousel.
   final Axis axis;
@@ -112,7 +112,7 @@ class SlimeCarousel extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<SlimeCarousel> createState() => _SlimeCarouselState();
+  State<RubberCarousel> createState() => _RubberCarouselState();
 }
 
 class _CarouselStepIntent extends Intent {
@@ -136,7 +136,7 @@ class _CarouselFx extends ChangeNotifier {
   }
 }
 
-class _SlimeCarouselState extends State<SlimeCarousel> with SingleTickerProviderStateMixin {
+class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProviderStateMixin {
   static const _loopBase = 10000;
 
   late PageController _pages;
@@ -187,7 +187,7 @@ class _SlimeCarouselState extends State<SlimeCarousel> with SingleTickerProvider
       );
 
   @override
-  void didUpdateWidget(SlimeCarousel oldWidget) {
+  void didUpdateWidget(RubberCarousel oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
       if (oldWidget.controller?._state == this) oldWidget.controller?._state = null;
@@ -394,7 +394,7 @@ class _SlimeCarouselState extends State<SlimeCarousel> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final horizontal = widget.axis == Axis.horizontal;
     return LayoutBuilder(builder: (context, constraints) {
       const arrow = 40.0, arrowGap = 10.0, crossPad = 10.0;
@@ -501,15 +501,15 @@ class _SlimeCarouselState extends State<SlimeCarousel> with SingleTickerProvider
         child: pages,
       );
 
-      Widget button(int delta) => SlimeButton.icon(
-            variant: SlimeButtonVariant.outline,
+      Widget button(int delta) => RubberButton.icon(
+            variant: RubberButtonVariant.outline,
             pill: true,
             semanticLabel: delta < 0 ? 'Previous slide' : 'Next slide',
             onPressed: (delta < 0 ? _canPrev : _canNext) ? () => _step(delta) : null,
-            icon: SlimeIcon(
+            icon: RubberIcon(
               horizontal
-                  ? (delta < 0 ? SlimeIcons.chevronLeft : SlimeIcons.chevronRight)
-                  : (delta < 0 ? SlimeIcons.chevronUp : SlimeIcons.chevronDown),
+                  ? (delta < 0 ? RubberIcons.chevronLeft : RubberIcons.chevronRight)
+                  : (delta < 0 ? RubberIcons.chevronUp : RubberIcons.chevronDown),
             ),
           );
 
@@ -625,11 +625,11 @@ class _CarouselDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final horizontal = axis == Axis.horizontal;
     final dots = [
       for (var i = 0; i < count; i++)
-        SlimeIndicatorTarget(
+        RubberIndicatorTarget(
           id: i,
           child: Semantics(
             button: true,
@@ -658,7 +658,7 @@ class _CarouselDots extends StatelessWidget {
           ),
         ),
     ];
-    return SlimeIndicator(
+    return RubberIndicator(
       active: active,
       color: theme.primary,
       circle: true,

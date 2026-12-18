@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
-import '../foundation/slime_overlay.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_overlay.dart';
 
 /// Rich content in a rubber panel that pops out of a trigger.
 ///
 /// ```dart
-/// SlimePopover(
-///   builder: (context, controller) => SlimeButton(
+/// RubberPopover(
+///   builder: (context, controller) => RubberButton(
 ///     onPressed: controller.toggle,
 ///     child: const Text('Open popover'),
 ///   ),
@@ -17,15 +17,15 @@ import '../foundation/slime_overlay.dart';
 ///
 /// Closes on outside tap and Escape. Focus moves into the panel when it
 /// opens so its fields can be used straight away.
-class SlimePopover extends StatelessWidget {
-  const SlimePopover({
+class RubberPopover extends StatelessWidget {
+  const RubberPopover({
     super.key,
     required this.builder,
     this.content,
     this.contentBuilder,
     this.controller,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.center,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.center,
     this.gap = 8,
     this.width = 300,
     this.padding = const EdgeInsets.all(18),
@@ -45,14 +45,14 @@ class SlimePopover extends StatelessWidget {
   /// can close it (e.g. a menu of actions). Used instead of [content].
   final Widget Function(BuildContext context, MenuController controller)? contentBuilder;
   final MenuController? controller;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
   final double gap;
 
   /// Panel width; null sizes it to the content.
   final double? width;
   final EdgeInsetsGeometry padding;
-  final SlimeColor? color;
+  final RubberColor? color;
   final VoidCallback? onOpen;
   final VoidCallback? onClose;
 
@@ -61,7 +61,7 @@ class SlimePopover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: controller,
       side: side,
       align: align,
@@ -74,7 +74,7 @@ class SlimePopover extends StatelessWidget {
         explicitChildNodes: true,
         child: FocusScope(
           autofocus: autofocus,
-          child: SlimePanel(
+          child: RubberPanel(
             width: width,
             color: color,
             padding: padding,

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -30,7 +30,7 @@ class _SwitchDemoState extends State<_SwitchDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -40,7 +40,7 @@ class _SwitchDemoState extends State<_SwitchDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeSwitch(
+              RubberSwitch(
                 value: _airplane,
                 onChanged: (v) => setState(() => _airplane = v),
                 label: const Text('Airplane mode'),
@@ -57,7 +57,7 @@ class _SwitchDemoState extends State<_SwitchDemo> {
             alignment: Alignment.centerLeft,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
-              child: SlimeBody(
+              child: RubberBody(
                 color: theme.surface,
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
                 child: Column(
@@ -65,7 +65,7 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                   children: [
                     Text('Email notifications', style: theme.typography.large),
                     const SizedBox(height: 16),
-                    SlimeSwitch(
+                    RubberSwitch(
                       value: _marketing,
                       onChanged: (v) => setState(() => _marketing = v),
                       labelBefore: true,
@@ -73,8 +73,8 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                       label: const Text('Marketing emails'),
                       description: const Text('Receive emails about new products, features, and more.'),
                     ),
-                    const SlimeSeparator(margin: 14),
-                    const SlimeSwitch(
+                    const RubberSeparator(margin: 14),
+                    const RubberSwitch(
                       value: true,
                       onChanged: null,
                       labelBefore: true,
@@ -82,8 +82,8 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                       label: Text('Security emails'),
                       description: Text('Receive emails about your account security. Always on.'),
                     ),
-                    const SlimeSeparator(margin: 14),
-                    SlimeSwitch(
+                    const RubberSeparator(margin: 14),
+                    RubberSwitch(
                       value: _push,
                       onChanged: (v) => setState(() => _push = v),
                       labelBefore: true,
@@ -91,8 +91,8 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                       label: const Text('Push notifications'),
                       description: const Text('Get a buzz when someone mentions you.'),
                     ),
-                    const SlimeSeparator(margin: 14),
-                    SlimeSwitch(
+                    const RubberSeparator(margin: 14),
+                    RubberSwitch(
                       value: _wobble,
                       onChanged: (v) => setState(() => _wobble = v),
                       labelBefore: true,
@@ -111,8 +111,8 @@ class _SwitchDemoState extends State<_SwitchDemo> {
           child: DemoWrap(
             spacing: 28,
             children: [
-              SlimeSwitch(value: false, onChanged: null, label: Text('Off')),
-              SlimeSwitch(value: true, onChanged: null, label: Text('On')),
+              RubberSwitch(value: false, onChanged: null, label: Text('Off')),
+              RubberSwitch(value: true, onChanged: null, label: Text('On')),
             ],
           ),
         ),
@@ -122,29 +122,29 @@ class _SwitchDemoState extends State<_SwitchDemo> {
           child: DemoWrap(
             spacing: 22,
             children: [
-              SlimeSwitch(
+              RubberSwitch(
                 value: _colors[0],
-                size: SlimeSwitchSize.sm,
-                color: SlimeColor.lime,
+                size: RubberSwitchSize.sm,
+                color: RubberColor.lime,
                 semanticLabel: 'Lime',
                 onChanged: (v) => setState(() => _colors[0] = v),
               ),
-              SlimeSwitch(
+              RubberSwitch(
                 value: _colors[1],
-                color: SlimeColor.honey,
+                color: RubberColor.honey,
                 semanticLabel: 'Honey',
                 onChanged: (v) => setState(() => _colors[1] = v),
               ),
-              SlimeSwitch(
+              RubberSwitch(
                 value: _colors[2],
-                color: SlimeColor.cherry,
+                color: RubberColor.cherry,
                 semanticLabel: 'Cherry',
                 onChanged: (v) => setState(() => _colors[2] = v),
               ),
-              SlimeSwitch(
+              RubberSwitch(
                 value: _colors[3],
-                size: SlimeSwitchSize.lg,
-                color: SlimeColor.ocean,
+                size: RubberSwitchSize.lg,
+                color: RubberColor.ocean,
                 semanticLabel: 'Ocean',
                 onChanged: (v) => setState(() => _colors[3] = v),
               ),

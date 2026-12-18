@@ -2,20 +2,20 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'calendar.dart';
 
-/// A shortcut in the side column of a [SlimeDatePicker] ("Today",
+/// A shortcut in the side column of a [RubberDatePicker] ("Today",
 /// "Tomorrow", ...). It picks today plus [days], or whatever [resolve]
 /// returns.
 @immutable
-class SlimeDatePickerPreset {
-  const SlimeDatePickerPreset(this.label, {this.days = 0, this.resolve});
+class RubberDatePickerPreset {
+  const RubberDatePickerPreset(this.label, {this.days = 0, this.resolve});
 
   final String label;
 
@@ -29,52 +29,52 @@ class SlimeDatePickerPreset {
   DateTime dateFor(DateTime today) => resolve?.call(today) ?? DateTime(today.year, today.month, today.day + days);
 
   /// Today, Tomorrow, In 3 days, In a week.
-  static const List<SlimeDatePickerPreset> defaults = [
-    SlimeDatePickerPreset('Today'),
-    SlimeDatePickerPreset('Tomorrow', days: 1),
-    SlimeDatePickerPreset('In 3 days', days: 3),
-    SlimeDatePickerPreset('In a week', days: 7),
+  static const List<RubberDatePickerPreset> defaults = [
+    RubberDatePickerPreset('Today'),
+    RubberDatePickerPreset('Tomorrow', days: 1),
+    RubberDatePickerPreset('In 3 days', days: 3),
+    RubberDatePickerPreset('In a week', days: 7),
   ];
 }
 
-/// A shortcut in the side column of a [SlimeDateRangePicker]: the days from
+/// A shortcut in the side column of a [RubberDateRangePicker]: the days from
 /// today + [from] to today + [to], or whatever [resolve] returns.
 @immutable
-class SlimeDateRangePickerPreset {
-  const SlimeDateRangePickerPreset(this.label, {this.from = 0, this.to = 0, this.resolve});
+class RubberDateRangePickerPreset {
+  const RubberDateRangePickerPreset(this.label, {this.from = 0, this.to = 0, this.resolve});
 
   final String label;
   final int from;
   final int to;
 
   /// Custom rule; wins over [from] and [to].
-  final SlimeCalendarRange Function(DateTime today)? resolve;
+  final RubberCalendarRange Function(DateTime today)? resolve;
 
   /// The range this preset picks, given today's date.
-  SlimeCalendarRange rangeFor(DateTime today) =>
+  RubberCalendarRange rangeFor(DateTime today) =>
       resolve?.call(today) ??
-      SlimeCalendarRange(
+      RubberCalendarRange(
         start: DateTime(today.year, today.month, today.day + from),
         end: DateTime(today.year, today.month, today.day + to),
       );
 
   /// Next 7 days, Next 14 days, Last 7 days, Last 30 days.
-  static const List<SlimeDateRangePickerPreset> defaults = [
-    SlimeDateRangePickerPreset('Next 7 days', to: 6),
-    SlimeDateRangePickerPreset('Next 14 days', to: 13),
-    SlimeDateRangePickerPreset('Last 7 days', from: -6),
-    SlimeDateRangePickerPreset('Last 30 days', from: -29),
+  static const List<RubberDateRangePickerPreset> defaults = [
+    RubberDateRangePickerPreset('Next 7 days', to: 6),
+    RubberDateRangePickerPreset('Next 14 days', to: 13),
+    RubberDateRangePickerPreset('Last 7 days', from: -6),
+    RubberDateRangePickerPreset('Last 30 days', from: -29),
   ];
 }
 
-/// A rubber field that shows a date and pops a [SlimeCalendar] open below it.
+/// A rubber field that shows a date and pops a [RubberCalendar] open below it.
 ///
 /// The trigger is an outline-style rubber field with a calendar icon and the
 /// formatted date (or [placeholder]). The panel grows out of it with a
 /// wobble; picking a day sends the blob over to it and closes the panel.
 /// Optional [presets] add a side column of shortcuts.
-class SlimeDatePicker extends StatefulWidget {
-  const SlimeDatePicker({
+class RubberDatePicker extends StatefulWidget {
+  const RubberDatePicker({
     super.key,
     required this.value,
     required this.onChanged,
@@ -88,8 +88,8 @@ class SlimeDatePicker extends StatefulWidget {
     this.yearPicker = false,
     this.today,
     this.width = 260,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.start,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.start,
     this.invalid = false,
     this.semanticLabel,
   });
@@ -105,8 +105,8 @@ class SlimeDatePicker extends StatefulWidget {
   /// Formats the value. Defaults to "December 18, 2026".
   final String Function(DateTime date)? format;
 
-  /// Shortcuts in a side column, e.g. [SlimeDatePickerPreset.defaults].
-  final List<SlimeDatePickerPreset>? presets;
+  /// Shortcuts in a side column, e.g. [RubberDatePickerPreset.defaults].
+  final List<RubberDatePickerPreset>? presets;
   final DateTime? minDate;
   final DateTime? maxDate;
   final bool Function(DateTime day)? isDayDisabled;
@@ -120,18 +120,18 @@ class SlimeDatePicker extends StatefulWidget {
 
   /// Width of the trigger; null sizes it to its text.
   final double? width;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
 
   /// Draws a destructive ring (validation failed).
   final bool invalid;
   final String? semanticLabel;
 
   @override
-  State<SlimeDatePicker> createState() => _SlimeDatePickerState();
+  State<RubberDatePicker> createState() => _RubberDatePickerState();
 }
 
-class _SlimeDatePickerState extends State<SlimeDatePicker> {
+class _RubberDatePickerState extends State<RubberDatePicker> {
   final MenuController _menu = MenuController();
   Timer? _closeTimer;
 
@@ -157,7 +157,7 @@ class _SlimeDatePickerState extends State<SlimeDatePicker> {
     final presets = widget.presets;
     return _PickerFrame(
       controller: _menu,
-      text: value == null ? null : (widget.format?.call(value) ?? SlimeCalendar.formatDate(value)),
+      text: value == null ? null : (widget.format?.call(value) ?? RubberCalendar.formatDate(value)),
       placeholder: widget.placeholder,
       width: widget.width,
       enabled: widget.onChanged != null,
@@ -167,7 +167,7 @@ class _SlimeDatePickerState extends State<SlimeDatePicker> {
       align: widget.align,
       presets: presets == null ? null : [for (final p in presets) p.label],
       onPreset: (i) => _pick(presets![i].dateFor(_today), delay: const Duration(milliseconds: 380)),
-      calendar: (context) => SlimeCalendar(
+      calendar: (context) => RubberCalendar(
         surface: false,
         autofocus: true,
         selected: value,
@@ -184,11 +184,11 @@ class _SlimeDatePickerState extends State<SlimeDatePicker> {
   }
 }
 
-/// Like [SlimeDatePicker] but picks a [SlimeCalendarRange] on a calendar
+/// Like [RubberDatePicker] but picks a [RubberCalendarRange] on a calendar
 /// that shows [numberOfMonths] months; the rubber band stretches from the
 /// first tapped day to the second, then the panel closes.
-class SlimeDateRangePicker extends StatefulWidget {
-  const SlimeDateRangePicker({
+class RubberDateRangePicker extends StatefulWidget {
+  const RubberDateRangePicker({
     super.key,
     required this.value,
     required this.onChanged,
@@ -202,24 +202,24 @@ class SlimeDateRangePicker extends StatefulWidget {
     this.weekStartsOn = DateTime.monday,
     this.today,
     this.width = 300,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.start,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.start,
     this.invalid = false,
     this.semanticLabel,
   });
 
-  final SlimeCalendarRange? value;
+  final RubberCalendarRange? value;
 
   /// Called on every tap (the first tap gives a range without an end).
   /// Null disables the picker.
-  final ValueChanged<SlimeCalendarRange>? onChanged;
+  final ValueChanged<RubberCalendarRange>? onChanged;
   final String placeholder;
 
   /// Formats the value. Defaults to "Dec 18, 2026 - Jan 4, 2027".
-  final String Function(SlimeCalendarRange range)? format;
+  final String Function(RubberCalendarRange range)? format;
 
-  /// Shortcuts in a side column, e.g. [SlimeDateRangePickerPreset.defaults].
-  final List<SlimeDateRangePickerPreset>? presets;
+  /// Shortcuts in a side column, e.g. [RubberDateRangePickerPreset.defaults].
+  final List<RubberDateRangePickerPreset>? presets;
   final int numberOfMonths;
   final DateTime? minDate;
   final DateTime? maxDate;
@@ -227,23 +227,23 @@ class SlimeDateRangePicker extends StatefulWidget {
   final int weekStartsOn;
   final DateTime? today;
   final double? width;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
   final bool invalid;
   final String? semanticLabel;
 
   /// The default text for a range.
-  static String formatRange(SlimeCalendarRange range) {
-    final start = SlimeCalendar.formatDate(range.start, short: true);
+  static String formatRange(RubberCalendarRange range) {
+    final start = RubberCalendar.formatDate(range.start, short: true);
     if (range.end == null) return '$start - ...';
-    return '$start - ${SlimeCalendar.formatDate(range.end!, short: true)}';
+    return '$start - ${RubberCalendar.formatDate(range.end!, short: true)}';
   }
 
   @override
-  State<SlimeDateRangePicker> createState() => _SlimeDateRangePickerState();
+  State<RubberDateRangePicker> createState() => _RubberDateRangePickerState();
 }
 
-class _SlimeDateRangePickerState extends State<SlimeDateRangePicker> {
+class _RubberDateRangePickerState extends State<RubberDateRangePicker> {
   final MenuController _menu = MenuController();
   Timer? _closeTimer;
 
@@ -255,7 +255,7 @@ class _SlimeDateRangePickerState extends State<SlimeDateRangePicker> {
     super.dispose();
   }
 
-  void _pick(SlimeCalendarRange range, {Duration delay = const Duration(milliseconds: 420)}) {
+  void _pick(RubberCalendarRange range, {Duration delay = const Duration(milliseconds: 420)}) {
     widget.onChanged?.call(range);
     _closeTimer?.cancel();
     if (!range.isComplete) return;
@@ -270,7 +270,7 @@ class _SlimeDateRangePickerState extends State<SlimeDateRangePicker> {
     final presets = widget.presets;
     return _PickerFrame(
       controller: _menu,
-      text: value == null ? null : (widget.format?.call(value) ?? SlimeDateRangePicker.formatRange(value)),
+      text: value == null ? null : (widget.format?.call(value) ?? RubberDateRangePicker.formatRange(value)),
       placeholder: widget.placeholder,
       width: widget.width,
       enabled: widget.onChanged != null,
@@ -280,8 +280,8 @@ class _SlimeDateRangePickerState extends State<SlimeDateRangePicker> {
       align: widget.align,
       presets: presets == null ? null : [for (final p in presets) p.label],
       onPreset: (i) => _pick(presets![i].rangeFor(_today), delay: const Duration(milliseconds: 520)),
-      calendar: (context) => SlimeCalendar(
-        mode: SlimeCalendarMode.range,
+      calendar: (context) => RubberCalendar(
+        mode: RubberCalendarMode.range,
         surface: false,
         autofocus: true,
         numberOfMonths: widget.numberOfMonths,
@@ -323,15 +323,15 @@ class _PickerFrame extends StatelessWidget {
   final bool enabled;
   final bool invalid;
   final String? semanticLabel;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
   final List<String>? presets;
   final ValueChanged<int> onPreset;
   final WidgetBuilder calendar;
 
   @override
   Widget build(BuildContext context) {
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: controller,
       side: side,
       align: align,
@@ -345,13 +345,13 @@ class _PickerFrame extends StatelessWidget {
         onPressed: enabled ? controller.toggle : null,
       ),
       overlayBuilder: (context, controller) {
-        final theme = SlimeTheme.of(context);
+        final theme = RubberTheme.of(context);
         return Semantics(
           container: true,
           explicitChildNodes: true,
           child: FocusScope(
             autofocus: true,
-            child: SlimePanel(
+            child: RubberPanel(
               padding: const EdgeInsets.all(10),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -405,7 +405,7 @@ class _DateTrigger extends StatefulWidget {
 }
 
 class _DateTriggerState extends State<_DateTrigger> {
-  final SlimeController _body = SlimeController();
+  final RubberController _body = RubberController();
   bool _hovered = false;
   bool _focused = false;
 
@@ -419,7 +419,7 @@ class _DateTriggerState extends State<_DateTrigger> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final empty = widget.text == null;
     final label = Text(
       widget.text ?? widget.placeholder,
@@ -435,7 +435,7 @@ class _DateTriggerState extends State<_DateTrigger> {
     final row = Row(
       mainAxisSize: widget.width == null ? MainAxisSize.min : MainAxisSize.max,
       children: [
-        SlimeIcon(SlimeIcons.calendar, size: 16, color: empty ? theme.mutedForeground : theme.foreground),
+        RubberIcon(RubberIcons.calendar, size: 16, color: empty ? theme.mutedForeground : theme.foreground),
         const SizedBox(width: 10),
         if (widget.width == null) Flexible(child: label) else Expanded(child: label),
       ],
@@ -443,10 +443,10 @@ class _DateTriggerState extends State<_DateTrigger> {
     Widget body = TweenAnimationBuilder<double>(
       tween: Tween(end: _hovered && _enabled ? 1.0 : 0.6),
       duration: const Duration(milliseconds: 170),
-      builder: (context, opacity, child) => SlimeBody(
+      builder: (context, opacity, child) => RubberBody(
         controller: _body,
         color: theme.surface,
-        texture: SlimeTexture.none,
+        texture: RubberTexture.none,
         elevation: 0.6,
         surfaceOpacity: opacity,
         interactive: _enabled,
@@ -504,7 +504,7 @@ class _PresetListState extends State<_PresetList> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return SizedBox(
       width: 128,
       child: Column(
@@ -518,10 +518,10 @@ class _PresetListState extends State<_PresetList> {
               style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w600),
             ),
           ),
-          SlimeIndicator(
+          RubberIndicator(
             active: _focused ?? _hovered,
             color: theme.secondary,
-            texture: SlimeTexture.none,
+            texture: RubberTexture.none,
             elevation: 0.4,
             borderRadius: 10,
             child: MouseRegion(
@@ -531,7 +531,7 @@ class _PresetListState extends State<_PresetList> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var i = 0; i < widget.labels.length; i++)
-                    SlimeIndicatorTarget(
+                    RubberIndicatorTarget(
                       id: i,
                       child: _PresetItem(
                         label: widget.labels[i],
@@ -570,7 +570,7 @@ class _PresetItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Semantics(
       button: true,
       label: label,

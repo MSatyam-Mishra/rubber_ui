@@ -1,22 +1,22 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:slime_ui/src/components/button.dart';
-import 'package:slime_ui/src/components/checkbox.dart';
-import 'package:slime_ui/src/components/input.dart';
-import 'package:slime_ui/src/components/kbd.dart';
-import 'package:slime_ui/src/components/label.dart';
-import 'package:slime_ui/src/components/popover.dart';
-import 'package:slime_ui/src/components/separator.dart';
-import 'package:slime_ui/src/components/spinner.dart';
-import 'package:slime_ui/src/foundation/slime_app.dart';
-import 'package:slime_ui/src/foundation/slime_body.dart';
-import 'package:slime_ui/src/foundation/slime_indicator.dart';
-import 'package:slime_ui/src/foundation/slime_overlay.dart';
-import 'package:slime_ui/src/foundation/slime_theme.dart';
+import 'package:rubber_ui/src/components/button.dart';
+import 'package:rubber_ui/src/components/checkbox.dart';
+import 'package:rubber_ui/src/components/input.dart';
+import 'package:rubber_ui/src/components/kbd.dart';
+import 'package:rubber_ui/src/components/label.dart';
+import 'package:rubber_ui/src/components/popover.dart';
+import 'package:rubber_ui/src/components/separator.dart';
+import 'package:rubber_ui/src/components/spinner.dart';
+import 'package:rubber_ui/src/foundation/rubber_app.dart';
+import 'package:rubber_ui/src/foundation/rubber_body.dart';
+import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
+import 'package:rubber_ui/src/foundation/rubber_overlay.dart';
+import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
-Widget _app(Widget child) => SlimeApp(
-      theme: SlimeThemeData.light(alive: false),
+Widget _app(Widget child) => RubberApp(
+      theme: RubberThemeData.light(alive: false),
       home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
     );
 
@@ -32,10 +32,10 @@ void main() {
     await tester.pumpWidget(_app(Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SlimeButton(onPressed: () => taps++, child: const Text('Go')),
-        const SlimeButton(onPressed: null, child: Text('Off')),
-        SlimeButton(loading: true, onPressed: () => taps++, child: const Text('Busy')),
-        SlimeButton(variant: SlimeButtonVariant.link, onPressed: () => taps++, child: const Text('Link')),
+        RubberButton(onPressed: () => taps++, child: const Text('Go')),
+        const RubberButton(onPressed: null, child: Text('Off')),
+        RubberButton(loading: true, onPressed: () => taps++, child: const Text('Busy')),
+        RubberButton(variant: RubberButtonVariant.link, onPressed: () => taps++, child: const Text('Link')),
       ],
     )));
     await tester.tap(find.text('Go'));
@@ -44,12 +44,12 @@ void main() {
     await tester.tap(find.text('Link'));
     await tester.pump(const Duration(seconds: 1));
     expect(taps, 2);
-    expect(find.byType(SlimeSpinner), findsOneWidget);
+    expect(find.byType(RubberSpinner), findsOneWidget);
   });
 
   testWidgets('button activates with the keyboard', (tester) async {
     var taps = 0;
-    await tester.pumpWidget(_app(SlimeButton(autofocus: true, onPressed: () => taps++, child: const Text('Go'))));
+    await tester.pumpWidget(_app(RubberButton(autofocus: true, onPressed: () => taps++, child: const Text('Go'))));
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pump(const Duration(seconds: 1));
@@ -61,10 +61,10 @@ void main() {
     String? changed;
     await tester.pumpWidget(_app(SizedBox(
       width: 300,
-      child: SlimeInput(controller: controller, placeholder: 'Email', onChanged: (v) => changed = v),
+      child: RubberInput(controller: controller, placeholder: 'Email', onChanged: (v) => changed = v),
     )));
     expect(find.text('Email'), findsOneWidget);
-    await tester.tap(find.byType(SlimeInput));
+    await tester.tap(find.byType(RubberInput));
     await tester.pump();
     await tester.enterText(find.byType(EditableText), 'duck@pond.io');
     await tester.pump(const Duration(seconds: 1));
@@ -79,8 +79,8 @@ void main() {
     await tester.pumpWidget(_app(Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SlimeLabel('Name', focusNode: focus),
-        SizedBox(width: 200, child: SlimeInput(focusNode: focus)),
+        RubberLabel('Name', focusNode: focus),
+        SizedBox(width: 200, child: RubberInput(focusNode: focus)),
       ],
     )));
     await tester.tap(find.text('Name'));
@@ -91,7 +91,7 @@ void main() {
   testWidgets('checkbox toggles and cycles through indeterminate', (tester) async {
     bool? value = false;
     await tester.pumpWidget(_app(StatefulBuilder(
-      builder: (context, setState) => SlimeCheckbox(
+      builder: (context, setState) => RubberCheckbox(
         value: value,
         tristate: true,
         label: const Text('Terms'),
@@ -110,8 +110,8 @@ void main() {
   });
 
   testWidgets('popover opens, closes on Escape and on outside tap', (tester) async {
-    await tester.pumpWidget(_app(SlimePopover(
-      builder: (context, controller) => SlimeButton(onPressed: controller.toggle, child: const Text('Open')),
+    await tester.pumpWidget(_app(RubberPopover(
+      builder: (context, controller) => RubberButton(onPressed: controller.toggle, child: const Text('Open')),
       content: const Text('Inside'),
     )));
     expect(find.text('Inside'), findsNothing);
@@ -133,19 +133,19 @@ void main() {
   });
 
   test('placement flips when there is no room below', () {
-    final p = SlimePlacement.compute(
+    final p = RubberPlacement.compute(
       anchor: const Rect.fromLTWH(100, 560, 80, 30),
       panel: const Size(200, 120),
       overlay: const Size(800, 600),
     );
-    expect(p.side, SlimeSide.top);
+    expect(p.side, RubberSide.top);
     expect(p.offset.dy, lessThan(560));
-    final q = SlimePlacement.compute(
+    final q = RubberPlacement.compute(
       anchor: const Rect.fromLTWH(760, 20, 30, 30),
       panel: const Size(200, 120),
       overlay: const Size(800, 600),
     );
-    expect(q.side, SlimeSide.bottom);
+    expect(q.side, RubberSide.bottom);
     expect(q.offset.dx + 200, lessThanOrEqualTo(792));
   });
 
@@ -154,22 +154,22 @@ void main() {
     late StateSetter set;
     await tester.pumpWidget(_app(StatefulBuilder(builder: (context, setState) {
       set = setState;
-      return SlimeIndicator(
+      return RubberIndicator(
         active: active,
         child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SlimeIndicatorTarget(id: 'a', child: SizedBox(width: 80, height: 30)),
-            SlimeIndicatorTarget(id: 'b', child: SizedBox(width: 120, height: 30)),
+            RubberIndicatorTarget(id: 'a', child: SizedBox(width: 80, height: 30)),
+            RubberIndicatorTarget(id: 'b', child: SizedBox(width: 120, height: 30)),
           ],
         ),
       );
     })));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 16));
-    final blob = find.descendant(of: find.byType(SlimeIndicator), matching: find.byType(SlimeBody));
-    final a = tester.getRect(find.byType(SlimeIndicatorTarget).first);
-    final b = tester.getRect(find.byType(SlimeIndicatorTarget).last);
+    final blob = find.descendant(of: find.byType(RubberIndicator), matching: find.byType(RubberBody));
+    final a = tester.getRect(find.byType(RubberIndicatorTarget).first);
+    final b = tester.getRect(find.byType(RubberIndicatorTarget).last);
     expect(tester.getRect(blob).left, moreOrLessEquals(a.left, epsilon: 0.5));
     set(() => active = 'b');
     var widest = 0.0;
@@ -188,10 +188,10 @@ void main() {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SlimeKbdGroup.keys(const ['Ctrl', 'K']),
-          const SlimeSeparator(label: Text('OR')),
-          const SlimeSpinner(),
-          const SlimeSpinner(style: SlimeSpinnerStyle.dots),
+          RubberKbdGroup.keys(const ['Ctrl', 'K']),
+          const RubberSeparator(label: Text('OR')),
+          const RubberSpinner(),
+          const RubberSpinner(style: RubberSpinnerStyle.dots),
         ],
       ),
     )));

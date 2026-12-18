@@ -5,29 +5,29 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_theme.dart';
 import 'alert_dialog.dart';
 import 'input.dart';
 import 'separator.dart';
 
 /// Scores how well [item] matches [query] (already trimmed and lower-cased).
 /// Return 0 to hide the item; higher scores sort first.
-typedef SlimeCommandFilter = double Function(SlimeCommandItem item, String query);
+typedef RubberCommandFilter = double Function(RubberCommandItem item, String query);
 
-/// An entry of a [SlimeCommand]: a [SlimeCommandItem], a [SlimeCommandGroup]
-/// or a [SlimeCommandSeparator].
+/// An entry of a [RubberCommand]: a [RubberCommandItem], a [RubberCommandGroup]
+/// or a [RubberCommandSeparator].
 @immutable
-sealed class SlimeCommandEntry {
-  const SlimeCommandEntry();
+sealed class RubberCommandEntry {
+  const RubberCommandEntry();
 }
 
-/// One command of a [SlimeCommand].
-class SlimeCommandItem extends SlimeCommandEntry {
-  const SlimeCommandItem({
+/// One command of a [RubberCommand].
+class RubberCommandItem extends RubberCommandEntry {
+  const RubberCommandItem({
     required this.label,
     this.icon,
     this.shortcut,
@@ -43,7 +43,7 @@ class SlimeCommandItem extends SlimeCommandEntry {
   /// Icon before the label.
   final Widget? icon;
 
-  /// Shortcut hint after the label, usually a [SlimeKbd] or [SlimeKbdGroup].
+  /// Shortcut hint after the label, usually a [RubberKbd] or [RubberKbdGroup].
   final Widget? shortcut;
 
   /// Extra words the search matches (synonyms, ids...).
@@ -59,19 +59,19 @@ class SlimeCommandItem extends SlimeCommandEntry {
   final bool checked;
 }
 
-/// A titled group of [SlimeCommandItem]s. Hidden while none of its items
+/// A titled group of [RubberCommandItem]s. Hidden while none of its items
 /// match the search.
-class SlimeCommandGroup extends SlimeCommandEntry {
-  const SlimeCommandGroup({this.heading, required this.items});
+class RubberCommandGroup extends RubberCommandEntry {
+  const RubberCommandGroup({this.heading, required this.items});
 
   /// Muted heading above the items.
   final String? heading;
-  final List<SlimeCommandItem> items;
+  final List<RubberCommandItem> items;
 }
 
 /// A groove between groups. Hidden while searching.
-class SlimeCommandSeparator extends SlimeCommandEntry {
-  const SlimeCommandSeparator();
+class RubberCommandSeparator extends RubberCommandEntry {
+  const RubberCommandSeparator();
 }
 
 /// A command palette: a search field above a filtered list of commands.
@@ -83,9 +83,9 @@ class SlimeCommandSeparator extends SlimeCommandEntry {
 /// or the pointer move it; Enter (or a click) runs the command and squishes
 /// the blob.
 ///
-/// Give it a bounded width. For a modal palette use [showSlimeCommandDialog].
-class SlimeCommand extends StatefulWidget {
-  const SlimeCommand({
+/// Give it a bounded width. For a modal palette use [showRubberCommandDialog].
+class RubberCommand extends StatefulWidget {
+  const RubberCommand({
     super.key,
     required this.children,
     this.placeholder = 'Type a command or search...',
@@ -104,8 +104,8 @@ class SlimeCommand extends StatefulWidget {
     this.highlightColor,
   });
 
-  /// [SlimeCommandGroup]s, [SlimeCommandItem]s and [SlimeCommandSeparator]s.
-  final List<SlimeCommandEntry> children;
+  /// [RubberCommandGroup]s, [RubberCommandItem]s and [RubberCommandSeparator]s.
+  final List<RubberCommandEntry> children;
 
   /// Hint in the search field.
   final String placeholder;
@@ -121,8 +121,8 @@ class SlimeCommand extends StatefulWidget {
   final double maxHeight;
 
   /// Called with the chosen item, before the item's own
-  /// [SlimeCommandItem.onSelected] (e.g. to close a surrounding dialog).
-  final ValueChanged<SlimeCommandItem>? onSelected;
+  /// [RubberCommandItem.onSelected] (e.g. to close a surrounding dialog).
+  final ValueChanged<RubberCommandItem>? onSelected;
 
   /// The search text.
   final TextEditingController? controller;
@@ -130,8 +130,8 @@ class SlimeCommand extends StatefulWidget {
   /// Focus node of the search field.
   final FocusNode? focusNode;
 
-  /// Custom matching; see [SlimeCommandFilter].
-  final SlimeCommandFilter? filter;
+  /// Custom matching; see [RubberCommandFilter].
+  final RubberCommandFilter? filter;
 
   /// Arrow keys wrap around at the ends.
   final bool loop;
@@ -140,15 +140,15 @@ class SlimeCommand extends StatefulWidget {
   final bool decorated;
 
   /// Rubber of the container. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
   final double elevation;
 
   /// Rubber of the highlight blob. Defaults to the theme's primary.
-  final SlimeColor? highlightColor;
+  final RubberColor? highlightColor;
 
   /// The default matcher: prefix > word start > substring > keyword >
   /// fuzzy (letters in order, fewer gaps score higher).
-  static double defaultFilter(SlimeCommandItem item, String query) {
+  static double defaultFilter(RubberCommandItem item, String query) {
     if (query.isEmpty) return 1;
     final label = item.label.toLowerCase();
     if (label.startsWith(query)) return 5;
@@ -178,7 +178,7 @@ class SlimeCommand extends StatefulWidget {
   }
 
   @override
-  State<SlimeCommand> createState() => _SlimeCommandState();
+  State<RubberCommand> createState() => _RubberCommandState();
 }
 
 /// A run of items under one (optional) heading, after filtering.
@@ -188,12 +188,12 @@ class _Block {
 
   final String? heading;
   final bool separator;
-  final List<(int, SlimeCommandItem, double)> items = [];
+  final List<(int, RubberCommandItem, double)> items = [];
 }
 
-class _SlimeCommandState extends State<SlimeCommand> {
+class _RubberCommandState extends State<RubberCommand> {
   final ScrollController _scroll = ScrollController();
-  final SlimeController _blob = SlimeController();
+  final RubberController _blob = RubberController();
   final Map<int, GlobalKey> _rowKeys = <int, GlobalKey>{};
   TextEditingController? _ownText;
   FocusNode? _ownFocus;
@@ -206,10 +206,10 @@ class _SlimeCommandState extends State<SlimeCommand> {
 
   /// Visible, enabled item ids in display order (rebuilt every build).
   List<int> _order = const [];
-  Map<int, SlimeCommandItem> _byId = const {};
+  Map<int, RubberCommandItem> _byId = const {};
 
   TextEditingController get _text => widget.controller ?? (_ownText ??= TextEditingController());
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeCommand'));
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberCommand'));
   bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
@@ -220,7 +220,7 @@ class _SlimeCommandState extends State<SlimeCommand> {
   }
 
   @override
-  void didUpdateWidget(SlimeCommand oldWidget) {
+  void didUpdateWidget(RubberCommand oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
       (oldWidget.controller ?? _ownText)?.removeListener(_queryChanged);
@@ -332,11 +332,11 @@ class _SlimeCommandState extends State<SlimeCommand> {
 
   List<_Block> _filter() {
     final q = _query.trim().toLowerCase();
-    final score = widget.filter ?? SlimeCommand.defaultFilter;
+    final score = widget.filter ?? RubberCommand.defaultFilter;
     final blocks = <_Block>[];
     var id = 0;
     _Block? loose;
-    void add(_Block block, SlimeCommandItem item) {
+    void add(_Block block, RubberCommandItem item) {
       final s = q.isEmpty ? 1.0 : score(item, q);
       if (s > 0) block.items.add((id, item, s));
       id++;
@@ -344,20 +344,20 @@ class _SlimeCommandState extends State<SlimeCommand> {
 
     for (final entry in widget.children) {
       switch (entry) {
-        case SlimeCommandItem():
+        case RubberCommandItem():
           if (loose == null) {
             loose = _Block(null);
             blocks.add(loose);
           }
           add(loose, entry);
-        case SlimeCommandGroup():
+        case RubberCommandGroup():
           loose = null;
           final block = _Block(entry.heading);
           for (final item in entry.items) {
             add(block, item);
           }
           blocks.add(block);
-        case SlimeCommandSeparator():
+        case RubberCommandSeparator():
           loose = null;
           blocks.add(_Block.separator());
       }
@@ -395,13 +395,13 @@ class _SlimeCommandState extends State<SlimeCommand> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final surface = widget.color ?? theme.surface;
     final blob = widget.highlightColor ?? theme.primary;
     final blocks = _filter();
 
     final order = <int>[];
-    final byId = <int, SlimeCommandItem>{};
+    final byId = <int, RubberCommandItem>{};
     for (final block in blocks) {
       for (final (id, item, _) in block.items) {
         byId[id] = item;
@@ -418,7 +418,7 @@ class _SlimeCommandState extends State<SlimeCommand> {
         rows.add(
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-            child: SlimeSeparator(interactive: false),
+            child: RubberSeparator(interactive: false),
           ),
         );
         continue;
@@ -478,7 +478,7 @@ class _SlimeCommandState extends State<SlimeCommand> {
         child: SingleChildScrollView(
           controller: _scroll,
           padding: const EdgeInsets.only(top: 2),
-          child: SlimeIndicator(
+          child: RubberIndicator(
             // A placeholder id until things settle, so the blob plops in on
             // the right row afterwards.
             active: _settled ? _active : -1,
@@ -501,13 +501,13 @@ class _SlimeCommandState extends State<SlimeCommand> {
       skipTraversal: true,
       includeSemantics: false,
       onKeyEvent: _onKey,
-      child: SlimeInput(
+      child: RubberInput(
         controller: _text,
         focusNode: _focus,
         autofocus: widget.autofocus,
         placeholder: widget.placeholder,
         semanticLabel: widget.placeholder,
-        leading: const SlimeIcon(SlimeIcons.search),
+        leading: const RubberIcon(RubberIcons.search),
         textInputAction: TextInputAction.go,
         // Soft keyboards: "Go" runs the highlighted command and keeps focus.
         onEditingComplete: () {},
@@ -539,7 +539,7 @@ class _SlimeCommandState extends State<SlimeCommand> {
     );
 
     if (!widget.decorated) return body;
-    return SlimeBody(
+    return RubberBody(
       color: surface,
       elevation: widget.elevation,
       borderRadius: theme.radius,
@@ -565,7 +565,7 @@ class _CommandRow extends StatelessWidget {
   });
 
   final int id;
-  final SlimeCommandItem item;
+  final RubberCommandItem item;
   final bool active;
   final Color color;
   final Color activeColor;
@@ -590,7 +590,7 @@ class _CommandRow extends StatelessWidget {
             if (item.shortcut != null) ...[const SizedBox(width: 12), item.shortcut!],
             if (item.checked) ...[
               const SizedBox(width: 10),
-              const SlimeIcon(SlimeIcons.check, size: 15, strokeWidth: 2.4),
+              const RubberIcon(RubberIcons.check, size: 15, strokeWidth: 2.4),
             ],
           ],
         ),
@@ -623,7 +623,7 @@ class _CommandRow extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: enabled ? () => onTap(id) : null,
-          child: SlimeIndicatorTarget(
+          child: RubberIndicatorTarget(
             id: id,
             child: ExcludeSemantics(child: row),
           ),
@@ -633,18 +633,18 @@ class _CommandRow extends StatelessWidget {
   }
 }
 
-/// Shows a [SlimeCommand] palette in a modal rubber dialog.
+/// Shows a [RubberCommand] palette in a modal rubber dialog.
 ///
-/// The dialog drops in like the other Slime dialogs and focuses the search
+/// The dialog drops in like the other Rubber dialogs and focuses the search
 /// field. Picking a command closes it first and then runs the command;
 /// Escape or a tap on the barrier closes it too. Completes with the picked
 /// item, or null when dismissed.
-Future<SlimeCommandItem?> showSlimeCommandDialog({
+Future<RubberCommandItem?> showRubberCommandDialog({
   required BuildContext context,
-  required List<SlimeCommandEntry> children,
+  required List<RubberCommandEntry> children,
   String placeholder = 'Type a command or search...',
   String emptyText = 'No results found.',
-  SlimeCommandFilter? filter,
+  RubberCommandFilter? filter,
   double width = 540,
   double maxHeight = 340,
   bool useRootNavigator = true,
@@ -652,9 +652,9 @@ Future<SlimeCommandItem?> showSlimeCommandDialog({
 }) {
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  final theme = SlimeTheme.of(context);
-  return navigator.push<SlimeCommandItem>(
-    SlimeDialogRoute<SlimeCommandItem>(
+  final theme = RubberTheme.of(context);
+  return navigator.push<RubberCommandItem>(
+    RubberDialogRoute<RubberCommandItem>(
       themes: themes,
       barrierColor: theme.barrierColor,
       barrierDismissible: true,
@@ -686,8 +686,8 @@ class _CommandDialog extends StatelessWidget {
   final double maxHeight;
   final String placeholder;
   final String emptyText;
-  final SlimeCommandFilter? filter;
-  final List<SlimeCommandEntry> children;
+  final RubberCommandFilter? filter;
+  final List<RubberCommandEntry> children;
 
   @override
   Widget build(BuildContext context) {
@@ -706,7 +706,7 @@ class _CommandDialog extends StatelessWidget {
               bindings: <ShortcutActivator, VoidCallback>{
                 const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).maybePop(),
               },
-              child: SlimeCommand(
+              child: RubberCommand(
                 autofocus: true,
                 elevation: 2.2,
                 maxHeight: maxHeight,
@@ -726,7 +726,7 @@ class _CommandDialog extends StatelessWidget {
 
 /// Calls [onSettled] once the transforms above it stop changing.
 ///
-/// [SlimeIndicator] measures its targets in global coordinates, so while a
+/// [RubberIndicator] measures its targets in global coordinates, so while a
 /// panel is still scaled by its pop-open animation (or a dialog by its drop
 /// transition) the blob would land in the wrong place. The blob is held back
 /// until the ancestors have settled (or a short timeout passed).

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -14,7 +14,7 @@ const Demo tooltipDemo = Demo(
 );
 
 Widget _build(BuildContext context) {
-  final theme = SlimeTheme.of(context);
+  final theme = RubberTheme.of(context);
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -23,11 +23,11 @@ Widget _build(BuildContext context) {
         description: 'Rest the pointer on the button for half a second.',
         child: Align(
           alignment: Alignment.centerLeft,
-          child: SlimeTooltip(
+          child: RubberTooltip(
             message: 'Add to library',
-            child: SlimeButton(
-              variant: SlimeButtonVariant.outline,
-              leading: const SlimeIcon(SlimeIcons.plus),
+            child: RubberButton(
+              variant: RubberButtonVariant.outline,
+              leading: const RubberIcon(RubberIcons.plus),
               onPressed: () {},
               child: const Text('Hover me'),
             ),
@@ -42,16 +42,16 @@ Widget _build(BuildContext context) {
         child: DemoWrap(
           children: [
             for (final (side, icon) in const [
-              (SlimeSide.top, SlimeIcons.arrowUp),
-              (SlimeSide.right, SlimeIcons.arrowRight),
-              (SlimeSide.bottom, SlimeIcons.arrowDown),
-              (SlimeSide.left, SlimeIcons.arrowLeft),
+              (RubberSide.top, RubberIcons.arrowUp),
+              (RubberSide.right, RubberIcons.arrowRight),
+              (RubberSide.bottom, RubberIcons.arrowDown),
+              (RubberSide.left, RubberIcons.arrowLeft),
             ])
-              SlimeTooltip(
+              RubberTooltip(
                 side: side,
                 message: 'Popping out of the ${side.name}',
-                child: SlimeButton.icon(
-                  icon: SlimeIcon(icon),
+                child: RubberButton.icon(
+                  icon: RubberIcon(icon),
                   semanticLabel: 'Tooltip on the ${side.name}',
                   onPressed: () {},
                 ),
@@ -64,7 +64,7 @@ Widget _build(BuildContext context) {
         description: 'Press Tab to move through the buttons: keyboard focus opens the bubbles too.',
         child: Align(
           alignment: Alignment.centerLeft,
-          child: SlimeBody(
+          child: RubberBody(
             color: theme.surface,
             interactive: false,
             elevation: 0.8,
@@ -73,22 +73,22 @@ Widget _build(BuildContext context) {
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (final (icon, label, keys) in const [
-                  (SlimeIcons.bold, 'Bold', ['Ctrl', 'B']),
-                  (SlimeIcons.italic, 'Italic', ['Ctrl', 'I']),
-                  (SlimeIcons.underline, 'Underline', ['Ctrl', 'U']),
-                  (SlimeIcons.link, 'Insert link', ['Ctrl', 'K']),
+                  (RubberIcons.bold, 'Bold', ['Ctrl', 'B']),
+                  (RubberIcons.italic, 'Italic', ['Ctrl', 'I']),
+                  (RubberIcons.underline, 'Underline', ['Ctrl', 'U']),
+                  (RubberIcons.link, 'Insert link', ['Ctrl', 'K']),
                 ])
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: SlimeTooltip(
+                    child: RubberTooltip(
                       message: '$label (${keys.join('+')})',
                       content: Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: [Text(label), const SizedBox(width: 10), SlimeKbdGroup.keys(keys)],
+                        children: [Text(label), const SizedBox(width: 10), RubberKbdGroup.keys(keys)],
                       ),
-                      child: SlimeButton.icon(
-                        variant: SlimeButtonVariant.ghost,
-                        icon: SlimeIcon(icon),
+                      child: RubberButton.icon(
+                        variant: RubberButtonVariant.ghost,
+                        icon: RubberIcon(icon),
                         semanticLabel: label,
                         onPressed: () {},
                       ),
@@ -103,18 +103,18 @@ Widget _build(BuildContext context) {
         title: 'With a keyboard shortcut',
         child: Align(
           alignment: Alignment.centerLeft,
-          child: SlimeTooltip(
+          child: RubberTooltip(
             message: 'Save changes (Ctrl+S)',
             content: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text('Save changes'),
                 const SizedBox(width: 10),
-                SlimeKbdGroup.keys(const ['Ctrl', 'S']),
+                RubberKbdGroup.keys(const ['Ctrl', 'S']),
               ],
             ),
-            child: SlimeButton(
-              leading: const SlimeIcon(SlimeIcons.download),
+            child: RubberButton(
+              leading: const RubberIcon(RubberIcons.download),
               onPressed: () {},
               child: const Text('Save'),
             ),
@@ -126,9 +126,9 @@ Widget _build(BuildContext context) {
         description: 'A tooltip can still explain why a control is unavailable.',
         child: const Align(
           alignment: Alignment.centerLeft,
-          child: SlimeTooltip(
+          child: RubberTooltip(
             message: 'You need editor rights to publish',
-            child: SlimeButton(onPressed: null, child: Text('Publish')),
+            child: RubberButton(onPressed: null, child: Text('Publish')),
           ),
         ),
       ),
@@ -137,20 +137,20 @@ Widget _build(BuildContext context) {
         description: 'Long text wraps inside a maximum width.',
         child: Align(
           alignment: Alignment.centerLeft,
-          child: SlimeTooltip(
-            side: SlimeSide.right,
+          child: RubberTooltip(
+            side: RubberSide.right,
             maxWidth: 230,
             message: 'Rubber bubbles: they squash when you poke them and wobble back.',
             content: const Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SlimeIcon(SlimeIcons.sparkles),
+                RubberIcon(RubberIcons.sparkles),
                 SizedBox(width: 8),
                 Flexible(child: Text('Rubber bubbles: they squash when you poke them and wobble back.')),
               ],
             ),
-            child: SlimeButton.icon(
-              icon: const SlimeIcon(SlimeIcons.info),
+            child: RubberButton.icon(
+              icon: const RubberIcon(RubberIcons.info),
               semanticLabel: 'About tooltips',
               onPressed: () {},
             ),

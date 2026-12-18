@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -24,17 +24,17 @@ class _DialogDemoState extends State<_DialogDemo> {
   String _result = 'No dialog opened yet.';
 
   Future<void> _confirm() async {
-    final ok = await showSlimeAlertDialog<bool>(
+    final ok = await showRubberAlertDialog<bool>(
       context: context,
-      builder: (context) => const SlimeAlertDialog(
+      builder: (context) => const RubberAlertDialog(
         title: Text('Are you absolutely sure?'),
         description: Text(
           'This action cannot be undone. This will permanently delete your account '
           'and remove your data from our servers.',
         ),
         actions: [
-          SlimeAlertDialogCancel(child: Text('Cancel')),
-          SlimeAlertDialogAction(child: Text('Continue')),
+          RubberAlertDialogCancel(child: Text('Cancel')),
+          RubberAlertDialogAction(child: Text('Continue')),
         ],
       ),
     );
@@ -42,17 +42,17 @@ class _DialogDemoState extends State<_DialogDemo> {
   }
 
   Future<void> _delete() async {
-    final ok = await showSlimeAlertDialog<bool>(
+    final ok = await showRubberAlertDialog<bool>(
       context: context,
       builder: (context) {
-        final theme = SlimeTheme.of(context);
-        return SlimeAlertDialog(
-          icon: SlimeIcon(SlimeIcons.trash, color: theme.destructive.deep),
+        final theme = RubberTheme.of(context);
+        return RubberAlertDialog(
+          icon: RubberIcon(RubberIcons.trash, color: theme.destructive.deep),
           title: const Text('Delete "Rubber Duck" project?'),
           description: const Text('All 59 squishy components and their springs will be gone for good.'),
           actions: const [
-            SlimeAlertDialogCancel(child: Text('Keep it')),
-            SlimeAlertDialogAction(destructive: true, child: Text('Delete project')),
+            RubberAlertDialogCancel(child: Text('Keep it')),
+            RubberAlertDialogAction(destructive: true, child: Text('Delete project')),
           ],
         );
       },
@@ -69,10 +69,10 @@ class _DialogDemoState extends State<_DialogDemo> {
         children: [
           DemoWrap(
             children: [
-              SlimeButton(onPressed: _confirm, child: const Text('Show Dialog')),
-              SlimeButton(
-                variant: SlimeButtonVariant.destructive,
-                leading: const SlimeIcon(SlimeIcons.trash),
+              RubberButton(onPressed: _confirm, child: const Text('Show Dialog')),
+              RubberButton(
+                variant: RubberButtonVariant.destructive,
+                leading: const RubberIcon(RubberIcons.trash),
                 onPressed: _delete,
                 child: const Text('Delete project'),
               ),

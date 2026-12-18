@@ -2,19 +2,19 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:slime_ui/src/components/calendar.dart';
-import 'package:slime_ui/src/components/carousel.dart';
-import 'package:slime_ui/src/components/chart.dart';
-import 'package:slime_ui/src/components/checkbox.dart';
-import 'package:slime_ui/src/components/data_table.dart';
-import 'package:slime_ui/src/components/date_picker.dart';
-import 'package:slime_ui/src/components/table.dart';
-import 'package:slime_ui/src/foundation/slime_app.dart';
-import 'package:slime_ui/src/foundation/slime_indicator.dart';
-import 'package:slime_ui/src/foundation/slime_theme.dart';
+import 'package:rubber_ui/src/components/calendar.dart';
+import 'package:rubber_ui/src/components/carousel.dart';
+import 'package:rubber_ui/src/components/chart.dart';
+import 'package:rubber_ui/src/components/checkbox.dart';
+import 'package:rubber_ui/src/components/data_table.dart';
+import 'package:rubber_ui/src/components/date_picker.dart';
+import 'package:rubber_ui/src/components/table.dart';
+import 'package:rubber_ui/src/foundation/rubber_app.dart';
+import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
+import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
-Widget app(Widget child) => SlimeApp(
-      theme: SlimeThemeData.light(alive: false),
+Widget app(Widget child) => RubberApp(
+      theme: RubberThemeData.light(alive: false),
       home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
     );
 
@@ -27,11 +27,11 @@ Future<void> frames(WidgetTester t, [int n = 20]) async {
 final DateTime today = DateTime(2026, 12, 18);
 
 void main() {
-  group('SlimeCalendar', () {
+  group('RubberCalendar', () {
     testWidgets('single mode selects a day and moves the blob there', (tester) async {
       DateTime? picked;
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeCalendar(
+        builder: (context, setState) => RubberCalendar(
           today: today,
           selected: picked,
           onSelected: (d) => setState(() => picked = d),
@@ -42,13 +42,13 @@ void main() {
       await tester.tap(find.text('10').first);
       await frames(tester);
       expect(picked, DateTime(2026, 12, 10));
-      final indicator = tester.widget<SlimeIndicator>(find.byType(SlimeIndicator));
+      final indicator = tester.widget<RubberIndicator>(find.byType(RubberIndicator));
       expect(indicator.active, DateTime(2026, 12, 10));
     });
 
     testWidgets('navigates months with buttons and keyboard', (tester) async {
       DateTime? month;
-      await tester.pumpWidget(app(SlimeCalendar(
+      await tester.pumpWidget(app(RubberCalendar(
         today: today,
         onSelected: (_) {},
         onMonthChanged: (m) => month = m,
@@ -71,7 +71,7 @@ void main() {
 
     testWidgets('keyboard arrows move focus and Enter selects', (tester) async {
       DateTime? picked;
-      await tester.pumpWidget(app(SlimeCalendar(
+      await tester.pumpWidget(app(RubberCalendar(
         today: today,
         autofocus: true,
         onSelected: (d) => picked = d,
@@ -93,7 +93,7 @@ void main() {
 
     testWidgets('disabled days, min and max cannot be picked', (tester) async {
       final picked = <DateTime>[];
-      await tester.pumpWidget(app(SlimeCalendar(
+      await tester.pumpWidget(app(RubberCalendar(
         today: today,
         minDate: DateTime(2026, 12, 5),
         maxDate: DateTime(2026, 12, 28),
@@ -117,8 +117,8 @@ void main() {
     testWidgets('multiple mode toggles days', (tester) async {
       Set<DateTime> days = {};
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeCalendar(
-          mode: SlimeCalendarMode.multiple,
+        builder: (context, setState) => RubberCalendar(
+          mode: RubberCalendarMode.multiple,
           today: today,
           selectedDays: days,
           onSelectedDaysChanged: (d) => setState(() => days = d),
@@ -138,10 +138,10 @@ void main() {
     });
 
     testWidgets('range mode picks start then end across two months', (tester) async {
-      SlimeCalendarRange? range;
+      RubberCalendarRange? range;
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeCalendar(
-          mode: SlimeCalendarMode.range,
+        builder: (context, setState) => RubberCalendar(
+          mode: RubberCalendarMode.range,
           numberOfMonths: 2,
           today: today,
           showOutsideDays: false,
@@ -154,7 +154,7 @@ void main() {
       expect(find.text('January 2027'), findsOneWidget);
       await tester.tap(find.text('28').first);
       await frames(tester);
-      expect(range, SlimeCalendarRange(start: DateTime(2026, 12, 28)));
+      expect(range, RubberCalendarRange(start: DateTime(2026, 12, 28)));
       expect(range!.isComplete, isFalse);
       // Hovering previews the band (no state change).
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
@@ -164,17 +164,17 @@ void main() {
       await frames(tester, 5);
       await tester.tap(find.text('4').last);
       await frames(tester);
-      expect(range, SlimeCalendarRange(start: DateTime(2026, 12, 28), end: DateTime(2027, 1, 4)));
+      expect(range, RubberCalendarRange(start: DateTime(2026, 12, 28), end: DateTime(2027, 1, 4)));
       expect(range!.lengthInDays, 8);
       expect(range!.contains(DateTime(2027, 1, 1, 15)), isTrue);
       // A third tap starts over.
       await tester.tap(find.text('10').first);
       await frames(tester);
-      expect(range, SlimeCalendarRange(start: DateTime(2026, 12, 10)));
+      expect(range, RubberCalendarRange(start: DateTime(2026, 12, 10)));
     });
 
     testWidgets('read-only without a callback and Sunday weeks', (tester) async {
-      await tester.pumpWidget(app(SlimeCalendar(today: today, weekStartsOn: DateTime.sunday)));
+      await tester.pumpWidget(app(RubberCalendar(today: today, weekStartsOn: DateTime.sunday)));
       await frames(tester);
       expect(find.text('Su'), findsOneWidget);
       final first = tester.getTopLeft(find.text('Su'));
@@ -182,11 +182,11 @@ void main() {
       expect(first.dx, lessThan(second.dx));
       await tester.tap(find.text('10').first);
       await frames(tester);
-      expect(tester.widget<SlimeIndicator>(find.byType(SlimeIndicator)).active, isNull);
+      expect(tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active, isNull);
     });
 
     testWidgets('year picker jumps to another year', (tester) async {
-      await tester.pumpWidget(app(SlimeCalendar(today: today, yearPicker: true, onSelected: (_) {})));
+      await tester.pumpWidget(app(RubberCalendar(today: today, yearPicker: true, onSelected: (_) {})));
       await frames(tester);
       await tester.tap(find.text('December 2026'));
       await frames(tester);
@@ -199,11 +199,11 @@ void main() {
     });
   });
 
-  group('SlimeDatePicker', () {
+  group('RubberDatePicker', () {
     testWidgets('opens a calendar, picks a day and closes', (tester) async {
       DateTime? value;
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeDatePicker(
+        builder: (context, setState) => RubberDatePicker(
           today: today,
           value: value,
           onChanged: (d) => setState(() => value = d),
@@ -212,21 +212,21 @@ void main() {
       expect(find.text('Pick a date'), findsOneWidget);
       await tester.tap(find.text('Pick a date'));
       await frames(tester);
-      expect(find.byType(SlimeCalendar), findsOneWidget);
+      expect(find.byType(RubberCalendar), findsOneWidget);
       await tester.tap(find.text('24'));
       await frames(tester);
       expect(value, DateTime(2026, 12, 24));
-      expect(find.byType(SlimeCalendar), findsNothing);
+      expect(find.byType(RubberCalendar), findsNothing);
       expect(find.text('December 24, 2026'), findsOneWidget);
     });
 
     testWidgets('presets pick a date', (tester) async {
       DateTime? value;
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeDatePicker(
+        builder: (context, setState) => RubberDatePicker(
           today: today,
           value: value,
-          presets: SlimeDatePickerPreset.defaults,
+          presets: RubberDatePickerPreset.defaults,
           onChanged: (d) => setState(() => value = d),
         ),
       )));
@@ -235,20 +235,20 @@ void main() {
       await tester.tap(find.text('In a week'));
       await frames(tester, 30);
       expect(value, DateTime(2026, 12, 25));
-      expect(find.byType(SlimeCalendar), findsNothing);
+      expect(find.byType(RubberCalendar), findsNothing);
     });
 
     testWidgets('disabled picker does not open', (tester) async {
-      await tester.pumpWidget(app(const SlimeDatePicker(value: null, onChanged: null)));
+      await tester.pumpWidget(app(const RubberDatePicker(value: null, onChanged: null)));
       await tester.tap(find.text('Pick a date'));
       await frames(tester);
-      expect(find.byType(SlimeCalendar), findsNothing);
+      expect(find.byType(RubberCalendar), findsNothing);
     });
 
     testWidgets('range picker closes once both ends are picked', (tester) async {
-      SlimeCalendarRange? value;
+      RubberCalendarRange? value;
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeDateRangePicker(
+        builder: (context, setState) => RubberDateRangePicker(
           today: today,
           value: value,
           onChanged: (r) => setState(() => value = r),
@@ -259,25 +259,25 @@ void main() {
       expect(find.text('January 2027'), findsOneWidget);
       await tester.tap(find.text('21').first);
       await frames(tester);
-      expect(find.byType(SlimeCalendar), findsOneWidget);
+      expect(find.byType(RubberCalendar), findsOneWidget);
       await tester.tap(find.text('23').first);
       await frames(tester, 30);
-      expect(value, SlimeCalendarRange(start: DateTime(2026, 12, 21), end: DateTime(2026, 12, 23)));
-      expect(find.byType(SlimeCalendar), findsNothing);
+      expect(value, RubberCalendarRange(start: DateTime(2026, 12, 21), end: DateTime(2026, 12, 23)));
+      expect(find.byType(RubberCalendar), findsNothing);
       expect(find.text('Dec 21, 2026 - Dec 23, 2026'), findsOneWidget);
     });
   });
 
-  group('SlimeCarousel', () {
+  group('RubberCarousel', () {
     List<Widget> slides(int n) => [for (var i = 1; i <= n; i++) Center(child: Text('Slide $i'))];
 
     testWidgets('arrows, dots and callbacks change the slide', (tester) async {
       final pages = <int>[];
-      final controller = SlimeCarouselController();
+      final controller = RubberCarouselController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(app(SizedBox(
         width: 400,
-        child: SlimeCarousel(items: slides(5), controller: controller, onPageChanged: pages.add),
+        child: RubberCarousel(items: slides(5), controller: controller, onPageChanged: pages.add),
       )));
       await frames(tester);
       expect(find.text('Slide 1'), findsOneWidget);
@@ -297,16 +297,16 @@ void main() {
       controller.previous();
       await frames(tester);
       expect(controller.page, 2);
-      final dots = tester.widget<SlimeIndicator>(find.byType(SlimeIndicator));
+      final dots = tester.widget<RubberIndicator>(find.byType(RubberIndicator));
       expect(dots.active, 2);
     });
 
     testWidgets('keyboard arrows step through slides', (tester) async {
-      final controller = SlimeCarouselController();
+      final controller = RubberCarouselController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(app(SizedBox(
         width: 400,
-        child: SlimeCarousel(items: slides(3), controller: controller),
+        child: RubberCarousel(items: slides(3), controller: controller),
       )));
       await frames(tester);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -324,11 +324,11 @@ void main() {
     });
 
     testWidgets('dragging past the edge stretches and springs back', (tester) async {
-      final controller = SlimeCarouselController();
+      final controller = RubberCarouselController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(app(SizedBox(
         width: 400,
-        child: SlimeCarousel(items: slides(3), controller: controller, showArrows: false),
+        child: RubberCarousel(items: slides(3), controller: controller, showArrows: false),
       )));
       await frames(tester);
       final gesture = await tester.startGesture(tester.getCenter(find.text('Slide 1')));
@@ -349,11 +349,11 @@ void main() {
     });
 
     testWidgets('loops around both ends', (tester) async {
-      final looping = SlimeCarouselController();
+      final looping = RubberCarouselController();
       addTearDown(looping.dispose);
       await tester.pumpWidget(app(SizedBox(
         width: 500,
-        child: SlimeCarousel(items: slides(3), controller: looping, loop: true, height: 120),
+        child: RubberCarousel(items: slides(3), controller: looping, loop: true, height: 120),
       )));
       await frames(tester);
       looping.previous();
@@ -369,11 +369,11 @@ void main() {
     });
 
     testWidgets('shows several slides per view and autoplays', (tester) async {
-      final multi = SlimeCarouselController();
+      final multi = RubberCarouselController();
       addTearDown(multi.dispose);
       await tester.pumpWidget(app(SizedBox(
         width: 600,
-        child: SlimeCarousel(items: slides(5), controller: multi, viewportFraction: 1 / 3, autoplay: const Duration(seconds: 2)),
+        child: RubberCarousel(items: slides(5), controller: multi, viewportFraction: 1 / 3, autoplay: const Duration(seconds: 2)),
       )));
       await tester.pump();
       expect(multi.pageCount, 3);
@@ -393,11 +393,11 @@ void main() {
     });
 
     testWidgets('vertical carousel uses up and down buttons', (tester) async {
-      final controller = SlimeCarouselController();
+      final controller = RubberCarouselController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(app(SizedBox(
         width: 300,
-        child: SlimeCarousel(items: slides(3), axis: Axis.vertical, height: 200, controller: controller),
+        child: RubberCarousel(items: slides(3), axis: Axis.vertical, height: 200, controller: controller),
       )));
       await frames(tester);
       await tester.tap(find.bySemanticsLabel('Next slide'));
@@ -411,8 +411,8 @@ void main() {
   group('Charts', () {
     const months = ['January', 'February', 'March', 'April', 'May', 'June'];
     const series = [
-      SlimeChartSeries(name: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-      SlimeChartSeries(name: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
+      RubberChartSeries(name: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+      RubberChartSeries(name: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
     ];
 
     Future<TestGesture> hoverAt(WidgetTester tester, Offset position) async {
@@ -427,13 +427,13 @@ void main() {
     testWidgets('bar chart grows in, shows axes and a tooltip on hover', (tester) async {
       await tester.pumpWidget(app(SizedBox(
         width: 500,
-        child: SlimeBarChart(labels: months, series: series, labelFormatter: (l) => l.substring(0, 3)),
+        child: RubberBarChart(labels: months, series: series, labelFormatter: (l) => l.substring(0, 3)),
       )));
       await frames(tester, 30);
       expect(find.text('Jan'), findsOneWidget);
       expect(find.text('Desktop'), findsOneWidget); // legend
       expect(find.text('300'), findsOneWidget); // y axis
-      final chart = tester.getTopLeft(find.byType(SlimeBarChart));
+      final chart = tester.getTopLeft(find.byType(RubberBarChart));
       // Second category ("February") of a 6 category plot from x=46 to x=492.
       final mouse = await hoverAt(tester, chart + Offset(46 + (446 / 6) * 1.5, 150));
       expect(find.text('February'), findsOneWidget);
@@ -450,9 +450,9 @@ void main() {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SlimeBarChart(labels: months, series: series, stacked: true, height: 160, showLegend: false),
-            const SlimeLineChart(labels: months, series: series, height: 160, showLegend: false),
-            SlimeAreaChart(
+            const RubberBarChart(labels: months, series: series, stacked: true, height: 160, showLegend: false),
+            const RubberLineChart(labels: months, series: series, height: 160, showLegend: false),
+            RubberAreaChart(
               labels: months,
               series: series,
               stacked: true,
@@ -463,10 +463,10 @@ void main() {
         ),
       )));
       await frames(tester, 30);
-      expect(find.byType(SlimeAreaChart), findsOneWidget);
+      expect(find.byType(RubberAreaChart), findsOneWidget);
       // Stacked bars scale to the stack total (305 + 200 = 505 -> 600).
       expect(find.text('600'), findsOneWidget);
-      final area = tester.getTopLeft(find.byType(SlimeAreaChart));
+      final area = tester.getTopLeft(find.byType(RubberAreaChart));
       await hoverAt(tester, area + const Offset(46 + 14, 60));
       // Three axis labels plus the tooltip title.
       expect(find.text('January'), findsNWidgets(4));
@@ -474,22 +474,22 @@ void main() {
     });
 
     testWidgets('donut shows the total and a hovered slice', (tester) async {
-      await tester.pumpWidget(app(const SlimePieChart(
+      await tester.pumpWidget(app(const RubberPieChart(
         size: 240,
         centerLabel: 'Visitors',
         slices: [
-          SlimeChartSlice(label: 'Chrome', value: 275),
-          SlimeChartSlice(label: 'Safari', value: 200),
-          SlimeChartSlice(label: 'Firefox', value: 187),
-          SlimeChartSlice(label: 'Edge', value: 173),
-          SlimeChartSlice(label: 'Other', value: 90),
+          RubberChartSlice(label: 'Chrome', value: 275),
+          RubberChartSlice(label: 'Safari', value: 200),
+          RubberChartSlice(label: 'Firefox', value: 187),
+          RubberChartSlice(label: 'Edge', value: 173),
+          RubberChartSlice(label: 'Other', value: 90),
         ],
       )));
       await frames(tester, 30);
       expect(find.text('925'), findsOneWidget);
       expect(find.text('Visitors'), findsOneWidget);
       expect(find.text('Chrome'), findsOneWidget); // legend
-      final pie = tester.getTopLeft(find.byType(SlimePieChart));
+      final pie = tester.getTopLeft(find.byType(RubberPieChart));
       // Just clockwise of 12 o'clock, inside the ring: Chrome.
       await hoverAt(tester, pie + const Offset(120 + 25, 120 - 82));
       expect(find.text('Chrome'), findsNWidgets(2));
@@ -497,21 +497,21 @@ void main() {
     });
   });
 
-  group('SlimeTable', () {
+  group('RubberTable', () {
     testWidgets('renders header, rows, footer and caption; taps and hovers rows', (tester) async {
       final tapped = <int>[];
       await tester.pumpWidget(app(SizedBox(
         width: 500,
-        child: SlimeTable(
+        child: RubberTable(
           caption: const Text('A list of your recent invoices.'),
           columns: const [
-            SlimeTableColumn(header: Text('Invoice'), width: 100),
-            SlimeTableColumn(header: Text('Status')),
-            SlimeTableColumn(header: Text('Amount'), alignment: AlignmentDirectional.centerEnd),
+            RubberTableColumn(header: Text('Invoice'), width: 100),
+            RubberTableColumn(header: Text('Status')),
+            RubberTableColumn(header: Text('Amount'), alignment: AlignmentDirectional.centerEnd),
           ],
           rows: [
             for (var i = 0; i < 3; i++)
-              SlimeTableRow(
+              RubberTableRow(
                 selected: i == 1,
                 onTap: () => tapped.add(i),
                 cells: [Text('INV00${i + 1}'), const Text('Paid'), Text('\$${(i + 1) * 100}.00')],
@@ -534,17 +534,17 @@ void main() {
       addTearDown(mouse.removePointer);
       await mouse.moveTo(tester.getCenter(find.text('INV002')));
       await frames(tester, 5);
-      expect(tester.widget<SlimeIndicator>(find.byType(SlimeIndicator)).active, 1);
+      expect(tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active, 1);
       await mouse.moveTo(Offset.zero);
       await frames(tester, 5);
-      expect(tester.widget<SlimeIndicator>(find.byType(SlimeIndicator)).active, isNull);
+      expect(tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active, isNull);
     });
 
     testWidgets('shows the empty message', (tester) async {
       await tester.pumpWidget(app(const SizedBox(
         width: 400,
-        child: SlimeTable(
-          columns: [SlimeTableColumn(header: Text('Name'))],
+        child: RubberTable(
+          columns: [RubberTableColumn(header: Text('Name'))],
           rows: [],
           empty: Text('Nothing here'),
         ),
@@ -554,22 +554,22 @@ void main() {
     });
   });
 
-  group('SlimeDataTable', () {
+  group('RubberDataTable', () {
     final payments = [
       for (var i = 0; i < 12; i++)
         (id: 'p$i', email: 'user$i@example.com', amount: 100.0 + (i * 37) % 250, status: i.isEven ? 'success' : 'failed'),
     ];
     final copied = <String>[];
-    List<SlimeDataTableColumn<({String id, String email, double amount, String status})>> columns() => [
-          SlimeDataTableColumn(id: 'status', label: 'Status', cell: (c, r) => Text(r.status)),
-          SlimeDataTableColumn(
+    List<RubberDataTableColumn<({String id, String email, double amount, String status})>> columns() => [
+          RubberDataTableColumn(id: 'status', label: 'Status', cell: (c, r) => Text(r.status)),
+          RubberDataTableColumn(
             id: 'email',
             label: 'Email',
             flex: 2,
             sortValue: (r) => r.email,
             cell: (c, r) => Text(r.email),
           ),
-          SlimeDataTableColumn(
+          RubberDataTableColumn(
             id: 'amount',
             label: 'Amount',
             alignment: AlignmentDirectional.centerEnd,
@@ -583,7 +583,7 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(app(SizedBox(
         width: 700,
-        child: SlimeDataTable<({String id, String email, double amount, String status})>(
+        child: RubberDataTable<({String id, String email, double amount, String status})>(
           data: payments,
           columns: columns(),
           rowId: (r) => r.id,
@@ -592,8 +592,8 @@ void main() {
           filterPlaceholder: 'Filter emails...',
           onSelectionChanged: onSelection,
           actions: [
-            SlimeDataTableAction(label: 'Copy payment ID', onSelected: (r) => copied.add(r.id)),
-            SlimeDataTableAction(label: 'View customer', separatorBefore: true, onSelected: (_) {}),
+            RubberDataTableAction(label: 'Copy payment ID', onSelected: (r) => copied.add(r.id)),
+            RubberDataTableAction(label: 'View customer', separatorBefore: true, onSelected: (_) {}),
           ],
         ),
       )));
@@ -627,8 +627,8 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Select row').first);
       await frames(tester);
       expect(find.text('4 of 12 row(s) selected.'), findsOneWidget);
-      final header = tester.widget<SlimeCheckbox>(
-        find.ancestor(of: find.bySemanticsLabel('Select all'), matching: find.byType(SlimeCheckbox)).first,
+      final header = tester.widget<RubberCheckbox>(
+        find.ancestor(of: find.bySemanticsLabel('Select all'), matching: find.byType(RubberCheckbox)).first,
       );
       expect(header.value, isNull);
     });
@@ -665,7 +665,7 @@ void main() {
       await tester.tap(find.text('Columns'));
       await frames(tester);
       expect(find.text('Email'), findsNWidgets(2));
-      await tester.tap(find.descendant(of: find.byType(SlimeCheckbox), matching: find.text('Status')));
+      await tester.tap(find.descendant(of: find.byType(RubberCheckbox), matching: find.text('Status')));
       await frames(tester);
       expect(find.text('success'), findsNothing);
       await tester.tapAt(Offset.zero);

@@ -2,22 +2,22 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// An entry in a [SlimeNativeSelect]: an option or a labelled group.
-sealed class SlimeNativeSelectEntry<T> {
-  const SlimeNativeSelectEntry();
+/// An entry in a [RubberNativeSelect]: an option or a labelled group.
+sealed class RubberNativeSelectEntry<T> {
+  const RubberNativeSelectEntry();
 }
 
-/// One choice of a [SlimeNativeSelect].
-class SlimeNativeSelectOption<T> extends SlimeNativeSelectEntry<T> {
-  const SlimeNativeSelectOption({required this.value, required this.label, this.enabled = true});
+/// One choice of a [RubberNativeSelect].
+class RubberNativeSelectOption<T> extends RubberNativeSelectEntry<T> {
+  const RubberNativeSelectOption({required this.value, required this.label, this.enabled = true});
 
   final T value;
   final String label;
@@ -25,11 +25,11 @@ class SlimeNativeSelectOption<T> extends SlimeNativeSelectEntry<T> {
 }
 
 /// A labelled group of options (like an HTML `<optgroup>`).
-class SlimeNativeSelectGroup<T> extends SlimeNativeSelectEntry<T> {
-  const SlimeNativeSelectGroup({required this.label, required this.options});
+class RubberNativeSelectGroup<T> extends RubberNativeSelectEntry<T> {
+  const RubberNativeSelectGroup({required this.label, required this.options});
 
   final String label;
-  final List<SlimeNativeSelectOption<T>> options;
+  final List<RubberNativeSelectOption<T>> options;
 }
 
 /// A simple, lightweight select, styled like a text field.
@@ -41,8 +41,8 @@ class SlimeNativeSelectGroup<T> extends SlimeNativeSelectEntry<T> {
 /// letter jumps to the next option starting with it.
 ///
 /// For search, rich items or custom triggers use the full select instead.
-class SlimeNativeSelect<T> extends StatefulWidget {
-  const SlimeNativeSelect({
+class RubberNativeSelect<T> extends StatefulWidget {
+  const RubberNativeSelect({
     super.key,
     required this.items,
     required this.value,
@@ -58,7 +58,7 @@ class SlimeNativeSelect<T> extends StatefulWidget {
   });
 
   /// Options and option groups, in order.
-  final List<SlimeNativeSelectEntry<T>> items;
+  final List<RubberNativeSelectEntry<T>> items;
 
   /// The selected value, or null to show [placeholder].
   final T? value;
@@ -77,18 +77,18 @@ class SlimeNativeSelect<T> extends StatefulWidget {
   final double maxPanelHeight;
 
   /// Tint of the well. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
   final FocusNode? focusNode;
   final bool autofocus;
   final String? semanticLabel;
 
   @override
-  State<SlimeNativeSelect<T>> createState() => _SlimeNativeSelectState<T>();
+  State<RubberNativeSelect<T>> createState() => _RubberNativeSelectState<T>();
 }
 
-class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
+class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
   final MenuController _menu = MenuController();
-  final SlimeController _well = SlimeController();
+  final RubberController _well = RubberController();
   final List<GlobalKey> _keys = [];
   FocusNode? _ownFocus;
   bool _open = false;
@@ -96,14 +96,14 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
   bool _hovered = false;
   int? _highlight;
 
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeNativeSelect'));
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberNativeSelect'));
   bool get _enabled => widget.onChanged != null;
 
-  List<SlimeNativeSelectOption<T>> get _flat => [
+  List<RubberNativeSelectOption<T>> get _flat => [
         for (final e in widget.items)
           ...switch (e) {
-            SlimeNativeSelectOption<T>() => [e],
-            SlimeNativeSelectGroup<T>() => e.options,
+            RubberNativeSelectOption<T>() => [e],
+            RubberNativeSelectGroup<T>() => e.options,
           },
       ];
 
@@ -114,7 +114,7 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
   }
 
   @override
-  void didUpdateWidget(covariant SlimeNativeSelect<T> oldWidget) {
+  void didUpdateWidget(covariant RubberNativeSelect<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!_enabled && _open) _menu.close();
   }
@@ -127,18 +127,18 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
 
   // ------------------------------------------------------------- navigation
 
-  int? _firstEnabled(List<SlimeNativeSelectOption<T>> flat) {
+  int? _firstEnabled(List<RubberNativeSelectOption<T>> flat) {
     final i = flat.indexWhere((o) => o.enabled);
     return i < 0 ? null : i;
   }
 
-  int? _lastEnabled(List<SlimeNativeSelectOption<T>> flat) {
+  int? _lastEnabled(List<RubberNativeSelectOption<T>> flat) {
     final i = flat.lastIndexWhere((o) => o.enabled);
     return i < 0 ? null : i;
   }
 
   /// The next enabled option after [from] in [delta]'s direction (no wrap).
-  int? _step(List<SlimeNativeSelectOption<T>> flat, int? from, int delta) {
+  int? _step(List<RubberNativeSelectOption<T>> flat, int? from, int delta) {
     if (from == null) return delta > 0 ? _firstEnabled(flat) : _lastEnabled(flat);
     for (var i = from + delta; i >= 0 && i < flat.length; i += delta) {
       if (flat[i].enabled) return i;
@@ -147,7 +147,7 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
   }
 
   /// The next enabled option whose label starts with [char], after [from].
-  int? _typeahead(List<SlimeNativeSelectOption<T>> flat, int? from, String char) {
+  int? _typeahead(List<RubberNativeSelectOption<T>> flat, int? from, String char) {
     final c = char.toLowerCase();
     final n = flat.length;
     final start = from ?? -1;
@@ -292,7 +292,7 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
 
   // ------------------------------------------------------------------ build
 
-  Widget _buildPanel(SlimeThemeData theme) {
+  Widget _buildPanel(RubberThemeData theme) {
     final flat = _flat;
     while (_keys.length < flat.length) {
       _keys.add(GlobalKey());
@@ -301,7 +301,7 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
     final rows = <Widget>[];
     var index = 0;
 
-    Widget option(SlimeNativeSelectOption<T> o, int i) {
+    Widget option(RubberNativeSelectOption<T> o, int i) {
       final isSelected = i == selected;
       final highlighted = i == _highlight;
       Widget row = Padding(
@@ -312,7 +312,7 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
             const SizedBox(width: 12),
             SizedBox.square(
               dimension: 15,
-              child: isSelected ? const SlimeIcon(SlimeIcons.check, size: 15, strokeWidth: 2.4) : null,
+              child: isSelected ? const RubberIcon(RubberIcons.check, size: 15, strokeWidth: 2.4) : null,
             ),
           ],
         ),
@@ -343,7 +343,7 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
             onTap: o.enabled ? () => _choose(i) : null,
             child: Opacity(
               opacity: o.enabled ? 1 : 0.45,
-              child: SlimeIndicatorTarget(id: i, child: row),
+              child: RubberIndicatorTarget(id: i, child: row),
             ),
           ),
         ),
@@ -352,9 +352,9 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
 
     for (final e in widget.items) {
       switch (e) {
-        case SlimeNativeSelectOption<T>():
+        case RubberNativeSelectOption<T>():
           rows.add(option(e, index++));
-        case SlimeNativeSelectGroup<T>():
+        case RubberNativeSelectGroup<T>():
           rows.add(Padding(
             padding: EdgeInsets.fromLTRB(10, rows.isEmpty ? 6 : 12, 10, 4),
             child: Text(
@@ -371,16 +371,16 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      child: SlimePanel(
+      child: RubberPanel(
         padding: const EdgeInsets.all(5),
         child: IntrinsicWidth(
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: widget.maxPanelHeight),
             child: SingleChildScrollView(
-              child: SlimeIndicator(
+              child: RubberIndicator(
                 active: _highlight,
                 color: theme.secondary,
-                texture: SlimeTexture.none,
+                texture: RubberTexture.none,
                 elevation: 0.35,
                 borderRadius: theme.radius * 0.5,
                 stiffness: 420,
@@ -397,7 +397,7 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
     );
   }
 
-  Widget _buildTrigger(SlimeThemeData theme) {
+  Widget _buildTrigger(RubberThemeData theme) {
     final flat = _flat;
     final selected = _selectedIndex;
     final textStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.4, color: theme.foreground);
@@ -440,16 +440,16 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
         children: [
           label,
           const SizedBox(width: 10),
-          SlimeIcon(SlimeIcons.chevronsUpDown, size: 16, color: theme.mutedForeground),
+          RubberIcon(RubberIcons.chevronsUpDown, size: 16, color: theme.mutedForeground),
         ],
       );
     }
 
-    return SlimeBody(
+    return RubberBody(
       controller: _well,
       color: widget.color ?? theme.surface,
       inset: true,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       borderRadius: theme.radius * 0.75,
       squishiness: 0.45,
       elevation: 0,
@@ -465,9 +465,9 @@ class _SlimeNativeSelectState<T> extends State<SlimeNativeSelect<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final selected = _selectedIndex;
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: _menu,
       matchAnchorWidth: true,
       gap: 6,

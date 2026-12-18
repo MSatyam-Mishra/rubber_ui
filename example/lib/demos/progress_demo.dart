@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -55,7 +55,7 @@ class _ProgressDemoState extends State<_ProgressDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     final done = (_upload * _files).floor();
     return Column(
@@ -69,23 +69,23 @@ class _ProgressDemoState extends State<_ProgressDemo> {
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
-                child: SlimeProgress(value: _value, semanticLabel: 'Example progress'),
+                child: RubberProgress(value: _value, semanticLabel: 'Example progress'),
               ),
               const SizedBox(height: 16),
               DemoWrap(
                 spacing: 8,
                 children: [
                   for (final v in const [0.0, 0.25, 0.5, 0.75, 1.0])
-                    SlimeButton(
-                      size: SlimeButtonSize.sm,
-                      variant: _value == v ? SlimeButtonVariant.primary : SlimeButtonVariant.secondary,
+                    RubberButton(
+                      size: RubberButtonSize.sm,
+                      variant: _value == v ? RubberButtonVariant.primary : RubberButtonVariant.secondary,
                       onPressed: () => setState(() => _value = v),
                       child: Text('${(v * 100).round()}%'),
                     ),
-                  SlimeButton(
-                    size: SlimeButtonSize.sm,
-                    variant: SlimeButtonVariant.outline,
-                    leading: const SlimeIcon(SlimeIcons.sparkles),
+                  RubberButton(
+                    size: RubberButtonSize.sm,
+                    variant: RubberButtonVariant.outline,
+                    leading: const RubberIcon(RubberIcons.sparkles),
                     onPressed: () => setState(() => _value = _random.nextDouble()),
                     child: const Text('Random'),
                   ),
@@ -101,7 +101,7 @@ class _ProgressDemoState extends State<_ProgressDemo> {
           description: 'The value climbs in uneven steps, like a real upload.',
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
-            child: SlimeCard(
+            child: RubberCard(
               padding: const EdgeInsets.all(20),
               gap: 14,
               title: const Text('rubber-duck-assets.zip'),
@@ -110,20 +110,20 @@ class _ProgressDemoState extends State<_ProgressDemo> {
                     ? 'All $_files files uploaded.'
                     : (_uploading ? 'Uploading $done of $_files files...' : 'Ready to upload $_files files.'),
               ),
-              action: SlimeBadge(
-                variant: _upload >= 1 ? SlimeBadgeVariant.success : SlimeBadgeVariant.secondary,
+              action: RubberBadge(
+                variant: _upload >= 1 ? RubberBadgeVariant.success : RubberBadgeVariant.secondary,
                 child: Text('${(_upload * 100).round()}%'),
               ),
               footer: Align(
                 alignment: Alignment.centerLeft,
-                child: SlimeButton(
-                  size: SlimeButtonSize.sm,
-                  leading: SlimeIcon(_upload > 0 ? SlimeIcons.refresh : SlimeIcons.upload),
+                child: RubberButton(
+                  size: RubberButtonSize.sm,
+                  leading: RubberIcon(_upload > 0 ? RubberIcons.refresh : RubberIcons.upload),
                   onPressed: _uploading ? null : _startUpload,
                   child: Text(_upload > 0 ? 'Upload again' : 'Start upload'),
                 ),
               ),
-              child: SlimeProgress(
+              child: RubberProgress(
                 value: _upload,
                 color: _upload >= 1 ? theme.success : null,
                 semanticLabel: 'Upload',
@@ -142,15 +142,15 @@ class _ProgressDemoState extends State<_ProgressDemo> {
               children: [
                 Row(
                   children: [
-                    const SlimeSpinner(size: 16),
+                    const RubberSpinner(size: 16),
                     const SizedBox(width: 10),
                     Flexible(child: Text('Connecting to the rubber mine...', style: type.muted)),
                   ],
                 ),
                 const SizedBox(height: 12),
-                const SlimeProgress(semanticLabel: 'Connecting'),
+                const RubberProgress(semanticLabel: 'Connecting'),
                 const SizedBox(height: 20),
-                SlimeProgress(height: 22, color: theme.secondary, semanticLabel: 'Syncing'),
+                RubberProgress(height: 22, color: theme.secondary, semanticLabel: 'Syncing'),
               ],
             ),
           ),
@@ -163,18 +163,18 @@ class _ProgressDemoState extends State<_ProgressDemo> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final (label, color, height, value) in [
-                  ('Lime', SlimeColor.lime, 8.0, 0.82),
-                  ('Ocean', SlimeColor.ocean, 12.0, 0.64),
-                  ('Honey', SlimeColor.honey, 16.0, 0.45),
-                  ('Cherry', SlimeColor.cherry, 20.0, 0.27),
-                  ('Bubblegum', SlimeColor.bubblegum, 26.0, 0.9),
+                  ('Lime', RubberColor.lime, 8.0, 0.82),
+                  ('Ocean', RubberColor.ocean, 12.0, 0.64),
+                  ('Honey', RubberColor.honey, 16.0, 0.45),
+                  ('Cherry', RubberColor.cherry, 20.0, 0.27),
+                  ('Bubblegum', RubberColor.bubblegum, 26.0, 0.9),
                 ])
                   Padding(
                     padding: const EdgeInsets.only(bottom: 14),
                     child: Row(
                       children: [
                         SizedBox(width: 84, child: Text(label, style: type.small)),
-                        Expanded(child: SlimeProgress(value: value, color: color, height: height, semanticLabel: label)),
+                        Expanded(child: RubberProgress(value: value, color: color, height: height, semanticLabel: label)),
                         SizedBox(
                           width: 46,
                           child: Text('${(value * 100).round()}%', textAlign: TextAlign.end, style: type.small),

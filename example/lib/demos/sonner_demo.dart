@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -21,29 +21,29 @@ class _SonnerDemo extends StatefulWidget {
 }
 
 class _SonnerDemoState extends State<_SonnerDemo> {
-  late final SlimeToasterConfig _initialConfig = SlimeSonner.config;
+  late final RubberToasterConfig _initialConfig = RubberSonner.config;
   bool _richColors = false;
   bool _closeButton = false;
   bool _expand = false;
-  SlimeSonnerPosition? _position;
+  RubberSonnerPosition? _position;
   int _burst = 0;
 
   @override
   void dispose() {
     // The toaster is global: leave it the way this page found it.
-    SlimeSonner.config = _initialConfig;
+    RubberSonner.config = _initialConfig;
     super.dispose();
   }
 
   void _show(
     String title, {
     String? description,
-    SlimeSonnerType type = SlimeSonnerType.normal,
-    SlimeSonnerAction? action,
-    SlimeSonnerAction? cancel,
+    RubberSonnerType type = RubberSonnerType.normal,
+    RubberSonnerAction? action,
+    RubberSonnerAction? cancel,
     Object? id,
   }) {
-    SlimeSonner.show(
+    RubberSonner.show(
       context,
       title,
       description: description,
@@ -58,15 +58,15 @@ class _SonnerDemoState extends State<_SonnerDemo> {
   }
 
   void _loading() {
-    final id = SlimeSonner.loading(context, 'Uploading avatar.png', position: _position, closeButton: _closeButton);
+    final id = RubberSonner.loading(context, 'Uploading avatar.png', position: _position, closeButton: _closeButton);
     Future<void>.delayed(const Duration(milliseconds: 2200), () {
-      if (!mounted || !SlimeSonner.ids.contains(id)) return;
-      _show('Avatar uploaded', description: 'It looks great.', type: SlimeSonnerType.success, id: id);
+      if (!mounted || !RubberSonner.ids.contains(id)) return;
+      _show('Avatar uploaded', description: 'It looks great.', type: RubberSonnerType.success, id: id);
     });
   }
 
   void _promise({required bool fail}) {
-    SlimeSonner.promise<String>(
+    RubberSonner.promise<String>(
       context,
       Future<String>.delayed(const Duration(seconds: 2), () {
         if (fail) throw StateError('The server wobbled too hard');
@@ -82,11 +82,11 @@ class _SonnerDemoState extends State<_SonnerDemo> {
 
   void _burstOf(int count) {
     const types = [
-      SlimeSonnerType.normal,
-      SlimeSonnerType.success,
-      SlimeSonnerType.info,
-      SlimeSonnerType.warning,
-      SlimeSonnerType.error,
+      RubberSonnerType.normal,
+      RubberSonnerType.success,
+      RubberSonnerType.info,
+      RubberSonnerType.warning,
+      RubberSonnerType.error,
     ];
     for (var i = 0; i < count; i++) {
       Future<void>.delayed(Duration(milliseconds: 130 * i), () {
@@ -98,15 +98,15 @@ class _SonnerDemoState extends State<_SonnerDemo> {
   }
 
   void _custom() {
-    SlimeSonner.custom(
+    RubberSonner.custom(
       context,
       position: _position,
       duration: const Duration(seconds: 6),
       builder: (context, dismiss) {
-        final type = SlimeTheme.of(context).typography;
+        final type = RubberTheme.of(context).typography;
         return Row(
           children: [
-            const SlimeAvatar(name: 'Pedro Duarte', size: 36, interactive: false),
+            const RubberAvatar(name: 'Pedro Duarte', size: 36, interactive: false),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -125,7 +125,7 @@ class _SonnerDemoState extends State<_SonnerDemo> {
               ),
             ),
             const SizedBox(width: 10),
-            SlimeButton(size: SlimeButtonSize.sm, onPressed: dismiss, child: const Text('Reply')),
+            RubberButton(size: RubberButtonSize.sm, onPressed: dismiss, child: const Text('Reply')),
           ],
         );
       },
@@ -139,37 +139,37 @@ class _SonnerDemoState extends State<_SonnerDemo> {
       children: [
         DemoSection(
           title: 'Types',
-          description: 'Call SlimeSonner.show (or success, info, warning, error, loading) from anywhere.',
+          description: 'Call RubberSonner.show (or success, info, warning, error, loading) from anywhere.',
           child: DemoWrap(
             children: [
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: () => _show('Event has been created'),
                 child: const Text('Default'),
               ),
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
-                onPressed: () => _show('Changes saved', type: SlimeSonnerType.success),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
+                onPressed: () => _show('Changes saved', type: RubberSonnerType.success),
                 child: const Text('Success'),
               ),
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: () =>
-                    _show('Be at the area 10 minutes before the event time', type: SlimeSonnerType.info),
+                    _show('Be at the area 10 minutes before the event time', type: RubberSonnerType.info),
                 child: const Text('Info'),
               ),
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
-                onPressed: () => _show('Event start time cannot be earlier than 8am', type: SlimeSonnerType.warning),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
+                onPressed: () => _show('Event start time cannot be earlier than 8am', type: RubberSonnerType.warning),
                 child: const Text('Warning'),
               ),
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
-                onPressed: () => _show('Event has not been created', type: SlimeSonnerType.error),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
+                onPressed: () => _show('Event has not been created', type: RubberSonnerType.error),
                 child: const Text('Error'),
               ),
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: _loading,
                 child: const Text('Loading'),
               ),
@@ -181,32 +181,32 @@ class _SonnerDemoState extends State<_SonnerDemo> {
           description: 'Actions run their callback and close the toast. Swipe a toast right to throw it away.',
           child: DemoWrap(
             children: [
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: () => _show(
                   'Event has been created',
                   description: 'Sunday, December 03, 2023 at 9:00 AM',
-                  action: SlimeSonnerAction(
+                  action: RubberSonnerAction(
                     label: 'Undo',
-                    onPressed: () => _show('Event removed', type: SlimeSonnerType.info),
+                    onPressed: () => _show('Event removed', type: RubberSonnerType.info),
                   ),
                 ),
                 child: const Text('With action'),
               ),
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: () => _show(
                   'Delete 3 files?',
                   description: 'They will be gone for good.',
-                  action: SlimeSonnerAction(
+                  action: RubberSonnerAction(
                     label: 'Delete',
-                    onPressed: () => _show('Files deleted', type: SlimeSonnerType.success),
+                    onPressed: () => _show('Files deleted', type: RubberSonnerType.success),
                   ),
-                  cancel: SlimeSonnerAction(label: 'Cancel', onPressed: () {}),
+                  cancel: RubberSonnerAction(label: 'Cancel', onPressed: () {}),
                 ),
                 child: const Text('Action and cancel'),
               ),
-              SlimeButton(variant: SlimeButtonVariant.outline, onPressed: _custom, child: const Text('Custom content')),
+              RubberButton(variant: RubberButtonVariant.outline, onPressed: _custom, child: const Text('Custom content')),
             ],
           ),
         ),
@@ -215,13 +215,13 @@ class _SonnerDemoState extends State<_SonnerDemo> {
           description: 'A loading toast that turns into a success or an error toast when the future completes.',
           child: DemoWrap(
             children: [
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: () => _promise(fail: false),
                 child: const Text('Resolve'),
               ),
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: () => _promise(fail: true),
                 child: const Text('Reject'),
               ),
@@ -233,10 +233,10 @@ class _SonnerDemoState extends State<_SonnerDemo> {
           description: 'Newest in front; older toasts peek out behind, scaled down. Only three are visible at a time.',
           child: DemoWrap(
             children: [
-              SlimeButton(onPressed: () => _burstOf(5), child: const Text('Fire five')),
-              SlimeButton(
-                variant: SlimeButtonVariant.secondary,
-                onPressed: () => SlimeSonner.dismiss(),
+              RubberButton(onPressed: () => _burstOf(5), child: const Text('Fire five')),
+              RubberButton(
+                variant: RubberButtonVariant.secondary,
+                onPressed: () => RubberSonner.dismiss(),
                 child: const Text('Dismiss all'),
               ),
             ],
@@ -244,28 +244,28 @@ class _SonnerDemoState extends State<_SonnerDemo> {
         ),
         DemoSection(
           title: 'Options',
-          description: 'Per-toast options and global SlimeSonner.config. They apply to toasts shown from this page.',
+          description: 'Per-toast options and global RubberSonner.config. They apply to toasts shown from this page.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DemoWrap(
                 spacing: 22,
                 children: [
-                  SlimeCheckbox(
+                  RubberCheckbox(
                     value: _richColors,
                     onChanged: (v) => setState(() => _richColors = v ?? false),
                     label: const Text('Rich colors'),
                   ),
-                  SlimeCheckbox(
+                  RubberCheckbox(
                     value: _closeButton,
                     onChanged: (v) => setState(() => _closeButton = v ?? false),
                     label: const Text('Close button'),
                   ),
-                  SlimeCheckbox(
+                  RubberCheckbox(
                     value: _expand,
                     onChanged: (v) {
                       setState(() => _expand = v ?? false);
-                      SlimeSonner.config = SlimeSonner.config.copyWith(expand: _expand);
+                      RubberSonner.config = RubberSonner.config.copyWith(expand: _expand);
                     },
                     label: const Text('Always expanded'),
                   ),
@@ -275,12 +275,12 @@ class _SonnerDemoState extends State<_SonnerDemo> {
               DemoWrap(
                 spacing: 10,
                 children: [
-                  for (final p in SlimeSonnerPosition.values)
-                    SlimeButton(
-                      size: SlimeButtonSize.sm,
+                  for (final p in RubberSonnerPosition.values)
+                    RubberButton(
+                      size: RubberButtonSize.sm,
                       variant: (_position ?? _initialConfig.position) == p
-                          ? SlimeButtonVariant.primary
-                          : SlimeButtonVariant.secondary,
+                          ? RubberButtonVariant.primary
+                          : RubberButtonVariant.secondary,
                       onPressed: () {
                         setState(() => _position = p);
                         final way = p.name.endsWith('Left') ? 'left' : 'right';
@@ -298,11 +298,11 @@ class _SonnerDemoState extends State<_SonnerDemo> {
   }
 }
 
-String _label(SlimeSonnerPosition p) => switch (p) {
-      SlimeSonnerPosition.topLeft => 'Top left',
-      SlimeSonnerPosition.topCenter => 'Top center',
-      SlimeSonnerPosition.topRight => 'Top right',
-      SlimeSonnerPosition.bottomLeft => 'Bottom left',
-      SlimeSonnerPosition.bottomCenter => 'Bottom center',
-      SlimeSonnerPosition.bottomRight => 'Bottom right',
+String _label(RubberSonnerPosition p) => switch (p) {
+      RubberSonnerPosition.topLeft => 'Top left',
+      RubberSonnerPosition.topCenter => 'Top center',
+      RubberSonnerPosition.topRight => 'Top right',
+      RubberSonnerPosition.bottomLeft => 'Bottom left',
+      RubberSonnerPosition.bottomCenter => 'Bottom center',
+      RubberSonnerPosition.bottomRight => 'Bottom right',
     };

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -36,14 +36,14 @@ class _DialogDemoState extends State<_DialogDemo> {
 
   Future<void> _editProfile() async {
     final before = (_name.text, _username.text);
-    final saved = await showSlimeDialog<bool>(
+    final saved = await showRubberDialog<bool>(
       context: context,
-      builder: (context) => SlimeDialog(
+      builder: (context) => RubberDialog(
         title: const Text('Edit profile'),
         description: const Text("Make changes to your profile here. Click save when you're done."),
         actions: [
-          const SlimeDialogClose(child: Text('Cancel')),
-          SlimeButton(
+          const RubberDialogClose(child: Text('Cancel')),
+          RubberButton(
             onPressed: () => Navigator.of(context).pop(true),
             child: const Text('Save changes'),
           ),
@@ -74,17 +74,17 @@ class _DialogDemoState extends State<_DialogDemo> {
   }
 
   Future<void> _terms() async {
-    final accepted = await showSlimeDialog<bool>(
+    final accepted = await showRubberDialog<bool>(
       context: context,
       builder: (context) {
-        final type = SlimeTheme.of(context).typography;
-        return SlimeDialog(
+        final type = RubberTheme.of(context).typography;
+        return RubberDialog(
           maxWidth: 520,
           title: const Text('Terms of service'),
           description: const Text('Please read them all the way to the bottom. Or at least scroll a bit.'),
           actions: [
-            const SlimeDialogClose(result: false, child: Text('Decline')),
-            SlimeButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Accept')),
+            const RubberDialogClose(result: false, child: Text('Decline')),
+            RubberButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Accept')),
           ],
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,25 +109,25 @@ class _DialogDemoState extends State<_DialogDemo> {
   }
 
   Future<void> _share() async {
-    final copied = await showSlimeDialog<bool>(
+    final copied = await showRubberDialog<bool>(
       context: context,
-      builder: (context) => SlimeDialog(
+      builder: (context) => RubberDialog(
         showCloseButton: false,
         maxWidth: 440,
         title: const Text('Share link'),
         description: const Text('Anyone who has this link will be able to view this.'),
-        actions: const [SlimeDialogClose(child: Text('Close'))],
+        actions: const [RubberDialogClose(child: Text('Close'))],
         child: Row(
           children: [
             Expanded(
-              child: SlimeInput(
+              child: RubberInput(
                 readOnly: true,
-                controller: TextEditingController(text: 'https://slime.ui/docs/installation'),
+                controller: TextEditingController(text: 'https://rubber.ui/docs/installation'),
               ),
             ),
             const SizedBox(width: 10),
-            SlimeButton.icon(
-              icon: const SlimeIcon(SlimeIcons.copy),
+            RubberButton.icon(
+              icon: const RubberIcon(RubberIcons.copy),
               semanticLabel: 'Copy link',
               onPressed: () => Navigator.of(context).pop(true),
             ),
@@ -140,14 +140,14 @@ class _DialogDemoState extends State<_DialogDemo> {
   }
 
   Future<void> _locked() async {
-    await showSlimeDialog<void>(
+    await showRubberDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => const SlimeDialog(
+      builder: (context) => const RubberDialog(
         maxWidth: 400,
         title: Text('Hold on'),
         description: Text('Backdrop taps are ignored here. Use the corner button, Escape or Got it.'),
-        actions: [SlimeDialogClose(variant: SlimeButtonVariant.primary, autofocus: true, child: Text('Got it'))],
+        actions: [RubberDialogClose(variant: RubberButtonVariant.primary, autofocus: true, child: Text('Got it'))],
       ),
     );
   }
@@ -163,8 +163,8 @@ class _DialogDemoState extends State<_DialogDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: _editProfile,
                 child: const Text('Edit profile'),
               ),
@@ -179,8 +179,8 @@ class _DialogDemoState extends State<_DialogDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeButton(
-                variant: SlimeButtonVariant.secondary,
+              RubberButton(
+                variant: RubberButtonVariant.secondary,
                 onPressed: _terms,
                 child: const Text('Read the terms'),
               ),
@@ -195,9 +195,9 @@ class _DialogDemoState extends State<_DialogDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
-                leading: const SlimeIcon(SlimeIcons.link),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
+                leading: const RubberIcon(RubberIcons.link),
                 onPressed: _share,
                 child: const Text('Share'),
               ),
@@ -211,8 +211,8 @@ class _DialogDemoState extends State<_DialogDemo> {
           description: 'Pass barrierDismissible: false when an answer is required.',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeButton(
-              variant: SlimeButtonVariant.secondary,
+            child: RubberButton(
+              variant: RubberButtonVariant.secondary,
               onPressed: _locked,
               child: const Text('Open sticky dialog'),
             ),
@@ -234,16 +234,16 @@ class _Field extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final input = SlimeInput(controller: controller, autofocus: autofocus);
+        final input = RubberInput(controller: controller, autofocus: autofocus);
         if (constraints.maxWidth < 300) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [SlimeLabel(label), const SizedBox(height: 6), input],
+            children: [RubberLabel(label), const SizedBox(height: 6), input],
           );
         }
         return Row(
           children: [
-            SizedBox(width: 92, child: SlimeLabel(label)),
+            SizedBox(width: 92, child: RubberLabel(label)),
             Expanded(child: input),
           ],
         );
@@ -255,7 +255,7 @@ class _Field extends StatelessWidget {
 const List<(String, String)> _termsText = [
   (
     'Acceptance',
-    'By poking, squishing or otherwise touching any Slime UI component you agree that it may wobble back at you. '
+    'By poking, squishing or otherwise touching any Rubber UI component you agree that it may wobble back at you. '
         'Wobbling is a feature, not a defect, and cannot be returned for a refund.'
   ),
   (

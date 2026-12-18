@@ -1,25 +1,25 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A rubber keycap showing a keyboard key or shortcut.
-class SlimeKbd extends StatelessWidget {
-  const SlimeKbd(this.text, {super.key}) : child = null;
+class RubberKbd extends StatelessWidget {
+  const RubberKbd(this.text, {super.key}) : child = null;
 
   /// A keycap with arbitrary content (e.g. an icon).
-  const SlimeKbd.rich({super.key, required Widget this.child}) : text = null;
+  const RubberKbd.rich({super.key, required Widget this.child}) : text = null;
 
   final String? text;
   final Widget? child;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimeBody(
+    final theme = RubberTheme.of(context);
+    return RubberBody(
       color: theme.secondary,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       borderRadius: 6,
       elevation: 0.7,
       squishiness: 0.9,
@@ -36,13 +36,13 @@ class SlimeKbd extends StatelessWidget {
   }
 }
 
-/// A row of [SlimeKbd]s for a key combination, e.g. `Ctrl` + `K`.
-class SlimeKbdGroup extends StatelessWidget {
-  const SlimeKbdGroup({super.key, required this.keys, this.separator = '+'});
+/// A row of [RubberKbd]s for a key combination, e.g. `Ctrl` + `K`.
+class RubberKbdGroup extends StatelessWidget {
+  const RubberKbdGroup({super.key, required this.keys, this.separator = '+'});
 
   /// Builds a group from a list of key names.
-  SlimeKbdGroup.keys(List<String> names, {super.key, this.separator = '+'})
-      : keys = [for (final n in names) SlimeKbd(n)];
+  RubberKbdGroup.keys(List<String> names, {super.key, this.separator = '+'})
+      : keys = [for (final n in names) RubberKbd(n)];
 
   final List<Widget> keys;
 
@@ -51,7 +51,7 @@ class SlimeKbdGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final children = <Widget>[];
     for (var i = 0; i < keys.length; i++) {
       if (i > 0) {

@@ -1,4 +1,4 @@
-name: slime_ui
+name: rubber_ui
 description: "Squishy, wobbly, holographic-rubber UI components for Flutter. No Material, no Cupertino: every surface is a soft body with real spring physics."
 version: 0.0.1
 homepage:

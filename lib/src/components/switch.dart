@@ -5,13 +5,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// Size of a [SlimeSwitch].
-enum SlimeSwitchSize { sm, md, lg }
+/// Size of a [RubberSwitch].
+enum RubberSwitchSize { sm, md, lg }
 
 /// A rubber on/off switch.
 ///
@@ -21,8 +21,8 @@ enum SlimeSwitchSize { sm, md, lg }
 /// travel while it moves and squashes flat against the end when it lands.
 /// Drag the ball to flick it (pull it past the end and it flattens), tap the
 /// switch or its [label], or press Enter / Space.
-class SlimeSwitch extends StatefulWidget {
-  const SlimeSwitch({
+class RubberSwitch extends StatefulWidget {
+  const RubberSwitch({
     super.key,
     required this.value,
     required this.onChanged,
@@ -30,7 +30,7 @@ class SlimeSwitch extends StatefulWidget {
     this.description,
     this.labelBefore = false,
     this.expand = false,
-    this.size = SlimeSwitchSize.md,
+    this.size = RubberSwitchSize.md,
     this.color,
     this.thumbColor,
     this.focusNode,
@@ -54,19 +54,19 @@ class SlimeSwitch extends StatefulWidget {
 
   /// Fill the available width, pushing label and switch apart (settings rows).
   final bool expand;
-  final SlimeSwitchSize size;
+  final RubberSwitchSize size;
 
   /// Rubber that fills the track when on. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Rubber of the ball. Defaults to frosted white rubber.
-  final SlimeColor? thumbColor;
+  final RubberColor? thumbColor;
   final FocusNode? focusNode;
   final bool autofocus;
   final String? semanticLabel;
 
   @override
-  State<SlimeSwitch> createState() => _SlimeSwitchState();
+  State<RubberSwitch> createState() => _RubberSwitchState();
 }
 
 /// A damped spring along one axis.
@@ -91,13 +91,13 @@ class _Spring {
   }
 }
 
-class _SlimeSwitchState extends State<SlimeSwitch> with SingleTickerProviderStateMixin {
+class _RubberSwitchState extends State<RubberSwitch> with SingleTickerProviderStateMixin {
   late final Ticker _ticker = createTicker(_tick);
   late final _Spring _pos = _Spring(widget.value ? 1 : 0);
   final _Spring _press = _Spring(0);
   final ValueNotifier<int> _frame = ValueNotifier<int>(0);
-  final SlimeController _thumb = SlimeController();
-  final SlimeController _track = SlimeController();
+  final RubberController _thumb = RubberController();
+  final RubberController _track = RubberController();
   Duration _last = Duration.zero;
   bool _dragging = false;
   double _dragFrom = 0;
@@ -110,13 +110,13 @@ class _SlimeSwitchState extends State<SlimeSwitch> with SingleTickerProviderStat
   bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   ({double w, double h, double d}) get _m => switch (widget.size) {
-        SlimeSwitchSize.sm => (w: 36.0, h: 20.0, d: 14.0),
-        SlimeSwitchSize.md => (w: 46.0, h: 26.0, d: 20.0),
-        SlimeSwitchSize.lg => (w: 58.0, h: 32.0, d: 26.0),
+        RubberSwitchSize.sm => (w: 36.0, h: 20.0, d: 14.0),
+        RubberSwitchSize.md => (w: 46.0, h: 26.0, d: 20.0),
+        RubberSwitchSize.lg => (w: 58.0, h: 32.0, d: 26.0),
       };
 
   @override
-  void didUpdateWidget(SlimeSwitch oldWidget) {
+  void didUpdateWidget(RubberSwitch oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.value != widget.value) {
       _thumb.jiggle(0.45);
@@ -136,7 +136,7 @@ class _SlimeSwitchState extends State<SlimeSwitch> with SingleTickerProviderStat
     super.dispose();
   }
 
-  /// Sends the ball towards the end that matches [SlimeSwitch.value].
+  /// Sends the ball towards the end that matches [RubberSwitch.value].
   void _seek() {
     if (_dragging) return;
     _pos.target = widget.value ? 1 : 0;
@@ -274,14 +274,14 @@ class _SlimeSwitchState extends State<SlimeSwitch> with SingleTickerProviderStat
     return (cx: cx, sx: w / d, sy: h / d);
   }
 
-  Widget _buildSwitch(SlimeThemeData theme) {
+  Widget _buildSwitch(RubberThemeData theme) {
     final m = _m;
     final pad = (m.h - m.d) / 2;
     final travel = m.w - m.h;
-    final thumb = SlimeBody(
+    final thumb = RubberBody(
       controller: _thumb,
       circle: true,
-      color: widget.thumbColor ?? SlimeColor.frost,
+      color: widget.thumbColor ?? RubberColor.frost,
       interactive: false,
       elevation: 0.9,
       squishiness: 0.8,
@@ -293,12 +293,12 @@ class _SlimeSwitchState extends State<SlimeSwitch> with SingleTickerProviderStat
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(
-            child: SlimeBody(
+            child: RubberBody(
               controller: _track,
               inset: true,
               circle: true,
               interactive: false,
-              texture: SlimeTexture.none,
+              texture: RubberTexture.none,
               elevation: 0,
               squishiness: 0.6,
               focused: _focused,
@@ -347,7 +347,7 @@ class _SlimeSwitchState extends State<SlimeSwitch> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final m = _m;
 
     Widget control = Listener(
@@ -437,8 +437,8 @@ class _FillPainter extends CustomPainter {
     required this.d,
   }) : super(repaint: state._frame);
 
-  final _SlimeSwitchState state;
-  final SlimeColor color;
+  final _RubberSwitchState state;
+  final RubberColor color;
   final bool glow;
   final double pad;
   final double travel;

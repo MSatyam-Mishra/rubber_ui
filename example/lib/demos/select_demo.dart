@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -15,74 +15,74 @@ const Demo selectDemo = Demo(
 
 Widget _build(BuildContext context) => const _SelectDemo();
 
-const _fruits = <SlimeSelectEntry<String>>[
-  SlimeSelectGroup(
+const _fruits = <RubberSelectEntry<String>>[
+  RubberSelectGroup(
     label: 'Fruits',
     items: [
-      SlimeSelectItem(value: 'apple', label: 'Apple'),
-      SlimeSelectItem(value: 'banana', label: 'Banana'),
-      SlimeSelectItem(value: 'blueberry', label: 'Blueberry'),
-      SlimeSelectItem(value: 'grapes', label: 'Grapes'),
-      SlimeSelectItem(value: 'pineapple', label: 'Pineapple'),
+      RubberSelectItem(value: 'apple', label: 'Apple'),
+      RubberSelectItem(value: 'banana', label: 'Banana'),
+      RubberSelectItem(value: 'blueberry', label: 'Blueberry'),
+      RubberSelectItem(value: 'grapes', label: 'Grapes'),
+      RubberSelectItem(value: 'pineapple', label: 'Pineapple'),
     ],
   ),
 ];
 
-const _timezones = <SlimeSelectEntry<String>>[
-  SlimeSelectGroup(
+const _timezones = <RubberSelectEntry<String>>[
+  RubberSelectGroup(
     label: 'North America',
     items: [
-      SlimeSelectItem(value: 'est', label: 'Eastern Standard Time (EST)'),
-      SlimeSelectItem(value: 'cst', label: 'Central Standard Time (CST)'),
-      SlimeSelectItem(value: 'mst', label: 'Mountain Standard Time (MST)'),
-      SlimeSelectItem(value: 'pst', label: 'Pacific Standard Time (PST)'),
-      SlimeSelectItem(value: 'akst', label: 'Alaska Standard Time (AKST)'),
-      SlimeSelectItem(value: 'hst', label: 'Hawaii Standard Time (HST)'),
+      RubberSelectItem(value: 'est', label: 'Eastern Standard Time (EST)'),
+      RubberSelectItem(value: 'cst', label: 'Central Standard Time (CST)'),
+      RubberSelectItem(value: 'mst', label: 'Mountain Standard Time (MST)'),
+      RubberSelectItem(value: 'pst', label: 'Pacific Standard Time (PST)'),
+      RubberSelectItem(value: 'akst', label: 'Alaska Standard Time (AKST)'),
+      RubberSelectItem(value: 'hst', label: 'Hawaii Standard Time (HST)'),
     ],
   ),
-  SlimeSelectSeparator(),
-  SlimeSelectGroup(
+  RubberSelectSeparator(),
+  RubberSelectGroup(
     label: 'Europe & Africa',
     items: [
-      SlimeSelectItem(value: 'gmt', label: 'Greenwich Mean Time (GMT)'),
-      SlimeSelectItem(value: 'cet', label: 'Central European Time (CET)'),
-      SlimeSelectItem(value: 'eet', label: 'Eastern European Time (EET)'),
-      SlimeSelectItem(value: 'west', label: 'Western European Summer Time (WEST)'),
-      SlimeSelectItem(value: 'cat', label: 'Central Africa Time (CAT)'),
-      SlimeSelectItem(value: 'eat', label: 'East Africa Time (EAT)'),
+      RubberSelectItem(value: 'gmt', label: 'Greenwich Mean Time (GMT)'),
+      RubberSelectItem(value: 'cet', label: 'Central European Time (CET)'),
+      RubberSelectItem(value: 'eet', label: 'Eastern European Time (EET)'),
+      RubberSelectItem(value: 'west', label: 'Western European Summer Time (WEST)'),
+      RubberSelectItem(value: 'cat', label: 'Central Africa Time (CAT)'),
+      RubberSelectItem(value: 'eat', label: 'East Africa Time (EAT)'),
     ],
   ),
-  SlimeSelectSeparator(),
-  SlimeSelectGroup(
+  RubberSelectSeparator(),
+  RubberSelectGroup(
     label: 'Asia',
     items: [
-      SlimeSelectItem(value: 'msk', label: 'Moscow Time (MSK)'),
-      SlimeSelectItem(value: 'ist', label: 'India Standard Time (IST)'),
-      SlimeSelectItem(value: 'cst_china', label: 'China Standard Time (CST)'),
-      SlimeSelectItem(value: 'jst', label: 'Japan Standard Time (JST)'),
-      SlimeSelectItem(value: 'kst', label: 'Korea Standard Time (KST)'),
-      SlimeSelectItem(value: 'wita', label: 'Indonesia Central Standard Time (WITA)'),
+      RubberSelectItem(value: 'msk', label: 'Moscow Time (MSK)'),
+      RubberSelectItem(value: 'ist', label: 'India Standard Time (IST)'),
+      RubberSelectItem(value: 'cst_china', label: 'China Standard Time (CST)'),
+      RubberSelectItem(value: 'jst', label: 'Japan Standard Time (JST)'),
+      RubberSelectItem(value: 'kst', label: 'Korea Standard Time (KST)'),
+      RubberSelectItem(value: 'wita', label: 'Indonesia Central Standard Time (WITA)'),
     ],
   ),
-  SlimeSelectSeparator(),
-  SlimeSelectGroup(
+  RubberSelectSeparator(),
+  RubberSelectGroup(
     label: 'Australia & Pacific',
     items: [
-      SlimeSelectItem(value: 'awst', label: 'Australian Western Standard Time (AWST)'),
-      SlimeSelectItem(value: 'acst', label: 'Australian Central Standard Time (ACST)'),
-      SlimeSelectItem(value: 'aest', label: 'Australian Eastern Standard Time (AEST)'),
-      SlimeSelectItem(value: 'nzst', label: 'New Zealand Standard Time (NZST)'),
-      SlimeSelectItem(value: 'fjt', label: 'Fiji Time (FJT)'),
+      RubberSelectItem(value: 'awst', label: 'Australian Western Standard Time (AWST)'),
+      RubberSelectItem(value: 'acst', label: 'Australian Central Standard Time (ACST)'),
+      RubberSelectItem(value: 'aest', label: 'Australian Eastern Standard Time (AEST)'),
+      RubberSelectItem(value: 'nzst', label: 'New Zealand Standard Time (NZST)'),
+      RubberSelectItem(value: 'fjt', label: 'Fiji Time (FJT)'),
     ],
   ),
-  SlimeSelectSeparator(),
-  SlimeSelectGroup(
+  RubberSelectSeparator(),
+  RubberSelectGroup(
     label: 'South America',
     items: [
-      SlimeSelectItem(value: 'art', label: 'Argentina Time (ART)'),
-      SlimeSelectItem(value: 'bot', label: 'Bolivia Time (BOT)'),
-      SlimeSelectItem(value: 'brt', label: 'Brasilia Time (BRT)'),
-      SlimeSelectItem(value: 'clt', label: 'Chile Standard Time (CLT)'),
+      RubberSelectItem(value: 'art', label: 'Argentina Time (ART)'),
+      RubberSelectItem(value: 'bot', label: 'Bolivia Time (BOT)'),
+      RubberSelectItem(value: 'brt', label: 'Brasilia Time (BRT)'),
+      RubberSelectItem(value: 'clt', label: 'Chile Standard Time (CLT)'),
     ],
   ),
 ];
@@ -107,7 +107,7 @@ class _SelectDemoState extends State<_SelectDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final invalid = _submitted && _required == null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -120,7 +120,7 @@ class _SelectDemoState extends State<_SelectDemo> {
             runSpacing: 10,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              SlimeSelect<String>(
+              RubberSelect<String>(
                 width: 200,
                 placeholder: 'Select a fruit',
                 items: _fruits,
@@ -136,7 +136,7 @@ class _SelectDemoState extends State<_SelectDemo> {
           description: 'A long list scrolls inside the panel and opens scrolled to the current choice.',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeSelect<String>(
+            child: RubberSelect<String>(
               width: 300,
               placeholder: 'Select a timezone',
               items: _timezones,
@@ -149,12 +149,12 @@ class _SelectDemoState extends State<_SelectDemo> {
           title: 'With icons',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeSelect<String>(
+            child: RubberSelect<String>(
               width: 200,
               items: const [
-                SlimeSelectItem(value: 'light', label: 'Light', leading: SlimeIcon(SlimeIcons.sun)),
-                SlimeSelectItem(value: 'dark', label: 'Dark', leading: SlimeIcon(SlimeIcons.moon)),
-                SlimeSelectItem(value: 'system', label: 'System', leading: SlimeIcon(SlimeIcons.settings)),
+                RubberSelectItem(value: 'light', label: 'Light', leading: RubberIcon(RubberIcons.sun)),
+                RubberSelectItem(value: 'dark', label: 'Dark', leading: RubberIcon(RubberIcons.moon)),
+                RubberSelectItem(value: 'system', label: 'System', leading: RubberIcon(RubberIcons.settings)),
               ],
               value: _theme,
               onChanged: (v) => setState(() => _theme = v),
@@ -169,20 +169,20 @@ class _SelectDemoState extends State<_SelectDemo> {
             runSpacing: 16,
             crossAxisAlignment: WrapCrossAlignment.start,
             children: [
-              SlimeSelect<String>(
+              RubberSelect<String>(
                 width: 200,
                 placeholder: 'In season only',
                 items: const [
-                  SlimeSelectItem(value: 'cherries', label: 'Cherries'),
-                  SlimeSelectItem(value: 'mango', label: 'Mango (out of season)', enabled: false),
-                  SlimeSelectItem(value: 'peaches', label: 'Peaches'),
-                  SlimeSelectItem(value: 'plums', label: 'Plums (sold out)', enabled: false),
-                  SlimeSelectItem(value: 'strawberries', label: 'Strawberries'),
+                  RubberSelectItem(value: 'cherries', label: 'Cherries'),
+                  RubberSelectItem(value: 'mango', label: 'Mango (out of season)', enabled: false),
+                  RubberSelectItem(value: 'peaches', label: 'Peaches'),
+                  RubberSelectItem(value: 'plums', label: 'Plums (sold out)', enabled: false),
+                  RubberSelectItem(value: 'strawberries', label: 'Strawberries'),
                 ],
                 value: _seasonal,
                 onChanged: (v) => setState(() => _seasonal = v),
               ),
-              const SlimeSelect<String>(width: 160, enabled: false, placeholder: 'Disabled', items: _fruits),
+              const RubberSelect<String>(width: 160, enabled: false, placeholder: 'Disabled', items: _fruits),
               Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,22 +190,22 @@ class _SelectDemoState extends State<_SelectDemo> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SlimeSelect<String>(
+                      RubberSelect<String>(
                         width: 180,
                         invalid: invalid,
                         placeholder: 'Pick a size',
                         items: const [
-                          SlimeSelectItem(value: 's', label: 'Small'),
-                          SlimeSelectItem(value: 'm', label: 'Medium'),
-                          SlimeSelectItem(value: 'l', label: 'Large'),
+                          RubberSelectItem(value: 's', label: 'Small'),
+                          RubberSelectItem(value: 'm', label: 'Medium'),
+                          RubberSelectItem(value: 'l', label: 'Large'),
                         ],
                         value: _required,
                         onChanged: (v) => setState(() => _required = v),
                       ),
                       const SizedBox(width: 10),
-                      SlimeButton(
-                        size: SlimeButtonSize.sm,
-                        variant: SlimeButtonVariant.secondary,
+                      RubberButton(
+                        size: RubberButtonSize.sm,
+                        variant: RubberButtonVariant.secondary,
                         onPressed: () => setState(() => _submitted = true),
                         child: const Text('Submit'),
                       ),
@@ -229,12 +229,12 @@ class _SelectDemoState extends State<_SelectDemo> {
               children: [
                 _FormRow(
                   label: 'Notify me about',
-                  child: SlimeSelect<String>(
+                  child: RubberSelect<String>(
                     width: null,
                     items: const [
-                      SlimeSelectItem(value: 'all', label: 'All new messages'),
-                      SlimeSelectItem(value: 'mentions', label: 'Direct messages and mentions'),
-                      SlimeSelectItem(value: 'none', label: 'Nothing'),
+                      RubberSelectItem(value: 'all', label: 'All new messages'),
+                      RubberSelectItem(value: 'mentions', label: 'Direct messages and mentions'),
+                      RubberSelectItem(value: 'none', label: 'Nothing'),
                     ],
                     value: _notify,
                     onChanged: (v) => setState(() => _notify = v),
@@ -243,14 +243,14 @@ class _SelectDemoState extends State<_SelectDemo> {
                 const SizedBox(height: 12),
                 _FormRow(
                   label: 'Email digest',
-                  child: SlimeSelect<String>(
+                  child: RubberSelect<String>(
                     width: null,
                     items: const [
-                      SlimeSelectItem(value: 'daily', label: 'Every day'),
-                      SlimeSelectItem(value: 'weekly', label: 'Every week'),
-                      SlimeSelectItem(value: 'monthly', label: 'Every month'),
-                      SlimeSelectSeparator(),
-                      SlimeSelectItem(value: 'never', label: 'Never'),
+                      RubberSelectItem(value: 'daily', label: 'Every day'),
+                      RubberSelectItem(value: 'weekly', label: 'Every week'),
+                      RubberSelectItem(value: 'monthly', label: 'Every month'),
+                      RubberSelectSeparator(),
+                      RubberSelectItem(value: 'never', label: 'Never'),
                     ],
                     value: _digest,
                     onChanged: (v) => setState(() => _digest = v),
@@ -259,7 +259,7 @@ class _SelectDemoState extends State<_SelectDemo> {
                 const SizedBox(height: 16),
                 Row(
                   children: [
-                    SlimeButton(
+                    RubberButton(
                       onPressed: () => setState(() => _saved = '$_notify / $_digest'),
                       child: const Text('Save preferences'),
                     ),
@@ -286,7 +286,7 @@ class _FormRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SizedBox(width: 140, child: SlimeLabel(label)),
+        SizedBox(width: 140, child: RubberLabel(label)),
         Expanded(child: child),
       ],
     );

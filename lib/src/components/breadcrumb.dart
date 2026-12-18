@@ -3,17 +3,17 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'popover.dart';
 
-/// One step of a [SlimeBreadcrumb].
+/// One step of a [RubberBreadcrumb].
 @immutable
-class SlimeBreadcrumbItem {
-  const SlimeBreadcrumbItem({required this.label, this.icon, this.onPressed, this.semanticLabel});
+class RubberBreadcrumbItem {
+  const RubberBreadcrumbItem({required this.label, this.icon, this.onPressed, this.semanticLabel});
 
   /// Usually a [Text].
   final Widget label;
@@ -33,8 +33,8 @@ class SlimeBreadcrumbItem {
 /// and the chevrons between them wiggle as the pointer passes. The last
 /// item is the current page. When there are more than [maxItems] items the
 /// middle ones collapse into an ellipsis that opens a popover listing them.
-class SlimeBreadcrumb extends StatefulWidget {
-  const SlimeBreadcrumb({
+class RubberBreadcrumb extends StatefulWidget {
+  const RubberBreadcrumb({
     super.key,
     required this.items,
     this.separator,
@@ -45,7 +45,7 @@ class SlimeBreadcrumb extends StatefulWidget {
   })  : assert(itemsBeforeCollapse >= 0 && itemsAfterCollapse >= 1),
         assert(maxItems == null || maxItems >= itemsBeforeCollapse + itemsAfterCollapse);
 
-  final List<SlimeBreadcrumbItem> items;
+  final List<RubberBreadcrumbItem> items;
 
   /// Replaces the chevron between items (e.g. `Text('/')`).
   final Widget? separator;
@@ -61,10 +61,10 @@ class SlimeBreadcrumb extends StatefulWidget {
   final String semanticLabel;
 
   @override
-  State<SlimeBreadcrumb> createState() => _SlimeBreadcrumbState();
+  State<RubberBreadcrumb> createState() => _RubberBreadcrumbState();
 }
 
-class _SlimeBreadcrumbState extends State<SlimeBreadcrumb> {
+class _RubberBreadcrumbState extends State<RubberBreadcrumb> {
   /// Wiggle counters for the separators (index i sits after segment i).
   final List<int> _wiggles = [];
   final MenuController _menu = MenuController();
@@ -76,14 +76,14 @@ class _SlimeBreadcrumbState extends State<SlimeBreadcrumb> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final items = widget.items;
     final max = widget.maxItems;
     final collapse = max != null && items.length > max && items.length > widget.itemsBeforeCollapse + widget.itemsAfterCollapse;
 
     // Segments: an item index, or -1 for the ellipsis.
     final segments = <int>[];
-    List<SlimeBreadcrumbItem> hidden = const [];
+    List<RubberBreadcrumbItem> hidden = const [];
     if (collapse) {
       final before = widget.itemsBeforeCollapse;
       final after = widget.itemsAfterCollapse;
@@ -148,7 +148,7 @@ class _SlimeBreadcrumbState extends State<SlimeBreadcrumb> {
 class _BreadcrumbLink extends StatefulWidget {
   const _BreadcrumbLink({required this.item, required this.onHover});
 
-  final SlimeBreadcrumbItem item;
+  final RubberBreadcrumbItem item;
   final VoidCallback onHover;
 
   @override
@@ -176,7 +176,7 @@ class _BreadcrumbLinkState extends State<_BreadcrumbLink> with SingleTickerProvi
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final ink = _hovered && _enabled ? theme.foreground : theme.mutedForeground;
     final item = widget.item;
     Widget label = AnimatedDefaultTextStyle(
@@ -284,11 +284,11 @@ class _TwangPainter extends CustomPainter {
 class _CurrentPage extends StatelessWidget {
   const _CurrentPage({required this.item});
 
-  final SlimeBreadcrumbItem item;
+  final RubberBreadcrumbItem item;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     Widget label = DefaultTextStyle.merge(
       style: TextStyle(fontWeight: FontWeight.w600, color: theme.foreground),
       child: item.label,
@@ -347,7 +347,7 @@ class _SeparatorState extends State<_Separator> with SingleTickerProviderStateMi
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return ExcludeSemantics(
       child: MouseRegion(
         onEnter: (_) => widget.onHover(),
@@ -368,7 +368,7 @@ class _SeparatorState extends State<_Separator> with SingleTickerProviderStateMi
             },
             child: IconTheme.merge(
               data: IconThemeData(size: 15, color: theme.mutedForeground.withValues(alpha: 0.85)),
-              child: widget.child ?? const SlimeIcon(SlimeIcons.chevronRight, size: 15),
+              child: widget.child ?? const RubberIcon(RubberIcons.chevronRight, size: 15),
             ),
           ),
         ),
@@ -383,7 +383,7 @@ class _Ellipsis extends StatefulWidget {
   const _Ellipsis({required this.controller, required this.items, required this.onHover});
 
   final MenuController controller;
-  final List<SlimeBreadcrumbItem> items;
+  final List<RubberBreadcrumbItem> items;
   final VoidCallback onHover;
 
   @override
@@ -396,11 +396,11 @@ class _EllipsisState extends State<_Ellipsis> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimePopover(
+    final theme = RubberTheme.of(context);
+    return RubberPopover(
       controller: widget.controller,
       width: null,
-      align: SlimeAlign.start,
+      align: RubberAlign.start,
       padding: const EdgeInsets.all(6),
       gap: 6,
       builder: (context, controller) {
@@ -432,7 +432,7 @@ class _EllipsisState extends State<_Ellipsis> {
                   color: _hovered || controller.isOpen ? theme.secondary.base.withValues(alpha: theme.glow ? 0.55 : 0.6) : null,
                   border: _focused ? Border.all(color: theme.focusRing, width: 1.6) : null,
                 ),
-                child: SlimeIcon(SlimeIcons.moreHorizontal, size: 16, color: ink),
+                child: RubberIcon(RubberIcons.moreHorizontal, size: 16, color: ink),
               ),
             ),
           ),
@@ -452,8 +452,8 @@ class _EllipsisState extends State<_Ellipsis> {
 class _CollapsedList extends StatefulWidget {
   const _CollapsedList({required this.items, required this.onSelect});
 
-  final List<SlimeBreadcrumbItem> items;
-  final ValueChanged<SlimeBreadcrumbItem> onSelect;
+  final List<RubberBreadcrumbItem> items;
+  final ValueChanged<RubberBreadcrumbItem> onSelect;
 
   @override
   State<_CollapsedList> createState() => _CollapsedListState();
@@ -464,7 +464,7 @@ class _CollapsedListState extends State<_CollapsedList> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Shortcuts(
       shortcuts: const <ShortcutActivator, Intent>{
         SingleActivator(LogicalKeyboardKey.arrowDown): NextFocusIntent(),
@@ -472,10 +472,10 @@ class _CollapsedListState extends State<_CollapsedList> {
       },
       child: MouseRegion(
         onExit: (_) => setState(() => _highlight = null),
-        child: SlimeIndicator(
+        child: RubberIndicator(
           active: _highlight,
           color: theme.secondary,
-          texture: SlimeTexture.none,
+          texture: RubberTexture.none,
           borderRadius: math.max(6, theme.radius * 0.6),
           elevation: 0.5,
           child: IntrinsicWidth(
@@ -484,7 +484,7 @@ class _CollapsedListState extends State<_CollapsedList> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (var i = 0; i < widget.items.length; i++)
-                  SlimeIndicatorTarget(
+                  RubberIndicatorTarget(
                     id: i,
                     child: _CollapsedRow(
                       item: widget.items[i],
@@ -511,14 +511,14 @@ class _CollapsedListState extends State<_CollapsedList> {
 class _CollapsedRow extends StatelessWidget {
   const _CollapsedRow({required this.item, required this.highlighted, required this.onHighlight, required this.onSelect});
 
-  final SlimeBreadcrumbItem item;
+  final RubberBreadcrumbItem item;
   final bool highlighted;
   final ValueChanged<bool> onHighlight;
   final VoidCallback onSelect;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final ink = highlighted ? theme.secondary.on : theme.foreground;
     return Semantics(
       link: true,

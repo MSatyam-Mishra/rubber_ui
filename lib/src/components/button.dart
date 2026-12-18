@@ -2,14 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'spinner.dart';
 
-/// Visual style of a [SlimeButton].
-enum SlimeButtonVariant {
+/// Visual style of a [RubberButton].
+enum RubberButtonVariant {
   /// Holographic primary rubber.
   primary,
 
@@ -29,19 +29,19 @@ enum SlimeButtonVariant {
   link,
 }
 
-/// Size of a [SlimeButton].
-enum SlimeButtonSize { sm, md, lg, icon }
+/// Size of a [RubberButton].
+enum RubberButtonSize { sm, md, lg, icon }
 
 /// A rubber button: squashes when pressed, stretches when dragged past its
 /// edge, wobbles back. Activates with tap, Enter or Space.
-class SlimeButton extends StatefulWidget {
-  const SlimeButton({
+class RubberButton extends StatefulWidget {
+  const RubberButton({
     super.key,
     required this.child,
     this.onPressed,
     this.onLongPress,
-    this.variant = SlimeButtonVariant.primary,
-    this.size = SlimeButtonSize.md,
+    this.variant = RubberButtonVariant.primary,
+    this.size = RubberButtonSize.md,
     this.leading,
     this.trailing,
     this.loading = false,
@@ -56,13 +56,13 @@ class SlimeButton extends StatefulWidget {
     this.expand = false,
   });
 
-  /// Shorthand for an icon-only button (`size: SlimeButtonSize.icon`).
-  const SlimeButton.icon({
+  /// Shorthand for an icon-only button (`size: RubberButtonSize.icon`).
+  const RubberButton.icon({
     super.key,
     required Widget icon,
     this.onPressed,
     this.onLongPress,
-    this.variant = SlimeButtonVariant.secondary,
+    this.variant = RubberButtonVariant.secondary,
     this.loading = false,
     this.color,
     this.pill = false,
@@ -73,7 +73,7 @@ class SlimeButton extends StatefulWidget {
     required String this.semanticLabel,
     this.tooltip,
   })  : child = icon,
-        size = SlimeButtonSize.icon,
+        size = RubberButtonSize.icon,
         leading = null,
         trailing = null,
         expand = false;
@@ -83,8 +83,8 @@ class SlimeButton extends StatefulWidget {
   /// Null disables the button.
   final VoidCallback? onPressed;
   final VoidCallback? onLongPress;
-  final SlimeButtonVariant variant;
-  final SlimeButtonSize size;
+  final RubberButtonVariant variant;
+  final RubberButtonSize size;
 
   /// Icon (or any widget) before / after the label.
   final Widget? leading;
@@ -94,12 +94,12 @@ class SlimeButton extends StatefulWidget {
   final bool loading;
 
   /// Overrides the variant's rubber.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Fully rounded ends.
   final bool pill;
-  final SlimeTexture? texture;
-  final SlimeFinish? finish;
+  final RubberTexture? texture;
+  final RubberFinish? finish;
   final FocusNode? focusNode;
   final bool autofocus;
   final String? semanticLabel;
@@ -111,11 +111,11 @@ class SlimeButton extends StatefulWidget {
   final bool expand;
 
   @override
-  State<SlimeButton> createState() => _SlimeButtonState();
+  State<RubberButton> createState() => _RubberButtonState();
 }
 
-class _SlimeButtonState extends State<SlimeButton> {
-  final SlimeController _body = SlimeController();
+class _RubberButtonState extends State<RubberButton> {
+  final RubberController _body = RubberController();
   bool _hovered = false;
   bool _focused = false;
 
@@ -132,40 +132,40 @@ class _SlimeButtonState extends State<SlimeButton> {
 
   ({EdgeInsets padding, double font, double icon, double gap, double minHeight}) get _metrics {
     switch (widget.size) {
-      case SlimeButtonSize.sm:
+      case RubberButtonSize.sm:
         return (padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7), font: 13, icon: 15, gap: 6, minHeight: 32);
-      case SlimeButtonSize.md:
+      case RubberButtonSize.md:
         return (padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10), font: 14, icon: 16, gap: 8, minHeight: 40);
-      case SlimeButtonSize.lg:
+      case RubberButtonSize.lg:
         return (padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 13), font: 15.5, icon: 18, gap: 10, minHeight: 48);
-      case SlimeButtonSize.icon:
+      case RubberButtonSize.icon:
         return (padding: const EdgeInsets.all(10), font: 14, icon: 18, gap: 0, minHeight: 40);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final m = _metrics;
     final variant = widget.variant;
 
-    final SlimeColor color = widget.color ??
+    final RubberColor color = widget.color ??
         switch (variant) {
-          SlimeButtonVariant.primary || SlimeButtonVariant.link => theme.primary,
-          SlimeButtonVariant.secondary || SlimeButtonVariant.ghost => theme.secondary,
-          SlimeButtonVariant.outline => theme.surface,
-          SlimeButtonVariant.destructive => theme.destructive,
+          RubberButtonVariant.primary || RubberButtonVariant.link => theme.primary,
+          RubberButtonVariant.secondary || RubberButtonVariant.ghost => theme.secondary,
+          RubberButtonVariant.outline => theme.surface,
+          RubberButtonVariant.destructive => theme.destructive,
         };
 
     final leading = widget.loading
-        ? SlimeSpinner(size: m.icon, color: variant == SlimeButtonVariant.primary ? SlimeColor.frost : theme.primary)
+        ? RubberSpinner(size: m.icon, color: variant == RubberButtonVariant.primary ? RubberColor.frost : theme.primary)
         : widget.leading;
 
     Widget label = DefaultTextStyle.merge(
       style: TextStyle(fontSize: m.font, fontWeight: FontWeight.w600, height: 1.2),
       child: IconTheme.merge(data: IconThemeData(size: m.icon), child: widget.child),
     );
-    if (widget.size == SlimeButtonSize.icon) {
+    if (widget.size == RubberButtonSize.icon) {
       label = SizedBox.square(dimension: m.icon, child: Center(child: widget.loading ? leading : label));
     } else if (leading != null || widget.trailing != null) {
       label = Row(
@@ -183,7 +183,7 @@ class _SlimeButtonState extends State<SlimeButton> {
     }
 
     Widget visual;
-    if (variant == SlimeButtonVariant.link) {
+    if (variant == RubberButtonVariant.link) {
       final ink = theme.glow ? color.colors.first : color.deep;
       visual = Padding(
         padding: EdgeInsets.symmetric(vertical: m.padding.vertical / 4),
@@ -198,21 +198,21 @@ class _SlimeButtonState extends State<SlimeButton> {
         ),
       );
     } else {
-      final ghost = variant == SlimeButtonVariant.ghost;
-      final outline = variant == SlimeButtonVariant.outline;
+      final ghost = variant == RubberButtonVariant.ghost;
+      final outline = variant == RubberButtonVariant.outline;
       final rest = ghost ? 0.0 : (outline ? 0.55 : 1.0);
       final target = _hovered && _enabled && (ghost || outline) ? 1.0 : rest;
-      final quiet = variant == SlimeButtonVariant.secondary || ghost || outline;
+      final quiet = variant == RubberButtonVariant.secondary || ghost || outline;
       visual = TweenAnimationBuilder<double>(
         tween: Tween(end: target),
         duration: const Duration(milliseconds: 170),
-        builder: (context, opacity, child) => SlimeBody(
+        builder: (context, opacity, child) => RubberBody(
           controller: _body,
           color: color,
           padding: m.padding,
           circle: widget.pill,
-          borderRadius: widget.size == SlimeButtonSize.sm ? theme.radius * 0.75 : null,
-          texture: widget.texture ?? (quiet ? SlimeTexture.none : null),
+          borderRadius: widget.size == RubberButtonSize.sm ? theme.radius * 0.75 : null,
+          texture: widget.texture ?? (quiet ? RubberTexture.none : null),
           finish: widget.finish,
           elevation: ghost ? opacity : (outline ? 0.6 : 1),
           interactive: _enabled,
@@ -234,8 +234,8 @@ class _SlimeButtonState extends State<SlimeButton> {
     return Semantics(
       button: true,
       enabled: _enabled,
-      label: widget.semanticLabel ?? (widget.size == SlimeButtonSize.icon ? widget.tooltip : null),
-      hint: widget.size == SlimeButtonSize.icon ? null : widget.tooltip,
+      label: widget.semanticLabel ?? (widget.size == RubberButtonSize.icon ? widget.tooltip : null),
+      hint: widget.size == RubberButtonSize.icon ? null : widget.tooltip,
       child: FocusableActionDetector(
         enabled: _enabled,
         focusNode: widget.focusNode,

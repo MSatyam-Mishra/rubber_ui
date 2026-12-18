@@ -6,25 +6,25 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'separator.dart';
 
-/// An entry of a [SlimeSelect]: a [SlimeSelectItem], a labelled
-/// [SlimeSelectGroup] or a [SlimeSelectSeparator].
+/// An entry of a [RubberSelect]: a [RubberSelectItem], a labelled
+/// [RubberSelectGroup] or a [RubberSelectSeparator].
 @immutable
-sealed class SlimeSelectEntry<T> {
-  const SlimeSelectEntry();
+sealed class RubberSelectEntry<T> {
+  const RubberSelectEntry();
 }
 
-/// One option of a [SlimeSelect].
-class SlimeSelectItem<T> extends SlimeSelectEntry<T> {
-  const SlimeSelectItem({required this.value, required this.label, this.leading, this.child, this.enabled = true});
+/// One option of a [RubberSelect].
+class RubberSelectItem<T> extends RubberSelectEntry<T> {
+  const RubberSelectItem({required this.value, required this.label, this.leading, this.child, this.enabled = true});
 
   final T value;
 
@@ -41,23 +41,23 @@ class SlimeSelectItem<T> extends SlimeSelectEntry<T> {
   final bool enabled;
 }
 
-/// A titled group of [SlimeSelectItem]s.
-class SlimeSelectGroup<T> extends SlimeSelectEntry<T> {
-  const SlimeSelectGroup({this.label, required this.items});
+/// A titled group of [RubberSelectItem]s.
+class RubberSelectGroup<T> extends RubberSelectEntry<T> {
+  const RubberSelectGroup({this.label, required this.items});
 
   /// Muted heading above the items.
   final String? label;
-  final List<SlimeSelectItem<T>> items;
+  final List<RubberSelectItem<T>> items;
 }
 
-/// A groove between items or groups of a [SlimeSelect].
-class SlimeSelectSeparator extends SlimeSelectEntry<Never> {
-  const SlimeSelectSeparator();
+/// A groove between items or groups of a [RubberSelect].
+class RubberSelectSeparator extends RubberSelectEntry<Never> {
+  const RubberSelectSeparator();
 }
 
 /// Picks one value from a list that pops out of a trigger.
 ///
-/// The trigger is a rubber well (like [SlimeInput]) showing the selected
+/// The trigger is a rubber well (like [RubberInput]) showing the selected
 /// label or the [placeholder]. The list is a rubber panel at least as wide
 /// as the trigger that scrolls when long. One rubber blob marks the
 /// highlighted option and slides, goo-like, to whatever the pointer or
@@ -67,8 +67,8 @@ class SlimeSelectSeparator extends SlimeSelectEntry<Never> {
 /// move the highlight; Enter or Space picks; Escape closes; typing letters
 /// jumps to the matching option (while closed it selects it directly).
 /// Focus stays on the trigger.
-class SlimeSelect<T> extends StatefulWidget {
-  const SlimeSelect({
+class RubberSelect<T> extends StatefulWidget {
+  const RubberSelect({
     super.key,
     required this.items,
     this.value,
@@ -78,16 +78,16 @@ class SlimeSelect<T> extends StatefulWidget {
     this.invalid = false,
     this.width = 180,
     this.maxHeight = 300,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.start,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.start,
     this.focusNode,
     this.autofocus = false,
     this.highlightColor,
     this.semanticLabel,
   });
 
-  /// [SlimeSelectItem]s, [SlimeSelectGroup]s and [SlimeSelectSeparator]s.
-  final List<SlimeSelectEntry<T>> items;
+  /// [RubberSelectItem]s, [RubberSelectGroup]s and [RubberSelectSeparator]s.
+  final List<RubberSelectEntry<T>> items;
 
   /// The selected value, or null to show the [placeholder].
   final T? value;
@@ -105,23 +105,23 @@ class SlimeSelect<T> extends StatefulWidget {
 
   /// Maximum height of the list before it scrolls.
   final double maxHeight;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
   final FocusNode? focusNode;
   final bool autofocus;
 
   /// Rubber of the highlight blob. Defaults to the theme's primary.
-  final SlimeColor? highlightColor;
+  final RubberColor? highlightColor;
   final String? semanticLabel;
 
   @override
-  State<SlimeSelect<T>> createState() => _SlimeSelectState<T>();
+  State<RubberSelect<T>> createState() => _RubberSelectState<T>();
 }
 
-class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
+class _RubberSelectState<T> extends State<RubberSelect<T>> {
   final MenuController _menu = MenuController();
-  final SlimeController _body = SlimeController();
-  final SlimeController _blob = SlimeController();
+  final RubberController _body = RubberController();
+  final RubberController _blob = RubberController();
   final ScrollController _scroll = ScrollController();
   final ValueNotifier<int?> _highlight = ValueNotifier<int?>(null);
 
@@ -140,7 +140,7 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
   Timer? _typeTimer;
   int _opens = 0;
 
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeSelect'));
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberSelect'));
   bool get _enabled => widget.enabled && widget.onChanged != null;
   bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
@@ -169,20 +169,20 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
       _focused && !_pointerFocus && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
 
   /// Every option in display order (groups flattened).
-  List<SlimeSelectItem<T>> get _items => <SlimeSelectItem<T>>[
+  List<RubberSelectItem<T>> get _items => <RubberSelectItem<T>>[
     for (final entry in widget.items)
       ...switch (entry) {
-        SlimeSelectItem<T>() => <SlimeSelectItem<T>>[entry],
-        SlimeSelectGroup<T>(:final items) => items,
-        SlimeSelectSeparator() => const <Never>[],
+        RubberSelectItem<T>() => <RubberSelectItem<T>>[entry],
+        RubberSelectGroup<T>(:final items) => items,
+        RubberSelectSeparator() => const <Never>[],
       },
   ];
 
-  int _indexOfValue(List<SlimeSelectItem<T>> items) =>
+  int _indexOfValue(List<RubberSelectItem<T>> items) =>
       widget.value == null ? -1 : items.indexWhere((item) => item.value == widget.value);
 
   /// The next enabled index after [from] in direction [dir], or null.
-  int? _step(List<SlimeSelectItem<T>> items, int from, int dir) {
+  int? _step(List<RubberSelectItem<T>> items, int from, int dir) {
     for (var i = from + dir; i >= 0 && i < items.length; i += dir) {
       if (items[i].enabled) return i;
     }
@@ -388,7 +388,7 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: _menu,
       side: widget.side,
       align: widget.align,
@@ -403,7 +403,7 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
   }
 
   Widget _buildTrigger(BuildContext context, MenuController menu, Widget? child) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final items = _items;
     final index = _indexOfValue(items);
     final selected = index >= 0 ? items[index] : null;
@@ -430,7 +430,7 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
           ),
         ),
         const SizedBox(width: 8),
-        SlimeIcon(SlimeIcons.chevronsUpDown, size: 16, color: theme.mutedForeground),
+        RubberIcon(RubberIcons.chevronsUpDown, size: 16, color: theme.mutedForeground),
       ],
     );
 
@@ -441,11 +441,11 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
       ring = theme.focusRing.withValues(alpha: open ? 0.55 : 0.25);
     }
 
-    Widget body = SlimeBody(
+    Widget body = RubberBody(
       controller: _body,
       color: theme.surface,
       inset: true,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       borderRadius: theme.radius * 0.75,
       squishiness: 0.45,
       elevation: 0,
@@ -490,12 +490,12 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
   }
 
   Widget _buildPanel(BuildContext context, MenuController menu) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final blob = widget.highlightColor ?? theme.primary;
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      child: SlimePanel(
+      child: RubberPanel(
         padding: const EdgeInsets.all(5),
         child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: widget.maxHeight),
@@ -510,7 +510,7 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
                   builder: (context, _) {
                     final settled = _settled.value;
                     final highlighted = settled ? _highlight.value : null;
-                    return SlimeIndicator(
+                    return RubberIndicator(
                       // A placeholder id until the panel stops popping, so
                       // the blob plops in on the right row afterwards.
                       active: settled ? highlighted : -1,
@@ -534,11 +534,11 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
     );
   }
 
-  List<Widget> _buildRows(BuildContext context, int? highlighted, SlimeColor blob) {
-    final theme = SlimeTheme.of(context);
+  List<Widget> _buildRows(BuildContext context, int? highlighted, RubberColor blob) {
+    final theme = RubberTheme.of(context);
     final rows = <Widget>[];
     var index = 0;
-    void addItem(SlimeSelectItem<T> item) {
+    void addItem(RubberSelectItem<T> item) {
       rows.add(
         _SelectRow(
           key: _rowKeys.putIfAbsent(index, GlobalKey.new),
@@ -557,9 +557,9 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
 
     for (final entry in widget.items) {
       switch (entry) {
-        case SlimeSelectItem<T>():
+        case RubberSelectItem<T>():
           addItem(entry);
-        case SlimeSelectGroup<T>():
+        case RubberSelectGroup<T>():
           if (entry.label != null) {
             rows.add(
               Padding(
@@ -579,11 +579,11 @@ class _SlimeSelectState<T> extends State<SlimeSelect<T>> {
             );
           }
           entry.items.forEach(addItem);
-        case SlimeSelectSeparator():
+        case RubberSelectSeparator():
           rows.add(
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-              child: SlimeSeparator(interactive: false),
+              child: RubberSeparator(interactive: false),
             ),
           );
       }
@@ -608,7 +608,7 @@ class _SelectRow<T> extends StatelessWidget {
   });
 
   final int index;
-  final SlimeSelectItem<T> item;
+  final RubberSelectItem<T> item;
   final bool highlighted;
   final bool selected;
   final Color color;
@@ -629,7 +629,7 @@ class _SelectRow<T> extends StatelessWidget {
           ],
           Expanded(child: item.child ?? Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis)),
           const SizedBox(width: 12),
-          SizedBox(width: 16, child: selected ? const SlimeIcon(SlimeIcons.check, size: 15, strokeWidth: 2.4) : null),
+          SizedBox(width: 16, child: selected ? const RubberIcon(RubberIcons.check, size: 15, strokeWidth: 2.4) : null),
         ],
       ),
     );
@@ -660,7 +660,7 @@ class _SelectRow<T> extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: enabled ? () => onTap(index) : null,
-          child: SlimeIndicatorTarget(id: index, child: row),
+          child: RubberIndicatorTarget(id: index, child: row),
         ),
       ),
     );
@@ -669,7 +669,7 @@ class _SelectRow<T> extends StatelessWidget {
 
 /// Calls [onSettled] once the transforms above it stop changing.
 ///
-/// [SlimeIndicator] measures its targets in global coordinates, so while a
+/// [RubberIndicator] measures its targets in global coordinates, so while a
 /// panel is still scaled by its pop-open animation (or a dialog by its drop
 /// transition) the blob would land in the wrong place. The blob is held back
 /// until the ancestors have settled (or a short timeout passed).

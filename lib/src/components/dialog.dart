@@ -1,21 +1,21 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_theme.dart';
 import 'alert_dialog.dart';
 import 'button.dart';
 
-/// Shows a modal [SlimeDialog] (or any widget) above the current page.
+/// Shows a modal [RubberDialog] (or any widget) above the current page.
 ///
 /// The dialog drops in, lands with a rubbery squash and bounce, and pops away
-/// when closed. Unlike [showSlimeAlertDialog] it closes when the barrier is
+/// when closed. Unlike [showRubberAlertDialog] it closes when the barrier is
 /// tapped ([barrierDismissible]) and always on Escape.
 ///
 /// Returns the value passed to `Navigator.pop` (null when dismissed).
-Future<T?> showSlimeDialog<T>({
+Future<T?> showRubberDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   bool barrierDismissible = true,
@@ -24,9 +24,9 @@ Future<T?> showSlimeDialog<T>({
 }) {
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  final theme = SlimeTheme.of(context);
+  final theme = RubberTheme.of(context);
   return navigator.push<T>(
-    SlimeDialogRoute<T>(
+    RubberDialogRoute<T>(
       builder: builder,
       themes: themes,
       barrierColor: theme.barrierColor,
@@ -38,13 +38,13 @@ Future<T?> showSlimeDialog<T>({
 
 /// A window overlaid on the page: a header ([title], [description]), a
 /// scrollable body ([child]) and footer [actions], with a close (x) button
-/// in the corner. Show it with [showSlimeDialog].
+/// in the corner. Show it with [showRubberDialog].
 ///
 /// The whole dialog is one slab of rubber that splats when it lands. When
 /// the body is taller than the screen it scrolls inside the dialog while the
 /// header and footer stay put.
-class SlimeDialog extends StatelessWidget {
-  const SlimeDialog({
+class RubberDialog extends StatelessWidget {
+  const RubberDialog({
     super.key,
     this.title,
     this.description,
@@ -64,7 +64,7 @@ class SlimeDialog extends StatelessWidget {
   /// The body. It scrolls when it does not fit.
   final Widget? child;
 
-  /// Footer buttons, aligned to the end. A [SlimeDialogClose] closes the
+  /// Footer buttons, aligned to the end. A [RubberDialogClose] closes the
   /// dialog when pressed.
   final List<Widget> actions;
 
@@ -75,14 +75,14 @@ class SlimeDialog extends StatelessWidget {
   final String closeLabel;
 
   /// Rubber of the dialog. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
   final double maxWidth;
   final EdgeInsets padding;
   final String semanticLabel;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final c = color ?? theme.surface;
     final hasHeader = title != null || description != null;
     final closeGap = showCloseButton ? 34.0 : 0.0;
@@ -153,12 +153,12 @@ class SlimeDialog extends StatelessWidget {
               },
               child: FocusScope(
                 autofocus: true,
-                child: SlimeBody(
+                child: RubberBody(
                   color: c,
                   elevation: 2,
                   borderRadius: theme.radius + 8,
                   squishiness: 0.7,
-                  entrance: SlimeEntrance.splat,
+                  entrance: RubberEntrance.splat,
                   entranceDelay: const Duration(milliseconds: 200),
                   child: Stack(
                     children: [
@@ -167,9 +167,9 @@ class SlimeDialog extends StatelessWidget {
                         Positioned(
                           top: 10,
                           right: 10,
-                          child: SlimeButton.icon(
-                            variant: SlimeButtonVariant.ghost,
-                            icon: const SlimeIcon(SlimeIcons.close, size: 16),
+                          child: RubberButton.icon(
+                            variant: RubberButtonVariant.ghost,
+                            icon: const RubberIcon(RubberIcons.close, size: 16),
                             semanticLabel: closeLabel,
                             onPressed: () => Navigator.of(context).maybePop(),
                           ),
@@ -186,15 +186,15 @@ class SlimeDialog extends StatelessWidget {
   }
 }
 
-/// A [SlimeButton] that closes the enclosing dialog (or sheet / drawer)
+/// A [RubberButton] that closes the enclosing dialog (or sheet / drawer)
 /// with [result] when pressed.
-class SlimeDialogClose extends StatelessWidget {
-  const SlimeDialogClose({
+class RubberDialogClose extends StatelessWidget {
+  const RubberDialogClose({
     super.key,
     required this.child,
     this.result,
     this.onPressed,
-    this.variant = SlimeButtonVariant.secondary,
+    this.variant = RubberButtonVariant.secondary,
     this.leading,
     this.autofocus = false,
   });
@@ -206,13 +206,13 @@ class SlimeDialogClose extends StatelessWidget {
 
   /// Called before the dialog closes.
   final VoidCallback? onPressed;
-  final SlimeButtonVariant variant;
+  final RubberButtonVariant variant;
   final Widget? leading;
   final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
-    return SlimeButton(
+    return RubberButton(
       variant: variant,
       leading: leading,
       autofocus: autofocus,

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -29,32 +29,32 @@ class _ButtonGroupDemoState extends State<_ButtonGroupDemo> {
 
   void _did(String what) => setState(() => _last = what);
 
-  Widget _ghost(String label, {Widget? leading, SlimeButtonSize size = SlimeButtonSize.md}) => SlimeButton(
-        variant: SlimeButtonVariant.ghost,
+  Widget _ghost(String label, {Widget? leading, RubberButtonSize size = RubberButtonSize.md}) => RubberButton(
+        variant: RubberButtonVariant.ghost,
         size: size,
         leading: leading,
         onPressed: () => _did(label),
         child: Text(label),
       );
 
-  Widget _icon(SlimeIcons icon, String label) => SlimeButton.icon(
-        variant: SlimeButtonVariant.ghost,
-        icon: SlimeIcon(icon),
+  Widget _icon(RubberIcons icon, String label) => RubberButton.icon(
+        variant: RubberButtonVariant.ghost,
+        icon: RubberIcon(icon),
         semanticLabel: label,
         onPressed: () => _did(label),
       );
 
-  Widget _menu(MenuController controller, List<(String, SlimeIcons)> options, ValueChanged<String> onPick) {
+  Widget _menu(MenuController controller, List<(String, RubberIcons)> options, ValueChanged<String> onPick) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (label, icon) in options)
-          SlimeButton(
-            variant: SlimeButtonVariant.ghost,
-            size: SlimeButtonSize.sm,
+          RubberButton(
+            variant: RubberButtonVariant.ghost,
+            size: RubberButtonSize.sm,
             expand: true,
-            leading: SlimeIcon(icon),
+            leading: RubberIcon(icon),
             onPressed: () {
               controller.close();
               onPick(label);
@@ -67,77 +67,77 @@ class _ButtonGroupDemoState extends State<_ButtonGroupDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
 
-    final toolbar = SlimeButtonGroup(
+    final toolbar = RubberButtonGroup(
       semanticLabel: 'Message actions',
       children: [
-        SlimeButtonGroup(children: [_icon(SlimeIcons.arrowLeft, 'Go back')]),
-        SlimeButtonGroup(children: [
-          _ghost('Archive', leading: const SlimeIcon(SlimeIcons.inbox)),
-          _ghost('Report', leading: const SlimeIcon(SlimeIcons.triangleAlert)),
+        RubberButtonGroup(children: [_icon(RubberIcons.arrowLeft, 'Go back')]),
+        RubberButtonGroup(children: [
+          _ghost('Archive', leading: const RubberIcon(RubberIcons.inbox)),
+          _ghost('Report', leading: const RubberIcon(RubberIcons.triangleAlert)),
         ]),
-        SlimeButtonGroup(children: [
-          _ghost('Snooze', leading: const SlimeIcon(SlimeIcons.clock)),
-          SlimePopover(
+        RubberButtonGroup(children: [
+          _ghost('Snooze', leading: const RubberIcon(RubberIcons.clock)),
+          RubberPopover(
             controller: _more,
             width: 220,
             padding: const EdgeInsets.all(6),
-            align: SlimeAlign.end,
-            builder: (context, controller) => SlimeButton.icon(
-              variant: SlimeButtonVariant.ghost,
-              icon: const SlimeIcon(SlimeIcons.moreHorizontal),
+            align: RubberAlign.end,
+            builder: (context, controller) => RubberButton.icon(
+              variant: RubberButtonVariant.ghost,
+              icon: const RubberIcon(RubberIcons.moreHorizontal),
               semanticLabel: 'More options',
               onPressed: controller.toggle,
             ),
             content: _menu(_more, const [
-              ('Mark as read', SlimeIcons.mail),
-              ('Add to calendar', SlimeIcons.calendar),
-              ('Add to list', SlimeIcons.layers),
-              ('Move to trash', SlimeIcons.trash),
+              ('Mark as read', RubberIcons.mail),
+              ('Add to calendar', RubberIcons.calendar),
+              ('Add to list', RubberIcons.layers),
+              ('Move to trash', RubberIcons.trash),
             ], _did),
           ),
         ]),
       ],
     );
 
-    Widget sized(SlimeButtonSize size) => SlimeButtonGroup(children: [
+    Widget sized(RubberButtonSize size) => RubberButtonGroup(children: [
           _ghost('Small', size: size),
           _ghost('Button', size: size),
           _ghost('Group', size: size),
-          SlimeButton(
-            variant: SlimeButtonVariant.ghost,
+          RubberButton(
+            variant: RubberButtonVariant.ghost,
             size: size,
             semanticLabel: 'Add',
             onPressed: () => _did('Add'),
-            child: const SlimeIcon(SlimeIcons.plus),
+            child: const RubberIcon(RubberIcons.plus),
           ),
         ]);
 
-    final split = SlimeButtonGroup(children: [
-      SlimeButton(
-        variant: SlimeButtonVariant.ghost,
-        leading: const SlimeIcon(SlimeIcons.bell),
+    final split = RubberButtonGroup(children: [
+      RubberButton(
+        variant: RubberButtonVariant.ghost,
+        leading: const RubberIcon(RubberIcons.bell),
         onPressed: () => _did('Follow ($_followMode)'),
         child: const Text('Follow'),
       ),
-      SlimePopover(
+      RubberPopover(
         controller: _follow,
         width: 230,
         padding: const EdgeInsets.all(6),
-        align: SlimeAlign.end,
-        builder: (context, controller) => SlimeButton.icon(
-          variant: SlimeButtonVariant.ghost,
-          icon: const SlimeIcon(SlimeIcons.chevronDown),
+        align: RubberAlign.end,
+        builder: (context, controller) => RubberButton.icon(
+          variant: RubberButtonVariant.ghost,
+          icon: const RubberIcon(RubberIcons.chevronDown),
           semanticLabel: 'Follow options',
           onPressed: controller.toggle,
         ),
         content: _menu(_follow, const [
-          ('All activity', SlimeIcons.bell),
-          ('Releases only', SlimeIcons.sparkles),
-          ('Mentions only', SlimeIcons.user),
-          ('Mute', SlimeIcons.eyeOff),
+          ('All activity', RubberIcons.bell),
+          ('Releases only', RubberIcons.sparkles),
+          ('Mentions only', RubberIcons.user),
+          ('Mute', RubberIcons.eyeOff),
         ], (mode) {
           setState(() => _followMode = mode);
           _did('Follow mode: $mode');
@@ -165,11 +165,11 @@ class _ButtonGroupDemoState extends State<_ButtonGroupDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              sized(SlimeButtonSize.sm),
+              sized(RubberButtonSize.sm),
               const SizedBox(height: 14),
-              sized(SlimeButtonSize.md),
+              sized(RubberButtonSize.md),
               const SizedBox(height: 14),
-              sized(SlimeButtonSize.lg),
+              sized(RubberButtonSize.lg),
             ],
           ),
         ),
@@ -178,48 +178,48 @@ class _ButtonGroupDemoState extends State<_ButtonGroupDemo> {
           child: DemoWrap(
             spacing: 24,
             children: [
-              SlimeButtonGroup(
+              RubberButtonGroup(
                 orientation: Axis.vertical,
                 children: [
-                  SlimeButton.icon(
-                    variant: SlimeButtonVariant.ghost,
-                    icon: const SlimeIcon(SlimeIcons.plus),
+                  RubberButton.icon(
+                    variant: RubberButtonVariant.ghost,
+                    icon: const RubberIcon(RubberIcons.plus),
                     semanticLabel: 'Increase',
                     onPressed: () => setState(() => _count++),
                   ),
-                  SlimeButton.icon(
-                    variant: SlimeButtonVariant.ghost,
-                    icon: const SlimeIcon(SlimeIcons.minus),
+                  RubberButton.icon(
+                    variant: RubberButtonVariant.ghost,
+                    icon: const RubberIcon(RubberIcons.minus),
                     semanticLabel: 'Decrease',
                     onPressed: _count > 0 ? () => setState(() => _count--) : null,
                   ),
                 ],
               ),
-              SlimeButtonGroup(
+              RubberButtonGroup(
                 orientation: Axis.vertical,
                 children: [
-                  _ghost('Inbox', leading: const SlimeIcon(SlimeIcons.inbox)),
-                  _ghost('Drafts', leading: const SlimeIcon(SlimeIcons.file)),
-                  _ghost('Sent', leading: const SlimeIcon(SlimeIcons.share)),
+                  _ghost('Inbox', leading: const RubberIcon(RubberIcons.inbox)),
+                  _ghost('Drafts', leading: const RubberIcon(RubberIcons.file)),
+                  _ghost('Sent', leading: const RubberIcon(RubberIcons.share)),
                 ],
               ),
-              SlimeButtonGroup(
+              RubberButtonGroup(
                 children: [
-                  SlimeButton.icon(
-                    variant: SlimeButtonVariant.ghost,
-                    icon: const SlimeIcon(SlimeIcons.minus),
+                  RubberButton.icon(
+                    variant: RubberButtonVariant.ghost,
+                    icon: const RubberIcon(RubberIcons.minus),
                     semanticLabel: 'Fewer',
                     onPressed: _count > 0 ? () => setState(() => _count--) : null,
                   ),
-                  SlimeButtonGroupText(
+                  RubberButtonGroupText(
                     child: SizedBox(
                       width: 58,
                       child: Text('$_count ducks', textAlign: TextAlign.center, style: type.small),
                     ),
                   ),
-                  SlimeButton.icon(
-                    variant: SlimeButtonVariant.ghost,
-                    icon: const SlimeIcon(SlimeIcons.plus),
+                  RubberButton.icon(
+                    variant: RubberButtonVariant.ghost,
+                    icon: const RubberIcon(RubberIcons.plus),
                     semanticLabel: 'More',
                     onPressed: () => setState(() => _count++),
                   ),
@@ -243,17 +243,17 @@ class _ButtonGroupDemoState extends State<_ButtonGroupDemo> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SlimeButtonGroup(children: [
-                    const SlimeButtonGroupText(child: Text('https://')),
-                    const Expanded(child: SlimeInput(placeholder: 'slime.ui/docs')),
-                    _ghost('Go', leading: const SlimeIcon(SlimeIcons.arrowRight)),
+                  RubberButtonGroup(children: [
+                    const RubberButtonGroupText(child: Text('https://')),
+                    const Expanded(child: RubberInput(placeholder: 'rubber.ui/docs')),
+                    _ghost('Go', leading: const RubberIcon(RubberIcons.arrowRight)),
                   ]),
                   const SizedBox(height: 14),
-                  SlimeButtonGroup(children: [
+                  RubberButtonGroup(children: [
                     const Expanded(
-                      child: SlimeInput(placeholder: 'Search components...', leading: SlimeIcon(SlimeIcons.search)),
+                      child: RubberInput(placeholder: 'Search components...', leading: RubberIcon(RubberIcons.search)),
                     ),
-                    _icon(SlimeIcons.filter, 'Filter'),
+                    _icon(RubberIcons.filter, 'Filter'),
                   ]),
                 ],
               ),

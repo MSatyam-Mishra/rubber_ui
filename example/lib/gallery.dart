@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 /// One page of the gallery.
 @immutable
@@ -32,7 +32,9 @@ class DemoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final host = DemoSectionHost.maybeOf(context);
+    if (host != null) return host.builder(context, this);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     return Padding(
       padding: const EdgeInsets.only(bottom: 44),
@@ -50,6 +52,20 @@ class DemoSection extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Lets an app that embeds the demos (the documentation site) render every
+/// [DemoSection] below it its own way, e.g. with a Preview / Code switch.
+class DemoSectionHost extends InheritedWidget {
+  const DemoSectionHost({super.key, required this.builder, required super.child});
+
+  final Widget Function(BuildContext context, DemoSection section) builder;
+
+  static DemoSectionHost? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<DemoSectionHost>();
+
+  @override
+  bool updateShouldNotify(DemoSectionHost oldWidget) => oldWidget.builder != builder;
 }
 
 /// Lays demo widgets out in a wrapping row with consistent spacing.
@@ -78,7 +94,7 @@ class DemoCaption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Text(text, style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400));
   }
 }
@@ -89,7 +105,7 @@ class DemoPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SlimeAlert(
+    return const RubberAlert(
       title: Text('Coming soon'),
       description: Text('This component is still being poured into its mold.'),
     );
@@ -97,7 +113,7 @@ class DemoPlaceholder extends StatelessWidget {
 }
 
 /// A custom texture: rows of little hearts floating upward.
-final SlimeTexture heartsTexture = SlimeTexture.custom((canvas, ctx) {
+final RubberTexture heartsTexture = RubberTexture.custom((canvas, ctx) {
   final w = ctx.size.width, h = ctx.size.height;
   const gap = 24.0;
   final rise = (ctx.time * 7) % (gap * 2);
@@ -120,22 +136,22 @@ Path _heartPath(Offset c, double s) {
 }
 
 /// A layered texture: rising bubbles with a light dusting of glitter.
-final SlimeTexture bubblyGlitter = SlimeTexture.layered(const [
-  SlimeBubblesTexture(),
-  SlimeGlitterTexture(density: 0.6, stars: false),
+final RubberTexture bubblyGlitter = RubberTexture.layered(const [
+  RubberBubblesTexture(),
+  RubberGlitterTexture(density: 0.6, stars: false),
 ]);
 
 /// Textures offered in the settings bar: the built-ins plus two custom ones.
-final List<(String, SlimeTexture)> textureChoices = [
-  ...SlimeTexture.builtIns,
+final List<(String, RubberTexture)> textureChoices = [
+  ...RubberTexture.builtIns,
   ('Hearts (custom)', heartsTexture),
   ('Bubbles + glitter', bubblyGlitter),
 ];
 
-String finishName(SlimeFinish f) => switch (f) {
-      SlimeFinish.glossy => 'Glossy',
-      SlimeFinish.satin => 'Satin',
-      SlimeFinish.matte => 'Matte',
+String finishName(RubberFinish f) => switch (f) {
+      RubberFinish.glossy => 'Glossy',
+      RubberFinish.satin => 'Satin',
+      RubberFinish.matte => 'Matte',
     };
 
 /// Lets a gallery page read and change the gallery-wide color settings.
@@ -149,9 +165,9 @@ class ShowcaseControls extends InheritedWidget {
     required super.child,
   });
 
-  final SlimeScheme scheme;
+  final RubberScheme scheme;
   final bool gradient;
-  final ValueChanged<SlimeScheme> onScheme;
+  final ValueChanged<RubberScheme> onScheme;
   final ValueChanged<bool> onGradient;
 
   static ShowcaseControls? maybeOf(BuildContext context) =>
@@ -166,7 +182,7 @@ class ShowcaseControls extends InheritedWidget {
 class ColorSwatchDot extends StatelessWidget {
   const ColorSwatchDot({super.key, required this.color, this.size = 14});
 
-  final SlimeColor color;
+  final RubberColor color;
   final double size;
 
   @override

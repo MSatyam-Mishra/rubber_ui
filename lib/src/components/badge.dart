@@ -2,13 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// Visual style of a [SlimeBadge].
-enum SlimeBadgeVariant {
+/// Visual style of a [RubberBadge].
+enum RubberBadgeVariant {
   /// Holographic primary rubber.
   primary,
 
@@ -36,15 +36,15 @@ enum SlimeBadgeVariant {
 /// pressable rubber chip.
 ///
 /// ```dart
-/// SlimeBadge(child: Text('$unread'))
-/// SlimeBadge(variant: SlimeBadgeVariant.success, leading: SlimeIcon(SlimeIcons.check), child: Text('Verified'))
-/// SlimeBadge.dot(semanticLabel: 'New messages')
+/// RubberBadge(child: Text('$unread'))
+/// RubberBadge(variant: RubberBadgeVariant.success, leading: RubberIcon(RubberIcons.check), child: Text('Verified'))
+/// RubberBadge.dot(semanticLabel: 'New messages')
 /// ```
-class SlimeBadge extends StatefulWidget {
-  const SlimeBadge({
+class RubberBadge extends StatefulWidget {
+  const RubberBadge({
     super.key,
     required Widget this.child,
-    this.variant = SlimeBadgeVariant.primary,
+    this.variant = RubberBadgeVariant.primary,
     this.leading,
     this.onPressed,
     this.value,
@@ -62,9 +62,9 @@ class SlimeBadge extends StatefulWidget {
   /// It pops in with an elastic bounce when it first appears. Defaults to the
   /// destructive variant and a ring in the page color, so it reads well on
   /// top of other widgets.
-  const SlimeBadge.dot({
+  const RubberBadge.dot({
     super.key,
-    this.variant = SlimeBadgeVariant.destructive,
+    this.variant = RubberBadgeVariant.destructive,
     this.size = 10,
     this.value,
     this.color,
@@ -78,9 +78,9 @@ class SlimeBadge extends StatefulWidget {
         autofocus = false,
         _dot = true;
 
-  /// Content (usually a short [Text]). Null only for [SlimeBadge.dot].
+  /// Content (usually a short [Text]). Null only for [RubberBadge.dot].
   final Widget? child;
-  final SlimeBadgeVariant variant;
+  final RubberBadgeVariant variant;
 
   /// Icon (or any small widget) before the content.
   final Widget? leading;
@@ -93,14 +93,14 @@ class SlimeBadge extends StatefulWidget {
   final Object? value;
 
   /// Overrides the variant's rubber.
-  final SlimeColor? color;
-  final SlimeTexture? texture;
+  final RubberColor? color;
+  final RubberTexture? texture;
 
   /// Solid ring around the badge, to separate it from what it overlaps.
-  /// Defaults to the page background for [SlimeBadge.dot], none otherwise.
+  /// Defaults to the page background for [RubberBadge.dot], none otherwise.
   final Color? ringColor;
 
-  /// Diameter of a [SlimeBadge.dot].
+  /// Diameter of a [RubberBadge.dot].
   final double size;
   final FocusNode? focusNode;
   final bool autofocus;
@@ -109,12 +109,12 @@ class SlimeBadge extends StatefulWidget {
   final bool _dot;
 
   @override
-  State<SlimeBadge> createState() => _SlimeBadgeState();
+  State<RubberBadge> createState() => _RubberBadgeState();
 }
 
-class _SlimeBadgeState extends State<SlimeBadge> with SingleTickerProviderStateMixin {
+class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStateMixin {
   late final AnimationController _pop = AnimationController(vsync: this, duration: const Duration(milliseconds: 720));
-  final SlimeController _body = SlimeController();
+  final RubberController _body = RubberController();
   bool _focused = false;
   bool _started = false;
   bool _appearing = false;
@@ -135,13 +135,13 @@ class _SlimeBadgeState extends State<SlimeBadge> with SingleTickerProviderStateM
   }
 
   @override
-  void didUpdateWidget(SlimeBadge oldWidget) {
+  void didUpdateWidget(RubberBadge oldWidget) {
     super.didUpdateWidget(oldWidget);
     final before = _signature(oldWidget), after = _signature(widget);
     if (before != after && (before != null || after != null)) _bounce(before, after);
   }
 
-  static Object? _signature(SlimeBadge w) {
+  static Object? _signature(RubberBadge w) {
     if (w.value != null) return w.value;
     final c = w.child;
     if (c is Text) return c.data ?? c.textSpan?.toPlainText();
@@ -183,31 +183,31 @@ class _SlimeBadgeState extends State<SlimeBadge> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final variant = widget.variant;
     final color = widget.color ??
         switch (variant) {
-          SlimeBadgeVariant.primary => theme.primary,
-          SlimeBadgeVariant.secondary => theme.secondary,
-          SlimeBadgeVariant.outline => theme.surface,
-          SlimeBadgeVariant.destructive => theme.destructive,
-          SlimeBadgeVariant.success => theme.success,
-          SlimeBadgeVariant.warning => theme.warning,
+          RubberBadgeVariant.primary => theme.primary,
+          RubberBadgeVariant.secondary => theme.secondary,
+          RubberBadgeVariant.outline => theme.surface,
+          RubberBadgeVariant.destructive => theme.destructive,
+          RubberBadgeVariant.success => theme.success,
+          RubberBadgeVariant.warning => theme.warning,
         };
-    final quiet = variant == SlimeBadgeVariant.secondary || variant == SlimeBadgeVariant.outline;
-    final outline = variant == SlimeBadgeVariant.outline;
+    final quiet = variant == RubberBadgeVariant.secondary || variant == RubberBadgeVariant.outline;
+    final outline = variant == RubberBadgeVariant.outline;
     final enabled = widget.onPressed != null;
 
     Widget badge;
     if (widget._dot) {
       badge = SizedBox.square(
         dimension: widget.size,
-        child: SlimeBody(
+        child: RubberBody(
           controller: _body,
           circle: true,
           color: color,
           inset: outline,
-          texture: SlimeTexture.none,
+          texture: RubberTexture.none,
           elevation: outline ? 0 : 0.45,
           interactive: false,
           ringColor: widget.ringColor ?? theme.background,
@@ -232,12 +232,12 @@ class _SlimeBadgeState extends State<SlimeBadge> with SingleTickerProviderStateM
           ],
         );
       }
-      badge = SlimeBody(
+      badge = RubberBody(
         controller: _body,
         circle: true,
         color: color,
         inset: outline,
-        texture: widget.texture ?? (quiet ? SlimeTexture.none : null),
+        texture: widget.texture ?? (quiet ? RubberTexture.none : null),
         elevation: outline ? 0 : 0.6,
         squishiness: 1.1,
         focused: _focused,

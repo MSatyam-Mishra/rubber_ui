@@ -4,14 +4,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
-import 'button.dart' show SlimeButtonVariant;
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
+import 'button.dart' show RubberButtonVariant;
 
-/// Where a [SlimeInputGroupAddon] sits in its [SlimeInputGroup].
-enum SlimeInputGroupAlign {
+/// Where a [RubberInputGroupAddon] sits in its [RubberInputGroup].
+enum RubberInputGroupAlign {
   /// Inside the well, before the text.
   inlineStart,
 
@@ -25,31 +25,31 @@ enum SlimeInputGroupAlign {
   blockEnd,
 }
 
-/// Extra content inside a [SlimeInputGroup]: text, icons, buttons, a
+/// Extra content inside a [RubberInputGroup]: text, icons, buttons, a
 /// spinner, a keyboard hint, or a whole toolbar row.
-class SlimeInputGroupAddon extends StatelessWidget {
-  const SlimeInputGroupAddon({
+class RubberInputGroupAddon extends StatelessWidget {
+  const RubberInputGroupAddon({
     super.key,
     required this.child,
-    this.align = SlimeInputGroupAlign.inlineStart,
+    this.align = RubberInputGroupAlign.inlineStart,
     this.padding,
   });
 
   final Widget child;
-  final SlimeInputGroupAlign align;
+  final RubberInputGroupAlign align;
 
   /// Overrides the default spacing around the addon.
   final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final pad = padding ??
         switch (align) {
-          SlimeInputGroupAlign.inlineStart => const EdgeInsets.only(left: 6),
-          SlimeInputGroupAlign.inlineEnd => const EdgeInsets.only(right: 2),
-          SlimeInputGroupAlign.blockStart => const EdgeInsets.fromLTRB(10, 6, 10, 0),
-          SlimeInputGroupAlign.blockEnd => const EdgeInsets.fromLTRB(4, 2, 4, 2),
+          RubberInputGroupAlign.inlineStart => const EdgeInsets.only(left: 6),
+          RubberInputGroupAlign.inlineEnd => const EdgeInsets.only(right: 2),
+          RubberInputGroupAlign.blockStart => const EdgeInsets.fromLTRB(10, 6, 10, 0),
+          RubberInputGroupAlign.blockEnd => const EdgeInsets.fromLTRB(4, 2, 4, 2),
         };
     return Padding(
       padding: pad,
@@ -65,11 +65,11 @@ class SlimeInputGroupAddon extends StatelessWidget {
 }
 
 /// Muted text inside an addon, e.g. `https://`, `.com` or `USD`.
-class SlimeInputGroupText extends StatelessWidget {
-  const SlimeInputGroupText(this.text, {super.key}) : child = null;
+class RubberInputGroupText extends StatelessWidget {
+  const RubberInputGroupText(this.text, {super.key}) : child = null;
 
   /// Text with arbitrary content (e.g. an icon and a word).
-  const SlimeInputGroupText.rich({super.key, required Widget this.child}) : text = null;
+  const RubberInputGroupText.rich({super.key, required Widget this.child}) : text = null;
 
   final String? text;
   final Widget? child;
@@ -83,8 +83,8 @@ class SlimeInputGroupText extends StatelessWidget {
   }
 }
 
-/// Size of a [SlimeInputGroupButton].
-enum SlimeInputGroupButtonSize {
+/// Size of a [RubberInputGroupButton].
+enum RubberInputGroupButtonSize {
   /// 26 px tall, for text.
   xs,
 
@@ -98,16 +98,16 @@ enum SlimeInputGroupButtonSize {
   iconSm,
 }
 
-/// A compact rubber button that fits inside a [SlimeInputGroup] (copy,
+/// A compact rubber button that fits inside a [RubberInputGroup] (copy,
 /// clear, show password, send...). Ghost by default: no surface until
 /// hovered. Squashes when pressed and jiggles on Enter / Space.
-class SlimeInputGroupButton extends StatefulWidget {
-  const SlimeInputGroupButton({
+class RubberInputGroupButton extends StatefulWidget {
+  const RubberInputGroupButton({
     super.key,
     required this.child,
     this.onPressed,
-    this.variant = SlimeButtonVariant.ghost,
-    this.size = SlimeInputGroupButtonSize.xs,
+    this.variant = RubberButtonVariant.ghost,
+    this.size = RubberInputGroupButtonSize.xs,
     this.leading,
     this.pill = false,
     this.color,
@@ -115,13 +115,13 @@ class SlimeInputGroupButton extends StatefulWidget {
   });
 
   /// An icon-only button; [semanticLabel] describes it.
-  const SlimeInputGroupButton.icon({
+  const RubberInputGroupButton.icon({
     super.key,
     required Widget icon,
     required String this.semanticLabel,
     this.onPressed,
-    this.variant = SlimeButtonVariant.ghost,
-    this.size = SlimeInputGroupButtonSize.iconXs,
+    this.variant = RubberButtonVariant.ghost,
+    this.size = RubberInputGroupButtonSize.iconXs,
     this.pill = false,
     this.color,
   })  : child = icon,
@@ -131,8 +131,8 @@ class SlimeInputGroupButton extends StatefulWidget {
 
   /// Null disables the button.
   final VoidCallback? onPressed;
-  final SlimeButtonVariant variant;
-  final SlimeInputGroupButtonSize size;
+  final RubberButtonVariant variant;
+  final RubberInputGroupButtonSize size;
 
   /// Icon before the label.
   final Widget? leading;
@@ -141,15 +141,15 @@ class SlimeInputGroupButton extends StatefulWidget {
   final bool pill;
 
   /// Overrides the variant's rubber.
-  final SlimeColor? color;
+  final RubberColor? color;
   final String? semanticLabel;
 
   @override
-  State<SlimeInputGroupButton> createState() => _SlimeInputGroupButtonState();
+  State<RubberInputGroupButton> createState() => _RubberInputGroupButtonState();
 }
 
-class _SlimeInputGroupButtonState extends State<SlimeInputGroupButton> {
-  final SlimeController _body = SlimeController();
+class _RubberInputGroupButtonState extends State<RubberInputGroupButton> {
+  final RubberController _body = RubberController();
   bool _hovered = false;
   bool _focused = false;
 
@@ -163,24 +163,24 @@ class _SlimeInputGroupButtonState extends State<SlimeInputGroupButton> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final iconOnly =
-        widget.size == SlimeInputGroupButtonSize.iconXs || widget.size == SlimeInputGroupButtonSize.iconSm;
-    final small = widget.size == SlimeInputGroupButtonSize.xs || widget.size == SlimeInputGroupButtonSize.iconXs;
+        widget.size == RubberInputGroupButtonSize.iconXs || widget.size == RubberInputGroupButtonSize.iconSm;
+    final small = widget.size == RubberInputGroupButtonSize.xs || widget.size == RubberInputGroupButtonSize.iconXs;
     final height = small ? 26.0 : 30.0;
     final iconSize = small ? 15.0 : 16.0;
     final font = small ? 12.5 : 13.0;
     final variant = widget.variant;
     final color = widget.color ??
         switch (variant) {
-          SlimeButtonVariant.primary || SlimeButtonVariant.link => theme.primary,
-          SlimeButtonVariant.secondary || SlimeButtonVariant.ghost => theme.secondary,
-          SlimeButtonVariant.outline => theme.surface,
-          SlimeButtonVariant.destructive => theme.destructive,
+          RubberButtonVariant.primary || RubberButtonVariant.link => theme.primary,
+          RubberButtonVariant.secondary || RubberButtonVariant.ghost => theme.secondary,
+          RubberButtonVariant.outline => theme.surface,
+          RubberButtonVariant.destructive => theme.destructive,
         };
-    final ghost = variant == SlimeButtonVariant.ghost || variant == SlimeButtonVariant.link;
-    final outline = variant == SlimeButtonVariant.outline;
-    final quiet = ghost || outline || variant == SlimeButtonVariant.secondary;
+    final ghost = variant == RubberButtonVariant.ghost || variant == RubberButtonVariant.link;
+    final outline = variant == RubberButtonVariant.outline;
+    final quiet = ghost || outline || variant == RubberButtonVariant.secondary;
     final rest = ghost ? 0.0 : (outline ? 0.55 : 1.0);
     final target = _hovered && _enabled && (ghost || outline) ? 1.0 : rest;
 
@@ -207,13 +207,13 @@ class _SlimeInputGroupButtonState extends State<SlimeInputGroupButton> {
     final visual = TweenAnimationBuilder<double>(
       tween: Tween(end: target),
       duration: const Duration(milliseconds: 160),
-      builder: (context, opacity, child) => SlimeBody(
+      builder: (context, opacity, child) => RubberBody(
         controller: _body,
         color: color,
         padding: padding,
         circle: widget.pill,
         borderRadius: theme.radius * 0.5,
-        texture: quiet ? SlimeTexture.none : null,
+        texture: quiet ? RubberTexture.none : null,
         elevation: ghost ? opacity * 0.6 : (outline ? 0.5 : 0.8),
         interactive: _enabled,
         focused: _focused,
@@ -261,22 +261,22 @@ class _SlimeInputGroupButtonState extends State<SlimeInputGroupButton> {
 /// below a multi-line field.
 ///
 /// ```dart
-/// SlimeInputGroup(
+/// RubberInputGroup(
 ///   placeholder: 'example.com',
 ///   addons: const [
-///     SlimeInputGroupAddon(child: SlimeInputGroupText('https://')),
-///     SlimeInputGroupAddon(align: SlimeInputGroupAlign.inlineEnd, child: SlimeInputGroupText('.com')),
+///     RubberInputGroupAddon(child: RubberInputGroupText('https://')),
+///     RubberInputGroupAddon(align: RubberInputGroupAlign.inlineEnd, child: RubberInputGroupText('.com')),
 ///   ],
 /// )
 /// ```
 ///
-/// Like [SlimeInput] it is built on [EditableText]; the whole well glows
+/// Like [RubberInput] it is built on [EditableText]; the whole well glows
 /// when the text is focused, jiggles on focus and dimples under the caret
 /// as you type. Tapping anywhere on the well (except a button) focuses it.
-class SlimeInputGroup extends StatefulWidget {
-  const SlimeInputGroup({
+class RubberInputGroup extends StatefulWidget {
+  const RubberInputGroup({
     super.key,
-    this.addons = const <SlimeInputGroupAddon>[],
+    this.addons = const <RubberInputGroupAddon>[],
     this.controller,
     this.focusNode,
     this.placeholder,
@@ -303,9 +303,9 @@ class SlimeInputGroup extends StatefulWidget {
     this.semanticLabel,
   });
 
-  /// Inline and block addons, laid out by their [SlimeInputGroupAddon.align]
+  /// Inline and block addons, laid out by their [RubberInputGroupAddon.align]
   /// in list order.
-  final List<SlimeInputGroupAddon> addons;
+  final List<RubberInputGroupAddon> addons;
   final TextEditingController? controller;
   final FocusNode? focusNode;
 
@@ -337,19 +337,19 @@ class SlimeInputGroup extends StatefulWidget {
   final TextAlign textAlign;
 
   /// Tint of the well. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
   final double? borderRadius;
   final String? semanticLabel;
 
   @override
-  State<SlimeInputGroup> createState() => _SlimeInputGroupState();
+  State<RubberInputGroup> createState() => _RubberInputGroupState();
 }
 
-class _SlimeInputGroupState extends State<SlimeInputGroup> implements TextSelectionGestureDetectorBuilderDelegate {
+class _RubberInputGroupState extends State<RubberInputGroup> implements TextSelectionGestureDetectorBuilderDelegate {
   @override
   final GlobalKey<EditableTextState> editableTextKey = GlobalKey<EditableTextState>();
   final GlobalKey _bodyKey = GlobalKey();
-  final SlimeController _body = SlimeController();
+  final RubberController _body = RubberController();
   late final _GroupGestureBuilder _gestures = _GroupGestureBuilder(this);
 
   TextEditingController? _ownController;
@@ -359,7 +359,7 @@ class _SlimeInputGroupState extends State<SlimeInputGroup> implements TextSelect
   String _lastText = '';
 
   TextEditingController get _controller => widget.controller ?? (_ownController ??= TextEditingController());
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeInputGroup'));
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberInputGroup'));
 
   @override
   bool get forcePressEnabled => false;
@@ -377,7 +377,7 @@ class _SlimeInputGroupState extends State<SlimeInputGroup> implements TextSelect
   }
 
   @override
-  void didUpdateWidget(SlimeInputGroup oldWidget) {
+  void didUpdateWidget(RubberInputGroup oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.focusNode != widget.focusNode) {
       (oldWidget.focusNode ?? _ownFocus)?.removeListener(_focusChanged);
@@ -434,7 +434,7 @@ class _SlimeInputGroupState extends State<SlimeInputGroup> implements TextSelect
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.surface;
     final multiline = widget.maxLines != 1;
     final textStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.4, color: theme.foreground).merge(widget.style);
@@ -493,10 +493,10 @@ class _SlimeInputGroupState extends State<SlimeInputGroup> implements TextSelect
       );
     }
 
-    final starts = [for (final a in widget.addons) if (a.align == SlimeInputGroupAlign.inlineStart) a];
-    final ends = [for (final a in widget.addons) if (a.align == SlimeInputGroupAlign.inlineEnd) a];
-    final tops = [for (final a in widget.addons) if (a.align == SlimeInputGroupAlign.blockStart) a];
-    final bottoms = [for (final a in widget.addons) if (a.align == SlimeInputGroupAlign.blockEnd) a];
+    final starts = [for (final a in widget.addons) if (a.align == RubberInputGroupAlign.inlineStart) a];
+    final ends = [for (final a in widget.addons) if (a.align == RubberInputGroupAlign.inlineEnd) a];
+    final tops = [for (final a in widget.addons) if (a.align == RubberInputGroupAlign.blockStart) a];
+    final bottoms = [for (final a in widget.addons) if (a.align == RubberInputGroupAlign.blockEnd) a];
 
     field = _gestures.buildGestureDetector(
       behavior: HitTestBehavior.translucent,
@@ -527,12 +527,12 @@ class _SlimeInputGroupState extends State<SlimeInputGroup> implements TextSelect
       );
     }
 
-    Widget body = SlimeBody(
+    Widget body = RubberBody(
       key: _bodyKey,
       controller: _body,
       color: color,
       inset: true,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       borderRadius: widget.borderRadius ?? theme.radius * 0.75,
       squishiness: 0.45,
       elevation: 0,
@@ -568,7 +568,7 @@ class _SlimeInputGroupState extends State<SlimeInputGroup> implements TextSelect
 }
 
 class _GroupGestureBuilder extends TextSelectionGestureDetectorBuilder {
-  _GroupGestureBuilder(_SlimeInputGroupState state) : super(delegate: state);
+  _GroupGestureBuilder(_RubberInputGroupState state) : super(delegate: state);
 
   @override
   void onSingleTapUp(TapDragUpDetails details) {

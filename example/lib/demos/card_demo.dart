@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -69,32 +69,32 @@ class _CardDemoState extends State<_CardDemo> {
   }
 
   Widget _notificationsCard(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final n = _notifications.length;
     return SizedBox(
       width: 380,
-      child: SlimeCard(
+      child: RubberCard(
         title: const Text('Notifications'),
         description: Text(n == 0 ? 'You are all caught up.' : 'You have $n unread message${n == 1 ? '' : 's'}.'),
-        action: SlimeBadge(variant: n == 0 ? SlimeBadgeVariant.secondary : SlimeBadgeVariant.destructive, child: Text('$n')),
-        footer: SlimeButton(
+        action: RubberBadge(variant: n == 0 ? RubberBadgeVariant.secondary : RubberBadgeVariant.destructive, child: Text('$n')),
+        footer: RubberButton(
           expand: true,
-          leading: const SlimeIcon(SlimeIcons.check),
+          leading: const RubberIcon(RubberIcons.check),
           onPressed: n == 0 ? null : () => setState(_notifications.clear),
           child: const Text('Mark all as read'),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SlimeBody(
+            RubberBody(
               inset: true,
-              texture: SlimeTexture.none,
+              texture: RubberTexture.none,
               elevation: 0,
               interactive: false,
               padding: const EdgeInsets.all(14),
               child: Row(
                 children: [
-                  const SlimeIcon(SlimeIcons.bell, size: 18),
+                  const RubberIcon(RubberIcons.bell, size: 18),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -109,7 +109,7 @@ class _CardDemoState extends State<_CardDemo> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  SlimeCheckbox(
+                  RubberCheckbox(
                     value: _push,
                     semanticLabel: 'Push notifications',
                     onChanged: (v) => setState(() => _push = v ?? false),
@@ -126,7 +126,7 @@ class _CardDemoState extends State<_CardDemo> {
                   children: [
                     const Padding(
                       padding: EdgeInsets.only(top: 5, right: 14),
-                      child: SlimeBadge.dot(color: SlimeColor.ocean, size: 10, ringColor: Color(0x00000000)),
+                      child: RubberBadge.dot(color: RubberColor.ocean, size: 10, ringColor: Color(0x00000000)),
                     ),
                     Expanded(
                       child: Column(
@@ -155,20 +155,20 @@ class _CardDemoState extends State<_CardDemo> {
     required List<String> features,
     bool popular = false,
   }) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final selected = _plan == name;
     return SizedBox(
       width: 260,
-      child: SlimeCard(
+      child: RubberCard(
         onPressed: () => setState(() => _plan = name),
         semanticLabel: '$name plan${selected ? ', selected' : ''}',
         color: selected ? theme.primary : null,
         title: Text(name),
         description: Text(blurb),
-        action: popular ? const SlimeBadge(variant: SlimeBadgeVariant.warning, child: Text('Popular')) : null,
+        action: popular ? const RubberBadge(variant: RubberBadgeVariant.warning, child: Text('Popular')) : null,
         footer: Row(
           children: [
-            SlimeIcon(selected ? SlimeIcons.circleCheck : SlimeIcons.circle, size: 18),
+            RubberIcon(selected ? RubberIcons.circleCheck : RubberIcons.circle, size: 18),
             const SizedBox(width: 8),
             Flexible(
               child: Text(selected ? 'Current plan' : 'Choose $name', style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -192,7 +192,7 @@ class _CardDemoState extends State<_CardDemo> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Row(
                   children: [
-                    const SlimeIcon(SlimeIcons.check, size: 16),
+                    const RubberIcon(RubberIcons.check, size: 16),
                     const SizedBox(width: 10),
                     Expanded(child: Text(f)),
                   ],
@@ -212,24 +212,24 @@ class _LoginCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 380,
-      child: SlimeCard(
+      child: RubberCard(
         title: const Text('Login to your account'),
         description: const Text('Enter your email below to login to your account.'),
-        action: SlimeButton(
-          variant: SlimeButtonVariant.link,
-          size: SlimeButtonSize.sm,
+        action: RubberButton(
+          variant: RubberButtonVariant.link,
+          size: RubberButtonSize.sm,
           onPressed: () {},
           child: const Text('Sign up'),
         ),
         footer: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SlimeButton(expand: true, onPressed: () {}, child: const Text('Login')),
+            RubberButton(expand: true, onPressed: () {}, child: const Text('Login')),
             const SizedBox(height: 10),
-            SlimeButton(
+            RubberButton(
               expand: true,
-              variant: SlimeButtonVariant.outline,
-              leading: const SlimeIcon(SlimeIcons.globe),
+              variant: RubberButtonVariant.outline,
+              leading: const RubberIcon(RubberIcons.globe),
               onPressed: () {},
               child: const Text('Login with Google'),
             ),
@@ -238,18 +238,18 @@ class _LoginCard extends StatelessWidget {
         child: const Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SlimeLabel('Email'),
+            RubberLabel('Email'),
             SizedBox(height: 8),
-            SlimeInput(placeholder: 'm@example.com', keyboardType: TextInputType.emailAddress),
+            RubberInput(placeholder: 'm@example.com', keyboardType: TextInputType.emailAddress),
             SizedBox(height: 16),
             Row(
               children: [
-                Expanded(child: SlimeLabel('Password')),
+                Expanded(child: RubberLabel('Password')),
                 _ForgotLink(),
               ],
             ),
             SizedBox(height: 8),
-            SlimeInput(obscureText: true),
+            RubberInput(obscureText: true),
           ],
         ),
       ),
@@ -262,9 +262,9 @@ class _ForgotLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SlimeButton(
-      variant: SlimeButtonVariant.link,
-      size: SlimeButtonSize.sm,
+    return RubberButton(
+      variant: RubberButtonVariant.link,
+      size: RubberButtonSize.sm,
       onPressed: () {},
       child: const Text('Forgot your password?'),
     );

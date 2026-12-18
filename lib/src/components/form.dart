@@ -1,23 +1,23 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
+import '../foundation/rubber_color.dart';
 import 'field.dart';
 import 'input.dart';
 
 /// A [Form] whose fields shake when a submit fails.
 ///
-/// Put [SlimeFormField]s and [SlimeTextFormField]s inside (plain
-/// [FormField]s work too) and call [SlimeFormState.submit] from a button:
+/// Put [RubberFormField]s and [RubberTextFormField]s inside (plain
+/// [FormField]s work too) and call [RubberFormState.submit] from a button:
 ///
 /// ```dart
-/// SlimeForm(
+/// RubberForm(
 ///   onSubmit: () => save(),
 ///   child: Builder(
 ///     builder: (context) => Column(children: [
-///       SlimeTextFormField(label: const Text('Username'), validator: ...),
-///       SlimeButton(
-///         onPressed: () => SlimeForm.of(context).submit(),
+///       RubberTextFormField(label: const Text('Username'), validator: ...),
+///       RubberButton(
+///         onPressed: () => RubberForm.of(context).submit(),
 ///         child: const Text('Submit'),
 ///       ),
 ///     ]),
@@ -25,11 +25,11 @@ import 'input.dart';
 /// )
 /// ```
 ///
-/// Or keep a `GlobalKey<SlimeFormState>` and call `validate()` / `submit()`
+/// Or keep a `GlobalKey<RubberFormState>` and call `validate()` / `submit()`
 /// on it. Every field that is invalid after a failed validation jiggles
 /// like jolted rubber, even if it already showed the same error.
-class SlimeForm extends StatefulWidget {
-  const SlimeForm({
+class RubberForm extends StatefulWidget {
+  const RubberForm({
     super.key,
     required this.child,
     this.autovalidateMode = AutovalidateMode.disabled,
@@ -45,26 +45,26 @@ class SlimeForm extends StatefulWidget {
   /// Called whenever any field changes.
   final VoidCallback? onChanged;
 
-  /// Called by [SlimeFormState.submit] after every field validated and saved.
+  /// Called by [RubberFormState.submit] after every field validated and saved.
   final VoidCallback? onSubmit;
 
-  /// The closest [SlimeFormState] above [context], or null.
-  static SlimeFormState? maybeOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_SlimeFormScope>()?.state;
+  /// The closest [RubberFormState] above [context], or null.
+  static RubberFormState? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_RubberFormScope>()?.state;
 
-  /// The closest [SlimeFormState] above [context].
-  static SlimeFormState of(BuildContext context) {
+  /// The closest [RubberFormState] above [context].
+  static RubberFormState of(BuildContext context) {
     final state = maybeOf(context);
-    assert(state != null, 'SlimeForm.of() called with a context that does not contain a SlimeForm.');
+    assert(state != null, 'RubberForm.of() called with a context that does not contain a RubberForm.');
     return state!;
   }
 
   @override
-  State<SlimeForm> createState() => SlimeFormState();
+  State<RubberForm> createState() => RubberFormState();
 }
 
-/// State of a [SlimeForm]: validate, save, reset and submit its fields.
-class SlimeFormState extends State<SlimeForm> {
+/// State of a [RubberForm]: validate, save, reset and submit its fields.
+class RubberFormState extends State<RubberForm> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   int _shakes = 0;
 
@@ -85,7 +85,7 @@ class SlimeFormState extends State<SlimeForm> {
   /// Resets every field to its initial value and clears the errors.
   void reset() => form.reset();
 
-  /// Validates; when valid, saves and calls [SlimeForm.onSubmit]. Returns
+  /// Validates; when valid, saves and calls [RubberForm.onSubmit]. Returns
   /// whether the form was valid.
   bool submit() {
     if (!validate()) return false;
@@ -99,7 +99,7 @@ class SlimeFormState extends State<SlimeForm> {
 
   @override
   Widget build(BuildContext context) {
-    return _SlimeFormScope(
+    return _RubberFormScope(
       state: this,
       shakes: _shakes,
       child: Form(
@@ -112,28 +112,28 @@ class SlimeFormState extends State<SlimeForm> {
   }
 }
 
-class _SlimeFormScope extends InheritedWidget {
-  const _SlimeFormScope({required this.state, required this.shakes, required super.child});
+class _RubberFormScope extends InheritedWidget {
+  const _RubberFormScope({required this.state, required this.shakes, required super.child});
 
-  final SlimeFormState state;
+  final RubberFormState state;
   final int shakes;
 
   static int shakesOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_SlimeFormScope>()?.shakes ?? 0;
+      context.dependOnInheritedWidgetOfExactType<_RubberFormScope>()?.shakes ?? 0;
 
   @override
-  bool updateShouldNotify(_SlimeFormScope oldWidget) => oldWidget.shakes != shakes || oldWidget.state != state;
+  bool updateShouldNotify(_RubberFormScope oldWidget) => oldWidget.shakes != shakes || oldWidget.state != state;
 }
 
-/// A [FormField] rendered as a [SlimeField]: [builder] returns the control
+/// A [FormField] rendered as a [RubberField]: [builder] returns the control
 /// and the field adds the label, description and the validation message
 /// (which drops in while the field shakes).
 ///
 /// ```dart
-/// SlimeFormField<bool>(
+/// RubberFormField<bool>(
 ///   initialValue: false,
 ///   validator: (v) => v == true ? null : 'You must accept the terms.',
-///   builder: (field) => SlimeCheckbox(
+///   builder: (field) => RubberCheckbox(
 ///     value: field.value ?? false,
 ///     invalid: field.hasError,
 ///     label: const Text('Accept terms and conditions'),
@@ -141,13 +141,13 @@ class _SlimeFormScope extends InheritedWidget {
 ///   ),
 /// )
 /// ```
-class SlimeFormField<T> extends FormField<T> {
-  SlimeFormField({
+class RubberFormField<T> extends FormField<T> {
+  RubberFormField({
     super.key,
     required FormFieldBuilder<T> builder,
     Widget? label,
     Widget? description,
-    SlimeFieldOrientation orientation = SlimeFieldOrientation.vertical,
+    RubberFieldOrientation orientation = RubberFieldOrientation.vertical,
     bool trailingControl = false,
     bool required = false,
     void Function(FormFieldState<T> field)? onLabelTap,
@@ -160,7 +160,7 @@ class SlimeFormField<T> extends FormField<T> {
     super.restorationId,
     super.onReset,
   }) : super(
-          builder: (field) => SlimeField(
+          builder: (field) => RubberField(
             label: label,
             description: description,
             error: field.errorText,
@@ -169,17 +169,17 @@ class SlimeFormField<T> extends FormField<T> {
             required: required,
             disabled: !field.widget.enabled,
             onLabelTap: onLabelTap == null || !field.widget.enabled ? null : () => onLabelTap(field),
-            shakeToken: _SlimeFormScope.shakesOf(field.context),
+            shakeToken: _RubberFormScope.shakesOf(field.context),
             child: builder(field),
           ),
         );
 }
 
-/// A [SlimeInput] that takes part in a [Form]: validator, autovalidate
+/// A [RubberInput] that takes part in a [Form]: validator, autovalidate
 /// mode, `onSaved`, reset. Shows its label, description and error like a
-/// [SlimeField] and shakes when it becomes invalid.
-class SlimeTextFormField extends FormField<String> {
-  SlimeTextFormField({
+/// [RubberField] and shakes when it becomes invalid.
+class RubberTextFormField extends FormField<String> {
+  RubberTextFormField({
     super.key,
     this.controller,
     String? initialValue,
@@ -204,7 +204,7 @@ class SlimeTextFormField extends FormField<String> {
     ValueChanged<String>? onChanged,
     ValueChanged<String>? onSubmitted,
     VoidCallback? onEditingComplete,
-    SlimeColor? color,
+    RubberColor? color,
     String? semanticLabel,
     super.onSaved,
     super.validator,
@@ -217,16 +217,16 @@ class SlimeTextFormField extends FormField<String> {
         super(
           initialValue: controller?.text ?? initialValue ?? '',
           builder: (field) {
-            final state = field as _SlimeTextFormFieldState;
-            return SlimeField(
+            final state = field as _RubberTextFormFieldState;
+            return RubberField(
               label: label,
               description: description,
               error: field.errorText,
               required: required,
               disabled: !field.widget.enabled,
               focusNode: state._focus,
-              shakeToken: _SlimeFormScope.shakesOf(field.context),
-              child: SlimeInput(
+              shakeToken: _RubberFormScope.shakesOf(field.context),
+              child: RubberInput(
                 controller: state._controller,
                 focusNode: state._focus,
                 placeholder: placeholder,
@@ -263,17 +263,17 @@ class SlimeTextFormField extends FormField<String> {
   final FocusNode? focusNode;
 
   @override
-  FormFieldState<String> createState() => _SlimeTextFormFieldState();
+  FormFieldState<String> createState() => _RubberTextFormFieldState();
 }
 
-class _SlimeTextFormFieldState extends FormFieldState<String> {
+class _RubberTextFormFieldState extends FormFieldState<String> {
   TextEditingController? _ownController;
   FocusNode? _ownFocus;
 
-  SlimeTextFormField get _field => widget as SlimeTextFormField;
+  RubberTextFormField get _field => widget as RubberTextFormField;
 
   TextEditingController get _controller => _field.controller ?? _ownController!;
-  FocusNode get _focus => _field.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeTextFormField'));
+  FocusNode get _focus => _field.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberTextFormField'));
 
   @override
   void initState() {
@@ -283,7 +283,7 @@ class _SlimeTextFormFieldState extends FormFieldState<String> {
   }
 
   @override
-  void didUpdateWidget(SlimeTextFormField oldWidget) {
+  void didUpdateWidget(RubberTextFormField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (_field.controller != oldWidget.controller) {
       (oldWidget.controller ?? _ownController)?.removeListener(_controllerChanged);

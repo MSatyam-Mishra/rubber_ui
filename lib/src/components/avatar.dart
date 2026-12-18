@@ -1,15 +1,15 @@
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A round rubber avatar: shows [image] encased in glossy rubber, or
 /// initials on a holographic rubber disc while loading / when unavailable.
-class SlimeAvatar extends StatelessWidget {
-  const SlimeAvatar({
+class RubberAvatar extends StatelessWidget {
+  const RubberAvatar({
     super.key,
     this.image,
     this.name,
@@ -30,11 +30,11 @@ class SlimeAvatar extends StatelessWidget {
   /// Text shown instead of initials (e.g. "+3").
   final String? fallback;
   final double size;
-  final SlimeColor? color;
+  final RubberColor? color;
   final bool interactive;
   /// Pattern inside the disc (defaults to the theme's texture).
-  final SlimeTexture? texture;
-  final SlimeFinish? finish;
+  final RubberTexture? texture;
+  final RubberFinish? finish;
   final String? semanticLabel;
 
   /// "Ada Lovelace" -> "AL", "plato" -> "PL".
@@ -47,8 +47,8 @@ class SlimeAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final group = _SlimeAvatarGroupScope.maybeOf(context);
-    final c = color ?? SlimeColor.pick(name ?? fallback ?? '');
+    final group = _RubberAvatarGroupScope.maybeOf(context);
+    final c = color ?? RubberColor.pick(name ?? fallback ?? '');
     final text = fallback ?? (name != null ? initialsOf(name!) : '?');
 
     final fallbackWidget = Center(
@@ -83,7 +83,7 @@ class SlimeAvatar extends StatelessWidget {
       label: semanticLabel ?? name,
       child: SizedBox.square(
         dimension: size,
-        child: SlimeBody(
+        child: RubberBody(
           circle: true,
           color: c,
           clipChild: image != null,
@@ -100,9 +100,9 @@ class SlimeAvatar extends StatelessWidget {
   }
 }
 
-/// A row of overlapping [SlimeAvatar]s that springs apart on hover.
-class SlimeAvatarGroup extends StatefulWidget {
-  const SlimeAvatarGroup({
+/// A row of overlapping [RubberAvatar]s that springs apart on hover.
+class RubberAvatarGroup extends StatefulWidget {
+  const RubberAvatarGroup({
     super.key,
     required this.children,
     this.size = 40,
@@ -128,10 +128,10 @@ class SlimeAvatarGroup extends StatefulWidget {
   final Color? ringColor;
 
   @override
-  State<SlimeAvatarGroup> createState() => _SlimeAvatarGroupState();
+  State<RubberAvatarGroup> createState() => _RubberAvatarGroupState();
 }
 
-class _SlimeAvatarGroupState extends State<SlimeAvatarGroup> with SingleTickerProviderStateMixin {
+class _RubberAvatarGroupState extends State<RubberAvatarGroup> with SingleTickerProviderStateMixin {
   static const _spring = SpringDescription(mass: 1, stiffness: 260, damping: 11);
   late final AnimationController _spread = AnimationController.unbounded(vsync: this);
 
@@ -147,7 +147,7 @@ class _SlimeAvatarGroupState extends State<SlimeAvatarGroup> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final size = widget.size;
     var items = widget.children;
     final max = widget.max;
@@ -155,12 +155,12 @@ class _SlimeAvatarGroupState extends State<SlimeAvatarGroup> with SingleTickerPr
       final rest = items.length - max;
       items = [
         ...items.take(max),
-        SlimeAvatar(fallback: '+$rest', size: size, color: theme.secondary, texture: SlimeTexture.none),
+        RubberAvatar(fallback: '+$rest', size: size, color: theme.secondary, texture: RubberTexture.none),
       ];
     }
     final n = items.length;
 
-    return _SlimeAvatarGroupScope(
+    return _RubberAvatarGroupScope(
       ringColor: widget.ringColor ?? theme.background,
       child: MouseRegion(
         onEnter: widget.spreadOnHover ? (_) => _to(1) : null,
@@ -189,14 +189,14 @@ class _SlimeAvatarGroupState extends State<SlimeAvatarGroup> with SingleTickerPr
   }
 }
 
-class _SlimeAvatarGroupScope extends InheritedWidget {
-  const _SlimeAvatarGroupScope({required this.ringColor, required super.child});
+class _RubberAvatarGroupScope extends InheritedWidget {
+  const _RubberAvatarGroupScope({required this.ringColor, required super.child});
 
   final Color ringColor;
 
-  static _SlimeAvatarGroupScope? maybeOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_SlimeAvatarGroupScope>();
+  static _RubberAvatarGroupScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_RubberAvatarGroupScope>();
 
   @override
-  bool updateShouldNotify(_SlimeAvatarGroupScope oldWidget) => ringColor != oldWidget.ringColor;
+  bool updateShouldNotify(_RubberAvatarGroupScope oldWidget) => ringColor != oldWidget.ringColor;
 }

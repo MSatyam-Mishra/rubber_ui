@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -44,7 +44,7 @@ class _TextareaDemoState extends State<_TextareaDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final tooShort = _feedback.isNotEmpty && _feedback.trim().length < 10;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 460),
@@ -54,16 +54,16 @@ class _TextareaDemoState extends State<_TextareaDemo> {
           const DemoSection(
             title: 'Default',
             description: 'Starts three lines tall and grows (up to eight lines here) as you type.',
-            child: SlimeTextarea(placeholder: 'Type your message here.', maxLines: 8),
+            child: RubberTextarea(placeholder: 'Type your message here.', maxLines: 8),
           ),
           DemoSection(
             title: 'With label and helper text',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeLabel('Feedback', focusNode: _feedbackFocus),
+                RubberLabel('Feedback', focusNode: _feedbackFocus),
                 const SizedBox(height: 8),
-                SlimeTextarea(
+                RubberTextarea(
                   focusNode: _feedbackFocus,
                   placeholder: 'What could be bouncier?',
                   invalid: tooShort,
@@ -71,7 +71,7 @@ class _TextareaDemoState extends State<_TextareaDemo> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  tooShort ? 'Please write at least 10 characters.' : 'Your feedback goes straight to the slime lab.',
+                  tooShort ? 'Please write at least 10 characters.' : 'Your feedback goes straight to the rubber lab.',
                   style: theme.typography.small.copyWith(
                     fontWeight: FontWeight.w400,
                     color: tooShort
@@ -88,9 +88,9 @@ class _TextareaDemoState extends State<_TextareaDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeLabel('Bio'),
+                RubberLabel('Bio'),
                 SizedBox(height: 8),
-                SlimeTextarea(placeholder: 'Tell us a little bit about yourself.', maxLength: 80, minLines: 2),
+                RubberTextarea(placeholder: 'Tell us a little bit about yourself.', maxLength: 80, minLines: 2),
               ],
             ),
           ),
@@ -99,16 +99,16 @@ class _TextareaDemoState extends State<_TextareaDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeTextarea(
+                RubberTextarea(
                   controller: _message,
                   focusNode: _messageFocus,
                   placeholder: 'Type your message here.',
                   maxLines: 6,
                 ),
                 const SizedBox(height: 12),
-                SlimeButton(
+                RubberButton(
                   expand: true,
-                  leading: const SlimeIcon(SlimeIcons.mail),
+                  leading: const RubberIcon(RubberIcons.mail),
                   onPressed: _send,
                   child: const Text('Send message'),
                 ),
@@ -121,7 +121,7 @@ class _TextareaDemoState extends State<_TextareaDemo> {
           ),
           const DemoSection(
             title: 'Disabled',
-            child: SlimeTextarea(placeholder: 'Comments are closed.', enabled: false),
+            child: RubberTextarea(placeholder: 'Comments are closed.', enabled: false),
           ),
         ],
       ),

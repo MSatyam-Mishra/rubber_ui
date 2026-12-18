@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -32,7 +32,7 @@ class _ToggleDemoState extends State<_ToggleDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -45,24 +45,24 @@ class _ToggleDemoState extends State<_ToggleDemo> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SlimeToggle(
+                  RubberToggle(
                     pressed: _bold,
                     semanticLabel: 'Bold',
-                    icon: const SlimeIcon(SlimeIcons.bold),
+                    icon: const RubberIcon(RubberIcons.bold),
                     onPressedChanged: (v) => setState(() => _bold = v),
                   ),
                   const SizedBox(width: 6),
-                  SlimeToggle(
+                  RubberToggle(
                     pressed: _italic,
                     semanticLabel: 'Italic',
-                    icon: const SlimeIcon(SlimeIcons.italic),
+                    icon: const RubberIcon(RubberIcons.italic),
                     onPressedChanged: (v) => setState(() => _italic = v),
                   ),
                   const SizedBox(width: 6),
-                  SlimeToggle(
+                  RubberToggle(
                     pressed: _underline,
                     semanticLabel: 'Underline',
-                    icon: const SlimeIcon(SlimeIcons.underline),
+                    icon: const RubberIcon(RubberIcons.underline),
                     onPressedChanged: (v) => setState(() => _underline = v),
                   ),
                 ],
@@ -86,19 +86,19 @@ class _ToggleDemoState extends State<_ToggleDemo> {
           child: DemoWrap(
             spacing: 8,
             children: [
-              SlimeToggle(
+              RubberToggle(
                 pressed: _star,
-                variant: SlimeToggleVariant.outline,
+                variant: RubberToggleVariant.outline,
                 semanticLabel: 'Star',
-                icon: const SlimeIcon(SlimeIcons.star),
+                icon: const RubberIcon(RubberIcons.star),
                 onPressedChanged: (v) => setState(() => _star = v),
               ),
-              SlimeToggle(
+              RubberToggle(
                 pressed: _heart,
-                variant: SlimeToggleVariant.outline,
-                color: SlimeColor.cherry,
+                variant: RubberToggleVariant.outline,
+                color: RubberColor.cherry,
                 semanticLabel: 'Like',
-                icon: const SlimeIcon(SlimeIcons.heart),
+                icon: const RubberIcon(RubberIcons.heart),
                 onPressedChanged: (v) => setState(() => _heart = v),
               ),
             ],
@@ -109,17 +109,17 @@ class _ToggleDemoState extends State<_ToggleDemo> {
           child: DemoWrap(
             spacing: 10,
             children: [
-              SlimeToggle(
+              RubberToggle(
                 pressed: _textItalic,
-                icon: const SlimeIcon(SlimeIcons.italic),
+                icon: const RubberIcon(RubberIcons.italic),
                 label: const Text('Italic'),
                 onPressedChanged: (v) => setState(() => _textItalic = v),
               ),
-              SlimeToggle(
+              RubberToggle(
                 pressed: _bookmarked,
-                variant: SlimeToggleVariant.outline,
-                color: SlimeColor.honey,
-                icon: const SlimeIcon(SlimeIcons.star),
+                variant: RubberToggleVariant.outline,
+                color: RubberColor.honey,
+                icon: const RubberIcon(RubberIcons.star),
                 label: Text(_bookmarked ? 'Starred' : 'Star'),
                 onPressedChanged: (v) => setState(() => _bookmarked = v),
               ),
@@ -132,10 +132,10 @@ class _ToggleDemoState extends State<_ToggleDemo> {
             spacing: 10,
             children: [
               for (var i = 0; i < 3; i++)
-                SlimeToggle(
+                RubberToggle(
                   pressed: _sizes[i],
-                  size: SlimeToggleSize.values[i],
-                  icon: const SlimeIcon(SlimeIcons.bold),
+                  size: RubberToggleSize.values[i],
+                  icon: const RubberIcon(RubberIcons.bold),
                   label: Text(const ['Small', 'Medium', 'Large'][i]),
                   onPressedChanged: (v) => setState(() => _sizes[i] = v),
                 ),
@@ -147,8 +147,8 @@ class _ToggleDemoState extends State<_ToggleDemo> {
           child: DemoWrap(
             spacing: 10,
             children: [
-              SlimeToggle(pressed: false, onPressedChanged: null, semanticLabel: 'Underline', icon: SlimeIcon(SlimeIcons.underline)),
-              SlimeToggle(pressed: true, onPressedChanged: null, icon: SlimeIcon(SlimeIcons.bold), label: Text('Bold')),
+              RubberToggle(pressed: false, onPressedChanged: null, semanticLabel: 'Underline', icon: RubberIcon(RubberIcons.underline)),
+              RubberToggle(pressed: true, onPressedChanged: null, icon: RubberIcon(RubberIcons.bold), label: Text('Bold')),
             ],
           ),
         ),

@@ -3,18 +3,18 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_theme.dart';
 import 'input.dart';
 
-/// A multi-line text field: a [SlimeInput] well that grows with its text.
+/// A multi-line text field: a [RubberInput] well that grows with its text.
 ///
 /// It starts [minLines] tall and grows line by line up to [maxLines] (null:
 /// no limit), then scrolls. With [maxLength] a character counter sits under
 /// the well; it turns red at the limit and jiggles when you try to type
 /// past it.
-class SlimeTextarea extends StatefulWidget {
-  const SlimeTextarea({
+class RubberTextarea extends StatefulWidget {
+  const RubberTextarea({
     super.key,
     this.controller,
     this.focusNode,
@@ -68,14 +68,14 @@ class SlimeTextarea extends StatefulWidget {
   final TextStyle? style;
 
   /// Tint of the well. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
   final String? semanticLabel;
 
   @override
-  State<SlimeTextarea> createState() => _SlimeTextareaState();
+  State<RubberTextarea> createState() => _RubberTextareaState();
 }
 
-class _SlimeTextareaState extends State<SlimeTextarea> with SingleTickerProviderStateMixin {
+class _RubberTextareaState extends State<RubberTextarea> with SingleTickerProviderStateMixin {
   late final AnimationController _jiggle = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
   TextEditingController? _ownController;
   int _count = 0;
@@ -90,7 +90,7 @@ class _SlimeTextareaState extends State<SlimeTextarea> with SingleTickerProvider
   }
 
   @override
-  void didUpdateWidget(SlimeTextarea oldWidget) {
+  void didUpdateWidget(RubberTextarea oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
       (oldWidget.controller ?? _ownController)?.removeListener(_changed);
@@ -124,9 +124,9 @@ class _SlimeTextareaState extends State<SlimeTextarea> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final max = widget.maxLength;
-    final input = SlimeInput(
+    final input = RubberInput(
       controller: _controller,
       focusNode: widget.focusNode,
       placeholder: widget.placeholder,

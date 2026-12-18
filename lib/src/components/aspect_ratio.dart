@@ -3,17 +3,17 @@ import 'dart:math' as math;
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
 
 /// Displays content within a desired ratio, framed in wobbly rubber.
 ///
 /// The child is clipped to the rubber outline (so images get the glossy
 /// finish on top). When [ratio] changes, the frame springs to the new shape
 /// and wobbles into place.
-class SlimeAspectRatio extends StatefulWidget {
-  const SlimeAspectRatio({
+class RubberAspectRatio extends StatefulWidget {
+  const RubberAspectRatio({
     super.key,
     required this.ratio,
     this.child,
@@ -21,7 +21,7 @@ class SlimeAspectRatio extends StatefulWidget {
     this.borderRadius,
     this.morph = true,
     this.interactive = true,
-    this.texture = SlimeTexture.none,
+    this.texture = RubberTexture.none,
     this.finish,
     this.elevation = 1,
   }) : assert(ratio > 0);
@@ -31,34 +31,34 @@ class SlimeAspectRatio extends StatefulWidget {
   final Widget? child;
 
   /// Rubber material, visible where the child is transparent.
-  final SlimeColor? color;
+  final RubberColor? color;
   final double? borderRadius;
 
   /// Spring to a new ratio instead of jumping.
   final bool morph;
   final bool interactive;
   /// Pattern inside the frame (only visible where the child is transparent).
-  final SlimeTexture texture;
-  final SlimeFinish? finish;
+  final RubberTexture texture;
+  final RubberFinish? finish;
   final double elevation;
 
   @override
-  State<SlimeAspectRatio> createState() => _SlimeAspectRatioState();
+  State<RubberAspectRatio> createState() => _RubberAspectRatioState();
 }
 
-class _SlimeAspectRatioState extends State<SlimeAspectRatio> with SingleTickerProviderStateMixin {
+class _RubberAspectRatioState extends State<RubberAspectRatio> with SingleTickerProviderStateMixin {
   static const _spring = SpringDescription(mass: 1, stiffness: 170, damping: 11);
 
   late final AnimationController _ratio = AnimationController.unbounded(vsync: this, value: widget.ratio);
-  final SlimeController _slime = SlimeController();
+  final RubberController _rubber = RubberController();
 
   @override
-  void didUpdateWidget(SlimeAspectRatio oldWidget) {
+  void didUpdateWidget(RubberAspectRatio oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.ratio != widget.ratio) {
       if (widget.morph) {
         _ratio.animateWith(SpringSimulation(_spring, _ratio.value, widget.ratio, _ratio.velocity, snapToEnd: true));
-        _slime.jiggle(0.75);
+        _rubber.jiggle(0.75);
       } else {
         _ratio.value = widget.ratio;
       }
@@ -76,8 +76,8 @@ class _SlimeAspectRatioState extends State<SlimeAspectRatio> with SingleTickerPr
     return AnimatedBuilder(
       animation: _ratio,
       builder: (context, child) => AspectRatio(aspectRatio: math.max(0.05, _ratio.value), child: child),
-      child: SlimeBody(
-        controller: _slime,
+      child: RubberBody(
+        controller: _rubber,
         color: widget.color,
         borderRadius: widget.borderRadius,
         clipChild: true,

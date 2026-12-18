@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -23,7 +23,7 @@ class _SliderDemo extends StatefulWidget {
 
 class _SliderDemoState extends State<_SliderDemo> {
   double _volume = 0.45;
-  SlimeSliderRangeValues _price = (start: 200, end: 750);
+  RubberSliderRangeValues _price = (start: 200, end: 750);
   double _temperature = 0.4;
   double? _committed;
   final List<double> _eq = [0.7, 0.45, 0.6];
@@ -32,7 +32,7 @@ class _SliderDemoState extends State<_SliderDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,10 +43,10 @@ class _SliderDemoState extends State<_SliderDemo> {
             constraints: const BoxConstraints(maxWidth: 420),
             child: Row(
               children: [
-                SlimeIcon(SlimeIcons.bell, size: 17, color: theme.mutedForeground),
+                RubberIcon(RubberIcons.bell, size: 17, color: theme.mutedForeground),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: SlimeSlider(
+                  child: RubberSlider(
                     value: _volume,
                     semanticLabel: 'Volume',
                     onChanged: (v) => setState(() => _volume = v),
@@ -81,7 +81,7 @@ class _SliderDemoState extends State<_SliderDemo> {
                   ],
                 ),
                 const SizedBox(height: 8),
-                SlimeSliderRange(
+                RubberSliderRange(
                   values: _price,
                   min: 0,
                   max: 1000,
@@ -107,15 +107,15 @@ class _SliderDemoState extends State<_SliderDemo> {
                   children: [
                     Text('Temperature', style: type.small),
                     const Spacer(),
-                    SlimeKbd(_temperature.toStringAsFixed(1)),
+                    RubberKbd(_temperature.toStringAsFixed(1)),
                   ],
                 ),
                 const SizedBox(height: 8),
-                SlimeSlider(
+                RubberSlider(
                   value: _temperature,
                   step: 0.1,
                   ticks: true,
-                  color: SlimeColor.honey,
+                  color: RubberColor.honey,
                   semanticLabel: 'Temperature',
                   onChanged: (v) => setState(() => _temperature = v),
                   onChangeEnd: (v) => setState(() => _committed = v),
@@ -142,11 +142,11 @@ class _SliderDemoState extends State<_SliderDemo> {
                     children: [
                       SizedBox(
                         height: 160,
-                        child: SlimeSlider(
+                        child: RubberSlider(
                           value: _eq[i],
                           axis: Axis.vertical,
                           divisions: 12,
-                          color: const [SlimeColor.lime, SlimeColor.ocean, SlimeColor.bubblegum][i],
+                          color: const [RubberColor.lime, RubberColor.ocean, RubberColor.bubblegum][i],
                           semanticLabel: const ['Bass', 'Mid', 'Treble'][i],
                           onChanged: (v) => setState(() => _eq[i] = v),
                         ),
@@ -161,7 +161,7 @@ class _SliderDemoState extends State<_SliderDemo> {
         ),
         const DemoSection(
           title: 'Disabled',
-          child: SizedBox(width: 320, child: SlimeSlider(value: 0.6, onChanged: null)),
+          child: SizedBox(width: 320, child: RubberSlider(value: 0.6, onChanged: null)),
         ),
       ],
     );
