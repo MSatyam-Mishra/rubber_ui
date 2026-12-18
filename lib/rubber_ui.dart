@@ -19,6 +19,7 @@ export 'src/components/card.dart';
 export 'src/components/carousel.dart';
 export 'src/components/chart.dart';
 export 'src/components/checkbox.dart';
+export 'src/components/code_block.dart';
 export 'src/components/collapsible.dart';
 export 'src/components/combobox.dart';
 export 'src/components/command.dart';

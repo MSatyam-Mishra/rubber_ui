@@ -115,7 +115,7 @@ class _ExampleCardState extends State<ExampleCard> {
                 child: Padding(padding: widget.previewPadding, child: widget.preview),
               ),
             ),
-            if (showCode) CodeBlock(code, collapsedLines: 40),
+            if (showCode) CodeBlock(code, collapsedLines: 40, lineNumbers: true),
           ],
         ),
       ),

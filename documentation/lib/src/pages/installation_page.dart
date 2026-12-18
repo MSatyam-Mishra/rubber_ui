@@ -79,7 +79,7 @@ class InstallationPage extends StatelessWidget {
           'void main() => runApp(\n'
           '      RubberApp(\n'
           "        title: 'My squishy app',\n"
-          '        theme: RubberThemeData.light(scheme: RubberScheme.ocean),\n'
+          '        theme: RubberThemeData.light(scheme: RubberScheme.cobalt),\n'
           '        home: const HomePage(),\n'
           '      ),\n'
           '    );',

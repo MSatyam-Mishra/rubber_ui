@@ -29,7 +29,7 @@ class _ThemingDemoState extends State<_ThemingDemo> {
   Widget build(BuildContext context) {
     final controls = ShowcaseControls.maybeOf(context);
     final page = RubberTheme.of(context);
-    final scheme = controls?.scheme ?? RubberScheme.holo;
+    final scheme = controls?.scheme ?? RubberScheme.royal;
     final gradient = controls?.gradient ?? true;
 
     // A theme like the gallery's, for a preview card.
@@ -140,8 +140,8 @@ class _ThemingDemoState extends State<_ThemingDemo> {
               const _Code(
                 "RubberApp(\n"
                 "  theme: dark\n"
-                "      ? RubberThemeData.dark(scheme: RubberScheme.ocean)\n"
-                "      : RubberThemeData.light(scheme: RubberScheme.ocean),\n"
+                "      ? RubberThemeData.dark(scheme: RubberScheme.cobalt)\n"
+                "      : RubberThemeData.light(scheme: RubberScheme.cobalt),\n"
                 "  home: ...,\n"
                 ")",
               ),
@@ -170,7 +170,7 @@ class _ThemingDemoState extends State<_ThemingDemo> {
                 ],
               ),
               const SizedBox(height: 16),
-              const _Code("RubberThemeData.dark(scheme: RubberScheme.sunset, gradient: false)"),
+              const _Code("RubberThemeData.dark(scheme: RubberScheme.ember, gradient: false)"),
             ],
           ),
         ),
@@ -315,29 +315,5 @@ class _Code extends StatelessWidget {
   final String code;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = RubberTheme.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: theme.foreground.withValues(alpha: theme.glow ? 0.06 : 0.05),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: theme.foreground.withValues(alpha: 0.08)),
-      ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Text(
-          code,
-          style: TextStyle(
-            fontFamily: 'Consolas',
-            fontFamilyFallback: const ['Menlo', 'Courier New', 'monospace'],
-            fontSize: 12.5,
-            height: 1.55,
-            color: theme.foreground.withValues(alpha: 0.86),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => RubberCodeBlock(code);
 }

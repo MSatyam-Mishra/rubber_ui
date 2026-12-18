@@ -33,7 +33,7 @@ String finishLabel(RubberFinish f) => switch (f) {
 class DocsSettings {
   const DocsSettings({
     this.dark = false,
-    this.scheme = RubberScheme.holo,
+    this.scheme = RubberScheme.royal,
     this.texture = 0,
     this.finish = RubberFinish.glossy,
     this.wobble = 1,
@@ -85,7 +85,7 @@ class DocsSettings {
   /// The theme as code, for the "Copy theme" button.
   String get themeCode {
     final args = <String>[
-      if (scheme != RubberScheme.holo) 'scheme: RubberScheme.${scheme.name}',
+      if (scheme != RubberScheme.royal) 'scheme: RubberScheme.${scheme.name}',
       if (!gradient) 'gradient: false',
       if (wobble != 1) 'wobble: ${wobbleChoice.code}',
       if (radius != 16) 'radius: ${radius.round()}',

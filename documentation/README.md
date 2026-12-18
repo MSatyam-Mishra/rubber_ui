@@ -4,7 +4,7 @@ The documentation website for [rubber_ui](../README.md), written in Flutter
 with nothing but rubber_ui widgets (no Material, no Cupertino).
 
 - **Sidebar** – Getting started, Foundations (theming, dark mode, colors,
-  textures & finishes, physics, icons) and the 60 components in nine groups
+  textures & finishes, physics, icons) and the 61 components in nine groups
   (Actions, Forms, Date & time, Data display, Feedback, Layout, Overlays,
   Menus, Navigation). The open page unfolds a sub-menu of its sections that
   follows the scroll.

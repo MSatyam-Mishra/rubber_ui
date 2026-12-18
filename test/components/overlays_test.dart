@@ -452,7 +452,7 @@ void main() {
       final body = tester.widget<RubberBody>(
         find.ancestor(of: find.text('Dark toast'), matching: find.byType(RubberBody)).first,
       );
-      expect(body.color, RubberColor.nebula);
+      expect(body.color, RubberThemeData.dark(alive: false).surface);
       await clearToasts(tester);
     });
 

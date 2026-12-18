@@ -34,7 +34,7 @@ void main() {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const settings = ShowcaseSettings(dark: false, scheme: RubberScheme.sunset, gradient: false);
+    const settings = ShowcaseSettings(dark: false, scheme: RubberScheme.ember, gradient: false);
     for (final demo in allDemos) {
       await tester.pumpWidget(ShowcaseApp(key: ValueKey(demo.slug), initialDemo: demo.slug, initialSettings: settings));
       await tester.pump(const Duration(milliseconds: 300));
