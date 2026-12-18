@@ -3,18 +3,18 @@ import 'dart:math' as math;
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_theme.dart';
 
 /// Whether one or several accordion items may be open at once.
-enum SlimeAccordionType { single, multiple }
+enum RubberAccordionType { single, multiple }
 
-/// One section of a [SlimeAccordion].
+/// One section of a [RubberAccordion].
 @immutable
-class SlimeAccordionItem {
-  const SlimeAccordionItem({
+class RubberAccordionItem {
+  const RubberAccordionItem({
     required this.value,
     required this.title,
     required this.content,
@@ -29,7 +29,7 @@ class SlimeAccordionItem {
   final Widget content;
   final Widget? leading;
   final bool enabled;
-  final SlimeColor? color;
+  final RubberColor? color;
 }
 
 /// A vertically stacked set of rubber panels that expand to reveal content.
@@ -37,11 +37,11 @@ class SlimeAccordionItem {
 /// Opening a panel springs it open with a slight overshoot; its bottom edge
 /// trails the growth and wobbles into place, and the chevron spins with the
 /// same spring.
-class SlimeAccordion extends StatefulWidget {
-  const SlimeAccordion({
+class RubberAccordion extends StatefulWidget {
+  const RubberAccordion({
     super.key,
     required this.items,
-    this.type = SlimeAccordionType.single,
+    this.type = RubberAccordionType.single,
     this.collapsible = true,
     this.initialValue = const <Object>{},
     this.value,
@@ -50,8 +50,8 @@ class SlimeAccordion extends StatefulWidget {
     this.color,
   });
 
-  final List<SlimeAccordionItem> items;
-  final SlimeAccordionType type;
+  final List<RubberAccordionItem> items;
+  final RubberAccordionType type;
 
   /// In single mode: whether the open item can be closed again.
   final bool collapsible;
@@ -65,13 +65,13 @@ class SlimeAccordion extends StatefulWidget {
   final double spacing;
 
   /// Rubber material for every item (defaults to the theme surface).
-  final SlimeColor? color;
+  final RubberColor? color;
 
   @override
-  State<SlimeAccordion> createState() => _SlimeAccordionState();
+  State<RubberAccordion> createState() => _RubberAccordionState();
 }
 
-class _SlimeAccordionState extends State<SlimeAccordion> {
+class _RubberAccordionState extends State<RubberAccordion> {
   late Set<Object> _open = {...widget.initialValue};
 
   Set<Object> get _current => widget.value ?? _open;
@@ -79,10 +79,10 @@ class _SlimeAccordionState extends State<SlimeAccordion> {
   void _toggle(Object value) {
     final next = {..._current};
     if (next.contains(value)) {
-      if (widget.type == SlimeAccordionType.single && !widget.collapsible) return;
+      if (widget.type == RubberAccordionType.single && !widget.collapsible) return;
       next.remove(value);
     } else {
-      if (widget.type == SlimeAccordionType.single) next.clear();
+      if (widget.type == RubberAccordionType.single) next.clear();
       next.add(value);
     }
     if (widget.value == null) setState(() => _open = next);
@@ -98,7 +98,7 @@ class _SlimeAccordionState extends State<SlimeAccordion> {
       children: [
         for (var i = 0; i < widget.items.length; i++) ...[
           if (i > 0) SizedBox(height: widget.spacing),
-          _SlimeAccordionTile(
+          _RubberAccordionTile(
             key: ValueKey<Object>(widget.items[i].value),
             item: widget.items[i],
             color: widget.items[i].color ?? widget.color,
@@ -111,8 +111,8 @@ class _SlimeAccordionState extends State<SlimeAccordion> {
   }
 }
 
-class _SlimeAccordionTile extends StatefulWidget {
-  const _SlimeAccordionTile({
+class _RubberAccordionTile extends StatefulWidget {
+  const _RubberAccordionTile({
     super.key,
     required this.item,
     required this.expanded,
@@ -120,33 +120,33 @@ class _SlimeAccordionTile extends StatefulWidget {
     this.color,
   });
 
-  final SlimeAccordionItem item;
+  final RubberAccordionItem item;
   final bool expanded;
   final VoidCallback onToggle;
-  final SlimeColor? color;
+  final RubberColor? color;
 
   @override
-  State<_SlimeAccordionTile> createState() => _SlimeAccordionTileState();
+  State<_RubberAccordionTile> createState() => _RubberAccordionTileState();
 }
 
-class _SlimeAccordionTileState extends State<_SlimeAccordionTile> with SingleTickerProviderStateMixin {
+class _RubberAccordionTileState extends State<_RubberAccordionTile> with SingleTickerProviderStateMixin {
   static const _spring = SpringDescription(mass: 1, stiffness: 230, damping: 14);
 
   late final AnimationController _expand = AnimationController.unbounded(
     vsync: this,
     value: widget.expanded ? 1 : 0,
   );
-  final SlimeController _slime = SlimeController();
+  final RubberController _rubber = RubberController();
   bool _focused = false;
 
   @override
-  void didUpdateWidget(_SlimeAccordionTile oldWidget) {
+  void didUpdateWidget(_RubberAccordionTile oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.expanded != widget.expanded) {
       _expand.animateWith(
         SpringSimulation(_spring, _expand.value, widget.expanded ? 1 : 0, _expand.velocity, snapToEnd: true),
       );
-      _slime.jiggle(0.55);
+      _rubber.jiggle(0.55);
     }
   }
 
@@ -158,7 +158,7 @@ class _SlimeAccordionTileState extends State<_SlimeAccordionTile> with SingleTic
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.surface;
     final item = widget.item;
 
@@ -194,7 +194,7 @@ class _SlimeAccordionTileState extends State<_SlimeAccordionTile> with SingleTic
                 AnimatedBuilder(
                   animation: _expand,
                   builder: (context, child) => Transform.rotate(angle: _expand.value * math.pi, child: child),
-                  child: const SlimeIcon(SlimeIcons.chevronDown, size: 18),
+                  child: const RubberIcon(RubberIcons.chevronDown, size: 18),
                 ),
               ],
             ),
@@ -230,8 +230,8 @@ class _SlimeAccordionTileState extends State<_SlimeAccordionTile> with SingleTic
 
     return Opacity(
       opacity: item.enabled ? 1 : 0.55,
-      child: SlimeBody(
-        controller: _slime,
+      child: RubberBody(
+        controller: _rubber,
         color: color,
         focused: _focused,
         interactive: item.enabled,

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -20,12 +20,12 @@ Widget _build(BuildContext context) {
         child: DemoWrap(
           spacing: 18,
           children: [
-            SlimeAvatar(image: NetworkImage('https://github.com/flutter.png'), name: 'Flutter', size: 72),
-            SlimeAvatar(image: NetworkImage('https://github.com/dart-lang.png'), name: 'Dart', size: 60),
-            SlimeAvatar(name: 'Ada Lovelace', size: 56),
-            SlimeAvatar(name: 'Grace Hopper', size: 48),
-            SlimeAvatar(name: 'Alan Turing', size: 40),
-            SlimeAvatar(name: 'Linus', size: 32),
+            RubberAvatar(image: NetworkImage('https://github.com/flutter.png'), name: 'Flutter', size: 72),
+            RubberAvatar(image: NetworkImage('https://github.com/dart-lang.png'), name: 'Dart', size: 60),
+            RubberAvatar(name: 'Ada Lovelace', size: 56),
+            RubberAvatar(name: 'Grace Hopper', size: 48),
+            RubberAvatar(name: 'Alan Turing', size: 40),
+            RubberAvatar(name: 'Linus', size: 32),
           ],
         ),
       ),
@@ -34,17 +34,17 @@ Widget _build(BuildContext context) {
         description: 'Hover the group to spread it. Shows at most 5 and a +N bubble.',
         child: Align(
           alignment: Alignment.centerLeft,
-          child: SlimeAvatarGroup(
+          child: RubberAvatarGroup(
             size: 48,
             max: 5,
             children: [
-              SlimeAvatar(name: 'Margaret Hamilton'),
-              SlimeAvatar(name: 'Katherine Johnson'),
-              SlimeAvatar(name: 'Dennis Ritchie'),
-              SlimeAvatar(name: 'Barbara Liskov'),
-              SlimeAvatar(name: 'Ken Thompson'),
-              SlimeAvatar(name: 'Radia Perlman'),
-              SlimeAvatar(name: 'Tim Berners-Lee'),
+              RubberAvatar(name: 'Margaret Hamilton'),
+              RubberAvatar(name: 'Katherine Johnson'),
+              RubberAvatar(name: 'Dennis Ritchie'),
+              RubberAvatar(name: 'Barbara Liskov'),
+              RubberAvatar(name: 'Ken Thompson'),
+              RubberAvatar(name: 'Radia Perlman'),
+              RubberAvatar(name: 'Tim Berners-Lee'),
             ],
           ),
         ),

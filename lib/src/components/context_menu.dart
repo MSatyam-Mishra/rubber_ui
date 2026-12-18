@@ -3,17 +3,17 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
-import '../foundation/slime_overlay.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_overlay.dart';
 import 'menu.dart';
 
 /// A menu that pops out right under the pointer when [child] is
 /// right-clicked (or long-pressed on touch screens).
 ///
 /// ```dart
-/// SlimeContextMenu(
+/// RubberContextMenu(
 ///   children: [
-///     SlimeMenuItem(shortcut: '⌘R', onSelected: () {}, child: const Text('Reload')),
+///     RubberMenuItem(shortcut: '⌘R', onSelected: () {}, child: const Text('Reload')),
 ///   ],
 ///   child: const SizedBox(width: 300, height: 150, child: Center(child: Text('Right click here'))),
 /// )
@@ -22,9 +22,9 @@ import 'menu.dart';
 /// Right-clicking somewhere else in the area pops the menu again at the new
 /// spot; a primary click in the area or outside closes it. With focus inside
 /// the area, the context-menu key or Shift+F10 opens it from the keyboard.
-/// Entries behave exactly like a [SlimeDropdownMenu]'s.
-class SlimeContextMenu extends StatefulWidget {
-  const SlimeContextMenu({
+/// Entries behave exactly like a [RubberDropdownMenu]'s.
+class RubberContextMenu extends StatefulWidget {
+  const RubberContextMenu({
     super.key,
     required this.child,
     required this.children,
@@ -35,7 +35,7 @@ class SlimeContextMenu extends StatefulWidget {
     this.minWidth = 210,
     this.color,
     this.highlightColor,
-    this.shortcutStyle = SlimeMenuShortcutStyle.text,
+    this.shortcutStyle = RubberMenuShortcutStyle.text,
     this.onOpen,
     this.onClose,
     this.semanticLabel,
@@ -44,9 +44,9 @@ class SlimeContextMenu extends StatefulWidget {
   /// The area that reacts to right-clicks.
   final Widget child;
 
-  /// Menu entries ([SlimeMenuItem], [SlimeMenuCheckboxItem],
-  /// [SlimeMenuRadioGroup], [SlimeSubmenu], [SlimeMenuLabel],
-  /// [SlimeMenuSeparator], [SlimeMenuGroup]).
+  /// Menu entries ([RubberMenuItem], [RubberMenuCheckboxItem],
+  /// [RubberMenuRadioGroup], [RubberSubmenu], [RubberMenuLabel],
+  /// [RubberMenuSeparator], [RubberMenuGroup]).
   final List<Widget> children;
   final MenuController? controller;
   final bool enabled;
@@ -57,9 +57,9 @@ class SlimeContextMenu extends StatefulWidget {
   /// Fixed panel width; otherwise it sizes to its widest entry.
   final double? width;
   final double minWidth;
-  final SlimeColor? color;
-  final SlimeColor? highlightColor;
-  final SlimeMenuShortcutStyle shortcutStyle;
+  final RubberColor? color;
+  final RubberColor? highlightColor;
+  final RubberMenuShortcutStyle shortcutStyle;
 
   /// Called when the menu opens, with the position (local to [child]) it
   /// opened at. Handy to poke the area where it was clicked.
@@ -68,10 +68,10 @@ class SlimeContextMenu extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<SlimeContextMenu> createState() => _SlimeContextMenuState();
+  State<RubberContextMenu> createState() => _RubberContextMenuState();
 }
 
-class _SlimeContextMenuState extends State<SlimeContextMenu> {
+class _RubberContextMenuState extends State<RubberContextMenu> {
   static int _browserMenuDisablers = 0;
   MenuController? _internal;
 
@@ -98,10 +98,10 @@ class _SlimeContextMenuState extends State<SlimeContextMenu> {
 
   @override
   Widget build(BuildContext context) {
-    return SlimeMenuAnchor(
+    return RubberMenuAnchor(
       controller: _controller,
-      side: SlimeSide.bottom,
-      align: SlimeAlign.start,
+      side: RubberSide.bottom,
+      align: RubberAlign.start,
       gap: 2,
       width: widget.width,
       minWidth: widget.minWidth,

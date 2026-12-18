@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -38,7 +38,7 @@ class _DrawerDemoState extends State<_DrawerDemo> {
   }
 
   Future<void> _moveGoal() async {
-    final goal = await showSlimeDrawer<int>(
+    final goal = await showRubberDrawer<int>(
       context: context,
       builder: (context) => _MoveGoal(initial: _goal),
     );
@@ -54,9 +54,9 @@ class _DrawerDemoState extends State<_DrawerDemo> {
     final before = (_email.text, _username.text);
     final bool? saved;
     if (wide && !forceDrawer) {
-      saved = await showSlimeDialog<bool>(
+      saved = await showRubberDialog<bool>(
         context: context,
-        builder: (context) => SlimeDialog(
+        builder: (context) => RubberDialog(
           maxWidth: 425,
           title: const Text('Edit profile'),
           description: const Text("Make changes to your profile here. Click save when you're done."),
@@ -64,12 +64,12 @@ class _DrawerDemoState extends State<_DrawerDemo> {
         ),
       );
     } else {
-      saved = await showSlimeDrawer<bool>(
+      saved = await showRubberDrawer<bool>(
         context: context,
-        builder: (context) => SlimeDrawer(
+        builder: (context) => RubberDrawer(
           title: const Text('Edit profile'),
           description: const Text("Make changes to your profile here. Click save when you're done."),
-          actions: const [SlimeDialogClose(variant: SlimeButtonVariant.outline, child: Text('Cancel'))],
+          actions: const [RubberDialogClose(variant: RubberButtonVariant.outline, child: Text('Cancel'))],
           child: _ProfileForm(email: _email, username: _username),
         ),
       );
@@ -87,12 +87,12 @@ class _DrawerDemoState extends State<_DrawerDemo> {
   }
 
   Future<void> _playlist() async {
-    final track = await showSlimeDrawer<String>(
+    final track = await showRubberDrawer<String>(
       context: context,
       snapPoints: const [0.45, 0.92],
       builder: (context) {
-        final type = SlimeTheme.of(context).typography;
-        return SlimeDrawer(
+        final type = RubberTheme.of(context).typography;
+        return RubberDrawer(
           title: const Text('Up next'),
           description: const Text('Rests half open. Drag up for the full list, down to put it away.'),
           maxContentWidth: 560,
@@ -102,8 +102,8 @@ class _DrawerDemoState extends State<_DrawerDemo> {
               for (final (i, (title, artist, length)) in _tracks.indexed)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
-                  child: SlimeButton(
-                    variant: SlimeButtonVariant.ghost,
+                  child: RubberButton(
+                    variant: RubberButtonVariant.ghost,
                     expand: true,
                     onPressed: () => Navigator.of(context).pop(title),
                     leading: SizedBox(
@@ -150,7 +150,7 @@ class _DrawerDemoState extends State<_DrawerDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeButton(variant: SlimeButtonVariant.outline, onPressed: _moveGoal, child: const Text('Open drawer')),
+              RubberButton(variant: RubberButtonVariant.outline, onPressed: _moveGoal, child: const Text('Open drawer')),
               const SizedBox(height: 10),
               DemoCaption(_goalResult),
             ],
@@ -165,13 +165,13 @@ class _DrawerDemoState extends State<_DrawerDemo> {
             children: [
               DemoWrap(
                 children: [
-                  SlimeButton(
-                    variant: SlimeButtonVariant.outline,
+                  RubberButton(
+                    variant: RubberButtonVariant.outline,
                     onPressed: () => _editProfile(forceDrawer: false),
                     child: const Text('Edit profile'),
                   ),
-                  SlimeButton(
-                    variant: SlimeButtonVariant.secondary,
+                  RubberButton(
+                    variant: RubberButtonVariant.secondary,
                     onPressed: () => _editProfile(forceDrawer: true),
                     child: const Text('Always a drawer'),
                   ),
@@ -188,9 +188,9 @@ class _DrawerDemoState extends State<_DrawerDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeButton(
-                variant: SlimeButtonVariant.secondary,
-                leading: const SlimeIcon(SlimeIcons.layers),
+              RubberButton(
+                variant: RubberButtonVariant.secondary,
+                leading: const RubberIcon(RubberIcons.layers),
                 onPressed: _playlist,
                 child: const Text('Show queue'),
               ),
@@ -216,15 +216,15 @@ class _ProfileForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 4),
-        const SlimeLabel('Email'),
+        const RubberLabel('Email'),
         const SizedBox(height: 6),
-        SlimeInput(controller: email, keyboardType: TextInputType.emailAddress),
+        RubberInput(controller: email, keyboardType: TextInputType.emailAddress),
         const SizedBox(height: 14),
-        const SlimeLabel('Username'),
+        const RubberLabel('Username'),
         const SizedBox(height: 6),
-        SlimeInput(controller: username),
+        RubberInput(controller: username),
         const SizedBox(height: 18),
-        SlimeButton(onPressed: () => Navigator.of(context).pop(true), expand: true, child: const Text('Save changes')),
+        RubberButton(onPressed: () => Navigator.of(context).pop(true), expand: true, child: const Text('Save changes')),
       ],
     );
   }
@@ -247,15 +247,15 @@ class _MoveGoalState extends State<_MoveGoal> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
-    return SlimeDrawer(
+    return RubberDrawer(
       maxContentWidth: 400,
       title: const Text('Move goal'),
       description: const Text('Set your daily activity goal.'),
       actions: [
-        SlimeButton(onPressed: () => Navigator.of(context).pop(_goal), child: const Text('Submit')),
-        const SlimeDialogClose(variant: SlimeButtonVariant.outline, child: Text('Cancel')),
+        RubberButton(onPressed: () => Navigator.of(context).pop(_goal), child: const Text('Submit')),
+        const RubberDialogClose(variant: RubberButtonVariant.outline, child: Text('Cancel')),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -263,10 +263,10 @@ class _MoveGoalState extends State<_MoveGoal> {
           const SizedBox(height: 8),
           Row(
             children: [
-              SlimeButton.icon(
-                icon: const SlimeIcon(SlimeIcons.minus),
+              RubberButton.icon(
+                icon: const RubberIcon(RubberIcons.minus),
                 semanticLabel: 'Decrease',
-                variant: SlimeButtonVariant.outline,
+                variant: RubberButtonVariant.outline,
                 pill: true,
                 onPressed: _goal <= 200 ? null : () => _step(-10),
               ),
@@ -287,10 +287,10 @@ class _MoveGoalState extends State<_MoveGoal> {
                   ],
                 ),
               ),
-              SlimeButton.icon(
-                icon: const SlimeIcon(SlimeIcons.plus),
+              RubberButton.icon(
+                icon: const RubberIcon(RubberIcons.plus),
                 semanticLabel: 'Increase',
-                variant: SlimeButtonVariant.outline,
+                variant: RubberButtonVariant.outline,
                 pill: true,
                 onPressed: _goal >= 400 ? null : () => _step(10),
               ),
@@ -343,7 +343,7 @@ class _RubberBarsState extends State<_RubberBars> with SingleTickerProviderState
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Semantics(
       label: 'Daily calories for the last ${widget.values.length} days',
       child: RepaintBoundary(
@@ -381,7 +381,7 @@ class _BarsPainter extends CustomPainter {
   final List<int> values;
   final int goal;
   final Animation<double> jiggle;
-  final SlimeColor met;
+  final RubberColor met;
   final Color rest;
   final Color line;
   final bool dark;

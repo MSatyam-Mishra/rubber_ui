@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -27,23 +27,23 @@ class _Article extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final bold = TextStyle(fontWeight: FontWeight.w700, color: theme.foreground);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 680),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SlimeHeading('The Great Rubber Shortage', holo: true),
+          const RubberHeading('The Great Rubber Shortage', holo: true),
           const SizedBox(height: 14),
-          const SlimeLead(
+          const RubberLead(
             'Once upon a time, in a kingdom made almost entirely of bouncy things, the royal rubber mine ran dry. '
             'Balls stopped bouncing. Buttons stopped squishing. The people were not amused.',
           ),
           const SizedBox(height: 36),
-          const SlimeHeading("The Queen's Plan", level: 2),
+          const RubberHeading("The Queen's Plan", level: 2),
           const SizedBox(height: 16),
-          SlimeParagraph.rich(
+          RubberParagraph.rich(
             TextSpan(
               children: [
                 const TextSpan(
@@ -52,22 +52,22 @@ class _Article extends StatelessWidget {
                 ),
                 TextSpan(text: 'squeaky toy', style: bold),
                 const TextSpan(text: ' a week to the royal melting pot. She even wrote the decree herself, in a file called '),
-                SlimeInlineCode.span('decree.dart'),
+                RubberInlineCode.span('decree.dart'),
                 const TextSpan(text: ', and pinned it to the palace door.'),
               ],
             ),
           ),
           const SizedBox(height: 22),
-          const SlimeBlockquote(
+          const RubberBlockquote(
             '"If we cannot mine rubber," she said, "then we shall recycle our way back to bounciness."',
             cite: 'Queen Elastica',
           ),
           const SizedBox(height: 30),
-          const SlimeHeading('The Squeak Tax', level: 3),
+          const RubberHeading('The Squeak Tax', level: 3),
           const SizedBox(height: 12),
-          const SlimeParagraph('The donation was collected in tiers, depending on how loudly a toy squeaked:'),
+          const RubberParagraph('The donation was collected in tiers, depending on how loudly a toy squeaked:'),
           const SizedBox(height: 12),
-          const SlimeList(
+          const RubberList(
             items: [
               Text('Gentle squeak: one rubber duck'),
               Text('Respectable squeak: two bouncy balls'),
@@ -75,16 +75,16 @@ class _Article extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          const SlimeParagraph(
+          const RubberParagraph(
             'Within a month the toy boxes of the kingdom were empty, and the melting pot was full. Nobody had '
             'thought about what to do next.',
           ),
           const SizedBox(height: 30),
-          const SlimeHeading('The Recipe', level: 3),
+          const RubberHeading('The Recipe', level: 3),
           const SizedBox(height: 12),
-          const SlimeParagraph('The royal chemist, who had been waiting for this moment all her life, wrote it down:'),
+          const RubberParagraph('The royal chemist, who had been waiting for this moment all her life, wrote it down:'),
           const SizedBox(height: 12),
-          SlimeList(
+          RubberList(
             ordered: true,
             items: [
               const Text('Melt the pot down at sunrise, stirring clockwise.'),
@@ -92,7 +92,7 @@ class _Article extends StatelessWidget {
                 TextSpan(
                   children: [
                     const TextSpan(text: 'Add a pinch of glitter and set '),
-                    SlimeInlineCode.span('wobble: SlimeWobble.jelly'),
+                    RubberInlineCode.span('wobble: RubberWobble.jelly'),
                     const TextSpan(text: '.'),
                   ],
                 ),
@@ -102,9 +102,9 @@ class _Article extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 30),
-          const SlimeHeading('Happily Ever After', level: 3),
+          const RubberHeading('Happily Ever After', level: 3),
           const SizedBox(height: 12),
-          const SlimeParagraph(
+          const RubberParagraph(
             'The giant button squished so satisfyingly that the whole kingdom lined up to press it, and the '
             'laughter it caused was more than enough to keep everyone bouncing. The moral of the story is: '
             'never underestimate the power of a good squish.',
@@ -123,17 +123,17 @@ class _Headings extends StatelessWidget {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SlimeHeading('Heading 1'),
+        RubberHeading('Heading 1'),
         SizedBox(height: 12),
-        SlimeHeading('Heading 2', level: 2),
+        RubberHeading('Heading 2', level: 2),
         SizedBox(height: 12),
-        SlimeHeading('Heading 3', level: 3),
+        RubberHeading('Heading 3', level: 3),
         SizedBox(height: 8),
-        SlimeHeading('Heading 4', level: 4),
+        RubberHeading('Heading 4', level: 4),
         SizedBox(height: 24),
-        SlimeHeading('Holographic', holo: true),
+        RubberHeading('Holographic', holo: true),
         SizedBox(height: 8),
-        SlimeHeading('Holographic, level 3, no groove', level: 3, holo: true),
+        RubberHeading('Holographic, level 3, no groove', level: 3, holo: true),
       ],
     );
   }
@@ -157,20 +157,20 @@ class _TextStyles extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        row('Lead', const SlimeLead('A modal dialog that interrupts the user with important content.')),
-        row('Paragraph', const SlimeParagraph('The king, seeing how much happier his subjects were, repealed the tax.')),
-        row('Large', const SlimeLarge('Are you absolutely sure?')),
-        row('Small', const SlimeSmall('Email address')),
-        row('Muted', const SlimeMuted('Enter your email address.')),
+        row('Lead', const RubberLead('A modal dialog that interrupts the user with important content.')),
+        row('Paragraph', const RubberParagraph('The king, seeing how much happier his subjects were, repealed the tax.')),
+        row('Large', const RubberLarge('Are you absolutely sure?')),
+        row('Small', const RubberSmall('Email address')),
+        row('Muted', const RubberMuted('Enter your email address.')),
         row(
           'Inline code',
-          SlimeParagraph.rich(
+          RubberParagraph.rich(
             TextSpan(
               children: [
                 const TextSpan(text: 'Read the theme with '),
-                SlimeInlineCode.span('SlimeTheme.of(context)'),
+                RubberInlineCode.span('RubberTheme.of(context)'),
                 const TextSpan(text: ' anywhere below a '),
-                SlimeInlineCode.span('SlimeApp'),
+                RubberInlineCode.span('RubberApp'),
                 const TextSpan(text: '.'),
               ],
             ),

@@ -3,21 +3,21 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'separator.dart';
 
-/// Monospace font stack used by [SlimeInlineCode].
+/// Monospace font stack used by [RubberInlineCode].
 const String _monoFamily = 'Consolas';
 const List<String> _monoFallback = ['Cascadia Mono', 'Menlo', 'SF Mono', 'Roboto Mono', 'Courier New', 'monospace'];
 
 /// Shared plumbing of the text styles below: plain text or a rich span,
 /// with a base style that inherits the ambient text color unless the style
 /// sets its own.
-abstract class _SlimeText extends StatelessWidget {
-  const _SlimeText({
+abstract class _RubberText extends StatelessWidget {
+  const _RubberText({
     super.key,
     this.text,
     this.span,
@@ -34,11 +34,11 @@ abstract class _SlimeText extends StatelessWidget {
   final TextOverflow? overflow;
   final TextStyle? style;
 
-  TextStyle baseStyle(SlimeThemeData theme);
+  TextStyle baseStyle(RubberThemeData theme);
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final s = baseStyle(theme).merge(style);
     final o = overflow ?? (maxLines != null ? TextOverflow.ellipsis : null);
     if (span != null) return Text.rich(span!, style: s, textAlign: textAlign, maxLines: maxLines, overflow: o);
@@ -61,8 +61,8 @@ TextStyle _shape(TextStyle s) => TextStyle(
 /// gradient (deepened on light pages so it stays readable). Level 2 has an
 /// embossed groove underneath by default (see [divider]); give a level-2
 /// heading a bounded width (it stretches the groove across it).
-class SlimeHeading extends StatelessWidget {
-  const SlimeHeading(
+class RubberHeading extends StatelessWidget {
+  const RubberHeading(
     String this.text, {
     super.key,
     this.level = 1,
@@ -75,7 +75,7 @@ class SlimeHeading extends StatelessWidget {
         assert(level >= 1 && level <= 4);
 
   /// A heading made of a rich [span].
-  const SlimeHeading.rich(
+  const RubberHeading.rich(
     InlineSpan this.span, {
     super.key,
     this.level = 1,
@@ -103,7 +103,7 @@ class SlimeHeading extends StatelessWidget {
   final TextStyle? style;
 
   /// The holographic gradient used for [holo] text in [theme].
-  static List<Color> holoColors(SlimeThemeData theme) {
+  static List<Color> holoColors(RubberThemeData theme) {
     final colors = theme.primary.colors;
     if (theme.glow) return colors;
     return [
@@ -120,7 +120,7 @@ class SlimeHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     final base = _shape(switch (level) {
       1 => type.h1,
@@ -163,7 +163,7 @@ class SlimeHeading extends StatelessWidget {
       result = Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [result, const SizedBox(height: 4), const SlimeSeparator()],
+        children: [result, const SizedBox(height: 4), const RubberSeparator()],
       );
     }
     return result;
@@ -171,74 +171,74 @@ class SlimeHeading extends StatelessWidget {
 }
 
 /// Body copy with comfortable line height.
-class SlimeParagraph extends _SlimeText {
-  const SlimeParagraph(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+class RubberParagraph extends _RubberText {
+  const RubberParagraph(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(text: text);
 
-  /// A paragraph made of a rich [span] (e.g. with [SlimeInlineCode.span]).
-  const SlimeParagraph.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+  /// A paragraph made of a rich [span] (e.g. with [RubberInlineCode.span]).
+  const RubberParagraph.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(span: span);
 
   @override
-  TextStyle baseStyle(SlimeThemeData theme) => const TextStyle(fontSize: 15, height: 1.7);
+  TextStyle baseStyle(RubberThemeData theme) => const TextStyle(fontSize: 15, height: 1.7);
 }
 
 /// A larger, muted introduction under a page title.
-class SlimeLead extends _SlimeText {
-  const SlimeLead(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+class RubberLead extends _RubberText {
+  const RubberLead(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(text: text);
 
-  const SlimeLead.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+  const RubberLead.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(span: span);
 
   @override
-  TextStyle baseStyle(SlimeThemeData theme) => _shape(theme.typography.lead).copyWith(color: theme.mutedForeground);
+  TextStyle baseStyle(RubberThemeData theme) => _shape(theme.typography.lead).copyWith(color: theme.mutedForeground);
 }
 
 /// Larger, semibold text for emphasis.
-class SlimeLarge extends _SlimeText {
-  const SlimeLarge(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+class RubberLarge extends _RubberText {
+  const RubberLarge(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(text: text);
 
-  const SlimeLarge.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+  const RubberLarge.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(span: span);
 
   @override
-  TextStyle baseStyle(SlimeThemeData theme) => _shape(theme.typography.large);
+  TextStyle baseStyle(RubberThemeData theme) => _shape(theme.typography.large);
 }
 
 /// Small, medium-weight text (captions, fine print).
-class SlimeSmall extends _SlimeText {
-  const SlimeSmall(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+class RubberSmall extends _RubberText {
+  const RubberSmall(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(text: text);
 
-  const SlimeSmall.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+  const RubberSmall.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(span: span);
 
   @override
-  TextStyle baseStyle(SlimeThemeData theme) => _shape(theme.typography.small);
+  TextStyle baseStyle(RubberThemeData theme) => _shape(theme.typography.small);
 }
 
 /// De-emphasized text in the muted foreground color.
-class SlimeMuted extends _SlimeText {
-  const SlimeMuted(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+class RubberMuted extends _RubberText {
+  const RubberMuted(String text, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(text: text);
 
-  const SlimeMuted.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
+  const RubberMuted.rich(InlineSpan span, {super.key, super.textAlign, super.maxLines, super.overflow, super.style})
       : super(span: span);
 
   @override
-  TextStyle baseStyle(SlimeThemeData theme) =>
+  TextStyle baseStyle(RubberThemeData theme) =>
       _shape(theme.typography.muted).copyWith(fontSize: 13.5, color: theme.mutedForeground);
 }
 
 /// A quotation set off by a small vertical bar of rubber on its left. Hover
 /// the bar and it wobbles.
-class SlimeBlockquote extends StatelessWidget {
-  const SlimeBlockquote(String this.text, {super.key, this.cite, this.color, this.style}) : span = null;
+class RubberBlockquote extends StatelessWidget {
+  const RubberBlockquote(String this.text, {super.key, this.cite, this.color, this.style}) : span = null;
 
   /// A quote made of a rich [span].
-  const SlimeBlockquote.rich(InlineSpan this.span, {super.key, this.cite, this.color, this.style}) : text = null;
+  const RubberBlockquote.rich(InlineSpan this.span, {super.key, this.cite, this.color, this.style}) : text = null;
 
   final String? text;
   final InlineSpan? span;
@@ -247,12 +247,12 @@ class SlimeBlockquote extends StatelessWidget {
   final String? cite;
 
   /// Rubber of the bar. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
   final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final s = const TextStyle(fontSize: 15.5, height: 1.65, fontStyle: FontStyle.italic).merge(style);
     final quote = span != null ? Text.rich(span!, style: s) : Text(text!, style: s);
     return Semantics(
@@ -281,10 +281,10 @@ class SlimeBlockquote extends StatelessWidget {
             top: 0,
             bottom: 0,
             width: 7,
-            child: SlimeBody(
+            child: RubberBody(
               circle: true,
               color: color ?? theme.primary,
-              texture: SlimeTexture.none,
+              texture: RubberTexture.none,
               elevation: 0.5,
               squishiness: 1.3,
             ),
@@ -297,35 +297,35 @@ class SlimeBlockquote extends StatelessWidget {
 
 /// A short piece of code in a small rubber well.
 ///
-/// Use [SlimeInlineCode.span] to put it inside running text:
+/// Use [RubberInlineCode.span] to put it inside running text:
 ///
 /// ```dart
-/// SlimeParagraph.rich(TextSpan(children: [
+/// RubberParagraph.rich(TextSpan(children: [
 ///   TextSpan(text: 'Run '),
-///   SlimeInlineCode.span('flutter test'),
+///   RubberInlineCode.span('flutter test'),
 ///   TextSpan(text: ' before you push.'),
 /// ]))
 /// ```
-class SlimeInlineCode extends StatelessWidget {
-  const SlimeInlineCode(this.code, {super.key, this.style});
+class RubberInlineCode extends StatelessWidget {
+  const RubberInlineCode(this.code, {super.key, this.style});
 
   final String code;
   final TextStyle? style;
 
-  /// A [WidgetSpan] that places a [SlimeInlineCode] in a line of text.
+  /// A [WidgetSpan] that places a [RubberInlineCode] in a line of text.
   static WidgetSpan span(String code, {TextStyle? style}) => WidgetSpan(
         alignment: PlaceholderAlignment.middle,
-        child: SlimeInlineCode(code, style: style),
+        child: RubberInlineCode(code, style: style),
       );
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 1.5),
-      child: SlimeBody(
+      child: RubberBody(
         inset: true,
-        texture: SlimeTexture.none,
+        texture: RubberTexture.none,
         elevation: 0,
         borderRadius: 6,
         squishiness: 0.5,
@@ -350,8 +350,8 @@ class SlimeInlineCode extends StatelessWidget {
 /// numbered list ([ordered]) with the numbers set in little rubber discs.
 ///
 /// Bullets are painted (not simulated), so long lists stay cheap.
-class SlimeList extends StatelessWidget {
-  const SlimeList({
+class RubberList extends StatelessWidget {
+  const RubberList({
     super.key,
     required this.items,
     this.ordered = false,
@@ -373,14 +373,14 @@ class SlimeList extends StatelessWidget {
   final double spacing;
 
   /// Rubber of the bullets. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Style of the item text (defaults to 15 px with a 1.6 line height).
   final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final c = theme.resolve(color ?? theme.primary);
     final s = const TextStyle(fontSize: 15, height: 1.6).merge(style);
     final line = (s.fontSize ?? 15) * (s.height ?? 1.6);
@@ -431,7 +431,7 @@ class _BulletPainter extends CustomPainter {
     required this.fontFamily,
   });
 
-  final SlimeColor color;
+  final RubberColor color;
   final int index;
   final int? number;
   final bool glow;

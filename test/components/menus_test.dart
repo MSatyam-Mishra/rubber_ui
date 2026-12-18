@@ -2,20 +2,20 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:slime_ui/src/components/button.dart';
-import 'package:slime_ui/src/components/context_menu.dart';
-import 'package:slime_ui/src/components/dropdown_menu.dart';
-import 'package:slime_ui/src/components/menu.dart';
-import 'package:slime_ui/src/components/menubar.dart';
-import 'package:slime_ui/src/components/navigation_menu.dart';
-import 'package:slime_ui/src/foundation/slime_app.dart';
-import 'package:slime_ui/src/foundation/slime_body.dart';
-import 'package:slime_ui/src/foundation/slime_indicator.dart';
-import 'package:slime_ui/src/foundation/slime_overlay.dart';
-import 'package:slime_ui/src/foundation/slime_theme.dart';
+import 'package:rubber_ui/src/components/button.dart';
+import 'package:rubber_ui/src/components/context_menu.dart';
+import 'package:rubber_ui/src/components/dropdown_menu.dart';
+import 'package:rubber_ui/src/components/menu.dart';
+import 'package:rubber_ui/src/components/menubar.dart';
+import 'package:rubber_ui/src/components/navigation_menu.dart';
+import 'package:rubber_ui/src/foundation/rubber_app.dart';
+import 'package:rubber_ui/src/foundation/rubber_body.dart';
+import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
+import 'package:rubber_ui/src/foundation/rubber_overlay.dart';
+import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
-Widget app(Widget child) => SlimeApp(
-      theme: SlimeThemeData.light(alive: false),
+Widget app(Widget child) => RubberApp(
+      theme: RubberThemeData.light(alive: false),
       home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
     );
 
@@ -34,9 +34,9 @@ Future<TestGesture> mouse(WidgetTester tester) async {
 
 /// The single highlight blob of the open menu sits on the entry [label].
 void expectBlobOn(WidgetTester tester, String label) {
-  final blob = find.descendant(of: find.byType(SlimeIndicator), matching: find.byType(SlimeBody));
+  final blob = find.descendant(of: find.byType(RubberIndicator), matching: find.byType(RubberBody));
   expect(blob, findsOneWidget);
-  final target = find.ancestor(of: find.text(label), matching: find.byType(SlimeIndicatorTarget));
+  final target = find.ancestor(of: find.text(label), matching: find.byType(RubberIndicatorTarget));
   final a = tester.getRect(blob), b = tester.getRect(target);
   expect((a.topLeft - b.topLeft).distance, lessThan(1.0), reason: 'blob $a vs $label $b');
   expect((a.bottomRight - b.bottomRight).distance, lessThan(1.0), reason: 'blob $a vs $label $b');
@@ -45,14 +45,14 @@ void expectBlobOn(WidgetTester tester, String label) {
 void main() {
   testWidgets('dropdown opens on tap, ignores disabled items, selects and closes', (tester) async {
     final selected = <String>[];
-    await tester.pumpWidget(app(SlimeDropdownMenu(
-      builder: (context, controller) => SlimeButton(onPressed: controller.toggle, child: const Text('Open')),
+    await tester.pumpWidget(app(RubberDropdownMenu(
+      builder: (context, controller) => RubberButton(onPressed: controller.toggle, child: const Text('Open')),
       children: [
-        const SlimeMenuLabel(child: Text('My Account')),
-        SlimeMenuItem(shortcut: '⇧⌘P', onSelected: () => selected.add('profile'), child: const Text('Profile')),
-        SlimeMenuItem(enabled: false, onSelected: () => selected.add('api'), child: const Text('API')),
-        const SlimeMenuSeparator(),
-        SlimeMenuItem(destructive: true, onSelected: () => selected.add('logout'), child: const Text('Log out')),
+        const RubberMenuLabel(child: Text('My Account')),
+        RubberMenuItem(shortcut: '⇧⌘P', onSelected: () => selected.add('profile'), child: const Text('Profile')),
+        RubberMenuItem(enabled: false, onSelected: () => selected.add('api'), child: const Text('API')),
+        const RubberMenuSeparator(),
+        RubberMenuItem(destructive: true, onSelected: () => selected.add('logout'), child: const Text('Log out')),
       ],
     )));
     expect(find.text('Profile'), findsNothing);
@@ -79,13 +79,13 @@ void main() {
     final focus = FocusNode();
     addTearDown(focus.dispose);
     final selected = <String>[];
-    await tester.pumpWidget(app(SlimeDropdownMenu(
+    await tester.pumpWidget(app(RubberDropdownMenu(
       builder: (context, controller) =>
-          SlimeButton(focusNode: focus, autofocus: true, onPressed: controller.toggle, child: const Text('Open')),
+          RubberButton(focusNode: focus, autofocus: true, onPressed: controller.toggle, child: const Text('Open')),
       children: [
-        SlimeMenuItem(onSelected: () => selected.add('alpha'), child: const Text('Alpha')),
-        SlimeMenuItem(enabled: false, onSelected: () => selected.add('beta'), child: const Text('Beta')),
-        SlimeMenuItem(onSelected: () => selected.add('charlie'), child: const Text('Charlie')),
+        RubberMenuItem(onSelected: () => selected.add('alpha'), child: const Text('Alpha')),
+        RubberMenuItem(enabled: false, onSelected: () => selected.add('beta'), child: const Text('Beta')),
+        RubberMenuItem(onSelected: () => selected.add('charlie'), child: const Text('Charlie')),
       ],
     )));
     await tester.pump();
@@ -129,12 +129,12 @@ void main() {
 
   testWidgets('type-ahead jumps to the matching item', (tester) async {
     String? selected;
-    await tester.pumpWidget(app(SlimeDropdownMenu(
+    await tester.pumpWidget(app(RubberDropdownMenu(
       builder: (context, controller) =>
-          SlimeButton(autofocus: true, onPressed: controller.toggle, child: const Text('Open')),
+          RubberButton(autofocus: true, onPressed: controller.toggle, child: const Text('Open')),
       children: [
         for (final name in ['Apple', 'Banana', 'Cherry', 'Blueberry'])
-          SlimeMenuItem(onSelected: () => selected = name, child: Text(name)),
+          RubberMenuItem(onSelected: () => selected = name, child: Text(name)),
       ],
     )));
     await tester.pump();
@@ -161,20 +161,20 @@ void main() {
     bool panel = false;
     String position = 'bottom';
     await tester.pumpWidget(app(StatefulBuilder(
-      builder: (context, setState) => SlimeDropdownMenu(
-        builder: (context, controller) => SlimeButton(onPressed: controller.toggle, child: const Text('Open')),
+      builder: (context, setState) => RubberDropdownMenu(
+        builder: (context, controller) => RubberButton(onPressed: controller.toggle, child: const Text('Open')),
         children: [
-          SlimeMenuCheckboxItem(value: status, onChanged: (v) => setState(() => status = v), child: const Text('Status Bar')),
-          SlimeMenuCheckboxItem(value: false, onChanged: null, child: const Text('Activity Bar')),
-          SlimeMenuCheckboxItem(value: panel, onChanged: (v) => setState(() => panel = v), child: const Text('Panel')),
-          const SlimeMenuSeparator(),
-          SlimeMenuRadioGroup<String>(
+          RubberMenuCheckboxItem(value: status, onChanged: (v) => setState(() => status = v), child: const Text('Status Bar')),
+          RubberMenuCheckboxItem(value: false, onChanged: null, child: const Text('Activity Bar')),
+          RubberMenuCheckboxItem(value: panel, onChanged: (v) => setState(() => panel = v), child: const Text('Panel')),
+          const RubberMenuSeparator(),
+          RubberMenuRadioGroup<String>(
             value: position,
             onChanged: (v) => setState(() => position = v),
             children: const [
-              SlimeMenuRadioItem(value: 'top', child: Text('Top')),
-              SlimeMenuRadioItem(value: 'bottom', child: Text('Bottom')),
-              SlimeMenuRadioItem(value: 'right', enabled: false, child: Text('Right')),
+              RubberMenuRadioItem(value: 'top', child: Text('Top')),
+              RubberMenuRadioItem(value: 'bottom', child: Text('Bottom')),
+              RubberMenuRadioItem(value: 'right', enabled: false, child: Text('Right')),
             ],
           ),
         ],
@@ -205,19 +205,19 @@ void main() {
   testWidgets('submenu opens on hover and with ArrowRight, closes with ArrowLeft, selection closes the tree',
       (tester) async {
     final selected = <String>[];
-    await tester.pumpWidget(app(SlimeDropdownMenu(
+    await tester.pumpWidget(app(RubberDropdownMenu(
       builder: (context, controller) =>
-          SlimeButton(autofocus: true, onPressed: controller.toggle, child: const Text('Open')),
+          RubberButton(autofocus: true, onPressed: controller.toggle, child: const Text('Open')),
       children: [
-        SlimeMenuItem(onSelected: () => selected.add('team'), child: const Text('Team')),
-        SlimeSubmenu(
+        RubberMenuItem(onSelected: () => selected.add('team'), child: const Text('Team')),
+        RubberSubmenu(
           label: const Text('Invite users'),
           children: [
-            SlimeMenuItem(onSelected: () => selected.add('email'), child: const Text('Email')),
-            SlimeMenuItem(onSelected: () => selected.add('message'), child: const Text('Message')),
+            RubberMenuItem(onSelected: () => selected.add('email'), child: const Text('Email')),
+            RubberMenuItem(onSelected: () => selected.add('message'), child: const Text('Message')),
           ],
         ),
-        SlimeMenuItem(onSelected: () => selected.add('new'), child: const Text('New Team')),
+        RubberMenuItem(onSelected: () => selected.add('new'), child: const Text('New Team')),
       ],
     )));
     await tester.pump();
@@ -270,18 +270,18 @@ void main() {
     late StateSetter update;
     await tester.pumpWidget(app(StatefulBuilder(builder: (context, setState) {
       update = setState;
-      return SlimeContextMenu(
+      return RubberContextMenu(
         enabled: enabled,
         onOpen: (p) => openedAt = p,
         children: [
-          SlimeMenuItem(shortcut: '⌘[', onSelected: () => selected.add('back'), child: const Text('Back')),
-          SlimeMenuItem(enabled: false, child: const Text('Forward')),
-          SlimeMenuItem(shortcut: '⌘R', onSelected: () => selected.add('reload'), child: const Text('Reload')),
+          RubberMenuItem(shortcut: '⌘[', onSelected: () => selected.add('back'), child: const Text('Back')),
+          RubberMenuItem(enabled: false, child: const Text('Forward')),
+          RubberMenuItem(shortcut: '⌘R', onSelected: () => selected.add('reload'), child: const Text('Reload')),
         ],
         child: const SizedBox(width: 300, height: 150, child: Center(child: Text('Right click here'))),
       );
     })));
-    final area = tester.getTopLeft(find.byType(SlimeContextMenu));
+    final area = tester.getTopLeft(find.byType(RubberContextMenu));
     final click = area + const Offset(60, 40);
 
     await tester.tapAt(click, buttons: kSecondaryMouseButton, kind: PointerDeviceKind.mouse);
@@ -318,15 +318,15 @@ void main() {
     final selected = <String>[];
     var bookmarks = true;
     await tester.pumpWidget(app(StatefulBuilder(
-      builder: (context, setState) => SlimeMenubar(children: [
-        SlimeMenubarMenu(label: const Text('File'), children: [
-          SlimeMenuItem(shortcut: '⌘T', onSelected: () => selected.add('tab'), child: const Text('New Tab')),
+      builder: (context, setState) => RubberMenubar(children: [
+        RubberMenubarMenu(label: const Text('File'), children: [
+          RubberMenuItem(shortcut: '⌘T', onSelected: () => selected.add('tab'), child: const Text('New Tab')),
         ]),
-        SlimeMenubarMenu(label: const Text('Edit'), children: [
-          SlimeMenuItem(onSelected: () => selected.add('undo'), child: const Text('Undo')),
+        RubberMenubarMenu(label: const Text('Edit'), children: [
+          RubberMenuItem(onSelected: () => selected.add('undo'), child: const Text('Undo')),
         ]),
-        SlimeMenubarMenu(label: const Text('View'), children: [
-          SlimeMenuCheckboxItem(
+        RubberMenubarMenu(label: const Text('View'), children: [
+          RubberMenuCheckboxItem(
             value: bookmarks,
             onChanged: (v) => setState(() => bookmarks = v),
             child: const Text('Bookmarks Bar'),
@@ -357,12 +357,12 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await frames(tester);
     expect(find.text('Bookmarks Bar'), findsNothing);
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'SlimeMenubar trigger 2');
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'RubberMenubar trigger 2');
 
     // On a focused trigger: ArrowLeft moves, Enter opens.
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
     await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'SlimeMenubar trigger 1');
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'RubberMenubar trigger 1');
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await frames(tester);
     expect(find.text('Undo'), findsOneWidget);
@@ -374,23 +374,23 @@ void main() {
 
   testWidgets('navigation menu: hover opens, the panel stays open between triggers, links fire', (tester) async {
     var intro = 0, docs = 0;
-    await tester.pumpWidget(app(SlimeNavigationMenu(children: [
-      SlimeNavigationMenuItem(
+    await tester.pumpWidget(app(RubberNavigationMenu(children: [
+      RubberNavigationMenuItem(
         label: const Text('Getting started'),
         content: SizedBox(
           width: 300,
-          child: SlimeNavigationMenuLink(
+          child: RubberNavigationMenuLink(
             onPressed: () => intro++,
             description: const Text('Re-usable rubber components.'),
             child: const Text('Introduction'),
           ),
         ),
       ),
-      SlimeNavigationMenuItem(
+      RubberNavigationMenuItem(
         label: const Text('Components'),
-        content: SizedBox(width: 420, child: SlimeNavigationMenuLink(onPressed: () {}, child: const Text('Alert Dialog'))),
+        content: SizedBox(width: 420, child: RubberNavigationMenuLink(onPressed: () {}, child: const Text('Alert Dialog'))),
       ),
-      SlimeNavigationMenuLink(onPressed: () => docs++, child: const Text('Docs')),
+      RubberNavigationMenuLink(onPressed: () => docs++, child: const Text('Docs')),
     ])));
     final pointer = await mouse(tester);
 
@@ -432,7 +432,7 @@ void main() {
     // Keyboard: Tab to the first trigger, ArrowDown jumps into the content, Escape closes.
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'SlimeNavigationMenu trigger 0');
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'RubberNavigationMenu trigger 0');
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await frames(tester);
     expect(find.text('Introduction'), findsOneWidget);
@@ -442,21 +442,21 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await frames(tester);
     expect(find.text('Introduction'), findsOneWidget);
-    expect(FocusManager.instance.primaryFocus?.debugLabel, isNot('SlimeNavigationMenu trigger 0'));
+    expect(FocusManager.instance.primaryFocus?.debugLabel, isNot('RubberNavigationMenu trigger 0'));
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await frames(tester);
     expect(intro, 2);
     expect(find.text('Introduction'), findsNothing);
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'SlimeNavigationMenu trigger 0');
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'RubberNavigationMenu trigger 0');
   });
 
-  testWidgets('a static SlimeMenuList renders entries and keycap shortcuts', (tester) async {
+  testWidgets('a static RubberMenuList renders entries and keycap shortcuts', (tester) async {
     var hits = 0;
-    await tester.pumpWidget(app(SlimeMenuList(
-      shortcutStyle: SlimeMenuShortcutStyle.keycaps,
+    await tester.pumpWidget(app(RubberMenuList(
+      shortcutStyle: RubberMenuShortcutStyle.keycaps,
       children: [
-        SlimeMenuItem(shortcut: 'Ctrl+K', onSelected: () => hits++, child: const Text('Search')),
-        SlimeMenuItem(shortcut: '⇧⌘P', onSelected: () => hits++, child: const Text('Profile')),
+        RubberMenuItem(shortcut: 'Ctrl+K', onSelected: () => hits++, child: const Text('Search')),
+        RubberMenuItem(shortcut: '⇧⌘P', onSelected: () => hits++, child: const Text('Profile')),
       ],
     )));
     await tester.pump();

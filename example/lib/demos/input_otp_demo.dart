@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -53,14 +53,14 @@ class _InputOtpDemoState extends State<_InputOtpDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final small = theme.typography.small.copyWith(fontWeight: FontWeight.w400);
     final Widget status = switch (_state) {
       _Verify.idle => Text('Hint: the code is 424242.', style: small.copyWith(color: theme.mutedForeground)),
       _Verify.checking => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SlimeSpinner(size: 14),
+            const RubberSpinner(size: 14),
             const SizedBox(width: 8),
             Text('Checking...', style: small.copyWith(color: theme.mutedForeground)),
           ],
@@ -68,7 +68,7 @@ class _InputOtpDemoState extends State<_InputOtpDemo> {
       _Verify.ok => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SlimeIcon(SlimeIcons.circleCheck, size: 16, color: theme.glow ? theme.success.colors.first : theme.success.deep),
+            RubberIcon(RubberIcons.circleCheck, size: 16, color: theme.glow ? theme.success.colors.first : theme.success.deep),
             const SizedBox(width: 6),
             Text(
               'Verified. Welcome back!',
@@ -97,7 +97,7 @@ class _InputOtpDemoState extends State<_InputOtpDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeInputOtp(
+              RubberInputOtp(
                 groups: const [3, 3],
                 onChanged: (v) => setState(() => _six = v),
               ),
@@ -112,7 +112,7 @@ class _InputOtpDemoState extends State<_InputOtpDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeInputOtp(
+              RubberInputOtp(
                 length: 4,
                 obscureText: true,
                 gap: 10,
@@ -130,7 +130,7 @@ class _InputOtpDemoState extends State<_InputOtpDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeInputOtp(
+              RubberInputOtp(
                 alphanumeric: true,
                 groups: const [2, 2, 2],
                 slotSize: const Size(38, 46),
@@ -148,7 +148,7 @@ class _InputOtpDemoState extends State<_InputOtpDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeInputOtp(
+              RubberInputOtp(
                 controller: _verifyCode,
                 groups: const [3, 3],
                 invalid: _state == _Verify.wrong,
@@ -164,13 +164,13 @@ class _InputOtpDemoState extends State<_InputOtpDemo> {
               DemoWrap(
                 spacing: 10,
                 children: [
-                  SlimeButton(
+                  RubberButton(
                     loading: _state == _Verify.checking,
                     onPressed: _state == _Verify.ok ? null : () => _check(_verifyCode.text),
                     child: const Text('Verify'),
                   ),
-                  SlimeButton(
-                    variant: SlimeButtonVariant.ghost,
+                  RubberButton(
+                    variant: RubberButtonVariant.ghost,
                     onPressed: _reset,
                     child: const Text('Start over'),
                   ),

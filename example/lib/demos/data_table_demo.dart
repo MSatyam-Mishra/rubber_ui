@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -63,7 +63,7 @@ class _DataTableDemoState extends State<_DataTableDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final selectedTotal = _selection.fold(0.0, (a, p) => a + p.amount);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -75,7 +75,7 @@ class _DataTableDemoState extends State<_DataTableDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SlimeDataTable<_Payment>(
+              RubberDataTable<_Payment>(
                 data: _payments,
                 rowId: (p) => p.id,
                 pageSize: 5,
@@ -84,19 +84,19 @@ class _DataTableDemoState extends State<_DataTableDemo> {
                 filterPlaceholder: 'Filter emails...',
                 onSelectionChanged: (rows) => setState(() => _selection = rows),
                 columns: [
-                  SlimeDataTableColumn(
+                  RubberDataTableColumn(
                     id: 'status',
                     label: 'Status',
                     cell: (context, p) => Text(p.status[0].toUpperCase() + p.status.substring(1)),
                   ),
-                  SlimeDataTableColumn(
+                  RubberDataTableColumn(
                     id: 'email',
                     label: 'Email',
                     flex: 2,
                     sortValue: (p) => p.email.toLowerCase(),
                     cell: (context, p) => Text(p.email.toLowerCase(), overflow: TextOverflow.ellipsis, maxLines: 1),
                   ),
-                  SlimeDataTableColumn(
+                  RubberDataTableColumn(
                     id: 'amount',
                     label: 'Amount',
                     alignment: AlignmentDirectional.centerEnd,
@@ -105,25 +105,25 @@ class _DataTableDemoState extends State<_DataTableDemo> {
                   ),
                 ],
                 actions: [
-                  SlimeDataTableAction(
+                  RubberDataTableAction(
                     label: 'Copy payment ID',
-                    icon: SlimeIcons.copy,
+                    icon: RubberIcons.copy,
                     onSelected: (p) => _say('Copied payment ID ${p.id}.'),
                   ),
-                  SlimeDataTableAction(
+                  RubberDataTableAction(
                     label: 'View customer',
-                    icon: SlimeIcons.user,
+                    icon: RubberIcons.user,
                     separatorBefore: true,
                     onSelected: (p) => _say('Viewing customer ${p.email}.'),
                   ),
-                  SlimeDataTableAction(
+                  RubberDataTableAction(
                     label: 'View payment details',
-                    icon: SlimeIcons.creditCard,
+                    icon: RubberIcons.creditCard,
                     onSelected: (p) => _say('Payment ${p.id}: ${_usd(p.amount)}, ${p.status}.'),
                   ),
-                  SlimeDataTableAction(
+                  RubberDataTableAction(
                     label: 'Refund',
-                    icon: SlimeIcons.refresh,
+                    icon: RubberIcons.refresh,
                     destructive: true,
                     separatorBefore: true,
                     onSelected: (p) => _say('Refund of ${_usd(p.amount)} requested for ${p.id}.'),
@@ -144,7 +144,7 @@ class _DataTableDemoState extends State<_DataTableDemo> {
         DemoSection(
           title: 'Without selection',
           description: 'Read-only columns, striped rows, sorted by amount (descending) from the start.',
-          child: SlimeDataTable<_Payment>(
+          child: RubberDataTable<_Payment>(
             data: _payments,
             rowId: (p) => p.id,
             selectable: false,
@@ -154,14 +154,14 @@ class _DataTableDemoState extends State<_DataTableDemo> {
             initialSortAscending: false,
             minWidth: 420,
             columns: [
-              SlimeDataTableColumn(id: 'id', label: 'Payment', hideable: false, cell: (context, p) => Text(p.id)),
-              SlimeDataTableColumn(
+              RubberDataTableColumn(id: 'id', label: 'Payment', hideable: false, cell: (context, p) => Text(p.id)),
+              RubberDataTableColumn(
                 id: 'status',
                 label: 'Status',
                 sortValue: (p) => p.status,
                 cell: (context, p) => Text(p.status, style: TextStyle(color: theme.mutedForeground)),
               ),
-              SlimeDataTableColumn(
+              RubberDataTableColumn(
                 id: 'amount',
                 label: 'Amount',
                 alignment: AlignmentDirectional.centerEnd,

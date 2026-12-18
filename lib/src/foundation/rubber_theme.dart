@@ -1,20 +1,20 @@
 import 'package:flutter/widgets.dart';
 
-import 'slime_color.dart';
-import 'slime_physics.dart';
-import 'slime_surface.dart';
+import 'rubber_color.dart';
+import 'rubber_physics.dart';
+import 'rubber_surface.dart';
 
 /// Ready-made color themes. Each one tints the whole kit (page, surfaces,
 /// secondary controls, text and focus ring) and works in light and dark mode,
 /// with or without gradients:
 ///
 /// ```dart
-/// SlimeThemeData.light(scheme: SlimeScheme.ocean)
-/// SlimeThemeData.dark(scheme: SlimeScheme.sunset, gradient: false)
+/// RubberThemeData.light(scheme: RubberScheme.ocean)
+/// RubberThemeData.dark(scheme: RubberScheme.sunset, gradient: false)
 /// ```
 ///
-/// For your own brand colors use [SlimeThemeData.fromSeed].
-enum SlimeScheme {
+/// For your own brand colors use [RubberThemeData.fromSeed].
+enum RubberScheme {
   /// Lavender, periwinkle, sky and pink: the signature holographic rubber.
   holo('Holo', Color(0xFF8C7CFF), Color(0xFFF4BDF3)),
 
@@ -39,7 +39,7 @@ enum SlimeScheme {
   /// Cool greys: silver rubber.
   mono('Mono', Color(0xFF7D8294), Color(0xFF9AA0B4));
 
-  const SlimeScheme(this.label, this.seed, this.accent);
+  const RubberScheme(this.label, this.seed, this.accent);
 
   /// A display name.
   final String label;
@@ -51,10 +51,10 @@ enum SlimeScheme {
   final Color accent;
 }
 
-/// Visual + physical configuration for every Slime UI widget below it.
+/// Visual + physical configuration for every Rubber UI widget below it.
 @immutable
-class SlimeThemeData {
-  const SlimeThemeData({
+class RubberThemeData {
+  const RubberThemeData({
     required this.brightness,
     required this.background,
     required this.foreground,
@@ -69,10 +69,10 @@ class SlimeThemeData {
     required this.focusRing,
     required this.barrierColor,
     this.radius = 16,
-    this.wobble = SlimeWobble.rubber,
+    this.wobble = RubberWobble.rubber,
     this.alive = true,
-    this.texture = SlimeTexture.glitter,
-    this.finish = SlimeFinish.glossy,
+    this.texture = RubberTexture.glitter,
+    this.finish = RubberFinish.glossy,
     this.gradient = true,
     this.fontFamily,
   });
@@ -82,30 +82,30 @@ class SlimeThemeData {
   /// [scheme] picks the colors (the default is the holographic lavender look),
   /// [primary] overrides just the accent rubber, and `gradient: false` makes
   /// every surface a single flat color.
-  factory SlimeThemeData.light({
-    SlimeScheme scheme = SlimeScheme.holo,
-    SlimeColor? primary,
+  factory RubberThemeData.light({
+    RubberScheme scheme = RubberScheme.holo,
+    RubberColor? primary,
     bool gradient = true,
-    SlimeWobble wobble = SlimeWobble.rubber,
+    RubberWobble wobble = RubberWobble.rubber,
     double radius = 16,
     bool alive = true,
-    SlimeTexture texture = SlimeTexture.glitter,
-    SlimeFinish finish = SlimeFinish.glossy,
+    RubberTexture texture = RubberTexture.glitter,
+    RubberFinish finish = RubberFinish.glossy,
     String? fontFamily,
   }) {
-    final base = scheme == SlimeScheme.holo
-        ? const SlimeThemeData(
+    final base = scheme == RubberScheme.holo
+        ? const RubberThemeData(
             brightness: Brightness.light,
             background: Color(0xFFF2F0FA),
             foreground: Color(0xFF1B1640),
             mutedForeground: Color(0xFF6A6590),
-            primary: SlimeColor.holo,
-            secondary: SlimeColor.lilac,
-            surface: SlimeColor.frost,
-            info: SlimeColor.ocean,
-            success: SlimeColor.lime,
-            warning: SlimeColor.honey,
-            destructive: SlimeColor.cherry,
+            primary: RubberColor.holo,
+            secondary: RubberColor.lilac,
+            surface: RubberColor.frost,
+            info: RubberColor.ocean,
+            success: RubberColor.lime,
+            warning: RubberColor.honey,
+            destructive: RubberColor.cherry,
             focusRing: Color(0xFF8C7CFF),
             barrierColor: Color(0x591B1640),
           )
@@ -124,31 +124,31 @@ class SlimeThemeData {
 
   /// Dark theme: glowing rubber on a deep, tinted night page.
   ///
-  /// See [SlimeThemeData.light] for [scheme], [primary] and [gradient].
-  factory SlimeThemeData.dark({
-    SlimeScheme scheme = SlimeScheme.holo,
-    SlimeColor? primary,
+  /// See [RubberThemeData.light] for [scheme], [primary] and [gradient].
+  factory RubberThemeData.dark({
+    RubberScheme scheme = RubberScheme.holo,
+    RubberColor? primary,
     bool gradient = true,
-    SlimeWobble wobble = SlimeWobble.rubber,
+    RubberWobble wobble = RubberWobble.rubber,
     double radius = 16,
     bool alive = true,
-    SlimeTexture texture = SlimeTexture.glitter,
-    SlimeFinish finish = SlimeFinish.glossy,
+    RubberTexture texture = RubberTexture.glitter,
+    RubberFinish finish = RubberFinish.glossy,
     String? fontFamily,
   }) {
-    final base = scheme == SlimeScheme.holo
-        ? const SlimeThemeData(
+    final base = scheme == RubberScheme.holo
+        ? const RubberThemeData(
             brightness: Brightness.dark,
             background: Color(0xFF0D0B18),
             foreground: Color(0xFFEDEAFF),
             mutedForeground: Color(0xFF9C97C2),
-            primary: SlimeColor.holo,
-            secondary: SlimeColor.dusk,
-            surface: SlimeColor.nebula,
-            info: SlimeColor.ocean,
-            success: SlimeColor.lime,
-            warning: SlimeColor.honey,
-            destructive: SlimeColor.cherry,
+            primary: RubberColor.holo,
+            secondary: RubberColor.dusk,
+            surface: RubberColor.nebula,
+            info: RubberColor.ocean,
+            success: RubberColor.lime,
+            warning: RubberColor.honey,
+            destructive: RubberColor.cherry,
             focusRing: Color(0xFFB4A8FF),
             barrierColor: Color(0xA605040D),
           )
@@ -169,16 +169,16 @@ class SlimeThemeData {
   /// controls, text and focus ring all lean towards [seed], and the primary
   /// rubber is a gradient from [seed] to [accent] (by default a neighbouring
   /// hue). A greyish seed gives a greyish theme.
-  factory SlimeThemeData.fromSeed(
+  factory RubberThemeData.fromSeed(
     Color seed, {
     Color? accent,
     Brightness brightness = Brightness.light,
     bool gradient = true,
-    SlimeWobble wobble = SlimeWobble.rubber,
+    RubberWobble wobble = RubberWobble.rubber,
     double radius = 16,
     bool alive = true,
-    SlimeTexture texture = SlimeTexture.glitter,
-    SlimeFinish finish = SlimeFinish.glossy,
+    RubberTexture texture = RubberTexture.glitter,
+    RubberFinish finish = RubberFinish.glossy,
     String? fontFamily,
   }) {
     final hsl = HSLColor.fromColor(seed);
@@ -195,17 +195,17 @@ class SlimeThemeData {
   }
 
   /// Applies the shared options, and flattens every rubber when [gradient] is off.
-  SlimeThemeData _finish({
-    SlimeColor? primary,
+  RubberThemeData _finish({
+    RubberColor? primary,
     required bool gradient,
-    required SlimeWobble wobble,
+    required RubberWobble wobble,
     required double radius,
     required bool alive,
-    required SlimeTexture texture,
-    required SlimeFinish finish,
+    required RubberTexture texture,
+    required RubberFinish finish,
     String? fontFamily,
   }) {
-    SlimeColor fill(SlimeColor c) => gradient ? c : c.toSolid();
+    RubberColor fill(RubberColor c) => gradient ? c : c.toSolid();
     return copyWith(
       primary: fill(primary ?? this.primary),
       secondary: fill(secondary),
@@ -241,7 +241,7 @@ class SlimeThemeData {
   }
 
   /// Derives a whole palette from two colors, modelled on the hand-tuned holo theme.
-  static SlimeThemeData _generate(Color seed, Color accent, Brightness brightness) {
+  static RubberThemeData _generate(Color seed, Color accent, Brightness brightness) {
     final s = HSLColor.fromColor(seed);
     final a = HSLColor.fromColor(accent);
     final h = s.hue;
@@ -260,20 +260,20 @@ class SlimeThemeData {
     final foreground = dark ? tone(h, 1, 0.96) : tone(h, 0.5, 0.15);
     // The accent rubber is the same in both modes, like the holo theme:
     // seed, accent, then a lighter step of each, for an iridescent sweep.
-    final primary = SlimeColor(
+    final primary = RubberColor(
       colors: [pastel(s, 0, 0.8), pastel(a, 0, 0.79), pastel(s, 22, 0.86), pastel(a, -18, 0.84)],
       rim: tone(h, 0.8, 0.97),
       deep: tone(h, 0.55, 0.36),
       on: tone(h, 0.6, 0.14),
     );
     final surface = dark
-        ? SlimeColor(
+        ? RubberColor(
             colors: [shade(h, 0.4, 0.245), shade(h + 22, 0.42, 0.235), shade(a.hue, 0.4, 0.25), shade(h - 20, 0.4, 0.245)],
             rim: tone(h, 1, 0.86),
             deep: const Color(0xFF000000),
             on: foreground,
           )
-        : SlimeColor(
+        : RubberColor(
             colors: [tone(h, 0.8, 0.985), tone(h + 25, 0.8, 0.965), tone(a.hue, 0.8, 0.97), tone(h - 20, 0.8, 0.98)],
             rim: const Color(0xFFFFFFFF),
             deep: tone(h, 0.35, 0.52),
@@ -281,20 +281,20 @@ class SlimeThemeData {
             glitter: tone(h, 0.9, 0.8),
           );
     final secondary = dark
-        ? SlimeColor(
+        ? RubberColor(
             colors: [shade(h, 0.4, 0.34), shade(h + 22, 0.42, 0.33), shade(a.hue, 0.38, 0.33), shade(h - 20, 0.38, 0.34)],
             rim: tone(h, 1, 0.89),
             deep: const Color(0xFF000000),
             on: tone(h, 1, 0.97),
           )
-        : SlimeColor(
+        : RubberColor(
             colors: [tone(h, 0.85, 0.92), tone(h + 22, 0.85, 0.9), tone(a.hue, 0.85, 0.93), tone(h - 18, 0.85, 0.93)],
             rim: const Color(0xFFFFFFFF),
             deep: tone(h, 0.35, 0.46),
             on: tone(h, 0.5, 0.2),
           );
     final background = dark ? shade(h, 0.37, 0.065) : tone(h, 0.45, 0.955);
-    return SlimeThemeData(
+    return RubberThemeData(
       brightness: brightness,
       background: background,
       foreground: foreground,
@@ -304,16 +304,16 @@ class SlimeThemeData {
       primary: primary,
       secondary: secondary,
       surface: surface,
-      info: SlimeColor.ocean,
-      success: SlimeColor.lime,
-      warning: SlimeColor.honey,
-      destructive: SlimeColor.cherry,
+      info: RubberColor.ocean,
+      success: RubberColor.lime,
+      warning: RubberColor.honey,
+      destructive: RubberColor.cherry,
       focusRing: dark ? tone(h, 1, 0.83) : tone(h, 1, 0.74),
       barrierColor: dark ? tone(h, 0.4, 0.03).withValues(alpha: 0.65) : foreground.withValues(alpha: 0.35),
     );
   }
 
-  static final SlimeThemeData fallback = SlimeThemeData.light();
+  static final RubberThemeData fallback = RubberThemeData.light();
 
   final Brightness brightness;
   final Color background;
@@ -321,18 +321,18 @@ class SlimeThemeData {
   final Color mutedForeground;
 
   /// Main accent rubber (primary actions).
-  final SlimeColor primary;
+  final RubberColor primary;
 
   /// Quiet rubber for secondary actions.
-  final SlimeColor secondary;
+  final RubberColor secondary;
 
   /// Large containers: accordion items, dialogs, cards.
-  final SlimeColor surface;
+  final RubberColor surface;
 
-  final SlimeColor info;
-  final SlimeColor success;
-  final SlimeColor warning;
-  final SlimeColor destructive;
+  final RubberColor info;
+  final RubberColor success;
+  final RubberColor warning;
+  final RubberColor destructive;
 
   final Color focusRing;
   final Color barrierColor;
@@ -341,24 +341,24 @@ class SlimeThemeData {
   final double radius;
 
   /// Spring constants used by every surface.
-  final SlimeWobble wobble;
+  final RubberWobble wobble;
 
   /// Whether surfaces animate on their own (glitter twinkle, holographic
   /// sheen drift). Interaction physics run either way.
   final bool alive;
 
   /// Pattern painted inside surfaces by default (glitter, bubbles, ...).
-  final SlimeTexture texture;
+  final RubberTexture texture;
 
   /// How shiny surfaces are by default: glossy, satin or matte.
-  final SlimeFinish finish;
+  final RubberFinish finish;
 
   /// Whether rubber shows its color gradient. When false every surface is one
   /// flat color, including colors given to a single component.
   final bool gradient;
 
   /// [color] the way this theme paints it: flattened when [gradient] is off.
-  SlimeColor resolve(SlimeColor color) => gradient ? color : color.toSolid();
+  RubberColor resolve(RubberColor color) => gradient ? color : color.toSolid();
 
   final String? fontFamily;
 
@@ -374,31 +374,31 @@ class SlimeThemeData {
         decoration: TextDecoration.none,
       );
 
-  SlimeTypography get typography => SlimeTypography._(this);
+  RubberTypography get typography => RubberTypography._(this);
 
-  SlimeThemeData copyWith({
+  RubberThemeData copyWith({
     Brightness? brightness,
     Color? background,
     Color? foreground,
     Color? mutedForeground,
-    SlimeColor? primary,
-    SlimeColor? secondary,
-    SlimeColor? surface,
-    SlimeColor? info,
-    SlimeColor? success,
-    SlimeColor? warning,
-    SlimeColor? destructive,
+    RubberColor? primary,
+    RubberColor? secondary,
+    RubberColor? surface,
+    RubberColor? info,
+    RubberColor? success,
+    RubberColor? warning,
+    RubberColor? destructive,
     Color? focusRing,
     Color? barrierColor,
     double? radius,
-    SlimeWobble? wobble,
+    RubberWobble? wobble,
     bool? alive,
-    SlimeTexture? texture,
-    SlimeFinish? finish,
+    RubberTexture? texture,
+    RubberFinish? finish,
     bool? gradient,
     String? fontFamily,
   }) {
-    return SlimeThemeData(
+    return RubberThemeData(
       brightness: brightness ?? this.brightness,
       background: background ?? this.background,
       foreground: foreground ?? this.foreground,
@@ -424,7 +424,7 @@ class SlimeThemeData {
 
   @override
   bool operator ==(Object other) =>
-      other is SlimeThemeData &&
+      other is RubberThemeData &&
       other.brightness == brightness &&
       other.background == background &&
       other.foreground == foreground &&
@@ -451,10 +451,10 @@ class SlimeThemeData {
       success, warning, destructive, focusRing, barrierColor, radius, wobble, alive, Object.hash(texture, finish, gradient), fontFamily);
 }
 
-/// Basic text styles derived from a [SlimeThemeData].
-class SlimeTypography {
-  const SlimeTypography._(this._t);
-  final SlimeThemeData _t;
+/// Basic text styles derived from a [RubberThemeData].
+class RubberTypography {
+  const RubberTypography._(this._t);
+  final RubberThemeData _t;
 
   TextStyle get _base => _t.textStyle;
 
@@ -469,19 +469,19 @@ class SlimeTypography {
   TextStyle get muted => _base.copyWith(color: _t.mutedForeground);
 }
 
-/// Provides a [SlimeThemeData] to the widgets below it.
-class SlimeTheme extends InheritedTheme {
-  const SlimeTheme({super.key, required this.data, required super.child});
+/// Provides a [RubberThemeData] to the widgets below it.
+class RubberTheme extends InheritedTheme {
+  const RubberTheme({super.key, required this.data, required super.child});
 
-  final SlimeThemeData data;
+  final RubberThemeData data;
 
-  static SlimeThemeData of(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<SlimeTheme>()?.data ?? SlimeThemeData.fallback;
+  static RubberThemeData of(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<RubberTheme>()?.data ?? RubberThemeData.fallback;
   }
 
   @override
-  Widget wrap(BuildContext context, Widget child) => SlimeTheme(data: data, child: child);
+  Widget wrap(BuildContext context, Widget child) => RubberTheme(data: data, child: child);
 
   @override
-  bool updateShouldNotify(SlimeTheme oldWidget) => data != oldWidget.data;
+  bool updateShouldNotify(RubberTheme oldWidget) => data != oldWidget.data;
 }

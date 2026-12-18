@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -27,52 +27,52 @@ class _CommandDemoState extends State<_CommandDemo> {
   String? _lastInline;
   String? _lastDialog;
 
-  List<SlimeCommandEntry> _commands(void Function(String) ran) => [
-    SlimeCommandGroup(
+  List<RubberCommandEntry> _commands(void Function(String) ran) => [
+    RubberCommandGroup(
       heading: 'Suggestions',
       items: [
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Calendar',
-          icon: const SlimeIcon(SlimeIcons.calendar),
+          icon: const RubberIcon(RubberIcons.calendar),
           keywords: const ['date', 'schedule'],
           onSelected: () => ran('Calendar'),
         ),
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Search Emoji',
-          icon: const SlimeIcon(SlimeIcons.smile),
+          icon: const RubberIcon(RubberIcons.smile),
           keywords: const ['smiley', 'face'],
           onSelected: () => ran('Search Emoji'),
         ),
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Calculator',
-          icon: const SlimeIcon(SlimeIcons.chart),
+          icon: const RubberIcon(RubberIcons.chart),
           enabled: false,
           onSelected: () => ran('Calculator'),
         ),
       ],
     ),
-    const SlimeCommandSeparator(),
-    SlimeCommandGroup(
+    const RubberCommandSeparator(),
+    RubberCommandGroup(
       heading: 'Settings',
       items: [
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Profile',
-          icon: const SlimeIcon(SlimeIcons.user),
-          shortcut: SlimeKbdGroup.keys(const ['Ctrl', 'P'], separator: null),
+          icon: const RubberIcon(RubberIcons.user),
+          shortcut: RubberKbdGroup.keys(const ['Ctrl', 'P'], separator: null),
           keywords: const ['account', 'me'],
           onSelected: () => ran('Profile'),
         ),
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Billing',
-          icon: const SlimeIcon(SlimeIcons.creditCard),
-          shortcut: SlimeKbdGroup.keys(const ['Ctrl', 'B'], separator: null),
+          icon: const RubberIcon(RubberIcons.creditCard),
+          shortcut: RubberKbdGroup.keys(const ['Ctrl', 'B'], separator: null),
           keywords: const ['payment', 'invoice'],
           onSelected: () => ran('Billing'),
         ),
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Settings',
-          icon: const SlimeIcon(SlimeIcons.settings),
-          shortcut: SlimeKbdGroup.keys(const ['Ctrl', 'S'], separator: null),
+          icon: const RubberIcon(RubberIcons.settings),
+          shortcut: RubberKbdGroup.keys(const ['Ctrl', 'S'], separator: null),
           keywords: const ['preferences'],
           onSelected: () => ran('Settings'),
         ),
@@ -80,43 +80,43 @@ class _CommandDemoState extends State<_CommandDemo> {
     ),
   ];
 
-  List<SlimeCommandEntry> _paletteCommands() => [
+  List<RubberCommandEntry> _paletteCommands() => [
     ..._commands((name) => setState(() => _lastDialog = name)),
-    const SlimeCommandSeparator(),
-    SlimeCommandGroup(
+    const RubberCommandSeparator(),
+    RubberCommandGroup(
       heading: 'Navigation',
       items: [
         for (final (label, icon) in const [
-          ('Home', SlimeIcons.home),
-          ('Inbox', SlimeIcons.inbox),
-          ('Documents', SlimeIcons.folder),
-          ('Notifications', SlimeIcons.bell),
-          ('Favorites', SlimeIcons.star),
-          ('Messages', SlimeIcons.mail),
+          ('Home', RubberIcons.home),
+          ('Inbox', RubberIcons.inbox),
+          ('Documents', RubberIcons.folder),
+          ('Notifications', RubberIcons.bell),
+          ('Favorites', RubberIcons.star),
+          ('Messages', RubberIcons.mail),
         ])
-          SlimeCommandItem(
+          RubberCommandItem(
             label: 'Go to $label',
-            icon: SlimeIcon(icon),
+            icon: RubberIcon(icon),
             onSelected: () => setState(() => _lastDialog = 'Go to $label'),
           ),
       ],
     ),
-    SlimeCommandGroup(
+    RubberCommandGroup(
       heading: 'Actions',
       items: [
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Copy link',
-          icon: const SlimeIcon(SlimeIcons.link),
+          icon: const RubberIcon(RubberIcons.link),
           onSelected: () => setState(() => _lastDialog = 'Copy link'),
         ),
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Download report',
-          icon: const SlimeIcon(SlimeIcons.download),
+          icon: const RubberIcon(RubberIcons.download),
           onSelected: () => setState(() => _lastDialog = 'Download report'),
         ),
-        SlimeCommandItem(
+        RubberCommandItem(
           label: 'Log out',
-          icon: const SlimeIcon(SlimeIcons.logOut),
+          icon: const RubberIcon(RubberIcons.logOut),
           keywords: const ['sign out', 'exit'],
           onSelected: () => setState(() => _lastDialog = 'Log out'),
         ),
@@ -125,7 +125,7 @@ class _CommandDemoState extends State<_CommandDemo> {
   ];
 
   void _openPalette() {
-    showSlimeCommandDialog(context: context, children: _paletteCommands());
+    showRubberCommandDialog(context: context, children: _paletteCommands());
   }
 
   @override
@@ -152,7 +152,7 @@ class _CommandDemoState extends State<_CommandDemo> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SlimeCommand(maxHeight: 320, children: _commands((name) => setState(() => _lastInline = name))),
+                      RubberCommand(maxHeight: 320, children: _commands((name) => setState(() => _lastInline = name))),
                       const SizedBox(height: 10),
                       DemoCaption(_lastInline == null ? 'Run a command...' : 'Ran: $_lastInline'),
                     ],
@@ -170,9 +170,9 @@ class _CommandDemoState extends State<_CommandDemo> {
                 runSpacing: 10,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  SlimeButton(
-                    variant: SlimeButtonVariant.outline,
-                    leading: const SlimeIcon(SlimeIcons.command),
+                  RubberButton(
+                    variant: RubberButtonVariant.outline,
+                    leading: const RubberIcon(RubberIcons.command),
                     onPressed: _openPalette,
                     child: const Text('Open command palette'),
                   ),
@@ -181,7 +181,7 @@ class _CommandDemoState extends State<_CommandDemo> {
                     children: [
                       const DemoCaption('or press'),
                       const SizedBox(width: 8),
-                      SlimeKbdGroup.keys(const ['Ctrl', 'K']),
+                      RubberKbdGroup.keys(const ['Ctrl', 'K']),
                     ],
                   ),
                   if (_lastDialog != null) DemoCaption('Ran: $_lastDialog'),

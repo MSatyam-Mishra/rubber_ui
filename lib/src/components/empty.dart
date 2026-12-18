@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_physics.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_physics.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// An empty state: a big rubber blob holding an icon, a title, a short
 /// description and some actions.
@@ -14,8 +14,8 @@ import '../foundation/slime_theme.dart';
 /// The blob is soft jelly: it idly bobs and breathes (when the theme is
 /// alive), and splats when tapped. With [outlined] the whole state sits in
 /// a well pressed into the page.
-class SlimeEmpty extends StatefulWidget {
-  const SlimeEmpty({
+class RubberEmpty extends StatefulWidget {
+  const RubberEmpty({
     super.key,
     this.media,
     this.title,
@@ -45,21 +45,21 @@ class SlimeEmpty extends StatefulWidget {
   final bool compact;
 
   /// Rubber of the blob. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   @override
-  State<SlimeEmpty> createState() => _SlimeEmptyState();
+  State<RubberEmpty> createState() => _RubberEmptyState();
 }
 
-class _SlimeEmptyState extends State<SlimeEmpty> with SingleTickerProviderStateMixin {
+class _RubberEmptyState extends State<RubberEmpty> with SingleTickerProviderStateMixin {
   late final AnimationController _bob = AnimationController(vsync: this, duration: const Duration(milliseconds: 3600));
-  final SlimeController _blob = SlimeController();
+  final RubberController _blob = RubberController();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final alive = SlimeTheme.of(context).alive && !reduce;
+    final alive = RubberTheme.of(context).alive && !reduce;
     if (alive && !_bob.isAnimating) {
       _bob.repeat();
     } else if (!alive && _bob.isAnimating) {
@@ -77,7 +77,7 @@ class _SlimeEmptyState extends State<SlimeEmpty> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final compact = widget.compact;
     final blobSize = compact ? 54.0 : 78.0;
     final iconSize = compact ? 22.0 : 32.0;
@@ -88,13 +88,13 @@ class _SlimeEmptyState extends State<SlimeEmpty> with SingleTickerProviderStateM
         onTap: () => _blob.splat(0.8),
         child: SizedBox.square(
           dimension: blobSize,
-          child: SlimeBody(
+          child: RubberBody(
             controller: _blob,
             circle: true,
             color: widget.color ?? theme.primary,
-            wobble: SlimeWobble.jelly,
+            wobble: RubberWobble.jelly,
             elevation: 1.1,
-            entrance: SlimeEntrance.splat,
+            entrance: RubberEntrance.splat,
             child: Center(
               child: IconTheme.merge(data: IconThemeData(size: iconSize), child: widget.media!),
             ),
@@ -167,9 +167,9 @@ class _SlimeEmptyState extends State<SlimeEmpty> with SingleTickerProviderStateM
       ),
     );
     if (widget.outlined) {
-      result = SlimeBody(
+      result = RubberBody(
         inset: true,
-        texture: SlimeTexture.none,
+        texture: RubberTexture.none,
         elevation: 0,
         interactive: false,
         borderRadius: theme.radius * 1.25,

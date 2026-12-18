@@ -3,16 +3,16 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// One option of a [SlimeRadioGroup].
+/// One option of a [RubberRadioGroup].
 @immutable
-class SlimeRadioGroupItem<T> {
-  const SlimeRadioGroupItem({
+class RubberRadioGroupItem<T> {
+  const RubberRadioGroupItem({
     required this.value,
     this.label,
     this.description,
@@ -34,9 +34,9 @@ class SlimeRadioGroupItem<T> {
 /// Builds a custom option (for example a card) around its [radio] well.
 ///
 /// The whole option is tappable; [selected] lets it light up.
-typedef SlimeRadioGroupItemBuilder<T> = Widget Function(
+typedef RubberRadioGroupItemBuilder<T> = Widget Function(
   BuildContext context,
-  SlimeRadioGroupItem<T> item,
+  RubberRadioGroupItem<T> item,
   bool selected,
   Widget radio,
 );
@@ -50,8 +50,8 @@ typedef SlimeRadioGroupItemBuilder<T> = Widget Function(
 ///
 /// The group is one Tab stop; the arrow keys move the selection (skipping
 /// disabled options) and Space selects the first option when none is.
-class SlimeRadioGroup<T> extends StatefulWidget {
-  const SlimeRadioGroup({
+class RubberRadioGroup<T> extends StatefulWidget {
+  const RubberRadioGroup({
     super.key,
     required this.items,
     required this.value,
@@ -68,7 +68,7 @@ class SlimeRadioGroup<T> extends StatefulWidget {
     this.semanticLabel,
   });
 
-  final List<SlimeRadioGroupItem<T>> items;
+  final List<RubberRadioGroupItem<T>> items;
 
   /// The selected value, or null for none.
   final T? value;
@@ -87,19 +87,19 @@ class SlimeRadioGroup<T> extends StatefulWidget {
   final double size;
 
   /// Rubber of the ball. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Draws destructive rings around the wells.
   final bool invalid;
 
   /// Replaces the default "radio + label" row of each option.
-  final SlimeRadioGroupItemBuilder<T>? itemBuilder;
+  final RubberRadioGroupItemBuilder<T>? itemBuilder;
   final FocusNode? focusNode;
   final bool autofocus;
   final String? semanticLabel;
 
   @override
-  State<SlimeRadioGroup<T>> createState() => _SlimeRadioGroupState<T>();
+  State<RubberRadioGroup<T>> createState() => _RubberRadioGroupState<T>();
 }
 
 class _RadioMoveIntent extends Intent {
@@ -108,7 +108,7 @@ class _RadioMoveIntent extends Intent {
   final int delta;
 }
 
-class _SlimeRadioGroupState<T> extends State<SlimeRadioGroup<T>> {
+class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
   static const Map<ShortcutActivator, Intent> _shortcuts = <ShortcutActivator, Intent>{
     SingleActivator(LogicalKeyboardKey.arrowDown): _RadioMoveIntent(1),
     SingleActivator(LogicalKeyboardKey.arrowRight): _RadioMoveIntent(1),
@@ -116,8 +116,8 @@ class _SlimeRadioGroupState<T> extends State<SlimeRadioGroup<T>> {
     SingleActivator(LogicalKeyboardKey.arrowLeft): _RadioMoveIntent(-1),
   };
 
-  final SlimeController _ball = SlimeController();
-  final List<SlimeController> _wells = [];
+  final RubberController _ball = RubberController();
+  final List<RubberController> _wells = [];
   bool _focusVisible = false;
   int? _hovered;
 
@@ -145,7 +145,7 @@ class _SlimeRadioGroupState<T> extends State<SlimeRadioGroup<T>> {
   }
 
   @override
-  void didUpdateWidget(covariant SlimeRadioGroup<T> oldWidget) {
+  void didUpdateWidget(covariant RubberRadioGroup<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     _syncWells();
     if (oldWidget.value != widget.value) {
@@ -159,7 +159,7 @@ class _SlimeRadioGroupState<T> extends State<SlimeRadioGroup<T>> {
 
   void _syncWells() {
     while (_wells.length < widget.items.length) {
-      _wells.add(SlimeController());
+      _wells.add(RubberController());
     }
     if (_wells.length > widget.items.length) _wells.removeRange(widget.items.length, _wells.length);
   }
@@ -183,19 +183,19 @@ class _SlimeRadioGroupState<T> extends State<SlimeRadioGroup<T>> {
     }
   }
 
-  Widget _buildRadio(SlimeThemeData theme, int i, bool enabled) {
+  Widget _buildRadio(RubberThemeData theme, int i, bool enabled) {
     final s = widget.size;
     return SizedBox.square(
       dimension: s,
       child: Stack(
         children: [
           Positioned.fill(
-            child: SlimeBody(
+            child: RubberBody(
               controller: _wells[i],
               inset: true,
               circle: true,
               interactive: false,
-              texture: SlimeTexture.none,
+              texture: RubberTexture.none,
               elevation: 0,
               squishiness: 0.9,
               focused: _focusVisible && i == _cursor,
@@ -205,13 +205,13 @@ class _SlimeRadioGroupState<T> extends State<SlimeRadioGroup<T>> {
               ringWidth: widget.invalid ? 1.5 : 1,
             ),
           ),
-          Center(child: SlimeIndicatorTarget(id: i, child: SizedBox.square(dimension: s * 0.58))),
+          Center(child: RubberIndicatorTarget(id: i, child: SizedBox.square(dimension: s * 0.58))),
         ],
       ),
     );
   }
 
-  Widget _buildItem(BuildContext context, SlimeThemeData theme, int i, bool selected) {
+  Widget _buildItem(BuildContext context, RubberThemeData theme, int i, bool selected) {
     final item = widget.items[i];
     final enabled = _groupEnabled && item.enabled;
     final radio = _buildRadio(theme, i, enabled);
@@ -277,7 +277,7 @@ class _SlimeRadioGroupState<T> extends State<SlimeRadioGroup<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final selected = _selected;
     final children = <Widget>[
       for (var i = 0; i < widget.items.length; i++) _buildItem(context, theme, i, i == selected),
@@ -304,7 +304,7 @@ class _SlimeRadioGroupState<T> extends State<SlimeRadioGroup<T>> {
       );
     }
 
-    layout = SlimeIndicator(
+    layout = RubberIndicator(
       active: selected,
       circle: true,
       color: widget.color ?? theme.primary,

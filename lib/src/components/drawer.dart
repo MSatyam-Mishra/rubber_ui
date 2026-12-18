@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_theme.dart';
 import 'sheet.dart';
 
-/// Shows a [SlimeDrawer] (or any widget) in a rubber drawer that rises from
+/// Shows a [RubberDrawer] (or any widget) in a rubber drawer that rises from
 /// the bottom of the screen.
 ///
 /// Grab it anywhere and pull it down to dismiss it; a quick flick is enough.
@@ -13,12 +13,12 @@ import 'sheet.dart';
 /// back with a wobble. With [snapPoints] (fractions of the screen height,
 /// e.g. `[0.4, 0.9]`) it rests at the nearest one when released, starting at
 /// [initialSnap].
-Future<T?> showSlimeDrawer<T>({
+Future<T?> showRubberDrawer<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   List<double>? snapPoints,
   int initialSnap = 0,
-  SlimeColor? color,
+  RubberColor? color,
   bool barrierDismissible = true,
   bool enableDrag = true,
   bool useRootNavigator = true,
@@ -26,11 +26,11 @@ Future<T?> showSlimeDrawer<T>({
 }) {
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
   return navigator.push<T>(
-    SlimeDrawerRoute<T>(
+    RubberDrawerRoute<T>(
       builder: builder,
       color: color,
       themes: InheritedTheme.capture(from: context, to: navigator.context),
-      scrimColor: SlimeTheme.of(context).barrierColor,
+      scrimColor: RubberTheme.of(context).barrierColor,
       barrierDismissible: barrierDismissible,
       enableDrag: enableDrag,
       snapPoints: snapPoints,
@@ -40,10 +40,10 @@ Future<T?> showSlimeDrawer<T>({
   );
 }
 
-/// The popup route used by [showSlimeDrawer]: a [SlimeSheetRoute] attached
+/// The popup route used by [showRubberDrawer]: a [RubberSheetRoute] attached
 /// to the bottom edge.
-class SlimeDrawerRoute<T> extends SlimeSheetRoute<T> {
-  SlimeDrawerRoute({
+class RubberDrawerRoute<T> extends RubberSheetRoute<T> {
+  RubberDrawerRoute({
     required super.builder,
     super.color,
     super.themes,
@@ -55,17 +55,17 @@ class SlimeDrawerRoute<T> extends SlimeSheetRoute<T> {
     super.initialSnap,
     super.semanticLabel = 'Drawer',
     super.settings,
-  }) : super(side: SlimeSide.bottom);
+  }) : super(side: RubberSide.bottom);
 }
 
 /// The content of a drawer: a grab handle, a centered header ([title],
 /// [description]), a scrollable body ([child]) and full-width footer
-/// [actions] stacked vertically. Show it with [showSlimeDrawer].
+/// [actions] stacked vertically. Show it with [showRubberDrawer].
 ///
 /// The content column is centered and at most [maxContentWidth] wide, while
 /// the rubber spans the whole screen width.
-class SlimeDrawer extends StatelessWidget {
-  const SlimeDrawer({
+class RubberDrawer extends StatelessWidget {
+  const RubberDrawer({
     super.key,
     this.title,
     this.description,
@@ -96,7 +96,7 @@ class SlimeDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final on = DefaultTextStyle.of(context).style.color ?? theme.foreground;
     final hasHeader = title != null || description != null;
     final align = centerHeader ? CrossAxisAlignment.center : CrossAxisAlignment.start;
@@ -106,7 +106,7 @@ class SlimeDrawer extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showHandle) const SlimeSheetHandle(padding: EdgeInsets.only(top: 12, bottom: 6)),
+        if (showHandle) const RubberSheetHandle(padding: EdgeInsets.only(top: 12, bottom: 6)),
         if (hasHeader)
           Padding(
             padding: EdgeInsets.fromLTRB(padding.left, padding.top + 6, padding.right, 0),

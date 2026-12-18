@@ -3,18 +3,18 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A checkbox: an empty rubber well that a glossy rubber cap pops into when
 /// checked, with the check mark drawn in as it lands.
 ///
 /// [value] null shows the indeterminate state (a dash); set [tristate] to
 /// let taps cycle through it.
-class SlimeCheckbox extends StatefulWidget {
-  const SlimeCheckbox({
+class RubberCheckbox extends StatefulWidget {
+  const RubberCheckbox({
     super.key,
     required this.value,
     required this.onChanged,
@@ -43,25 +43,25 @@ class SlimeCheckbox extends StatefulWidget {
   final double size;
 
   /// Rubber of the checked cap. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
   final bool invalid;
   final FocusNode? focusNode;
   final bool autofocus;
   final String? semanticLabel;
 
   @override
-  State<SlimeCheckbox> createState() => _SlimeCheckboxState();
+  State<RubberCheckbox> createState() => _RubberCheckboxState();
 }
 
-class _SlimeCheckboxState extends State<SlimeCheckbox> with SingleTickerProviderStateMixin {
+class _RubberCheckboxState extends State<RubberCheckbox> with SingleTickerProviderStateMixin {
   late final AnimationController _pop = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 520),
     reverseDuration: const Duration(milliseconds: 170),
     value: widget.value != false ? 1 : 0,
   );
-  final SlimeController _well = SlimeController();
-  final SlimeController _cap = SlimeController();
+  final RubberController _well = RubberController();
+  final RubberController _cap = RubberController();
   bool _focused = false;
   bool _hovered = false;
   bool? _shown;
@@ -75,7 +75,7 @@ class _SlimeCheckboxState extends State<SlimeCheckbox> with SingleTickerProvider
   }
 
   @override
-  void didUpdateWidget(SlimeCheckbox oldWidget) {
+  void didUpdateWidget(RubberCheckbox oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.value != widget.value) {
       if (widget.value == false) {
@@ -107,7 +107,7 @@ class _SlimeCheckboxState extends State<SlimeCheckbox> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.primary;
     final s = widget.size;
     final radius = s * 0.3;
@@ -118,11 +118,11 @@ class _SlimeCheckboxState extends State<SlimeCheckbox> with SingleTickerProvider
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(
-            child: SlimeBody(
+            child: RubberBody(
               controller: _well,
               inset: true,
               interactive: false,
-              texture: SlimeTexture.none,
+              texture: RubberTexture.none,
               borderRadius: radius,
               elevation: 0,
               focused: _focused,
@@ -147,7 +147,7 @@ class _SlimeCheckboxState extends State<SlimeCheckbox> with SingleTickerProvider
                   opacity: reversing ? v : (v * 4).clamp(0.0, 1.0),
                   child: Transform.scale(
                     scale: scale,
-                    child: SlimeBody(
+                    child: RubberBody(
                       controller: _cap,
                       color: color,
                       interactive: false,

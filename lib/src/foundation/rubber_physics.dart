@@ -11,8 +11,8 @@ import 'package:flutter/foundation.dart';
 /// [damping]. A separate spring drives the whole-body squash & stretch.
 @immutable
 @immutable
-class SlimeWobble {
-  const SlimeWobble({
+class RubberWobble {
+  const RubberWobble({
     this.stiffness = 230,
     this.damping = 4.4,
     this.tension = 1050,
@@ -36,10 +36,10 @@ class SlimeWobble {
   final double idle;
 
   /// Bouncy rubber: springy, lively wobble. The default.
-  static const SlimeWobble rubber = SlimeWobble();
+  static const RubberWobble rubber = RubberWobble();
 
   /// Soft jelly: slower, bigger and longer-lasting wobble.
-  static const SlimeWobble jelly = SlimeWobble(
+  static const RubberWobble jelly = RubberWobble(
     stiffness: 140,
     damping: 2.6,
     tension: 800,
@@ -50,7 +50,7 @@ class SlimeWobble {
   );
 
   /// Firm rubber: small, quickly settling wobble.
-  static const SlimeWobble firm = SlimeWobble(
+  static const RubberWobble firm = RubberWobble(
     stiffness: 480,
     damping: 13,
     tension: 1700,
@@ -60,7 +60,7 @@ class SlimeWobble {
     idle: 0,
   );
 
-  SlimeWobble copyWith({
+  RubberWobble copyWith({
     double? stiffness,
     double? damping,
     double? tension,
@@ -69,7 +69,7 @@ class SlimeWobble {
     double? stretch,
     double? idle,
   }) {
-    return SlimeWobble(
+    return RubberWobble(
       stiffness: stiffness ?? this.stiffness,
       damping: damping ?? this.damping,
       tension: tension ?? this.tension,
@@ -82,7 +82,7 @@ class SlimeWobble {
 
   @override
   bool operator ==(Object other) =>
-      other is SlimeWobble &&
+      other is RubberWobble &&
       other.stiffness == stiffness &&
       other.damping == damping &&
       other.tension == tension &&
@@ -100,8 +100,8 @@ class SlimeWobble {
 /// It owns the deformed outline (a rounded rectangle whose edge is driven by
 /// a ring of springs), the whole-body squash spring, the hover "tilt" used by
 /// the holographic sheen, and a cache for texture layouts. Painters listen to it.
-class SlimeSim extends ChangeNotifier {
-  SlimeSim({int seed = 0})
+class RubberSim extends ChangeNotifier {
+  RubberSim({int seed = 0})
       : _seed = seed,
         _random = math.Random(seed);
 
@@ -112,7 +112,7 @@ class SlimeSim extends ChangeNotifier {
   /// resize, pointer input...). The owner restarts its ticker here.
   VoidCallback? onWake;
 
-  SlimeWobble wobble = SlimeWobble.rubber;
+  RubberWobble wobble = RubberWobble.rubber;
 
   /// Global multiplier for every interaction effect.
   double squishiness = 1;

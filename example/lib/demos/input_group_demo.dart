@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -24,7 +24,7 @@ class _InputGroupDemo extends StatefulWidget {
 
 class _InputGroupDemoState extends State<_InputGroupDemo> {
   final TextEditingController _search = TextEditingController();
-  final TextEditingController _link = TextEditingController(text: 'https://slime.dev/c/abc123');
+  final TextEditingController _link = TextEditingController(text: 'https://rubber.dev/c/abc123');
   final TextEditingController _chat = TextEditingController();
   bool _obscure = true;
   bool _copied = false;
@@ -66,7 +66,7 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 480),
       child: Column(
@@ -77,22 +77,22 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeInputGroup(
+                RubberInputGroup(
                   placeholder: 'example',
                   semanticLabel: 'Website',
                   addons: [
-                    SlimeInputGroupAddon(child: SlimeInputGroupText('https://')),
-                    SlimeInputGroupAddon(align: SlimeInputGroupAlign.inlineEnd, child: SlimeInputGroupText('.com')),
+                    RubberInputGroupAddon(child: RubberInputGroupText('https://')),
+                    RubberInputGroupAddon(align: RubberInputGroupAlign.inlineEnd, child: RubberInputGroupText('.com')),
                   ],
                 ),
                 SizedBox(height: 12),
-                SlimeInputGroup(
+                RubberInputGroup(
                   placeholder: '0.00',
                   semanticLabel: 'Amount',
                   keyboardType: TextInputType.numberWithOptions(decimal: true),
                   addons: [
-                    SlimeInputGroupAddon(child: SlimeInputGroupText(r'$')),
-                    SlimeInputGroupAddon(align: SlimeInputGroupAlign.inlineEnd, child: SlimeInputGroupText('USD')),
+                    RubberInputGroupAddon(child: RubberInputGroupText(r'$')),
+                    RubberInputGroupAddon(align: RubberInputGroupAlign.inlineEnd, child: RubberInputGroupText('USD')),
                   ],
                 ),
               ],
@@ -101,34 +101,34 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
           DemoSection(
             title: 'Search with a keyboard hint',
             description: 'Press Enter to search; a spinner shows while it runs.',
-            child: SlimeInputGroup(
+            child: RubberInputGroup(
               controller: _search,
               placeholder: 'Search components...',
               semanticLabel: 'Search',
               textInputAction: TextInputAction.search,
               onSubmitted: _runSearch,
               addons: [
-                const SlimeInputGroupAddon(child: SlimeIcon(SlimeIcons.search)),
-                SlimeInputGroupAddon(
-                  align: SlimeInputGroupAlign.inlineEnd,
+                const RubberInputGroupAddon(child: RubberIcon(RubberIcons.search)),
+                RubberInputGroupAddon(
+                  align: RubberInputGroupAlign.inlineEnd,
                   padding: const EdgeInsets.only(right: 6),
-                  child: _searching ? const SlimeSpinner(size: 16) : const SlimeKbd('Ctrl K'),
+                  child: _searching ? const RubberSpinner(size: 16) : const RubberKbd('Ctrl K'),
                 ),
               ],
             ),
           ),
           DemoSection(
             title: 'Password with a toggle',
-            child: SlimeInputGroup(
+            child: RubberInputGroup(
               placeholder: 'Password',
               semanticLabel: 'Password',
               obscureText: _obscure,
               addons: [
-                const SlimeInputGroupAddon(child: SlimeIcon(SlimeIcons.lock)),
-                SlimeInputGroupAddon(
-                  align: SlimeInputGroupAlign.inlineEnd,
-                  child: SlimeInputGroupButton.icon(
-                    icon: SlimeIcon(_obscure ? SlimeIcons.eye : SlimeIcons.eyeOff),
+                const RubberInputGroupAddon(child: RubberIcon(RubberIcons.lock)),
+                RubberInputGroupAddon(
+                  align: RubberInputGroupAlign.inlineEnd,
+                  child: RubberInputGroupButton.icon(
+                    icon: RubberIcon(_obscure ? RubberIcons.eye : RubberIcons.eyeOff),
                     semanticLabel: _obscure ? 'Show password' : 'Hide password',
                     onPressed: () => setState(() => _obscure = !_obscure),
                   ),
@@ -141,16 +141,16 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeInputGroup(
+                RubberInputGroup(
                   controller: _link,
                   readOnly: true,
                   semanticLabel: 'Share link',
                   addons: [
-                    const SlimeInputGroupAddon(child: SlimeIcon(SlimeIcons.link)),
-                    SlimeInputGroupAddon(
-                      align: SlimeInputGroupAlign.inlineEnd,
-                      child: SlimeInputGroupButton.icon(
-                        icon: SlimeIcon(_copied ? SlimeIcons.check : SlimeIcons.copy),
+                    const RubberInputGroupAddon(child: RubberIcon(RubberIcons.link)),
+                    RubberInputGroupAddon(
+                      align: RubberInputGroupAlign.inlineEnd,
+                      child: RubberInputGroupButton.icon(
+                        icon: RubberIcon(_copied ? RubberIcons.check : RubberIcons.copy),
                         semanticLabel: 'Copy link',
                         onPressed: _copy,
                       ),
@@ -160,16 +160,16 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                 const SizedBox(height: 12),
                 ListenableBuilder(
                   listenable: _search,
-                  builder: (context, _) => SlimeInputGroup(
+                  builder: (context, _) => RubberInputGroup(
                     controller: _search,
                     placeholder: 'Type, then clear me',
                     semanticLabel: 'Clearable',
                     addons: [
                       if (_search.text.isNotEmpty)
-                        SlimeInputGroupAddon(
-                          align: SlimeInputGroupAlign.inlineEnd,
-                          child: SlimeInputGroupButton.icon(
-                            icon: const SlimeIcon(SlimeIcons.close),
+                        RubberInputGroupAddon(
+                          align: RubberInputGroupAlign.inlineEnd,
+                          child: RubberInputGroupButton.icon(
+                            icon: const RubberIcon(RubberIcons.close),
                             semanticLabel: 'Clear',
                             onPressed: _search.clear,
                           ),
@@ -182,17 +182,17 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
           ),
           const DemoSection(
             title: 'With a trailing button',
-            child: SlimeInputGroup(
+            child: RubberInputGroup(
               placeholder: 'you@example.com',
               semanticLabel: 'Email',
               keyboardType: TextInputType.emailAddress,
               addons: [
-                SlimeInputGroupAddon(child: SlimeIcon(SlimeIcons.mail)),
-                SlimeInputGroupAddon(
-                  align: SlimeInputGroupAlign.inlineEnd,
-                  child: SlimeInputGroupButton(
-                    variant: SlimeButtonVariant.primary,
-                    size: SlimeInputGroupButtonSize.sm,
+                RubberInputGroupAddon(child: RubberIcon(RubberIcons.mail)),
+                RubberInputGroupAddon(
+                  align: RubberInputGroupAlign.inlineEnd,
+                  child: RubberInputGroupButton(
+                    variant: RubberButtonVariant.primary,
+                    size: RubberInputGroupButtonSize.sm,
                     onPressed: _noop,
                     child: Text('Subscribe'),
                   ),
@@ -211,25 +211,25 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                     alignment: Alignment.centerRight,
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 8),
-                      child: SlimeBody(
+                      child: RubberBody(
                         color: theme.primary,
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                         child: Text(m),
                       ),
                     ),
                   ),
-                SlimeInputGroup(
+                RubberInputGroup(
                   controller: _chat,
                   maxLines: 6,
                   minLines: 2,
                   placeholder: 'Ask, search or chat...',
                   semanticLabel: 'Message',
                   addons: [
-                    SlimeInputGroupAddon(
-                      align: SlimeInputGroupAlign.blockStart,
+                    RubberInputGroupAddon(
+                      align: RubberInputGroupAlign.blockStart,
                       child: Row(
                         children: [
-                          const SlimeIcon(SlimeIcons.file, size: 14),
+                          const RubberIcon(RubberIcons.file, size: 14),
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text('gallery.dart', maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.typography.small),
@@ -237,30 +237,30 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                         ],
                       ),
                     ),
-                    SlimeInputGroupAddon(
-                      align: SlimeInputGroupAlign.blockEnd,
+                    RubberInputGroupAddon(
+                      align: RubberInputGroupAlign.blockEnd,
                       child: Row(
                         children: [
-                          SlimeInputGroupButton.icon(
-                            icon: const SlimeIcon(SlimeIcons.plus),
+                          RubberInputGroupButton.icon(
+                            icon: const RubberIcon(RubberIcons.plus),
                             semanticLabel: 'Attach',
-                            variant: SlimeButtonVariant.outline,
+                            variant: RubberButtonVariant.outline,
                             pill: true,
                             onPressed: _noop,
                           ),
                           const SizedBox(width: 4),
-                          SlimeInputGroupButton(
+                          RubberInputGroupButton(
                             onPressed: () => setState(() => _mode = _modes[(_modes.indexOf(_mode) + 1) % _modes.length]),
                             child: Text(_mode),
                           ),
                           const Spacer(),
                           Text('52% used', style: theme.typography.small.copyWith(color: theme.mutedForeground)),
                           const SizedBox(width: 8),
-                          SlimeInputGroupButton.icon(
-                            icon: const SlimeIcon(SlimeIcons.arrowUp),
+                          RubberInputGroupButton.icon(
+                            icon: const RubberIcon(RubberIcons.arrowUp),
                             semanticLabel: 'Send',
-                            variant: SlimeButtonVariant.primary,
-                            size: SlimeInputGroupButtonSize.iconSm,
+                            variant: RubberButtonVariant.primary,
+                            size: RubberInputGroupButtonSize.iconSm,
                             pill: true,
                             onPressed: _send,
                           ),
@@ -277,23 +277,23 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeInputGroup(
+                RubberInputGroup(
                   placeholder: 'username',
                   invalid: true,
                   semanticLabel: 'Username',
                   addons: [
-                    SlimeInputGroupAddon(child: SlimeInputGroupText('@')),
-                    SlimeInputGroupAddon(
-                      align: SlimeInputGroupAlign.inlineEnd,
-                      child: SlimeIcon(SlimeIcons.circleAlert),
+                    RubberInputGroupAddon(child: RubberInputGroupText('@')),
+                    RubberInputGroupAddon(
+                      align: RubberInputGroupAlign.inlineEnd,
+                      child: RubberIcon(RubberIcons.circleAlert),
                     ),
                   ],
                 ),
                 SizedBox(height: 12),
-                SlimeInputGroup(
+                RubberInputGroup(
                   placeholder: 'Locked',
                   enabled: false,
-                  addons: [SlimeInputGroupAddon(child: SlimeIcon(SlimeIcons.lock))],
+                  addons: [RubberInputGroupAddon(child: RubberIcon(RubberIcons.lock))],
                 ),
               ],
             ),

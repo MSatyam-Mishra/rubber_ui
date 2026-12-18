@@ -4,14 +4,14 @@ import 'dart:ui' show SemanticsRole;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// Look of the tab list of a [SlimeTabs].
-enum SlimeTabsVariant {
+/// Look of the tab list of a [RubberTabs].
+enum RubberTabsVariant {
   /// Tabs sit in an inset rubber well; the active one is a raised blob.
   pill,
 
@@ -19,10 +19,10 @@ enum SlimeTabsVariant {
   line,
 }
 
-/// One tab of a [SlimeTabs].
+/// One tab of a [RubberTabs].
 @immutable
-class SlimeTabsItem<T> {
-  const SlimeTabsItem({
+class RubberTabsItem<T> {
+  const RubberTabsItem({
     required this.value,
     required this.label,
     this.icon,
@@ -54,20 +54,20 @@ class SlimeTabsItem<T> {
 /// Uncontrolled with [initialValue], or controlled with [value] +
 /// [onChanged]. Arrow keys move between tabs (and activate them), Home and
 /// End jump to the first and last tab.
-class SlimeTabs<T> extends StatefulWidget {
-  const SlimeTabs({
+class RubberTabs<T> extends StatefulWidget {
+  const RubberTabs({
     super.key,
     required this.items,
     this.value,
     this.initialValue,
     this.onChanged,
-    this.variant = SlimeTabsVariant.pill,
+    this.variant = RubberTabsVariant.pill,
     this.expand = false,
     this.contentGap = 16,
     this.color,
   });
 
-  final List<SlimeTabsItem<T>> items;
+  final List<RubberTabsItem<T>> items;
 
   /// The active tab (controlled mode). When non-null, [onChanged] must update it.
   final T? value;
@@ -78,7 +78,7 @@ class SlimeTabs<T> extends StatefulWidget {
 
   /// Called when the user activates another tab.
   final ValueChanged<T>? onChanged;
-  final SlimeTabsVariant variant;
+  final RubberTabsVariant variant;
 
   /// Stretch the tab list to the available width and share it equally.
   final bool expand;
@@ -87,10 +87,10 @@ class SlimeTabs<T> extends StatefulWidget {
   final double contentGap;
 
   /// Rubber of the active-tab blob. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   @override
-  State<SlimeTabs<T>> createState() => _SlimeTabsState<T>();
+  State<RubberTabs<T>> createState() => _RubberTabsState<T>();
 }
 
 class _TabsStepIntent extends Intent {
@@ -103,10 +103,10 @@ class _TabsEdgeIntent extends Intent {
   final bool last;
 }
 
-class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
+class _RubberTabsState<T> extends State<RubberTabs<T>> {
   late T? _internal = widget.initialValue ?? _firstEnabled;
   final Map<T, FocusNode> _nodes = {};
-  final SlimeController _blob = SlimeController();
+  final RubberController _blob = RubberController();
 
   T? get _firstEnabled {
     for (final item in widget.items) {
@@ -117,10 +117,10 @@ class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
 
   T? get _current => widget.value ?? _internal;
 
-  FocusNode _node(T value) => _nodes.putIfAbsent(value, () => FocusNode(debugLabel: 'SlimeTab $value'));
+  FocusNode _node(T value) => _nodes.putIfAbsent(value, () => FocusNode(debugLabel: 'RubberTab $value'));
 
   @override
-  void didUpdateWidget(SlimeTabs<T> oldWidget) {
+  void didUpdateWidget(RubberTabs<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     final values = widget.items.map((i) => i.value).toSet();
     _nodes.removeWhere((value, node) {
@@ -141,7 +141,7 @@ class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
     super.dispose();
   }
 
-  /// The value last asked for through [SlimeTabs.onChanged].
+  /// The value last asked for through [RubberTabs.onChanged].
   T? _requested;
 
   void _select(T value) {
@@ -152,7 +152,7 @@ class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
     widget.onChanged?.call(value);
   }
 
-  void _activate(SlimeTabsItem<T> item) {
+  void _activate(RubberTabsItem<T> item) {
     _select(item.value);
     final node = _node(item.value)..requestFocus();
     // Bring the tab into view when the list scrolls.
@@ -200,10 +200,10 @@ class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.primary;
     final current = _current;
-    final line = widget.variant == SlimeTabsVariant.line;
+    final line = widget.variant == RubberTabsVariant.line;
     final currentItem = widget.items.where((i) => i.value == current).firstOrNull;
     // Roving focus: only the active tab is a Tab stop (or the first enabled
     // one when the active tab is unusable).
@@ -212,7 +212,7 @@ class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
     final tabs = <Widget>[];
     for (final item in widget.items) {
       final node = _node(item.value)..skipTraversal = item.value != rovingValue;
-      Widget tab = _SlimeTab(
+      Widget tab = _RubberTab(
         item: item,
         selected: item.value == current,
         focusNode: node,
@@ -220,14 +220,14 @@ class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
         activeInk: color.on,
         onSelect: () => _activate(item),
       );
-      if (!line) tab = SlimeIndicatorTarget(id: _TabId(item.value), child: tab);
+      if (!line) tab = RubberIndicatorTarget(id: _TabId(item.value), child: tab);
       tabs.add(widget.expand ? Expanded(child: tab) : tab);
     }
 
     Widget list = Row(mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min, children: tabs);
     final active = currentItem == null ? null : _TabId(current);
     if (line) {
-      list = SlimeIndicator(
+      list = RubberIndicator(
         active: active,
         controller: _blob,
         color: color,
@@ -237,14 +237,14 @@ class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
         child: CustomPaint(painter: _BaselinePainter(theme), child: list),
       );
     } else {
-      list = SlimeBody(
+      list = RubberBody(
         inset: true,
-        texture: SlimeTexture.none,
+        texture: RubberTexture.none,
         elevation: 0,
         squishiness: 0.35,
         borderRadius: theme.radius,
         padding: const EdgeInsets.all(4),
-        child: SlimeIndicator(
+        child: RubberIndicator(
           active: active,
           controller: _blob,
           color: color,
@@ -306,7 +306,7 @@ class _SlimeTabsState<T> extends State<SlimeTabs<T>> {
       children: [
         list,
         SizedBox(height: widget.contentGap),
-        _SlimeTabsPanel(
+        _RubberTabsPanel(
           valueKey: _TabId(current),
           child: content ?? const SizedBox.shrink(),
         ),
@@ -328,8 +328,8 @@ class _TabId {
   int get hashCode => Object.hash(_TabId, value);
 }
 
-class _SlimeTab<T> extends StatefulWidget {
-  const _SlimeTab({
+class _RubberTab<T> extends StatefulWidget {
+  const _RubberTab({
     required this.item,
     required this.selected,
     required this.focusNode,
@@ -338,7 +338,7 @@ class _SlimeTab<T> extends StatefulWidget {
     required this.onSelect,
   });
 
-  final SlimeTabsItem<T> item;
+  final RubberTabsItem<T> item;
   final bool selected;
   final FocusNode focusNode;
   final bool line;
@@ -346,16 +346,16 @@ class _SlimeTab<T> extends StatefulWidget {
   final VoidCallback onSelect;
 
   @override
-  State<_SlimeTab<T>> createState() => _SlimeTabState<T>();
+  State<_RubberTab<T>> createState() => _RubberTabState<T>();
 }
 
-class _SlimeTabState<T> extends State<_SlimeTab<T>> {
+class _RubberTabState<T> extends State<_RubberTab<T>> {
   bool _hovered = false;
   bool _focused = false;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final item = widget.item;
     final enabled = item.enabled;
     final Color ink;
@@ -404,7 +404,7 @@ class _SlimeTabState<T> extends State<_SlimeTab<T>> {
               heightFactor: 1,
               child: FractionallySizedBox(
                 widthFactor: 0.6,
-                child: SlimeIndicatorTarget(id: _TabId(item.value), child: const SizedBox(height: 5)),
+                child: RubberIndicatorTarget(id: _TabId(item.value), child: const SizedBox(height: 5)),
               ),
             ),
           ),
@@ -479,7 +479,7 @@ class _FocusRingPainter extends CustomPainter {
 class _BaselinePainter extends CustomPainter {
   _BaselinePainter(this.theme);
 
-  final SlimeThemeData theme;
+  final RubberThemeData theme;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -507,17 +507,17 @@ class _BaselinePainter extends CustomPainter {
 }
 
 /// Shows the active tab's content; settles like rubber when it switches.
-class _SlimeTabsPanel extends StatefulWidget {
-  const _SlimeTabsPanel({required this.valueKey, required this.child});
+class _RubberTabsPanel extends StatefulWidget {
+  const _RubberTabsPanel({required this.valueKey, required this.child});
 
   final Object valueKey;
   final Widget child;
 
   @override
-  State<_SlimeTabsPanel> createState() => _SlimeTabsPanelState();
+  State<_RubberTabsPanel> createState() => _RubberTabsPanelState();
 }
 
-class _SlimeTabsPanelState extends State<_SlimeTabsPanel> with SingleTickerProviderStateMixin {
+class _RubberTabsPanelState extends State<_RubberTabsPanel> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -525,7 +525,7 @@ class _SlimeTabsPanelState extends State<_SlimeTabsPanel> with SingleTickerProvi
   );
 
   @override
-  void didUpdateWidget(_SlimeTabsPanel oldWidget) {
+  void didUpdateWidget(_RubberTabsPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.valueKey != widget.valueKey && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
       _c.forward(from: 0);

@@ -1,6 +1,6 @@
 {
-    "name": "slime_ui_example",
-    "short_name": "slime_ui_example",
+    "name": "rubber_ui_example",
+    "short_name": "rubber_ui_example",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

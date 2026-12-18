@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -27,43 +27,43 @@ class _NativeSelectDemoState extends State<_NativeSelectDemo> {
   String? _priority;
   bool _submitted = false;
 
-  static const _fruits = <SlimeNativeSelectEntry<String>>[
-    SlimeNativeSelectOption(value: 'apple', label: 'Apple'),
-    SlimeNativeSelectOption(value: 'banana', label: 'Banana'),
-    SlimeNativeSelectOption(value: 'blueberry', label: 'Blueberry'),
-    SlimeNativeSelectOption(value: 'durian', label: 'Durian', enabled: false),
-    SlimeNativeSelectOption(value: 'grapes', label: 'Grapes'),
-    SlimeNativeSelectOption(value: 'pineapple', label: 'Pineapple'),
+  static const _fruits = <RubberNativeSelectEntry<String>>[
+    RubberNativeSelectOption(value: 'apple', label: 'Apple'),
+    RubberNativeSelectOption(value: 'banana', label: 'Banana'),
+    RubberNativeSelectOption(value: 'blueberry', label: 'Blueberry'),
+    RubberNativeSelectOption(value: 'durian', label: 'Durian', enabled: false),
+    RubberNativeSelectOption(value: 'grapes', label: 'Grapes'),
+    RubberNativeSelectOption(value: 'pineapple', label: 'Pineapple'),
   ];
 
-  static const _zones = <SlimeNativeSelectEntry<String>>[
-    SlimeNativeSelectGroup(label: 'North America', options: [
-      SlimeNativeSelectOption(value: 'est', label: 'Eastern Standard Time (EST)'),
-      SlimeNativeSelectOption(value: 'cst', label: 'Central Standard Time (CST)'),
-      SlimeNativeSelectOption(value: 'mst', label: 'Mountain Standard Time (MST)'),
-      SlimeNativeSelectOption(value: 'pst', label: 'Pacific Standard Time (PST)'),
+  static const _zones = <RubberNativeSelectEntry<String>>[
+    RubberNativeSelectGroup(label: 'North America', options: [
+      RubberNativeSelectOption(value: 'est', label: 'Eastern Standard Time (EST)'),
+      RubberNativeSelectOption(value: 'cst', label: 'Central Standard Time (CST)'),
+      RubberNativeSelectOption(value: 'mst', label: 'Mountain Standard Time (MST)'),
+      RubberNativeSelectOption(value: 'pst', label: 'Pacific Standard Time (PST)'),
     ]),
-    SlimeNativeSelectGroup(label: 'Europe & Africa', options: [
-      SlimeNativeSelectOption(value: 'gmt', label: 'Greenwich Mean Time (GMT)'),
-      SlimeNativeSelectOption(value: 'cet', label: 'Central European Time (CET)'),
-      SlimeNativeSelectOption(value: 'eet', label: 'Eastern European Time (EET)'),
-      SlimeNativeSelectOption(value: 'cat', label: 'Central Africa Time (CAT)'),
+    RubberNativeSelectGroup(label: 'Europe & Africa', options: [
+      RubberNativeSelectOption(value: 'gmt', label: 'Greenwich Mean Time (GMT)'),
+      RubberNativeSelectOption(value: 'cet', label: 'Central European Time (CET)'),
+      RubberNativeSelectOption(value: 'eet', label: 'Eastern European Time (EET)'),
+      RubberNativeSelectOption(value: 'cat', label: 'Central Africa Time (CAT)'),
     ]),
-    SlimeNativeSelectGroup(label: 'Asia', options: [
-      SlimeNativeSelectOption(value: 'ist', label: 'India Standard Time (IST)'),
-      SlimeNativeSelectOption(value: 'cst-china', label: 'China Standard Time (CST)'),
-      SlimeNativeSelectOption(value: 'jst', label: 'Japan Standard Time (JST)'),
+    RubberNativeSelectGroup(label: 'Asia', options: [
+      RubberNativeSelectOption(value: 'ist', label: 'India Standard Time (IST)'),
+      RubberNativeSelectOption(value: 'cst-china', label: 'China Standard Time (CST)'),
+      RubberNativeSelectOption(value: 'jst', label: 'Japan Standard Time (JST)'),
     ]),
-    SlimeNativeSelectGroup(label: 'Australia & Pacific', options: [
-      SlimeNativeSelectOption(value: 'awst', label: 'Australian Western Standard Time (AWST)'),
-      SlimeNativeSelectOption(value: 'aest', label: 'Australian Eastern Standard Time (AEST)'),
-      SlimeNativeSelectOption(value: 'nzst', label: 'New Zealand Standard Time (NZST)'),
+    RubberNativeSelectGroup(label: 'Australia & Pacific', options: [
+      RubberNativeSelectOption(value: 'awst', label: 'Australian Western Standard Time (AWST)'),
+      RubberNativeSelectOption(value: 'aest', label: 'Australian Eastern Standard Time (AEST)'),
+      RubberNativeSelectOption(value: 'nzst', label: 'New Zealand Standard Time (NZST)'),
     ]),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final missing = _submitted && _priority == null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -74,7 +74,7 @@ class _NativeSelectDemoState extends State<_NativeSelectDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeNativeSelect<String>(
+              RubberNativeSelect<String>(
                 items: _fruits,
                 value: _fruit,
                 placeholder: 'Select a fruit',
@@ -93,7 +93,7 @@ class _NativeSelectDemoState extends State<_NativeSelectDemo> {
             alignment: Alignment.centerLeft,
             child: SizedBox(
               width: 340,
-              child: SlimeNativeSelect<String>(
+              child: RubberNativeSelect<String>(
                 items: _zones,
                 value: _zone,
                 expand: true,
@@ -108,14 +108,14 @@ class _NativeSelectDemoState extends State<_NativeSelectDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeLabel('Priority', required: true),
+              RubberLabel('Priority', required: true),
               const SizedBox(height: 8),
-              SlimeNativeSelect<String>(
+              RubberNativeSelect<String>(
                 items: const [
-                  SlimeNativeSelectOption(value: 'low', label: 'Low'),
-                  SlimeNativeSelectOption(value: 'medium', label: 'Medium'),
-                  SlimeNativeSelectOption(value: 'high', label: 'High'),
-                  SlimeNativeSelectOption(value: 'urgent', label: 'Urgent'),
+                  RubberNativeSelectOption(value: 'low', label: 'Low'),
+                  RubberNativeSelectOption(value: 'medium', label: 'Medium'),
+                  RubberNativeSelectOption(value: 'high', label: 'High'),
+                  RubberNativeSelectOption(value: 'urgent', label: 'Urgent'),
                 ],
                 value: _priority,
                 placeholder: 'Choose a priority',
@@ -132,8 +132,8 @@ class _NativeSelectDemoState extends State<_NativeSelectDemo> {
                   ),
                 ),
               const SizedBox(height: 10),
-              SlimeButton(
-                size: SlimeButtonSize.sm,
+              RubberButton(
+                size: RubberButtonSize.sm,
                 onPressed: () => setState(() => _submitted = true),
                 child: const Text('Create ticket'),
               ),
@@ -144,8 +144,8 @@ class _NativeSelectDemoState extends State<_NativeSelectDemo> {
           title: 'Disabled',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeNativeSelect<String>(
-              items: [SlimeNativeSelectOption(value: 'eu', label: 'Europe (Frankfurt)')],
+            child: RubberNativeSelect<String>(
+              items: [RubberNativeSelectOption(value: 'eu', label: 'Europe (Frankfurt)')],
               value: 'eu',
               onChanged: null,
             ),

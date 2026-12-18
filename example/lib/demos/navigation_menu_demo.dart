@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -35,7 +35,7 @@ class _NavigationMenuDemoState extends State<_NavigationMenuDemo> {
 
   void _visit(String page) => setState(() => _visited = page);
 
-  SlimeNavigationMenuLink _link(String title, String description) => SlimeNavigationMenuLink(
+  RubberNavigationMenuLink _link(String title, String description) => RubberNavigationMenuLink(
         description: Text(description),
         onPressed: () => _visit(title),
         child: Text(title),
@@ -48,7 +48,7 @@ class _NavigationMenuDemoState extends State<_NavigationMenuDemo> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(width: 170, child: _FeaturedCard(onPressed: () => _visit('slime/ui'))),
+            SizedBox(width: 170, child: _FeaturedCard(onPressed: () => _visit('rubber/ui'))),
             const SizedBox(width: 6),
             Expanded(
               child: Column(
@@ -56,7 +56,7 @@ class _NavigationMenuDemoState extends State<_NavigationMenuDemo> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _link('Introduction', 'Re-usable rubber components built with nothing but Flutter widgets.'),
-                  _link('Installation', 'How to add the package and wrap your app in a SlimeApp.'),
+                  _link('Installation', 'How to add the package and wrap your app in a RubberApp.'),
                   _link('Typography', 'Styles for headings, paragraphs, lists and more.'),
                 ],
               ),
@@ -80,8 +80,8 @@ class _NavigationMenuDemoState extends State<_NavigationMenuDemo> {
   }
 
   Widget _withIcon() {
-    SlimeNavigationMenuLink status(String label, SlimeIcons icon) => SlimeNavigationMenuLink(
-          leading: SlimeIcon(icon),
+    RubberNavigationMenuLink status(String label, RubberIcons icon) => RubberNavigationMenuLink(
+          leading: RubberIcon(icon),
           onPressed: () => _visit(label),
           child: Text(label),
         );
@@ -91,9 +91,9 @@ class _NavigationMenuDemoState extends State<_NavigationMenuDemo> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          status('Backlog', SlimeIcons.circleAlert),
-          status('To Do', SlimeIcons.circle),
-          status('Done', SlimeIcons.circleCheck),
+          status('Backlog', RubberIcons.circleAlert),
+          status('To Do', RubberIcons.circle),
+          status('Done', RubberIcons.circleCheck),
         ],
       ),
     );
@@ -107,7 +107,7 @@ class _NavigationMenuDemoState extends State<_NavigationMenuDemo> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final title in titles)
-            SlimeNavigationMenuLink(
+            RubberNavigationMenuLink(
               active: title == _page,
               onPressed: () => setState(() => _page = title),
               child: Text(title),
@@ -129,13 +129,13 @@ class _NavigationMenuDemoState extends State<_NavigationMenuDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeNavigationMenu(
+              RubberNavigationMenu(
                 semanticLabel: 'Site',
                 children: [
-                  SlimeNavigationMenuItem(label: const Text('Getting started'), content: _gettingStarted()),
-                  SlimeNavigationMenuItem(label: const Text('Components'), content: _componentsGrid()),
-                  SlimeNavigationMenuItem(label: const Text('With Icon'), content: _withIcon()),
-                  SlimeNavigationMenuLink(onPressed: () => _visit('Docs'), child: const Text('Docs')),
+                  RubberNavigationMenuItem(label: const Text('Getting started'), content: _gettingStarted()),
+                  RubberNavigationMenuItem(label: const Text('Components'), content: _componentsGrid()),
+                  RubberNavigationMenuItem(label: const Text('With Icon'), content: _withIcon()),
+                  RubberNavigationMenuLink(onPressed: () => _visit('Docs'), child: const Text('Docs')),
                 ],
               ),
               const SizedBox(height: 14),
@@ -149,24 +149,24 @@ class _NavigationMenuDemoState extends State<_NavigationMenuDemo> {
               'primary ink.',
           child: Column(
             children: [
-              SlimeNavigationMenu(
-                align: SlimeAlign.center,
+              RubberNavigationMenu(
+                align: RubberAlign.center,
                 semanticLabel: 'Pages',
                 children: [
-                  SlimeNavigationMenuLink(
+                  RubberNavigationMenuLink(
                     active: _page == 'Home',
                     onPressed: () => setState(() => _page = 'Home'),
                     child: const Text('Home'),
                   ),
-                  SlimeNavigationMenuItem(
+                  RubberNavigationMenuItem(
                     label: const Text('Products'),
                     content: _simpleList(const ['Gloves', 'Boots', 'Bouncy balls']),
                   ),
-                  SlimeNavigationMenuItem(
+                  RubberNavigationMenuItem(
                     label: const Text('Company'),
                     content: _simpleList(const ['About', 'Careers', 'Press']),
                   ),
-                  const SlimeNavigationMenuItem(enabled: false, label: Text('Store'), content: SizedBox()),
+                  const RubberNavigationMenuItem(enabled: false, label: Text('Store'), content: SizedBox()),
                 ],
               ),
               const SizedBox(height: 14),
@@ -187,23 +187,23 @@ class _FeaturedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimePressable(
+    final theme = RubberTheme.of(context);
+    return RubberPressable(
       color: theme.primary,
       padding: const EdgeInsets.all(16),
       squishiness: 0.8,
-      semanticLabel: 'slime/ui',
+      semanticLabel: 'rubber/ui',
       onPressed: () {
-        SlimeNavigationMenu.close(context);
+        RubberNavigationMenu.close(context);
         onPressed();
       },
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SlimeIcon(SlimeIcons.sparkles, size: 26),
+          const RubberIcon(RubberIcons.sparkles, size: 26),
           const SizedBox(height: 14),
-          const Text('slime/ui', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const Text('rubber/ui', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           Text(
             'Wobbly holographic rubber components for Flutter. Poke everything.',

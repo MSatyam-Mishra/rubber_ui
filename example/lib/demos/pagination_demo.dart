@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -23,7 +23,7 @@ class _PaginationDemo extends StatefulWidget {
 class _Duck {
   const _Duck(this.name, this.color, this.squeak);
   final String name;
-  final SlimeColor color;
+  final RubberColor color;
   final int squeak;
 }
 
@@ -34,7 +34,7 @@ final List<_Duck> _ducks = [
   for (var i = 0; i < 47; i++)
     _Duck(
       '${_adjectives[i % _adjectives.length]} ${_nouns[(i * 5) % _nouns.length]} #${i + 1}',
-      SlimeColor.palette[(i * 3) % SlimeColor.palette.length],
+      RubberColor.palette[(i * 3) % RubberColor.palette.length],
       40 + (i * 37) % 60,
     ),
 ];
@@ -49,7 +49,7 @@ class _PaginationDemoState extends State<_PaginationDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     final pages = (_ducks.length / _perPage).ceil();
     final start = (_listPage - 1) * _perPage;
@@ -62,7 +62,7 @@ class _PaginationDemoState extends State<_PaginationDemo> {
           title: 'Simple',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimePagination(
+            child: RubberPagination(
               page: _simple,
               pageCount: 5,
               onChanged: (p) => setState(() => _simple = p),
@@ -75,13 +75,13 @@ class _PaginationDemoState extends State<_PaginationDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimePagination(
+              RubberPagination(
                 page: _many,
                 pageCount: 50,
                 onChanged: (p) => setState(() => _many = p),
               ),
               const SizedBox(height: 18),
-              SlimePagination(
+              RubberPagination(
                 page: _wide,
                 pageCount: 50,
                 siblingCount: 2,
@@ -90,7 +90,7 @@ class _PaginationDemoState extends State<_PaginationDemo> {
                 onChanged: (p) => setState(() => _wide = p),
               ),
               const SizedBox(height: 18),
-              const SlimePagination(page: 3, pageCount: 8),
+              const RubberPagination(page: 3, pageCount: 8),
               const SizedBox(height: 8),
               const DemoCaption('Disabled (no onChanged).'),
             ],
@@ -106,14 +106,14 @@ class _PaginationDemoState extends State<_PaginationDemo> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SlimeBody(
+                  RubberBody(
                     color: theme.surface,
                     squishiness: 0.3,
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                     child: Column(
                       children: [
                         for (var i = 0; i < _perPage; i++) ...[
-                          if (i > 0) const SlimeSeparator(interactive: false),
+                          if (i > 0) const RubberSeparator(interactive: false),
                           SizedBox(
                             height: 48,
                             child: i < visible.length ? _DuckRow(duck: visible[i]) : null,
@@ -124,7 +124,7 @@ class _PaginationDemoState extends State<_PaginationDemo> {
                   ),
                   const SizedBox(height: 16),
                   Center(
-                    child: SlimePagination(
+                    child: RubberPagination(
                       page: _listPage,
                       pageCount: pages,
                       onChanged: (p) => setState(() => _listPage = p),
@@ -154,7 +154,7 @@ class _DuckRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     return Row(
       children: [

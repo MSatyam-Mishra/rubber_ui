@@ -6,34 +6,34 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_theme.dart';
 import 'button.dart';
 import 'spinner.dart';
 
-/// What a [SlimeSonner] toast is about. Sets its icon (and its rubber when
+/// What a [RubberSonner] toast is about. Sets its icon (and its rubber when
 /// rich colors are on).
-enum SlimeSonnerType { normal, success, info, warning, error, loading }
+enum RubberSonnerType { normal, success, info, warning, error, loading }
 
 /// Corner (or edge centre) of the screen where toasts stack up.
-enum SlimeSonnerPosition { topLeft, topCenter, topRight, bottomLeft, bottomCenter, bottomRight }
+enum RubberSonnerPosition { topLeft, topCenter, topRight, bottomLeft, bottomCenter, bottomRight }
 
 /// A button inside a toast. Pressing it also dismisses the toast.
 @immutable
-class SlimeSonnerAction {
-  const SlimeSonnerAction({required this.label, required this.onPressed});
+class RubberSonnerAction {
+  const RubberSonnerAction({required this.label, required this.onPressed});
 
   final String label;
   final VoidCallback onPressed;
 }
 
-/// Global settings of the toaster, see [SlimeSonner.config].
+/// Global settings of the toaster, see [RubberSonner.config].
 @immutable
-class SlimeToasterConfig {
-  const SlimeToasterConfig({
-    this.position = SlimeSonnerPosition.bottomRight,
+class RubberToasterConfig {
+  const RubberToasterConfig({
+    this.position = RubberSonnerPosition.bottomRight,
     this.expand = false,
     this.visibleToasts = 3,
     this.duration = const Duration(seconds: 4),
@@ -45,7 +45,7 @@ class SlimeToasterConfig {
   });
 
   /// Where toasts appear unless a toast asks for another position.
-  final SlimeSonnerPosition position;
+  final RubberSonnerPosition position;
 
   /// Always show the stack fanned out instead of piled up.
   final bool expand;
@@ -71,8 +71,8 @@ class SlimeToasterConfig {
   /// Show a small close button on every toast.
   final bool closeButton;
 
-  SlimeToasterConfig copyWith({
-    SlimeSonnerPosition? position,
+  RubberToasterConfig copyWith({
+    RubberSonnerPosition? position,
     bool? expand,
     int? visibleToasts,
     Duration? duration,
@@ -82,7 +82,7 @@ class SlimeToasterConfig {
     bool? richColors,
     bool? closeButton,
   }) {
-    return SlimeToasterConfig(
+    return RubberToasterConfig(
       position: position ?? this.position,
       expand: expand ?? this.expand,
       visibleToasts: visibleToasts ?? this.visibleToasts,
@@ -97,13 +97,13 @@ class SlimeToasterConfig {
 }
 
 /// Builds the content of a custom toast. Call [dismiss] to close it.
-typedef SlimeSonnerBuilder = Widget Function(BuildContext context, VoidCallback dismiss);
+typedef RubberSonnerBuilder = Widget Function(BuildContext context, VoidCallback dismiss);
 
 /// An opinionated toast stack (like sonner) that needs no setup.
 ///
 /// Call [show] (or [success], [error], [info], [warning], [loading],
 /// [promise], [custom]) from anywhere with a context. The first call inserts
-/// a toaster into the root [Overlay]; each toast uses the [SlimeTheme] of the
+/// a toaster into the root [Overlay]; each toast uses the [RubberTheme] of the
 /// context that showed it.
 ///
 /// Toasts pop in from the edge and land with a splat. They pile up with the
@@ -111,12 +111,12 @@ typedef SlimeSonnerBuilder = Widget Function(BuildContext context, VoidCallback 
 /// the pile fans it out on springs and pauses the timers. Swipe a toast
 /// toward the screen edge to throw it away (the rubber stretches as you
 /// drag; let go early and it snaps back). Dismissed toasts shrink away.
-abstract final class SlimeSonner {
-  static SlimeToasterConfig _config = const SlimeToasterConfig();
+abstract final class RubberSonner {
+  static RubberToasterConfig _config = const RubberToasterConfig();
 
   /// Global toaster settings (position, expand, visible toasts, ...).
-  static SlimeToasterConfig get config => _config;
-  static set config(SlimeToasterConfig value) {
+  static RubberToasterConfig get config => _config;
+  static set config(RubberToasterConfig value) {
     _config = value;
     _hub.host?.wake();
   }
@@ -130,13 +130,13 @@ abstract final class SlimeSonner {
     BuildContext context,
     String title, {
     String? description,
-    SlimeSonnerType type = SlimeSonnerType.normal,
-    SlimeSonnerAction? action,
-    SlimeSonnerAction? cancel,
+    RubberSonnerType type = RubberSonnerType.normal,
+    RubberSonnerAction? action,
+    RubberSonnerAction? cancel,
     Duration? duration,
     Widget? icon,
     Object? id,
-    SlimeSonnerPosition? position,
+    RubberSonnerPosition? position,
     bool? richColors,
     bool? closeButton,
     bool dismissible = true,
@@ -169,18 +169,18 @@ abstract final class SlimeSonner {
     BuildContext context,
     String title, {
     String? description,
-    SlimeSonnerAction? action,
-    SlimeSonnerAction? cancel,
+    RubberSonnerAction? action,
+    RubberSonnerAction? cancel,
     Duration? duration,
     Widget? icon,
     Object? id,
-    SlimeSonnerPosition? position,
+    RubberSonnerPosition? position,
     bool? richColors,
     bool? closeButton,
     VoidCallback? onDismissed,
   }) =>
       show(context, title,
-          type: SlimeSonnerType.success,
+          type: RubberSonnerType.success,
           description: description,
           action: action,
           cancel: cancel,
@@ -197,18 +197,18 @@ abstract final class SlimeSonner {
     BuildContext context,
     String title, {
     String? description,
-    SlimeSonnerAction? action,
-    SlimeSonnerAction? cancel,
+    RubberSonnerAction? action,
+    RubberSonnerAction? cancel,
     Duration? duration,
     Widget? icon,
     Object? id,
-    SlimeSonnerPosition? position,
+    RubberSonnerPosition? position,
     bool? richColors,
     bool? closeButton,
     VoidCallback? onDismissed,
   }) =>
       show(context, title,
-          type: SlimeSonnerType.error,
+          type: RubberSonnerType.error,
           description: description,
           action: action,
           cancel: cancel,
@@ -225,18 +225,18 @@ abstract final class SlimeSonner {
     BuildContext context,
     String title, {
     String? description,
-    SlimeSonnerAction? action,
-    SlimeSonnerAction? cancel,
+    RubberSonnerAction? action,
+    RubberSonnerAction? cancel,
     Duration? duration,
     Widget? icon,
     Object? id,
-    SlimeSonnerPosition? position,
+    RubberSonnerPosition? position,
     bool? richColors,
     bool? closeButton,
     VoidCallback? onDismissed,
   }) =>
       show(context, title,
-          type: SlimeSonnerType.info,
+          type: RubberSonnerType.info,
           description: description,
           action: action,
           cancel: cancel,
@@ -253,18 +253,18 @@ abstract final class SlimeSonner {
     BuildContext context,
     String title, {
     String? description,
-    SlimeSonnerAction? action,
-    SlimeSonnerAction? cancel,
+    RubberSonnerAction? action,
+    RubberSonnerAction? cancel,
     Duration? duration,
     Widget? icon,
     Object? id,
-    SlimeSonnerPosition? position,
+    RubberSonnerPosition? position,
     bool? richColors,
     bool? closeButton,
     VoidCallback? onDismissed,
   }) =>
       show(context, title,
-          type: SlimeSonnerType.warning,
+          type: RubberSonnerType.warning,
           description: description,
           action: action,
           cancel: cancel,
@@ -283,12 +283,12 @@ abstract final class SlimeSonner {
     String title, {
     String? description,
     Object? id,
-    SlimeSonnerPosition? position,
+    RubberSonnerPosition? position,
     bool? closeButton,
     VoidCallback? onDismissed,
   }) =>
       show(context, title,
-          type: SlimeSonnerType.loading,
+          type: RubberSonnerType.loading,
           description: description,
           id: id,
           position: position,
@@ -304,21 +304,21 @@ abstract final class SlimeSonner {
     required String Function(T value) success,
     required String Function(Object error) error,
     String? description,
-    SlimeSonnerPosition? position,
+    RubberSonnerPosition? position,
     Duration? duration,
   }) {
-    final id = show(context, loading, type: SlimeSonnerType.loading, description: description, position: position);
+    final id = show(context, loading, type: RubberSonnerType.loading, description: description, position: position);
     future.then<void>(
       (value) => _hub.update(id, (t) {
         t
           ..title = success(value)
-          ..type = SlimeSonnerType.success
+          ..type = RubberSonnerType.success
           ..duration = duration;
       }),
       onError: (Object e, StackTrace _) => _hub.update(id, (t) {
         t
           ..title = error(e)
-          ..type = SlimeSonnerType.error
+          ..type = RubberSonnerType.error
           ..duration = duration;
       }),
     );
@@ -331,12 +331,12 @@ abstract final class SlimeSonner {
   /// swipes and times out like any other.
   static Object custom(
     BuildContext context, {
-    required SlimeSonnerBuilder builder,
+    required RubberSonnerBuilder builder,
     Object? id,
     Duration? duration,
-    SlimeSonnerPosition? position,
+    RubberSonnerPosition? position,
     double? width,
-    SlimeColor? color,
+    RubberColor? color,
     EdgeInsetsGeometry? padding,
     bool dismissible = true,
     VoidCallback? onDismissed,
@@ -346,7 +346,7 @@ abstract final class SlimeSonner {
       t
         ..title = ''
         ..description = null
-        ..type = SlimeSonnerType.normal
+        ..type = RubberSonnerType.normal
         ..action = null
         ..cancel = null
         ..duration = duration
@@ -410,9 +410,9 @@ class _Toast {
   // Content.
   String title = '';
   String? description;
-  SlimeSonnerType type = SlimeSonnerType.normal;
-  SlimeSonnerAction? action;
-  SlimeSonnerAction? cancel;
+  RubberSonnerType type = RubberSonnerType.normal;
+  RubberSonnerAction? action;
+  RubberSonnerAction? cancel;
   Duration? duration;
   Widget? icon;
   bool? richColors;
@@ -420,11 +420,11 @@ class _Toast {
   bool dismissible = true;
   VoidCallback? onDismissed;
   VoidCallback? onAutoClose;
-  SlimeSonnerBuilder? builder;
-  SlimeColor? color;
+  RubberSonnerBuilder? builder;
+  RubberColor? color;
   EdgeInsetsGeometry? padding;
   double? width;
-  SlimeSonnerPosition position = SlimeSonnerPosition.bottomRight;
+  RubberSonnerPosition position = RubberSonnerPosition.bottomRight;
   CapturedThemes? themes;
 
   // Lifecycle.
@@ -448,18 +448,18 @@ class _Toast {
   final _Spring opacity = _Spring(0);
   final _Spring fade = _Spring(1);
   final ValueNotifier<double> contentOpacity = ValueNotifier<double>(1);
-  final SlimeController body = SlimeController();
+  final RubberController body = RubberController();
 }
 
 class _SonnerHub {
   final List<_Toast> toasts = <_Toast>[]; // newest first
-  final Set<SlimeSonnerPosition> expanded = <SlimeSonnerPosition>{};
+  final Set<RubberSonnerPosition> expanded = <RubberSonnerPosition>{};
   OverlayState? overlay;
   OverlayEntry? entry;
   _SonnerHostState? host;
   int _nextId = 1;
 
-  SlimeToasterConfig get config => SlimeSonner.config;
+  RubberToasterConfig get config => RubberSonner.config;
 
   _Toast? find(Object id) {
     for (final t in toasts) {
@@ -468,7 +468,7 @@ class _SonnerHub {
     return null;
   }
 
-  Object upsert(BuildContext context, Object? id, SlimeSonnerPosition? position, void Function(_Toast t) apply) {
+  Object upsert(BuildContext context, Object? id, RubberSonnerPosition? position, void Function(_Toast t) apply) {
     _attach(context);
     var t = id == null ? null : find(id);
     final isNew = t == null;
@@ -521,11 +521,11 @@ class _SonnerHub {
   }
 
   /// Forgets the hover / touch expansion of a stack that became empty.
-  void _releaseGroup(SlimeSonnerPosition p) {
+  void _releaseGroup(RubberSonnerPosition p) {
     if (!toasts.any((o) => !o.removing && o.position == p)) expanded.remove(p);
   }
 
-  void setExpanded(SlimeSonnerPosition p, bool on) {
+  void setExpanded(RubberSonnerPosition p, bool on) {
     final changed = on ? expanded.add(p) : expanded.remove(p);
     if (!changed) return;
     for (final t in toasts) {
@@ -537,7 +537,7 @@ class _SonnerHub {
   // ---------------------------------------------------------------- timers
 
   Duration _durationOf(_Toast t) {
-    if (t.type == SlimeSonnerType.loading) return SlimeSonner.forever;
+    if (t.type == RubberSonnerType.loading) return RubberSonner.forever;
     return t.duration ?? config.duration;
   }
 
@@ -553,7 +553,7 @@ class _SonnerHub {
 
   /// Runs the toast's countdown unless it is paused (hovered, swiped).
   void _syncTimer(_Toast t) {
-    final run = !t.removing && t.remaining < SlimeSonner.forever && !t.swiping && !expanded.contains(t.position);
+    final run = !t.removing && t.remaining < RubberSonner.forever && !t.swiping && !expanded.contains(t.position);
     if (run && t.timer == null) {
       t.clock
         ..reset()
@@ -691,7 +691,7 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
   /// Sets every spring's target from the current stacks.
   void _retarget() {
     final cfg = _hub.config;
-    for (final p in SlimeSonnerPosition.values) {
+    for (final p in RubberSonnerPosition.values) {
       final live = [
         for (final t in _hub.toasts)
           if (t.position == p && !t.removing) t,
@@ -826,7 +826,7 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
     final safe = MediaQuery.paddingOf(context);
     final cfg = _hub.config;
     final groups = <Widget>[];
-    for (final p in SlimeSonnerPosition.values) {
+    for (final p in RubberSonnerPosition.values) {
       final members = [
         for (final t in _hub.toasts)
           if (t.position == p) t,
@@ -836,11 +836,11 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
     return Stack(clipBehavior: Clip.none, children: groups);
   }
 
-  Widget _group(SlimeSonnerPosition p, List<_Toast> members, Size size, EdgeInsets safe, SlimeToasterConfig cfg) {
-    final top = p == SlimeSonnerPosition.topLeft || p == SlimeSonnerPosition.topCenter || p == SlimeSonnerPosition.topRight;
+  Widget _group(RubberSonnerPosition p, List<_Toast> members, Size size, EdgeInsets safe, RubberToasterConfig cfg) {
+    final top = p == RubberSonnerPosition.topLeft || p == RubberSonnerPosition.topCenter || p == RubberSonnerPosition.topRight;
     final align = switch (p) {
-      SlimeSonnerPosition.topLeft || SlimeSonnerPosition.bottomLeft => -1,
-      SlimeSonnerPosition.topCenter || SlimeSonnerPosition.bottomCenter => 0,
+      RubberSonnerPosition.topLeft || RubberSonnerPosition.bottomLeft => -1,
+      RubberSonnerPosition.topCenter || RubberSonnerPosition.bottomCenter => 0,
       _ => 1,
     };
     final offset = size.width < 500 ? math.min(cfg.offset, 16.0) : cfg.offset;
@@ -878,7 +878,7 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
     );
   }
 
-  Widget _toast(_Toast t, SlimeSonnerPosition p, bool top, int align, double groupW, double w) {
+  Widget _toast(_Toast t, RubberSonnerPosition p, bool top, int align, double groupW, double w) {
     final dir = align < 0 ? -1.0 : 1.0;
     final sx = t.x.x;
     final pull = (sx.abs() / math.max(1, w)).clamp(0.0, 1.0);
@@ -950,14 +950,14 @@ class _SonnerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = toast;
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final cfg = hub.config;
     final rich = t.richColors ?? cfg.richColors;
     final status = switch (t.type) {
-      SlimeSonnerType.success => theme.success,
-      SlimeSonnerType.info => theme.info,
-      SlimeSonnerType.warning => theme.warning,
-      SlimeSonnerType.error => theme.destructive,
+      RubberSonnerType.success => theme.success,
+      RubberSonnerType.info => theme.info,
+      RubberSonnerType.warning => theme.warning,
+      RubberSonnerType.error => theme.destructive,
       _ => null,
     };
     final c = t.color ?? (rich && status != null ? status : theme.surface);
@@ -981,7 +981,7 @@ class _SonnerCard extends StatelessWidget {
     return Semantics(
       container: true,
       liveRegion: true,
-      child: SlimeBody(
+      child: RubberBody(
         controller: t.body,
         color: c,
         borderRadius: theme.radius * 0.9,
@@ -998,21 +998,21 @@ class _SonnerCard extends StatelessWidget {
   Widget _defaultContent(
     BuildContext context,
     _Toast t,
-    SlimeThemeData theme,
-    SlimeColor c,
-    SlimeColor? status,
+    RubberThemeData theme,
+    RubberColor c,
+    RubberColor? status,
     bool rich,
     bool closeButton,
   ) {
     final iconColor = rich || status == null ? c.on : (theme.glow ? status.colors.first : status.deep);
     final Widget? icon = t.icon ??
         switch (t.type) {
-          SlimeSonnerType.success => const SlimeIcon(SlimeIcons.circleCheck),
-          SlimeSonnerType.info => const SlimeIcon(SlimeIcons.info),
-          SlimeSonnerType.warning => const SlimeIcon(SlimeIcons.triangleAlert),
-          SlimeSonnerType.error => const SlimeIcon(SlimeIcons.circleAlert),
-          SlimeSonnerType.loading => SlimeSpinner(size: 17, color: theme.primary),
-          SlimeSonnerType.normal => null,
+          RubberSonnerType.success => const RubberIcon(RubberIcons.circleCheck),
+          RubberSonnerType.info => const RubberIcon(RubberIcons.info),
+          RubberSonnerType.warning => const RubberIcon(RubberIcons.triangleAlert),
+          RubberSonnerType.error => const RubberIcon(RubberIcons.circleAlert),
+          RubberSonnerType.loading => RubberSpinner(size: 17, color: theme.primary),
+          RubberSonnerType.normal => null,
         };
     final action = t.action;
     final cancel = t.cancel;
@@ -1042,9 +1042,9 @@ class _SonnerCard extends StatelessWidget {
           ),
           if (cancel != null) ...[
             const SizedBox(width: 8),
-            SlimeButton(
-              size: SlimeButtonSize.sm,
-              variant: SlimeButtonVariant.secondary,
+            RubberButton(
+              size: RubberButtonSize.sm,
+              variant: RubberButtonVariant.secondary,
               onPressed: () {
                 cancel.onPressed();
                 hub.remove(t);
@@ -1054,8 +1054,8 @@ class _SonnerCard extends StatelessWidget {
           ],
           if (action != null) ...[
             const SizedBox(width: 8),
-            SlimeButton(
-              size: SlimeButtonSize.sm,
+            RubberButton(
+              size: RubberButtonSize.sm,
               onPressed: () {
                 action.onPressed();
                 hub.remove(t);
@@ -1107,7 +1107,7 @@ class _CloseDotState extends State<_CloseDot> {
               shape: BoxShape.circle,
               color: widget.color.withValues(alpha: _hover ? 0.16 : 0.07),
             ),
-            child: Center(child: SlimeIcon(SlimeIcons.close, size: 11, color: widget.color)),
+            child: Center(child: RubberIcon(RubberIcons.close, size: 11, color: widget.color)),
           ),
         ),
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -34,24 +34,24 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
   Set<String> _view = {'list'};
 
   static const _alignItems = [
-    SlimeToggleGroupItem(value: TextAlign.left, icon: SlimeIcon(SlimeIcons.alignLeft), semanticLabel: 'Align left'),
-    SlimeToggleGroupItem(
+    RubberToggleGroupItem(value: TextAlign.left, icon: RubberIcon(RubberIcons.alignLeft), semanticLabel: 'Align left'),
+    RubberToggleGroupItem(
       value: TextAlign.center,
-      icon: SlimeIcon(SlimeIcons.alignCenter),
+      icon: RubberIcon(RubberIcons.alignCenter),
       semanticLabel: 'Align center',
     ),
-    SlimeToggleGroupItem(value: TextAlign.right, icon: SlimeIcon(SlimeIcons.alignRight), semanticLabel: 'Align right'),
+    RubberToggleGroupItem(value: TextAlign.right, icon: RubberIcon(RubberIcons.alignRight), semanticLabel: 'Align right'),
   ];
 
   static const _styleItems = [
-    SlimeToggleGroupItem(value: 'bold', icon: SlimeIcon(SlimeIcons.bold), semanticLabel: 'Bold'),
-    SlimeToggleGroupItem(value: 'italic', icon: SlimeIcon(SlimeIcons.italic), semanticLabel: 'Italic'),
-    SlimeToggleGroupItem(value: 'underline', icon: SlimeIcon(SlimeIcons.underline), semanticLabel: 'Underline'),
+    RubberToggleGroupItem(value: 'bold', icon: RubberIcon(RubberIcons.bold), semanticLabel: 'Bold'),
+    RubberToggleGroupItem(value: 'italic', icon: RubberIcon(RubberIcons.italic), semanticLabel: 'Italic'),
+    RubberToggleGroupItem(value: 'underline', icon: RubberIcon(RubberIcons.underline), semanticLabel: 'Underline'),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final preview = theme.typography.body.copyWith(fontSize: 15);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -62,7 +62,7 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeToggleGroup<TextAlign>(
+              RubberToggleGroup<TextAlign>(
                 semanticLabel: 'Text alignment',
                 items: _alignItems,
                 value: _align,
@@ -87,9 +87,9 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeToggleGroup<String>(
+              RubberToggleGroup<String>(
                 semanticLabel: 'Text style',
-                type: SlimeToggleGroupType.multiple,
+                type: RubberToggleGroupType.multiple,
                 items: _styleItems,
                 value: _style,
                 onChanged: (v) => setState(() => _style = v),
@@ -113,13 +113,13 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
             spacing: 18,
             children: [
               for (var i = 0; i < 3; i++)
-                SlimeToggleGroup<String>(
+                RubberToggleGroup<String>(
                   semanticLabel: const ['Small', 'Medium', 'Large'][i],
-                  size: SlimeToggleSize.values[i],
+                  size: RubberToggleSize.values[i],
                   items: const [
-                    SlimeToggleGroupItem(value: 'b', icon: SlimeIcon(SlimeIcons.bold), semanticLabel: 'Bold'),
-                    SlimeToggleGroupItem(value: 'i', icon: SlimeIcon(SlimeIcons.italic), semanticLabel: 'Italic'),
-                    SlimeToggleGroupItem(value: 'u', icon: SlimeIcon(SlimeIcons.underline), semanticLabel: 'Underline'),
+                    RubberToggleGroupItem(value: 'b', icon: RubberIcon(RubberIcons.bold), semanticLabel: 'Bold'),
+                    RubberToggleGroupItem(value: 'i', icon: RubberIcon(RubberIcons.italic), semanticLabel: 'Italic'),
+                    RubberToggleGroupItem(value: 'u', icon: RubberIcon(RubberIcons.underline), semanticLabel: 'Underline'),
                   ],
                   value: _sizes[i],
                   onChanged: (v) => setState(() => _sizes[i] = v),
@@ -132,16 +132,16 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
           description: 'A see-through bar. This one always keeps a choice.',
           child: Align(
             alignment: AlignmentDirectional.centerStart,
-            child: SlimeToggleGroup<String>(
+            child: RubberToggleGroup<String>(
               semanticLabel: 'Range',
-              variant: SlimeToggleVariant.outline,
+              variant: RubberToggleVariant.outline,
               allowEmpty: false,
-              color: SlimeColor.ocean,
+              color: RubberColor.ocean,
               items: const [
-                SlimeToggleGroupItem(value: 'day', label: Text('Day')),
-                SlimeToggleGroupItem(value: 'week', label: Text('Week')),
-                SlimeToggleGroupItem(value: 'month', label: Text('Month')),
-                SlimeToggleGroupItem(value: 'year', label: Text('Year')),
+                RubberToggleGroupItem(value: 'day', label: Text('Day')),
+                RubberToggleGroupItem(value: 'week', label: Text('Week')),
+                RubberToggleGroupItem(value: 'month', label: Text('Month')),
+                RubberToggleGroupItem(value: 'year', label: Text('Year')),
               ],
               value: _range,
               onChanged: (v) => setState(() => _range = v),
@@ -154,14 +154,14 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
           child: DemoWrap(
             spacing: 18,
             children: [
-              SlimeToggleGroup<String>(
+              RubberToggleGroup<String>(
                 semanticLabel: 'View',
                 items: const [
-                  SlimeToggleGroupItem(value: 'list', icon: SlimeIcon(SlimeIcons.menu), label: Text('List')),
-                  SlimeToggleGroupItem(value: 'grid', icon: SlimeIcon(SlimeIcons.layers), label: Text('Grid')),
-                  SlimeToggleGroupItem(
+                  RubberToggleGroupItem(value: 'list', icon: RubberIcon(RubberIcons.menu), label: Text('List')),
+                  RubberToggleGroupItem(value: 'grid', icon: RubberIcon(RubberIcons.layers), label: Text('Grid')),
+                  RubberToggleGroupItem(
                     value: 'chart',
-                    icon: SlimeIcon(SlimeIcons.chart),
+                    icon: RubberIcon(RubberIcons.chart),
                     label: Text('Chart'),
                     enabled: false,
                   ),
@@ -169,12 +169,12 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
                 value: _view,
                 onChanged: (v) => setState(() => _view = v),
               ),
-              const SlimeToggleGroup<String>(
+              const RubberToggleGroup<String>(
                 semanticLabel: 'Disabled',
-                type: SlimeToggleGroupType.multiple,
+                type: RubberToggleGroupType.multiple,
                 items: [
-                  SlimeToggleGroupItem(value: 'b', icon: SlimeIcon(SlimeIcons.bold), semanticLabel: 'Bold'),
-                  SlimeToggleGroupItem(value: 'i', icon: SlimeIcon(SlimeIcons.italic), semanticLabel: 'Italic'),
+                  RubberToggleGroupItem(value: 'b', icon: RubberIcon(RubberIcons.bold), semanticLabel: 'Bold'),
+                  RubberToggleGroupItem(value: 'i', icon: RubberIcon(RubberIcons.italic), semanticLabel: 'Italic'),
                 ],
                 value: {'b'},
                 onChanged: null,

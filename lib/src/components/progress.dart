@@ -3,10 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// Shows how far a task has come: a rubber well with a raised rubber fill.
 ///
@@ -18,8 +18,8 @@ import '../foundation/slime_theme.dart';
 /// With [value] null the bar is indeterminate: a rubber blob shuttles back
 /// and forth, its leading edge racing ahead so it stretches like goo, then
 /// catching up and wobbling as it lands against each end.
-class SlimeProgress extends StatefulWidget {
-  const SlimeProgress({
+class RubberProgress extends StatefulWidget {
+  const RubberProgress({
     super.key,
     this.value,
     this.height = 16,
@@ -38,10 +38,10 @@ class SlimeProgress extends StatefulWidget {
   final double height;
 
   /// Rubber of the fill. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Tint of the track well. Defaults to the theme's surface.
-  final SlimeColor? trackColor;
+  final RubberColor? trackColor;
 
   /// Spring the fill in from empty when the bar first appears.
   final bool animateIn;
@@ -53,10 +53,10 @@ class SlimeProgress extends StatefulWidget {
   final String? semanticsValue;
 
   @override
-  State<SlimeProgress> createState() => _SlimeProgressState();
+  State<RubberProgress> createState() => _RubberProgressState();
 }
 
-class _SlimeProgressState extends State<SlimeProgress> with TickerProviderStateMixin {
+class _RubberProgressState extends State<RubberProgress> with TickerProviderStateMixin {
   static const _spring = SpringDescription(mass: 1, stiffness: 170, damping: 12.5);
 
   late final AnimationController _fill = AnimationController.unbounded(vsync: this)..addListener(_fillTick);
@@ -64,7 +64,7 @@ class _SlimeProgressState extends State<SlimeProgress> with TickerProviderStateM
     vsync: this,
     duration: const Duration(milliseconds: 1900),
   )..addListener(_loopTick);
-  final SlimeController _blob = SlimeController();
+  final RubberController _blob = RubberController();
   bool _started = false;
   bool _forward = true;
   bool _hitWall = false;
@@ -83,7 +83,7 @@ class _SlimeProgressState extends State<SlimeProgress> with TickerProviderStateM
   }
 
   @override
-  void didUpdateWidget(SlimeProgress oldWidget) {
+  void didUpdateWidget(RubberProgress oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.value != widget.value) {
       if (oldWidget.value == null) _fill.value = 0;
@@ -186,7 +186,7 @@ class _SlimeProgressState extends State<SlimeProgress> with TickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final h = widget.height;
     final pad = (h * 0.17).clamp(2.0, 4.0);
     final v = widget.value;
@@ -206,10 +206,10 @@ class _SlimeProgressState extends State<SlimeProgress> with TickerProviderStateM
               clipBehavior: Clip.none,
               children: [
                 Positioned.fill(
-                  child: SlimeBody(
+                  child: RubberBody(
                     circle: true,
                     inset: true,
-                    texture: SlimeTexture.none,
+                    texture: RubberTexture.none,
                     elevation: 0,
                     interactive: false,
                     color: widget.trackColor ?? theme.surface,
@@ -223,7 +223,7 @@ class _SlimeProgressState extends State<SlimeProgress> with TickerProviderStateM
                         indeterminate ? _loop : _fill,
                         indeterminate ? _indeterminateRect : _determinateRect,
                       ),
-                      child: SlimeBody(
+                      child: RubberBody(
                         controller: _blob,
                         circle: true,
                         color: widget.color ?? theme.primary,

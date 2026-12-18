@@ -3,9 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A one-time-code field: a row of small rubber wells, one per character.
 ///
@@ -17,8 +17,8 @@ import '../foundation/slime_theme.dart';
 ///
 /// Split the slots into groups with [groups] (e.g. `[3, 3]`); a small
 /// groove (or [separator]) sits between groups.
-class SlimeInputOtp extends StatefulWidget {
-  const SlimeInputOtp({
+class RubberInputOtp extends StatefulWidget {
+  const RubberInputOtp({
     super.key,
     this.length = 6,
     this.groups,
@@ -73,10 +73,10 @@ class SlimeInputOtp extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<SlimeInputOtp> createState() => _SlimeInputOtpState();
+  State<RubberInputOtp> createState() => _RubberInputOtpState();
 }
 
-class _SlimeInputOtpState extends State<SlimeInputOtp> with TickerProviderStateMixin {
+class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStateMixin {
   final GlobalKey<EditableTextState> _editable = GlobalKey<EditableTextState>();
   late final AnimationController _blink = AnimationController(vsync: this, duration: const Duration(milliseconds: 1050));
   late final AnimationController _shake = AnimationController(vsync: this, duration: const Duration(milliseconds: 560));
@@ -91,7 +91,7 @@ class _SlimeInputOtpState extends State<SlimeInputOtp> with TickerProviderStateM
   int? _burstFrom;
 
   TextEditingController get _controller => widget.controller ?? (_ownController ??= TextEditingController());
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeInputOtp'));
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberInputOtp'));
 
   RegExp get _allowed => widget.alphanumeric ? RegExp(r'[A-Za-z0-9]') : RegExp(r'[0-9]');
 
@@ -105,7 +105,7 @@ class _SlimeInputOtpState extends State<SlimeInputOtp> with TickerProviderStateM
   }
 
   @override
-  void didUpdateWidget(SlimeInputOtp oldWidget) {
+  void didUpdateWidget(RubberInputOtp oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.focusNode != widget.focusNode) {
       (oldWidget.focusNode ?? _ownFocus)?.removeListener(_focusChanged);
@@ -196,7 +196,7 @@ class _SlimeInputOtpState extends State<SlimeInputOtp> with TickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final chars = _controller.text.characters.toList();
     final active = _focused ? math.min(chars.length, widget.length - 1) : -1;
     final groups = _groups;
@@ -336,7 +336,7 @@ class _OtpGroove extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Container(
@@ -396,7 +396,7 @@ class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin 
     duration: const Duration(milliseconds: _popMs),
     value: 1,
   )..addListener(_landed);
-  final SlimeController _well = SlimeController();
+  final RubberController _well = RubberController();
 
   /// Fraction of [_pop] spent waiting before the character drops in.
   double _wait = 0;
@@ -441,7 +441,7 @@ class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin 
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final s = widget.size;
     final ink = theme.glow ? theme.primary.colors.first : theme.primary.deep;
 
@@ -499,11 +499,11 @@ class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin 
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(
-            child: SlimeBody(
+            child: RubberBody(
               controller: _well,
               inset: true,
               interactive: false,
-              texture: SlimeTexture.none,
+              texture: RubberTexture.none,
               elevation: 0,
               borderRadius: math.min(12, s.shortestSide * 0.28),
               squishiness: 0.9,

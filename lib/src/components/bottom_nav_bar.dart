@@ -4,13 +4,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_theme.dart';
 
-/// Shape of a [SlimeBottomNavBar].
-enum SlimeBottomNavStyle {
+/// Shape of a [RubberBottomNavBar].
+enum RubberBottomNavStyle {
   /// A capsule of rubber floating above the bottom edge, with a margin all round.
   floating,
 
@@ -18,8 +18,8 @@ enum SlimeBottomNavStyle {
   docked,
 }
 
-/// When a [SlimeBottomNavBar] shows the item labels.
-enum SlimeBottomNavLabels {
+/// When a [RubberBottomNavBar] shows the item labels.
+enum RubberBottomNavLabels {
   /// Under every icon.
   always,
 
@@ -30,10 +30,10 @@ enum SlimeBottomNavLabels {
   never,
 }
 
-/// One destination in a [SlimeBottomNavBar].
+/// One destination in a [RubberBottomNavBar].
 @immutable
-class SlimeBottomNavItem<T> {
-  const SlimeBottomNavItem({
+class RubberBottomNavItem<T> {
+  const RubberBottomNavItem({
     required this.value,
     required this.icon,
     required this.label,
@@ -51,7 +51,7 @@ class SlimeBottomNavItem<T> {
   final Widget? activeIcon;
   final String label;
 
-  /// Pinned to the icon's top-right corner: usually a `SlimeBadge` or `SlimeBadge.dot`.
+  /// Pinned to the icon's top-right corner: usually a `RubberBadge` or `RubberBadge.dot`.
   final Widget? badge;
   final bool enabled;
 
@@ -67,31 +67,31 @@ class SlimeBottomNavItem<T> {
 /// lands, the bar dimples under your finger, and tapping the selected item
 /// again splats the blob and calls [onReselect] (handy for scroll-to-top).
 ///
-/// Give it an [action] (see [SlimeBottomNavAction]) for a round button that
+/// Give it an [action] (see [RubberBottomNavAction]) for a round button that
 /// bulges up out of the middle of the bar.
 ///
 /// ```dart
-/// SlimeBottomNavBar<String>(
+/// RubberBottomNavBar<String>(
 ///   value: _tab,
 ///   onChanged: (v) => setState(() => _tab = v),
 ///   items: const [
-///     SlimeBottomNavItem(value: 'home', icon: SlimeIcon(SlimeIcons.home), label: 'Home'),
-///     SlimeBottomNavItem(value: 'inbox', icon: SlimeIcon(SlimeIcons.inbox), label: 'Inbox'),
+///     RubberBottomNavItem(value: 'home', icon: RubberIcon(RubberIcons.home), label: 'Home'),
+///     RubberBottomNavItem(value: 'inbox', icon: RubberIcon(RubberIcons.inbox), label: 'Inbox'),
 ///   ],
 /// )
 /// ```
 ///
 /// Keyboard: Tab reaches the selected item, ArrowLeft/ArrowRight, Home and
 /// End move between items, and Enter or Space opens one.
-class SlimeBottomNavBar<T> extends StatefulWidget {
-  const SlimeBottomNavBar({
+class RubberBottomNavBar<T> extends StatefulWidget {
+  const RubberBottomNavBar({
     super.key,
     required this.items,
     required this.value,
     this.onChanged,
     this.onReselect,
-    this.style = SlimeBottomNavStyle.floating,
-    this.labels = SlimeBottomNavLabels.always,
+    this.style = RubberBottomNavStyle.floating,
+    this.labels = RubberBottomNavLabels.always,
     this.action,
     this.color,
     this.indicatorColor,
@@ -100,7 +100,7 @@ class SlimeBottomNavBar<T> extends StatefulWidget {
     this.semanticLabel,
   });
 
-  final List<SlimeBottomNavItem<T>> items;
+  final List<RubberBottomNavItem<T>> items;
 
   /// The selected destination. A value that matches no item selects nothing.
   final T value;
@@ -110,21 +110,21 @@ class SlimeBottomNavBar<T> extends StatefulWidget {
 
   /// Called when the already selected destination is tapped again.
   final ValueChanged<T>? onReselect;
-  final SlimeBottomNavStyle style;
-  final SlimeBottomNavLabels labels;
+  final RubberBottomNavStyle style;
+  final RubberBottomNavLabels labels;
 
   /// A widget that sits in the middle of the bar and bulges up out of it,
-  /// usually a [SlimeBottomNavAction].
+  /// usually a [RubberBottomNavAction].
   final Widget? action;
 
   /// Rubber of the bar. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Rubber of the selection blob. Defaults to the theme's primary.
-  final SlimeColor? indicatorColor;
+  final RubberColor? indicatorColor;
 
-  /// Space around the bar. Defaults to a small margin for [SlimeBottomNavStyle.floating]
-  /// and none for [SlimeBottomNavStyle.docked].
+  /// Space around the bar. Defaults to a small margin for [RubberBottomNavStyle.floating]
+  /// and none for [RubberBottomNavStyle.docked].
   final EdgeInsets? margin;
 
   /// Keep clear of the system's bottom inset (home indicator, gesture bar).
@@ -132,14 +132,14 @@ class SlimeBottomNavBar<T> extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<SlimeBottomNavBar<T>> createState() => _SlimeBottomNavBarState<T>();
+  State<RubberBottomNavBar<T>> createState() => _RubberBottomNavBarState<T>();
 }
 
-/// The round button that bulges up out of the middle of a [SlimeBottomNavBar].
+/// The round button that bulges up out of the middle of a [RubberBottomNavBar].
 ///
 /// A ball of rubber: it squashes when pressed and bounces back.
-class SlimeBottomNavAction extends StatelessWidget {
-  const SlimeBottomNavAction({
+class RubberBottomNavAction extends StatelessWidget {
+  const RubberBottomNavAction({
     super.key,
     required this.icon,
     required this.onPressed,
@@ -153,17 +153,17 @@ class SlimeBottomNavAction extends StatelessWidget {
   final String semanticLabel;
 
   /// Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Diameter of the ball.
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    final c = color ?? SlimeTheme.of(context).primary;
+    final c = color ?? RubberTheme.of(context).primary;
     return SizedBox.square(
       dimension: size,
-      child: SlimePressable(
+      child: RubberPressable(
         onPressed: onPressed,
         color: c,
         circle: true,
@@ -213,16 +213,16 @@ class _NavEdgeIntent extends Intent {
   final bool last;
 }
 
-class _SlimeBottomNavBarState<T> extends State<SlimeBottomNavBar<T>> {
-  final SlimeController _bar = SlimeController();
-  final SlimeController _blob = SlimeController();
+class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
+  final RubberController _bar = RubberController();
+  final RubberController _blob = RubberController();
   final GlobalKey _barKey = GlobalKey();
   final Map<T, FocusNode> _nodes = {};
 
-  FocusNode _node(T value) => _nodes.putIfAbsent(value, () => FocusNode(debugLabel: 'SlimeBottomNavItem($value)'));
+  FocusNode _node(T value) => _nodes.putIfAbsent(value, () => FocusNode(debugLabel: 'RubberBottomNavItem($value)'));
 
   @override
-  void didUpdateWidget(SlimeBottomNavBar<T> oldWidget) {
+  void didUpdateWidget(RubberBottomNavBar<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     final live = widget.items.map((i) => i.value).toSet();
     final dead = _nodes.keys.where((k) => !live.contains(k)).toList();
@@ -241,7 +241,7 @@ class _SlimeBottomNavBarState<T> extends State<SlimeBottomNavBar<T>> {
 
   bool get _enabled => widget.onChanged != null;
 
-  void _select(SlimeBottomNavItem<T> item) {
+  void _select(RubberBottomNavItem<T> item) {
     if (!_enabled || !item.enabled) return;
     if (item.value == widget.value) {
       _blob.splat(0.7);
@@ -290,9 +290,9 @@ class _SlimeBottomNavBarState<T> extends State<SlimeBottomNavBar<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final items = widget.items;
-    final docked = widget.style == SlimeBottomNavStyle.docked;
+    final docked = widget.style == RubberBottomNavStyle.docked;
     final blobColor = widget.indicatorColor ?? theme.primary;
     final safe = widget.safeArea ? (MediaQuery.maybePaddingOf(context)?.bottom ?? 0.0) : 0.0;
     final current = items.where((i) => i.value == widget.value).firstOrNull;
@@ -301,7 +301,7 @@ class _SlimeBottomNavBarState<T> extends State<SlimeBottomNavBar<T>> {
     final hasAction = widget.action != null;
     final split = items.length ~/ 2;
     // The label line scales with the user's text size, so the row never clips it.
-    final labelHeight = widget.labels == SlimeBottomNavLabels.never
+    final labelHeight = widget.labels == RubberBottomNavLabels.never
         ? 0.0
         : 3 + (MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling).scale(11.5) * 1.25;
     final rowHeight = (_pillHeight + labelHeight).ceilToDouble();
@@ -327,7 +327,7 @@ class _SlimeBottomNavBarState<T> extends State<SlimeBottomNavBar<T>> {
         cells.add(
           SizedBox(
             width: cell,
-            child: _SlimeBottomNavCell<T>(
+            child: _RubberBottomNavCell<T>(
               item: item,
               selected: item.value == widget.value,
               enabled: _enabled && item.enabled,
@@ -344,7 +344,7 @@ class _SlimeBottomNavBarState<T> extends State<SlimeBottomNavBar<T>> {
       if (hasAction && split >= items.length) cells.add(SizedBox(width: slot));
 
       Widget row = SizedBox(width: rowWidth, height: rowHeight, child: Row(children: cells));
-      row = SlimeIndicator(
+      row = RubberIndicator(
         active: current == null ? null : _NavId(current.value),
         controller: _blob,
         color: blobColor,
@@ -353,7 +353,7 @@ class _SlimeBottomNavBarState<T> extends State<SlimeBottomNavBar<T>> {
         child: row,
       );
 
-      Widget bar = SlimeBody(
+      Widget bar = RubberBody(
         key: _barKey,
         controller: _bar,
         color: widget.color ?? theme.surface,
@@ -428,8 +428,8 @@ class _SlimeBottomNavBarState<T> extends State<SlimeBottomNavBar<T>> {
   }
 }
 
-class _SlimeBottomNavCell<T> extends StatefulWidget {
-  const _SlimeBottomNavCell({
+class _RubberBottomNavCell<T> extends StatefulWidget {
+  const _RubberBottomNavCell({
     required this.item,
     required this.selected,
     required this.enabled,
@@ -441,21 +441,21 @@ class _SlimeBottomNavCell<T> extends StatefulWidget {
     required this.onTapDown,
   });
 
-  final SlimeBottomNavItem<T> item;
+  final RubberBottomNavItem<T> item;
   final bool selected;
   final bool enabled;
   final FocusNode focusNode;
-  final SlimeBottomNavLabels labels;
+  final RubberBottomNavLabels labels;
   final double pillWidth;
   final Color activeInk;
   final VoidCallback onSelect;
   final ValueChanged<Offset> onTapDown;
 
   @override
-  State<_SlimeBottomNavCell<T>> createState() => _SlimeBottomNavCellState<T>();
+  State<_RubberBottomNavCell<T>> createState() => _RubberBottomNavCellState<T>();
 }
 
-class _SlimeBottomNavCellState<T> extends State<_SlimeBottomNavCell<T>> with TickerProviderStateMixin {
+class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with TickerProviderStateMixin {
   late final AnimationController _hop = AnimationController(vsync: this, duration: const Duration(milliseconds: 760));
   late final AnimationController _label = AnimationController(
     vsync: this,
@@ -475,7 +475,7 @@ class _SlimeBottomNavCellState<T> extends State<_SlimeBottomNavCell<T>> with Tic
   bool get _still => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
-  void didUpdateWidget(_SlimeBottomNavCell<T> oldWidget) {
+  void didUpdateWidget(_RubberBottomNavCell<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.selected == widget.selected) return;
     if (_still) {
@@ -509,11 +509,11 @@ class _SlimeBottomNavCellState<T> extends State<_SlimeBottomNavCell<T>> with Tic
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final item = widget.item;
     final selected = widget.selected;
     final enabled = widget.enabled;
-    // Text inside the bar's SlimeBody already defaults to the bar rubber's ink.
+    // Text inside the bar's RubberBody already defaults to the bar rubber's ink.
     final base = DefaultTextStyle.of(context).style.color ?? theme.foreground;
     final muted = base.withValues(alpha: 0.62);
     final iconInk = selected ? widget.activeInk : (_hovered && enabled ? base : muted);
@@ -559,10 +559,10 @@ class _SlimeBottomNavCellState<T> extends State<_SlimeBottomNavCell<T>> with Tic
         child: child,
       ),
     );
-    pill = SlimeIndicatorTarget(id: _NavId(item.value), child: pill);
+    pill = RubberIndicatorTarget(id: _NavId(item.value), child: pill);
 
     final children = <Widget>[pill];
-    if (widget.labels != SlimeBottomNavLabels.never) {
+    if (widget.labels != RubberBottomNavLabels.never) {
       Widget label = Padding(
         padding: const EdgeInsets.only(top: 3),
         child: ExcludeSemantics(
@@ -580,7 +580,7 @@ class _SlimeBottomNavCellState<T> extends State<_SlimeBottomNavCell<T>> with Tic
           ),
         ),
       );
-      if (widget.labels == SlimeBottomNavLabels.selected) {
+      if (widget.labels == RubberBottomNavLabels.selected) {
         label = AnimatedBuilder(
           animation: _labelCurve,
           child: label,

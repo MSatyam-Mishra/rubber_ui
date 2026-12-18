@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -23,8 +23,8 @@ class _ContextMenuDemo extends StatefulWidget {
 }
 
 class _ContextMenuDemoState extends State<_ContextMenuDemo> {
-  final SlimeController _well = SlimeController();
-  final Map<String, SlimeController> _tiles = {};
+  final RubberController _well = RubberController();
+  final Map<String, RubberController> _tiles = {};
   bool _bookmarks = true;
   bool _fullUrls = false;
   String _person = 'pedro';
@@ -33,8 +33,8 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
 
   void _pick(String what) => setState(() => _last = 'Selected: $what');
 
-  SlimeMenuItem _item(String label, {String? shortcut, bool enabled = true, bool destructive = false}) =>
-      SlimeMenuItem(
+  RubberMenuItem _item(String label, {String? shortcut, bool enabled = true, bool destructive = false}) =>
+      RubberMenuItem(
         inset: true,
         shortcut: shortcut,
         enabled: enabled,
@@ -45,7 +45,7 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -58,48 +58,48 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 340),
-                child: SlimeContextMenu(
+                child: RubberContextMenu(
                   width: 260,
-                  shortcutStyle: SlimeMenuShortcutStyle.keycaps,
+                  shortcutStyle: RubberMenuShortcutStyle.keycaps,
                   onOpen: (position) => _well.poke(position, 1),
                   children: [
                     _item('Back', shortcut: '⌘['),
                     _item('Forward', shortcut: '⌘]', enabled: false),
                     _item('Reload', shortcut: '⌘R'),
-                    SlimeSubmenu(
+                    RubberSubmenu(
                       inset: true,
                       label: const Text('More Tools'),
                       width: 210,
                       children: [
-                        SlimeMenuItem(shortcut: '⇧⌘S', onSelected: () => _pick('Save Page'), child: const Text('Save Page...')),
-                        SlimeMenuItem(onSelected: () => _pick('Create Shortcut'), child: const Text('Create Shortcut...')),
-                        SlimeMenuItem(onSelected: () => _pick('Name Window'), child: const Text('Name Window...')),
-                        const SlimeMenuSeparator(),
-                        SlimeMenuItem(onSelected: () => _pick('Developer Tools'), child: const Text('Developer Tools')),
-                        const SlimeMenuSeparator(),
-                        SlimeMenuItem(destructive: true, onSelected: () => _pick('Delete'), child: const Text('Delete')),
+                        RubberMenuItem(shortcut: '⇧⌘S', onSelected: () => _pick('Save Page'), child: const Text('Save Page...')),
+                        RubberMenuItem(onSelected: () => _pick('Create Shortcut'), child: const Text('Create Shortcut...')),
+                        RubberMenuItem(onSelected: () => _pick('Name Window'), child: const Text('Name Window...')),
+                        const RubberMenuSeparator(),
+                        RubberMenuItem(onSelected: () => _pick('Developer Tools'), child: const Text('Developer Tools')),
+                        const RubberMenuSeparator(),
+                        RubberMenuItem(destructive: true, onSelected: () => _pick('Delete'), child: const Text('Delete')),
                       ],
                     ),
-                    const SlimeMenuSeparator(),
-                    SlimeMenuCheckboxItem(
+                    const RubberMenuSeparator(),
+                    RubberMenuCheckboxItem(
                       value: _bookmarks,
                       shortcut: '⌘⇧B',
                       onChanged: (v) => setState(() => _bookmarks = v),
                       child: const Text('Show Bookmarks'),
                     ),
-                    SlimeMenuCheckboxItem(
+                    RubberMenuCheckboxItem(
                       value: _fullUrls,
                       onChanged: (v) => setState(() => _fullUrls = v),
                       child: const Text('Show Full URLs'),
                     ),
-                    const SlimeMenuSeparator(),
-                    const SlimeMenuLabel(inset: true, child: Text('People')),
-                    SlimeMenuRadioGroup<String>(
+                    const RubberMenuSeparator(),
+                    const RubberMenuLabel(inset: true, child: Text('People')),
+                    RubberMenuRadioGroup<String>(
                       value: _person,
                       onChanged: (v) => setState(() => _person = v),
                       children: const [
-                        SlimeMenuRadioItem(value: 'pedro', child: Text('Pedro Duarte')),
-                        SlimeMenuRadioItem(value: 'colm', child: Text('Colm Tuite')),
+                        RubberMenuRadioItem(value: 'pedro', child: Text('Pedro Duarte')),
+                        RubberMenuRadioItem(value: 'colm', child: Text('Colm Tuite')),
                       ],
                     ),
                   ],
@@ -108,10 +108,10 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
                       color: theme.mutedForeground.withValues(alpha: 0.55),
                       radius: theme.radius,
                     ),
-                    child: SlimeBody(
+                    child: RubberBody(
                       controller: _well,
                       inset: true,
-                      texture: SlimeTexture.none,
+                      texture: RubberTexture.none,
                       elevation: 0,
                       child: SizedBox(
                         height: 160,
@@ -119,7 +119,7 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              SlimeIcon(SlimeIcons.moreHorizontal, color: theme.mutedForeground),
+                              RubberIcon(RubberIcons.moreHorizontal, color: theme.mutedForeground),
                               const SizedBox(height: 6),
                               Text('Right click here', style: theme.typography.large),
                               const SizedBox(height: 2),
@@ -147,9 +147,9 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
               DemoWrap(
                 children: [
                   for (final (name, icon) in [
-                    ('Designs', SlimeIcons.folder),
-                    ('Invoice.pdf', SlimeIcons.file),
-                    ('Goo.png', SlimeIcons.image),
+                    ('Designs', RubberIcons.folder),
+                    ('Invoice.pdf', RubberIcons.file),
+                    ('Goo.png', RubberIcons.image),
                   ])
                     _fileTile(theme, name, icon),
                 ],
@@ -163,42 +163,42 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
     );
   }
 
-  Widget _fileTile(SlimeThemeData theme, String name, SlimeIcons icon) {
-    final controller = _tiles.putIfAbsent(name, SlimeController.new);
+  Widget _fileTile(RubberThemeData theme, String name, RubberIcons icon) {
+    final controller = _tiles.putIfAbsent(name, RubberController.new);
     void act(String action) => setState(() => _fileAction = '$action "$name".');
-    return SlimeContextMenu(
+    return RubberContextMenu(
       onOpen: (position) => controller.poke(position, 0.8),
       children: [
-        SlimeMenuItem(leading: const SlimeIcon(SlimeIcons.eye), onSelected: () => act('Opened'), child: const Text('Open')),
-        SlimeMenuItem(leading: const SlimeIcon(SlimeIcons.pencil), onSelected: () => act('Renamed'), child: const Text('Rename')),
-        SlimeMenuItem(leading: const SlimeIcon(SlimeIcons.copy), onSelected: () => act('Duplicated'), child: const Text('Duplicate')),
-        SlimeSubmenu(
-          leading: const SlimeIcon(SlimeIcons.share),
+        RubberMenuItem(leading: const RubberIcon(RubberIcons.eye), onSelected: () => act('Opened'), child: const Text('Open')),
+        RubberMenuItem(leading: const RubberIcon(RubberIcons.pencil), onSelected: () => act('Renamed'), child: const Text('Rename')),
+        RubberMenuItem(leading: const RubberIcon(RubberIcons.copy), onSelected: () => act('Duplicated'), child: const Text('Duplicate')),
+        RubberSubmenu(
+          leading: const RubberIcon(RubberIcons.share),
           label: const Text('Share'),
           children: [
-            SlimeMenuItem(onSelected: () => act('Mailed'), child: const Text('Email')),
-            SlimeMenuItem(onSelected: () => act('Copied a link to'), child: const Text('Copy link')),
+            RubberMenuItem(onSelected: () => act('Mailed'), child: const Text('Email')),
+            RubberMenuItem(onSelected: () => act('Copied a link to'), child: const Text('Copy link')),
           ],
         ),
-        const SlimeMenuSeparator(),
-        SlimeMenuItem(
-          leading: const SlimeIcon(SlimeIcons.trash),
+        const RubberMenuSeparator(),
+        RubberMenuItem(
+          leading: const RubberIcon(RubberIcons.trash),
           destructive: true,
           onSelected: () => act('Deleted (not really)'),
           child: const Text('Delete'),
         ),
       ],
-      child: SlimeBody(
+      child: RubberBody(
         controller: controller,
         color: theme.secondary,
-        texture: SlimeTexture.none,
+        texture: RubberTexture.none,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         child: SizedBox(
           width: 96,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SlimeIcon(icon, size: 28),
+              RubberIcon(icon, size: 28),
               const SizedBox(height: 8),
               Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
             ],

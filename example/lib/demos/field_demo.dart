@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -102,40 +102,40 @@ class _FieldDemoState extends State<_FieldDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final digits = [FilteringTextInputFormatter.digitsOnly];
 
-    final payment = SlimeBody(
+    final payment = RubberBody(
       color: theme.surface,
       squishiness: 0.3,
       padding: const EdgeInsets.all(24),
-      child: SlimeFieldGroup(
+      child: RubberFieldGroup(
         spacing: 26,
         children: [
-          SlimeFieldSet(
+          RubberFieldSet(
             legend: const Text('Payment method'),
             description: const Text('All transactions are secure and encrypted.'),
             children: [
-              SlimeField(
+              RubberField(
                 label: const Text('Name on card'),
                 required: true,
                 error: _nameError,
                 shakeToken: _attempts,
                 focusNode: _nameFocus,
-                child: SlimeInput(controller: _name, focusNode: _nameFocus, placeholder: 'Mira Okafor'),
+                child: RubberInput(controller: _name, focusNode: _nameFocus, placeholder: 'Mira Okafor'),
               ),
-              SlimeField(
+              RubberField(
                 label: const Text('Card number'),
                 required: true,
                 description: const Text('Enter your 16-digit card number.'),
                 error: _cardError,
                 shakeToken: _attempts,
                 focusNode: _cardFocus,
-                child: SlimeInput(
+                child: RubberInput(
                   controller: _card,
                   focusNode: _cardFocus,
                   placeholder: '1234 5678 9012 3456',
-                  leading: const SlimeIcon(SlimeIcons.creditCard),
+                  leading: const RubberIcon(RubberIcons.creditCard),
                   keyboardType: TextInputType.number,
                   maxLength: 19,
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d ]'))],
@@ -146,11 +146,11 @@ class _FieldDemoState extends State<_FieldDemo> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: SlimeField(
+                    child: RubberField(
                       label: const Text('Month'),
                       error: _expiryError,
                       shakeToken: _attempts,
-                      child: SlimeInput(
+                      child: RubberInput(
                         controller: _month,
                         placeholder: 'MM',
                         maxLength: 2,
@@ -161,9 +161,9 @@ class _FieldDemoState extends State<_FieldDemo> {
                   ),
                   const SizedBox(width: 14),
                   Expanded(
-                    child: SlimeField(
+                    child: RubberField(
                       label: const Text('Year'),
-                      child: SlimeInput(
+                      child: RubberInput(
                         controller: _year,
                         placeholder: 'YY',
                         maxLength: 2,
@@ -174,11 +174,11 @@ class _FieldDemoState extends State<_FieldDemo> {
                   ),
                   const SizedBox(width: 14),
                   Expanded(
-                    child: SlimeField(
+                    child: RubberField(
                       label: const Text('CVV'),
                       error: _cvvError,
                       shakeToken: _attempts,
-                      child: SlimeInput(
+                      child: RubberInput(
                         controller: _cvv,
                         placeholder: '123',
                         maxLength: 4,
@@ -192,25 +192,25 @@ class _FieldDemoState extends State<_FieldDemo> {
               ),
             ],
           ),
-          const SlimeSeparator(),
-          SlimeFieldSet(
+          const RubberSeparator(),
+          RubberFieldSet(
             legend: const Text('Billing address'),
             description: const Text('The billing address associated with your payment method.'),
             children: [
-              SlimeField(
-                orientation: SlimeFieldOrientation.horizontal,
+              RubberField(
+                orientation: RubberFieldOrientation.horizontal,
                 label: const Text('Same as shipping address'),
                 onLabelTap: () => setState(() => _sameAsShipping = !_sameAsShipping),
-                child: SlimeCheckbox(
+                child: RubberCheckbox(
                   value: _sameAsShipping,
                   onChanged: (v) => setState(() => _sameAsShipping = v ?? false),
                 ),
               ),
             ],
           ),
-          SlimeField(
+          RubberField(
             label: const Text('Comments'),
-            child: SlimeInput(
+            child: RubberInput(
               controller: _comments,
               placeholder: 'Add any additional comments',
               maxLines: 4,
@@ -221,13 +221,13 @@ class _FieldDemoState extends State<_FieldDemo> {
             spacing: 12,
             runSpacing: 12,
             children: [
-              SlimeButton(onPressed: _pay, child: const Text('Submit')),
-              SlimeButton(variant: SlimeButtonVariant.outline, onPressed: _cancel, child: const Text('Cancel')),
+              RubberButton(onPressed: _pay, child: const Text('Submit')),
+              RubberButton(variant: RubberButtonVariant.outline, onPressed: _cancel, child: const Text('Cancel')),
             ],
           ),
           if (_paid)
-            const SlimeAlert(
-              variant: SlimeAlertVariant.success,
+            const RubberAlert(
+              variant: RubberAlertVariant.success,
               title: Text('Payment details saved'),
               description: Text('Nothing was charged: this is a demo.'),
             ),
@@ -253,17 +253,17 @@ class _FieldDemoState extends State<_FieldDemo> {
             alignment: Alignment.topLeft,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
-              child: SlimeFieldSet(
+              child: RubberFieldSet(
                 legend: const Text('Show these items on the desktop'),
                 description: const Text('Select the items you want to show on the desktop.'),
                 spacing: 14,
                 children: [
                   for (final entry in _desktop.entries)
-                    SlimeField(
-                      orientation: SlimeFieldOrientation.horizontal,
+                    RubberField(
+                      orientation: RubberFieldOrientation.horizontal,
                       label: Text(entry.key),
                       onLabelTap: () => setState(() => _desktop[entry.key] = !entry.value),
-                      child: SlimeCheckbox(
+                      child: RubberCheckbox(
                         value: entry.value,
                         onChanged: (v) => setState(() => _desktop[entry.key] = v ?? false),
                       ),
@@ -280,30 +280,30 @@ class _FieldDemoState extends State<_FieldDemo> {
             alignment: Alignment.topLeft,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
-              child: SlimeFieldGroup(
+              child: RubberFieldGroup(
                 children: [
-                  SlimeField(
-                    orientation: SlimeFieldOrientation.horizontal,
+                  RubberField(
+                    orientation: RubberFieldOrientation.horizontal,
                     trailingControl: true,
                     label: const Text('Sync settings'),
                     description: const Text('Keep your theme and shortcuts the same on every device.'),
                     onLabelTap: () => setState(() => _sync = !_sync),
-                    child: SlimeCheckbox(value: _sync, onChanged: (v) => setState(() => _sync = v ?? false)),
+                    child: RubberCheckbox(value: _sync, onChanged: (v) => setState(() => _sync = v ?? false)),
                   ),
-                  SlimeField(
-                    orientation: SlimeFieldOrientation.horizontal,
+                  RubberField(
+                    orientation: RubberFieldOrientation.horizontal,
                     trailingControl: true,
                     label: const Text('Beta features'),
                     description: const Text('Try new rubber before it has fully set.'),
                     onLabelTap: () => setState(() => _beta = !_beta),
-                    child: SlimeCheckbox(value: _beta, onChanged: (v) => setState(() => _beta = v ?? false)),
+                    child: RubberCheckbox(value: _beta, onChanged: (v) => setState(() => _beta = v ?? false)),
                   ),
-                  const SlimeField(
-                    orientation: SlimeFieldOrientation.horizontal,
+                  const RubberField(
+                    orientation: RubberFieldOrientation.horizontal,
                     trailingControl: true,
                     labelWidth: 110,
                     label: Text('Display name'),
-                    child: SlimeInput(placeholder: 'Jelly Bean'),
+                    child: RubberInput(placeholder: 'Jelly Bean'),
                   ),
                 ],
               ),
@@ -317,24 +317,24 @@ class _FieldDemoState extends State<_FieldDemo> {
             alignment: Alignment.topLeft,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
-              child: SlimeFieldGroup(
+              child: RubberFieldGroup(
                 children: [
-                  SlimeField(
+                  RubberField(
                     label: const Text('Username'),
                     description: const Text('Letters and numbers, no spaces.'),
                     error: _usernameError,
-                    child: SlimeInput(
+                    child: RubberInput(
                       controller: _username,
                       placeholder: 'squishy_duck',
-                      leading: const SlimeIcon(SlimeIcons.user),
+                      leading: const RubberIcon(RubberIcons.user),
                       invalid: _usernameError != null,
                     ),
                   ),
-                  const SlimeField(
+                  const RubberField(
                     label: Text('Workspace URL'),
                     description: Text('Ask an owner to change it.'),
                     disabled: true,
-                    child: SlimeInput(placeholder: 'slime.ui/jelly', enabled: false),
+                    child: RubberInput(placeholder: 'rubber.ui/jelly', enabled: false),
                   ),
                 ],
               ),

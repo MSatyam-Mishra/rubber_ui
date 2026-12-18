@@ -4,23 +4,23 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:slime_ui/src/components/button.dart';
-import 'package:slime_ui/src/components/dialog.dart';
-import 'package:slime_ui/src/components/drawer.dart';
-import 'package:slime_ui/src/components/sheet.dart';
-import 'package:slime_ui/src/components/sidebar.dart';
-import 'package:slime_ui/src/components/sonner.dart';
-import 'package:slime_ui/src/components/toast.dart';
-import 'package:slime_ui/src/foundation/slime_app.dart';
-import 'package:slime_ui/src/foundation/slime_body.dart';
-import 'package:slime_ui/src/foundation/slime_color.dart';
-import 'package:slime_ui/src/foundation/slime_icons.dart';
-import 'package:slime_ui/src/foundation/slime_indicator.dart';
-import 'package:slime_ui/src/foundation/slime_overlay.dart';
-import 'package:slime_ui/src/foundation/slime_theme.dart';
+import 'package:rubber_ui/src/components/button.dart';
+import 'package:rubber_ui/src/components/dialog.dart';
+import 'package:rubber_ui/src/components/drawer.dart';
+import 'package:rubber_ui/src/components/sheet.dart';
+import 'package:rubber_ui/src/components/sidebar.dart';
+import 'package:rubber_ui/src/components/sonner.dart';
+import 'package:rubber_ui/src/components/toast.dart';
+import 'package:rubber_ui/src/foundation/rubber_app.dart';
+import 'package:rubber_ui/src/foundation/rubber_body.dart';
+import 'package:rubber_ui/src/foundation/rubber_color.dart';
+import 'package:rubber_ui/src/foundation/rubber_icons.dart';
+import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
+import 'package:rubber_ui/src/foundation/rubber_overlay.dart';
+import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
-Widget app(Widget child) => SlimeApp(
-      theme: SlimeThemeData.light(alive: false),
+Widget app(Widget child) => RubberApp(
+      theme: RubberThemeData.light(alive: false),
       home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
     );
 
@@ -32,14 +32,14 @@ Future<void> frames(WidgetTester t, [int n = 20]) async {
 
 /// A button that calls [onPressed] with a context inside the app.
 Widget opener(void Function(BuildContext context) onPressed, {String label = 'Open'}) =>
-    Builder(builder: (context) => SlimeButton(onPressed: () => onPressed(context), child: Text(label)));
+    Builder(builder: (context) => RubberButton(onPressed: () => onPressed(context), child: Text(label)));
 
-final Finder closeIcon = find.byWidgetPredicate((w) => w is SlimeIcon && w.icon == SlimeIcons.close);
+final Finder closeIcon = find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.close);
 
 Future<void> clearToasts(WidgetTester tester) async {
-  SlimeSonner.dismiss();
+  RubberSonner.dismiss();
   await frames(tester, 30);
-  SlimeSonner.config = const SlimeToasterConfig();
+  RubberSonner.config = const RubberToasterConfig();
 }
 
 void main() {
@@ -47,12 +47,12 @@ void main() {
     testWidgets('opens, shows its parts and closes with the x button', (tester) async {
       Object? result = 'unset';
       await tester.pumpWidget(app(opener((c) async {
-        result = await showSlimeDialog<String>(
+        result = await showRubberDialog<String>(
           context: c,
-          builder: (_) => const SlimeDialog(
+          builder: (_) => const RubberDialog(
             title: Text('Edit profile'),
             description: Text('Make changes to your profile here.'),
-            actions: [SlimeDialogClose(result: 'saved', child: Text('Save changes'))],
+            actions: [RubberDialogClose(result: 'saved', child: Text('Save changes'))],
             child: Text('Body content'),
           ),
         );
@@ -73,11 +73,11 @@ void main() {
     testWidgets('footer action returns a result', (tester) async {
       Object? result;
       await tester.pumpWidget(app(opener((c) async {
-        result = await showSlimeDialog<String>(
+        result = await showRubberDialog<String>(
           context: c,
-          builder: (_) => const SlimeDialog(
+          builder: (_) => const RubberDialog(
             title: Text('Edit profile'),
-            actions: [SlimeDialogClose(result: 'saved', child: Text('Save changes'))],
+            actions: [RubberDialogClose(result: 'saved', child: Text('Save changes'))],
           ),
         );
       })));
@@ -92,10 +92,10 @@ void main() {
     testWidgets('closes on barrier tap and Escape, unless the barrier is not dismissible', (tester) async {
       var dismissible = true;
       await tester.pumpWidget(app(opener((c) {
-        showSlimeDialog<void>(
+        showRubberDialog<void>(
           context: c,
           barrierDismissible: dismissible,
-          builder: (_) => const SlimeDialog(title: Text('Hello')),
+          builder: (_) => const RubberDialog(title: Text('Hello')),
         );
       })));
 
@@ -124,11 +124,11 @@ void main() {
 
     testWidgets('long content scrolls inside the dialog', (tester) async {
       await tester.pumpWidget(app(opener((c) {
-        showSlimeDialog<void>(
+        showRubberDialog<void>(
           context: c,
-          builder: (_) => SlimeDialog(
+          builder: (_) => RubberDialog(
             title: const Text('Terms'),
-            actions: const [SlimeDialogClose(child: Text('Accept'))],
+            actions: const [RubberDialogClose(child: Text('Accept'))],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [for (var i = 0; i < 60; i++) Text('Clause $i')],
@@ -151,14 +151,14 @@ void main() {
   });
 
   group('Sheet', () {
-    Widget sheetApp({SlimeSide side = SlimeSide.right, ValueChanged<Object?>? onResult}) => app(opener((c) async {
-          final r = await showSlimeSheet<String>(
+    Widget sheetApp({RubberSide side = RubberSide.right, ValueChanged<Object?>? onResult}) => app(opener((c) async {
+          final r = await showRubberSheet<String>(
             context: c,
             side: side,
-            builder: (_) => const SlimeSheet(
+            builder: (_) => const RubberSheet(
               title: Text('Sheet title'),
               description: Text('Sheet description'),
-              actions: [SlimeDialogClose(result: 'saved', child: Text('Save'))],
+              actions: [RubberDialogClose(result: 'saved', child: Text('Save'))],
               child: Text('Sheet body'),
             ),
           );
@@ -166,20 +166,20 @@ void main() {
         }));
 
     testWidgets('slides in from each side and sits against that edge', (tester) async {
-      for (final side in SlimeSide.values) {
+      for (final side in RubberSide.values) {
         await tester.pumpWidget(sheetApp(side: side));
         await tester.tap(find.text('Open'));
         await frames(tester);
         final r = tester.getRect(find.text('Sheet title'));
         switch (side) {
-          case SlimeSide.right:
+          case RubberSide.right:
             expect(r.left, greaterThan(800 - 384 - 1));
-          case SlimeSide.left:
+          case RubberSide.left:
             expect(r.right, lessThan(384));
             expect(r.left, greaterThan(0));
-          case SlimeSide.top:
+          case RubberSide.top:
             expect(r.top, lessThan(60));
-          case SlimeSide.bottom:
+          case RubberSide.bottom:
             expect(r.top, greaterThan(300));
         }
         await tester.sendKeyEvent(LogicalKeyboardKey.escape);
@@ -246,13 +246,13 @@ void main() {
 
   group('Drawer', () {
     Widget drawerApp({List<double>? snapPoints}) => app(opener((c) {
-          showSlimeDrawer<void>(
+          showRubberDrawer<void>(
             context: c,
             snapPoints: snapPoints,
-            builder: (_) => const SlimeDrawer(
+            builder: (_) => const RubberDrawer(
               title: Text('Move Goal'),
               description: Text('Set your daily activity goal.'),
-              actions: [SlimeDialogClose(child: Text('Cancel'))],
+              actions: [RubberDialogClose(child: Text('Cancel'))],
               child: SizedBox(height: 120, child: Center(child: Text('350'))),
             ),
           );
@@ -262,7 +262,7 @@ void main() {
       await tester.pumpWidget(drawerApp());
       await tester.tap(find.text('Open'));
       await frames(tester);
-      expect(find.byType(SlimeSheetHandle), findsOneWidget);
+      expect(find.byType(RubberSheetHandle), findsOneWidget);
       final rest = tester.getRect(find.text('Move Goal'));
       expect(rest.top, greaterThan(250));
       expect(tester.getRect(find.text('Cancel')).bottom, lessThan(600));
@@ -306,7 +306,7 @@ void main() {
     testWidgets('shows a toast that dismisses itself', (tester) async {
       var autoClosed = 0;
       await tester.pumpWidget(app(opener((c) {
-        SlimeSonner.show(
+        RubberSonner.show(
           c,
           'Event has been created',
           description: 'Sunday, December 03, 2023 at 9:00 AM',
@@ -320,28 +320,28 @@ void main() {
       final r = tester.getRect(find.text('Event has been created'));
       expect(r.left, greaterThan(400));
       expect(r.top, greaterThan(450));
-      expect(SlimeSonner.ids, hasLength(1));
+      expect(RubberSonner.ids, hasLength(1));
 
       await frames(tester, 40);
       expect(find.text('Event has been created'), findsNothing);
       expect(autoClosed, 1);
-      expect(SlimeSonner.ids, isEmpty);
+      expect(RubberSonner.ids, isEmpty);
     });
 
     testWidgets('action runs its callback and dismisses the toast', (tester) async {
       var undone = 0;
       var dismissed = 0;
       await tester.pumpWidget(app(opener((c) {
-        SlimeSonner.success(
+        RubberSonner.success(
           c,
           'Saved',
-          action: SlimeSonnerAction(label: 'Undo', onPressed: () => undone++),
+          action: RubberSonnerAction(label: 'Undo', onPressed: () => undone++),
           onDismissed: () => dismissed++,
         );
       })));
       await tester.tap(find.text('Open'));
       await frames(tester);
-      expect(find.byWidgetPredicate((w) => w is SlimeIcon && w.icon == SlimeIcons.circleCheck), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.circleCheck), findsOneWidget);
       await tester.tap(find.text('Undo'));
       await frames(tester);
       expect(undone, 1);
@@ -352,7 +352,7 @@ void main() {
     testWidgets('promise turns a loading toast into a success toast', (tester) async {
       final completer = Completer<String>();
       await tester.pumpWidget(app(opener((c) {
-        SlimeSonner.promise<String>(
+        RubberSonner.promise<String>(
           c,
           completer.future,
           loading: 'Loading...',
@@ -375,16 +375,16 @@ void main() {
       final completer = Completer<int>();
       late Object other;
       await tester.pumpWidget(app(opener((c) {
-        SlimeSonner.promise<int>(c, completer.future, loading: 'Working', success: (_) => 'Done', error: (e) => 'Failed: $e');
-        other = SlimeSonner.info(c, 'Heads up');
+        RubberSonner.promise<int>(c, completer.future, loading: 'Working', success: (_) => 'Done', error: (e) => 'Failed: $e');
+        other = RubberSonner.info(c, 'Heads up');
       })));
       await tester.tap(find.text('Open'));
       await frames(tester);
       completer.completeError('boom');
       await frames(tester);
       expect(find.text('Failed: boom'), findsOneWidget);
-      expect(find.byWidgetPredicate((w) => w is SlimeIcon && w.icon == SlimeIcons.circleAlert), findsOneWidget);
-      SlimeSonner.dismiss(other);
+      expect(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.circleAlert), findsOneWidget);
+      RubberSonner.dismiss(other);
       await frames(tester);
       expect(find.text('Heads up'), findsNothing);
       expect(find.text('Failed: boom'), findsOneWidget);
@@ -392,7 +392,7 @@ void main() {
     });
 
     testWidgets('swiping right dismisses, a short swipe snaps back', (tester) async {
-      await tester.pumpWidget(app(opener((c) => SlimeSonner.show(c, 'Swipe me', duration: SlimeSonner.forever))));
+      await tester.pumpWidget(app(opener((c) => RubberSonner.show(c, 'Swipe me', duration: RubberSonner.forever))));
       await tester.tap(find.text('Open'));
       await frames(tester);
       final rest = tester.getRect(find.text('Swipe me'));
@@ -407,13 +407,13 @@ void main() {
       await tester.drag(find.text('Swipe me'), const Offset(220, 0));
       await frames(tester);
       expect(find.text('Swipe me'), findsNothing);
-      expect(SlimeSonner.ids, isEmpty);
+      expect(RubberSonner.ids, isEmpty);
     });
 
     testWidgets('hovering pauses the timer and fans the pile out', (tester) async {
       await tester.pumpWidget(app(opener((c) {
         for (final name in ['First', 'Second', 'Third']) {
-          SlimeSonner.show(c, name, duration: const Duration(seconds: 2));
+          RubberSonner.show(c, name, duration: const Duration(seconds: 2));
         }
       })));
       await tester.tap(find.text('Open'));
@@ -430,37 +430,37 @@ void main() {
 
       await frames(tester, 60); // 3 s: paused while hovered
       expect(find.text('Third'), findsOneWidget);
-      expect(SlimeSonner.ids, hasLength(3));
+      expect(RubberSonner.ids, hasLength(3));
 
       await mouse.moveTo(const Offset(5, 5));
       await frames(tester, 60);
-      expect(SlimeSonner.ids, isEmpty);
+      expect(RubberSonner.ids, isEmpty);
       expect(find.text('Third'), findsNothing);
       await mouse.removePointer();
     });
 
     testWidgets('toasts use the theme of the context that showed them', (tester) async {
-      await tester.pumpWidget(SlimeApp(
-        theme: SlimeThemeData.light(alive: false),
-        home: SlimeTheme(
-          data: SlimeThemeData.dark(alive: false),
-          child: Center(child: opener((c) => SlimeSonner.show(c, 'Dark toast'))),
+      await tester.pumpWidget(RubberApp(
+        theme: RubberThemeData.light(alive: false),
+        home: RubberTheme(
+          data: RubberThemeData.dark(alive: false),
+          child: Center(child: opener((c) => RubberSonner.show(c, 'Dark toast'))),
         ),
       ));
       await tester.tap(find.text('Open'));
       await frames(tester);
-      final body = tester.widget<SlimeBody>(
-        find.ancestor(of: find.text('Dark toast'), matching: find.byType(SlimeBody)).first,
+      final body = tester.widget<RubberBody>(
+        find.ancestor(of: find.text('Dark toast'), matching: find.byType(RubberBody)).first,
       );
-      expect(body.color, SlimeColor.nebula);
+      expect(body.color, RubberColor.nebula);
       await clearToasts(tester);
     });
 
     testWidgets('custom toasts, positions and the visible limit', (tester) async {
-      SlimeSonner.config = const SlimeToasterConfig(position: SlimeSonnerPosition.topCenter, visibleToasts: 2);
+      RubberSonner.config = const RubberToasterConfig(position: RubberSonnerPosition.topCenter, visibleToasts: 2);
       await tester.pumpWidget(app(opener((c) {
         for (var i = 0; i < 4; i++) {
-          SlimeSonner.custom(c, builder: (context, dismiss) => Text('Custom $i'), padding: const EdgeInsets.all(16));
+          RubberSonner.custom(c, builder: (context, dismiss) => Text('Custom $i'), padding: const EdgeInsets.all(16));
         }
       })));
       await tester.tap(find.text('Open'));
@@ -468,7 +468,7 @@ void main() {
       final r = tester.getRect(find.text('Custom 3'));
       expect(r.top, lessThan(100));
       expect((r.center.dx - 400).abs(), lessThan(200));
-      expect(SlimeSonner.ids, hasLength(4));
+      expect(RubberSonner.ids, hasLength(4));
       // Only the two newest are visible.
       double opacityOf(String text) => tester
           .widget<Opacity>(find.ancestor(of: find.text(text), matching: find.byType(Opacity)).last)
@@ -485,14 +485,14 @@ void main() {
       await tester.pumpWidget(app(Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          opener((c) => SlimeToast.show(c, title: 'Scheduled: Catch up', description: 'Friday at 5:57 PM'), label: 'One'),
+          opener((c) => RubberToast.show(c, title: 'Scheduled: Catch up', description: 'Friday at 5:57 PM'), label: 'One'),
           opener(
-            (c) => SlimeToast.show(
+            (c) => RubberToast.show(
               c,
               title: 'Uh oh! Something went wrong.',
               description: 'There was a problem with your request.',
-              variant: SlimeToastVariant.destructive,
-              action: SlimeToastAction(label: 'Try again', onPressed: () => retried++),
+              variant: RubberToastVariant.destructive,
+              action: RubberToastAction(label: 'Try again', onPressed: () => retried++),
             ),
             label: 'Two',
           ),
@@ -506,10 +506,10 @@ void main() {
       await frames(tester);
       expect(find.text('Scheduled: Catch up'), findsNothing);
       expect(find.text('Uh oh! Something went wrong.'), findsOneWidget);
-      final body = tester.widget<SlimeBody>(
-        find.ancestor(of: find.text('Uh oh! Something went wrong.'), matching: find.byType(SlimeBody)).first,
+      final body = tester.widget<RubberBody>(
+        find.ancestor(of: find.text('Uh oh! Something went wrong.'), matching: find.byType(RubberBody)).first,
       );
-      expect(body.color, SlimeColor.cherry);
+      expect(body.color, RubberColor.cherry);
 
       await tester.tap(find.text('Try again'));
       await frames(tester);
@@ -522,10 +522,10 @@ void main() {
         mainAxisSize: MainAxisSize.min,
         children: [
           opener(
-            (c) => SlimeToast.show(c, description: 'Your message has been sent.', duration: const Duration(seconds: 1)),
+            (c) => RubberToast.show(c, description: 'Your message has been sent.', duration: const Duration(seconds: 1)),
             label: 'Short',
           ),
-          opener((c) => SlimeToast.show(c, description: 'Stays a while.', duration: const Duration(seconds: 30)), label: 'Long'),
+          opener((c) => RubberToast.show(c, description: 'Stays a while.', duration: const Duration(seconds: 30)), label: 'Long'),
         ],
       )));
       await tester.tap(find.text('Short'));
@@ -540,7 +540,7 @@ void main() {
       await tester.tap(closeIcon);
       await frames(tester);
       expect(find.text('Stays a while.'), findsNothing);
-      expect(SlimeSonner.ids, isEmpty);
+      expect(RubberSonner.ids, isEmpty);
     });
   });
 
@@ -551,9 +551,9 @@ void main() {
       ValueChanged<String>? onSelect,
       bool? collapsed,
     }) {
-      SlimeSidebarItem item(String label, {List<Widget> items = const [], bool enabled = true}) => SlimeSidebarItem(
+      RubberSidebarItem item(String label, {List<Widget> items = const [], bool enabled = true}) => RubberSidebarItem(
             label: label,
-            icon: const SlimeIcon(SlimeIcons.layers),
+            icon: const RubberIcon(RubberIcons.layers),
             active: active == label,
             enabled: enabled,
             onPressed: () => onSelect?.call(label),
@@ -562,36 +562,36 @@ void main() {
       return app(SizedBox(
         width: width,
         height: 500,
-        child: SlimeSidebarLayout(
+        child: RubberSidebarLayout(
           collapsed: collapsed,
-          sidebar: SlimeSidebar(
-            header: const SlimeSidebarItem(label: 'Acme Inc', subtitle: 'Enterprise', size: SlimeSidebarItemSize.lg),
-            footer: const SlimeSidebarItem(label: 'shadcn', subtitle: 'm@example.com', size: SlimeSidebarItemSize.lg),
+          sidebar: RubberSidebar(
+            header: const RubberSidebarItem(label: 'Acme Inc', subtitle: 'Enterprise', size: RubberSidebarItemSize.lg),
+            footer: const RubberSidebarItem(label: 'shadcn', subtitle: 'm@example.com', size: RubberSidebarItemSize.lg),
             children: [
-              SlimeSidebarGroup(
+              RubberSidebarGroup(
                 label: 'Platform',
                 children: [
                   item('Playground', items: [
-                    SlimeSidebarItem(label: 'History', active: active == 'History', onPressed: () => onSelect?.call('History')),
-                    SlimeSidebarItem(label: 'Starred', active: active == 'Starred'),
+                    RubberSidebarItem(label: 'History', active: active == 'History', onPressed: () => onSelect?.call('History')),
+                    RubberSidebarItem(label: 'Starred', active: active == 'Starred'),
                   ]),
                   item('Models'),
                   item('Disabled', enabled: false),
                 ],
               ),
-              const SlimeSidebarGroup(
+              const RubberSidebarGroup(
                 label: 'Projects',
                 collapsible: true,
-                children: [SlimeSidebarItem(label: 'Design Engineering')],
+                children: [RubberSidebarItem(label: 'Design Engineering')],
               ),
             ],
           ),
-          child: const Align(alignment: Alignment.topLeft, child: SlimeSidebarTrigger()),
+          child: const Align(alignment: Alignment.topLeft, child: RubberSidebarTrigger()),
         ),
       ));
     }
 
-    double sidebarWidth(WidgetTester tester) => tester.getSize(find.byType(SlimeSidebar)).width;
+    double sidebarWidth(WidgetTester tester) => tester.getSize(find.byType(RubberSidebar)).width;
 
     testWidgets('items fire, disabled items do not, the blob follows the active item', (tester) async {
       final selected = <String>[];
@@ -599,7 +599,7 @@ void main() {
       await frames(tester);
       expect(find.text('Platform'), findsOneWidget);
       expect(find.text('Acme Inc'), findsOneWidget);
-      expect(tester.widget<SlimeIndicator>(find.byType(SlimeIndicator)).active, isNotNull);
+      expect(tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active, isNotNull);
 
       await tester.tap(find.text('Models'));
       await tester.tap(find.text('Disabled'));
@@ -628,10 +628,10 @@ void main() {
       await tester.pumpWidget(sidebarApp(active: 'History'));
       await frames(tester);
       expect(find.text('History'), findsOneWidget);
-      final indicator = tester.widget<SlimeIndicator>(find.byType(SlimeIndicator));
+      final indicator = tester.widget<RubberIndicator>(find.byType(RubberIndicator));
       final owner = indicator.active;
       expect(owner, isA<State>());
-      expect((owner! as State).widget, isA<SlimeSidebarItem>().having((w) => w.label, 'label', 'History'));
+      expect((owner! as State).widget, isA<RubberSidebarItem>().having((w) => w.label, 'label', 'History'));
     });
 
     testWidgets('the trigger and Ctrl+B collapse it to an icon rail', (tester) async {
@@ -639,7 +639,7 @@ void main() {
       await frames(tester);
       expect(sidebarWidth(tester), moreOrLessEquals(256, epsilon: 1));
 
-      await tester.tap(find.byType(SlimeSidebarTrigger));
+      await tester.tap(find.byType(RubberSidebarTrigger));
       await frames(tester);
       expect(sidebarWidth(tester), moreOrLessEquals(64, epsilon: 1));
       expect(tester.takeException(), isNull);
@@ -657,15 +657,15 @@ void main() {
         width: 700,
         height: 400,
         child: StatefulBuilder(
-          builder: (context, setState) => SlimeSidebarLayout(
+          builder: (context, setState) => RubberSidebarLayout(
             collapsed: changes.isNotEmpty && changes.last,
             onCollapsedChanged: (v) => setState(() => changes.add(v)),
-            sidebar: const SlimeSidebar(children: [SlimeSidebarItem(label: 'Home')]),
-            child: const SlimeSidebarTrigger(),
+            sidebar: const RubberSidebar(children: [RubberSidebarItem(label: 'Home')]),
+            child: const RubberSidebarTrigger(),
           ),
         ),
       )));
-      await tester.tap(find.byType(SlimeSidebarTrigger));
+      await tester.tap(find.byType(RubberSidebarTrigger));
       await frames(tester);
       expect(changes, [true]);
       expect(sidebarWidth(tester), moreOrLessEquals(64, epsilon: 1));
@@ -674,14 +674,14 @@ void main() {
     testWidgets('narrow layouts open the sidebar as an overlay', (tester) async {
       await tester.pumpWidget(sidebarApp(width: 420));
       await frames(tester);
-      expect(find.byType(SlimeSidebar), findsNothing);
-      await tester.tap(find.byType(SlimeSidebarTrigger));
+      expect(find.byType(RubberSidebar), findsNothing);
+      await tester.tap(find.byType(RubberSidebarTrigger));
       await frames(tester);
-      expect(find.byType(SlimeSidebar), findsOneWidget);
+      expect(find.byType(RubberSidebar), findsOneWidget);
       expect(find.text('Models'), findsOneWidget);
       await tester.tapAt(const Offset(440, 300));
       await frames(tester);
-      expect(find.byType(SlimeSidebar), findsNothing);
+      expect(find.byType(RubberSidebar), findsNothing);
     });
   });
 }

@@ -7,14 +7,14 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_theme.dart';
 import 'button.dart';
 
-/// Shows a [SlimeSheet] (or any widget) in a rubber panel that slides in
+/// Shows a [RubberSheet] (or any widget) in a rubber panel that slides in
 /// from [side] of the screen.
 ///
 /// The panel springs in, overshoots so the rubber stretches, and slams into
@@ -27,12 +27,12 @@ import 'button.dart';
 /// the screen) or the fixed height of a top / bottom one (default: fits the
 /// content). [snapPoints] are fractions of the screen extent the panel can
 /// rest at; it opens at [initialSnap].
-Future<T?> showSlimeSheet<T>({
+Future<T?> showRubberSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
-  SlimeSide side = SlimeSide.right,
+  RubberSide side = RubberSide.right,
   double? size,
-  SlimeColor? color,
+  RubberColor? color,
   bool barrierDismissible = true,
   bool enableDrag = true,
   List<double>? snapPoints,
@@ -42,13 +42,13 @@ Future<T?> showSlimeSheet<T>({
 }) {
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
   return navigator.push<T>(
-    SlimeSheetRoute<T>(
+    RubberSheetRoute<T>(
       builder: builder,
       side: side,
       size: size,
       color: color,
       themes: InheritedTheme.capture(from: context, to: navigator.context),
-      scrimColor: SlimeTheme.of(context).barrierColor,
+      scrimColor: RubberTheme.of(context).barrierColor,
       barrierDismissible: barrierDismissible,
       enableDrag: enableDrag,
       snapPoints: snapPoints,
@@ -58,16 +58,16 @@ Future<T?> showSlimeSheet<T>({
   );
 }
 
-/// The popup route used by [showSlimeSheet]: a rubber panel attached to one
+/// The popup route used by [showRubberSheet]: a rubber panel attached to one
 /// edge of the screen, driven by springs and drags.
 ///
 /// The route paints its own blurred scrim (so it can thin out while the
 /// panel is dragged away) and wraps whatever [builder] returns in the rubber
-/// panel, so [builder] only provides the content (usually a [SlimeSheet]).
-class SlimeSheetRoute<T> extends PopupRoute<T> {
-  SlimeSheetRoute({
+/// panel, so [builder] only provides the content (usually a [RubberSheet]).
+class RubberSheetRoute<T> extends PopupRoute<T> {
+  RubberSheetRoute({
     required this.builder,
-    this.side = SlimeSide.right,
+    this.side = RubberSide.right,
     this.size,
     this.color,
     this.themes,
@@ -86,13 +86,13 @@ class SlimeSheetRoute<T> extends PopupRoute<T> {
   final WidgetBuilder builder;
 
   /// The edge the panel is attached to.
-  final SlimeSide side;
+  final RubberSide side;
 
   /// Width of a left / right panel, height of a top / bottom one.
   final double? size;
 
   /// Rubber of the panel. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Themes captured from the context that opened the sheet.
   final CapturedThemes? themes;
@@ -173,7 +173,7 @@ class SlimeSheetRoute<T> extends PopupRoute<T> {
 class _SheetScope extends InheritedWidget {
   const _SheetScope({required this.side, required this.stretch, required super.child});
 
-  final SlimeSide side;
+  final RubberSide side;
   final ValueListenable<double> stretch;
 
   static _SheetScope? maybeOf(BuildContext context) => context.getInheritedWidgetOfExactType<_SheetScope>();
@@ -185,7 +185,7 @@ class _SheetScope extends InheritedWidget {
 class _SheetFrame extends StatefulWidget {
   const _SheetFrame({required this.route, required this.animation, required this.child});
 
-  final SlimeSheetRoute<dynamic> route;
+  final RubberSheetRoute<dynamic> route;
   final Animation<double> animation;
   final Widget child;
 
@@ -210,7 +210,7 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
   /// open, negative = stretched further into the screen.
   late final AnimationController _pos = AnimationController.unbounded(vsync: this, value: 1)..addListener(_onPos);
   final ValueNotifier<double> _stretch = ValueNotifier<double>(0);
-  final SlimeController _body = SlimeController();
+  final RubberController _body = RubberController();
   final GlobalKey _panelKey = GlobalKey();
 
   bool _started = false;
@@ -223,12 +223,12 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
   double _extent = 0;
   Size _screen = Size.zero;
 
-  SlimeSheetRoute<dynamic> get _route => widget.route;
-  SlimeSide get _side => _route.side;
-  bool get _vertical => _side == SlimeSide.top || _side == SlimeSide.bottom;
+  RubberSheetRoute<dynamic> get _route => widget.route;
+  RubberSide get _side => _route.side;
+  bool get _vertical => _side == RubberSide.top || _side == RubberSide.bottom;
 
   /// +1 when "toward the edge" is the positive axis direction.
-  double get _outward => _side == SlimeSide.right || _side == SlimeSide.bottom ? 1 : -1;
+  double get _outward => _side == RubberSide.right || _side == RubberSide.bottom ? 1 : -1;
 
   /// Rest positions (in [_pos] units), one per snap point.
   List<double> get _rests {
@@ -332,10 +332,10 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
     if (box is! RenderBox || !box.hasSize) return;
     final s = box.size;
     final at = switch (_side) {
-      SlimeSide.right => Offset(0, s.height / 2),
-      SlimeSide.left => Offset(s.width, s.height / 2),
-      SlimeSide.bottom => Offset(s.width / 2, 0),
-      SlimeSide.top => Offset(s.width / 2, s.height),
+      RubberSide.right => Offset(0, s.height / 2),
+      RubberSide.left => Offset(s.width, s.height / 2),
+      RubberSide.bottom => Offset(s.width / 2, 0),
+      RubberSide.top => Offset(s.width / 2, s.height),
     };
     _body.poke(at, -strength);
   }
@@ -405,7 +405,7 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final route = _route;
     final side = _side;
     final vertical = _vertical;
@@ -417,10 +417,10 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
 
     // The content keeps clear of system insets on the edges it touches.
     final insets = switch (side) {
-      SlimeSide.right => EdgeInsets.only(top: safe.top, bottom: safe.bottom, right: safe.right),
-      SlimeSide.left => EdgeInsets.only(top: safe.top, bottom: safe.bottom, left: safe.left),
-      SlimeSide.bottom => EdgeInsets.only(left: safe.left, right: safe.right, bottom: safe.bottom),
-      SlimeSide.top => EdgeInsets.only(left: safe.left, right: safe.right, top: safe.top),
+      RubberSide.right => EdgeInsets.only(top: safe.top, bottom: safe.bottom, right: safe.right),
+      RubberSide.left => EdgeInsets.only(top: safe.top, bottom: safe.bottom, left: safe.left),
+      RubberSide.bottom => EdgeInsets.only(left: safe.left, right: safe.right, bottom: safe.bottom),
+      RubberSide.top => EdgeInsets.only(left: safe.left, right: safe.right, top: safe.top),
     };
     Widget content = _SheetScope(
       side: side,
@@ -454,8 +454,8 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
         final p = _effectivePos;
         final stretch = _stretchFor(p);
         final spacer = vertical ? SizedBox(height: _bleed + stretch) : SizedBox(width: _bleed + stretch);
-        final outerFirst = side == SlimeSide.left || side == SlimeSide.top;
-        Widget panel = SlimeBody(
+        final outerFirst = side == RubberSide.left || side == RubberSide.top;
+        Widget panel = RubberBody(
           key: _panelKey,
           controller: _body,
           color: color,
@@ -529,13 +529,13 @@ class _SheetLayout extends SingleChildLayoutDelegate {
     required this.shadow,
   });
 
-  final SlimeSide side;
+  final RubberSide side;
   final double hidden;
   final double bleed;
   final double stretch;
   final double shadow;
 
-  bool get _vertical => side == SlimeSide.top || side == SlimeSide.bottom;
+  bool get _vertical => side == RubberSide.top || side == RubberSide.bottom;
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
@@ -550,10 +550,10 @@ class _SheetLayout extends SingleChildLayoutDelegate {
     final visible = (_vertical ? childSize.height : childSize.width) - bleed;
     final travel = hidden * (visible - stretch + shadow);
     return switch (side) {
-      SlimeSide.right => Offset(size.width - visible + travel, 0),
-      SlimeSide.left => Offset(-bleed - travel, 0),
-      SlimeSide.bottom => Offset(0, size.height - visible + travel),
-      SlimeSide.top => Offset(0, -bleed - travel),
+      RubberSide.right => Offset(size.width - visible + travel, 0),
+      RubberSide.left => Offset(-bleed - travel, 0),
+      RubberSide.bottom => Offset(0, size.height - visible + travel),
+      RubberSide.top => Offset(0, -bleed - travel),
     };
   }
 
@@ -599,12 +599,12 @@ class _RenderExtentReporter extends RenderProxyBox {
 
 /// The content of a sheet: a header ([title], [description]), a scrollable
 /// body ([child]) and footer [actions], with a close (x) button. Show it with
-/// [showSlimeSheet].
+/// [showRubberSheet].
 ///
 /// In a left / right sheet the footer sits at the bottom of the screen; in a
 /// top / bottom sheet the content sets the height.
-class SlimeSheet extends StatelessWidget {
-  const SlimeSheet({
+class RubberSheet extends StatelessWidget {
+  const RubberSheet({
     super.key,
     this.title,
     this.description,
@@ -630,13 +630,13 @@ class SlimeSheet extends StatelessWidget {
   final EdgeInsets padding;
 
   /// The edge the enclosing sheet is attached to (null outside a sheet).
-  static SlimeSide? sideOf(BuildContext context) => _SheetScope.maybeOf(context)?.side;
+  static RubberSide? sideOf(BuildContext context) => _SheetScope.maybeOf(context)?.side;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    final side = sideOf(context) ?? SlimeSide.right;
-    final vertical = side == SlimeSide.top || side == SlimeSide.bottom;
+    final theme = RubberTheme.of(context);
+    final side = sideOf(context) ?? RubberSide.right;
+    final vertical = side == RubberSide.top || side == RubberSide.bottom;
     final on = DefaultTextStyle.of(context).style.color ?? theme.foreground;
     final hasHeader = title != null || description != null;
     final closeGap = showCloseButton ? 38.0 : 0.0;
@@ -703,9 +703,9 @@ class SlimeSheet extends StatelessWidget {
           Positioned(
             top: 12,
             right: 12,
-            child: SlimeButton.icon(
-              variant: SlimeButtonVariant.ghost,
-              icon: const SlimeIcon(SlimeIcons.close, size: 16),
+            child: RubberButton.icon(
+              variant: RubberButtonVariant.ghost,
+              icon: const RubberIcon(RubberIcons.close, size: 16),
               semanticLabel: closeLabel,
               onPressed: () => Navigator.of(context).maybePop(),
             ),
@@ -717,15 +717,15 @@ class SlimeSheet extends StatelessWidget {
 
 /// A grab handle for sheets and drawers: a little groove that stretches
 /// wider while the rubber is pulled.
-class SlimeSheetHandle extends StatelessWidget {
-  const SlimeSheetHandle({super.key, this.width = 46, this.padding = const EdgeInsets.only(top: 12, bottom: 4)});
+class RubberSheetHandle extends StatelessWidget {
+  const RubberSheetHandle({super.key, this.width = 46, this.padding = const EdgeInsets.only(top: 12, bottom: 4)});
 
   final double width;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final on = DefaultTextStyle.of(context).style.color ?? theme.foreground;
     final stretch = _SheetScope.maybeOf(context)?.stretch;
 

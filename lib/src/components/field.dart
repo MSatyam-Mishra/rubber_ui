@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_theme.dart';
 import 'label.dart';
 
-/// How a [SlimeField] lays out its label and control.
-enum SlimeFieldOrientation {
+/// How a [RubberField] lays out its label and control.
+enum RubberFieldOrientation {
   /// Label above the control (text fields, selects, text areas).
   vertical,
 
@@ -15,30 +15,30 @@ enum SlimeFieldOrientation {
 }
 
 /// Ink used for validation messages and invalid labels.
-Color _errorInk(SlimeThemeData theme) => theme.glow ? theme.destructive.colors.first : theme.destructive.deep;
+Color _errorInk(RubberThemeData theme) => theme.glow ? theme.destructive.colors.first : theme.destructive.deep;
 
 /// A form control with its label, helper text and validation message.
 ///
 /// ```dart
-/// SlimeField(
+/// RubberField(
 ///   label: const Text('Email'),
 ///   description: const Text('We never share it.'),
 ///   error: emailError,
-///   child: SlimeInput(placeholder: 'you@example.com'),
+///   child: RubberInput(placeholder: 'you@example.com'),
 /// )
 /// ```
 ///
 /// When [error] appears or changes, the whole field shakes like a jolted
 /// block of rubber (a horizontal jiggle that leans with its speed and rings
 /// down) and the message drops in under the control with a little bounce.
-class SlimeField extends StatefulWidget {
-  const SlimeField({
+class RubberField extends StatefulWidget {
+  const RubberField({
     super.key,
     required this.child,
     this.label,
     this.description,
     this.error,
-    this.orientation = SlimeFieldOrientation.vertical,
+    this.orientation = RubberFieldOrientation.vertical,
     this.trailingControl = false,
     this.labelWidth,
     this.required = false,
@@ -52,7 +52,7 @@ class SlimeField extends StatefulWidget {
   /// The control: an input, checkbox, switch, select...
   final Widget child;
 
-  /// Caption, usually a [Text]. Rendered with [SlimeLabel].
+  /// Caption, usually a [Text]. Rendered with [RubberLabel].
   final Widget? label;
 
   /// Muted helper text under the control (or under the label when horizontal).
@@ -62,7 +62,7 @@ class SlimeField extends StatefulWidget {
   /// destructive, the message drops in and the field shakes.
   final String? error;
 
-  final SlimeFieldOrientation orientation;
+  final RubberFieldOrientation orientation;
 
   /// Horizontal only: put the control after the label (a switch at the end
   /// of a settings row) instead of before it (a checkbox).
@@ -93,14 +93,14 @@ class SlimeField extends StatefulWidget {
   final double gap;
 
   @override
-  State<SlimeField> createState() => _SlimeFieldState();
+  State<RubberField> createState() => _RubberFieldState();
 }
 
-class _SlimeFieldState extends State<SlimeField> with SingleTickerProviderStateMixin {
+class _RubberFieldState extends State<RubberField> with SingleTickerProviderStateMixin {
   late final AnimationController _shake = AnimationController(vsync: this, duration: const Duration(milliseconds: 620));
 
   @override
-  void didUpdateWidget(SlimeField oldWidget) {
+  void didUpdateWidget(RubberField oldWidget) {
     super.didUpdateWidget(oldWidget);
     final error = widget.error;
     if (error == null) return;
@@ -124,13 +124,13 @@ class _SlimeFieldState extends State<SlimeField> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final invalid = widget.error != null;
-    final horizontal = widget.orientation == SlimeFieldOrientation.horizontal;
+    final horizontal = widget.orientation == RubberFieldOrientation.horizontal;
 
     Widget? label;
     if (widget.label != null) {
-      label = SlimeLabel.rich(
+      label = RubberLabel.rich(
         focusNode: widget.focusNode,
         onTap: widget.onLabelTap,
         required: widget.required,
@@ -152,7 +152,7 @@ class _SlimeFieldState extends State<SlimeField> with SingleTickerProviderStateM
       );
     }
 
-    final message = _SlimeFieldMessage(error: widget.error, topGap: widget.gap * 0.75);
+    final message = _RubberFieldMessage(error: widget.error, topGap: widget.gap * 0.75);
 
     Widget content;
     if (!horizontal) {
@@ -223,17 +223,17 @@ class _SlimeFieldState extends State<SlimeField> with SingleTickerProviderStateM
 }
 
 /// The validation message: drops in with a bounce, collapses away.
-class _SlimeFieldMessage extends StatefulWidget {
-  const _SlimeFieldMessage({required this.error, required this.topGap});
+class _RubberFieldMessage extends StatefulWidget {
+  const _RubberFieldMessage({required this.error, required this.topGap});
 
   final String? error;
   final double topGap;
 
   @override
-  State<_SlimeFieldMessage> createState() => _SlimeFieldMessageState();
+  State<_RubberFieldMessage> createState() => _RubberFieldMessageState();
 }
 
-class _SlimeFieldMessageState extends State<_SlimeFieldMessage> with SingleTickerProviderStateMixin {
+class _RubberFieldMessageState extends State<_RubberFieldMessage> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -247,7 +247,7 @@ class _SlimeFieldMessageState extends State<_SlimeFieldMessage> with SingleTicke
   bool _grow = true;
 
   @override
-  void didUpdateWidget(_SlimeFieldMessage oldWidget) {
+  void didUpdateWidget(_RubberFieldMessage oldWidget) {
     super.didUpdateWidget(oldWidget);
     final error = widget.error;
     if (error == oldWidget.error) return;
@@ -277,7 +277,7 @@ class _SlimeFieldMessageState extends State<_SlimeFieldMessage> with SingleTicke
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final text = Padding(
       padding: EdgeInsets.only(top: widget.topGap),
       child: Semantics(
@@ -344,14 +344,14 @@ class _MessageClip extends CustomClipper<Rect> {
 /// A group of related fields with a legend, like an HTML `<fieldset>`.
 ///
 /// ```dart
-/// SlimeFieldSet(
+/// RubberFieldSet(
 ///   legend: const Text('Billing address'),
 ///   description: const Text('The address tied to your card.'),
-///   children: [SlimeField(...), SlimeField(...)],
+///   children: [RubberField(...), RubberField(...)],
 /// )
 /// ```
-class SlimeFieldSet extends StatelessWidget {
-  const SlimeFieldSet({
+class RubberFieldSet extends StatelessWidget {
+  const RubberFieldSet({
     super.key,
     required this.children,
     this.legend,
@@ -376,8 +376,8 @@ class SlimeFieldSet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    Widget body = SlimeFieldGroup(spacing: spacing, children: children);
+    final theme = RubberTheme.of(context);
+    Widget body = RubberFieldGroup(spacing: spacing, children: children);
     if (disabled) {
       body = ExcludeFocus(
         child: IgnorePointer(child: Opacity(opacity: 0.55, child: body)),
@@ -411,8 +411,8 @@ class SlimeFieldSet extends StatelessWidget {
 }
 
 /// Stacks fields (or field sets) with consistent spacing.
-class SlimeFieldGroup extends StatelessWidget {
-  const SlimeFieldGroup({super.key, required this.children, this.spacing = 20});
+class RubberFieldGroup extends StatelessWidget {
+  const RubberFieldGroup({super.key, required this.children, this.spacing = 20});
 
   final List<Widget> children;
   final double spacing;

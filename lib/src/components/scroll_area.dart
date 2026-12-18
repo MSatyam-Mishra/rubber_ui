@@ -5,14 +5,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// Builds the scrollable of a [SlimeScrollArea.builder]; give [controller]
+/// Builds the scrollable of a [RubberScrollArea.builder]; give [controller]
 /// to it.
-typedef SlimeScrollAreaBuilder = Widget Function(BuildContext context, ScrollController controller);
+typedef RubberScrollAreaBuilder = Widget Function(BuildContext context, ScrollController controller);
 
 /// A scrollable region with rubber scrollbars.
 ///
@@ -23,10 +23,10 @@ typedef SlimeScrollAreaBuilder = Widget Function(BuildContext context, ScrollCon
 /// fades in while the pointer is over the area or the content scrolls.
 ///
 /// The default constructor makes [child] scrollable; use
-/// [SlimeScrollArea.builder] to wrap your own scrollable (a `ListView`,
+/// [RubberScrollArea.builder] to wrap your own scrollable (a `ListView`,
 /// `GridView`...) built with the given controller.
-class SlimeScrollArea extends StatefulWidget {
-  const SlimeScrollArea({
+class RubberScrollArea extends StatefulWidget {
+  const RubberScrollArea({
     super.key,
     required Widget this.child,
     this.controller,
@@ -40,9 +40,9 @@ class SlimeScrollArea extends StatefulWidget {
 
   /// Wraps the scrollable returned by [builder]; it must use the controller
   /// it is given and scroll along [scrollDirection].
-  const SlimeScrollArea.builder({
+  const RubberScrollArea.builder({
     super.key,
-    required SlimeScrollAreaBuilder this.builder,
+    required RubberScrollAreaBuilder this.builder,
     this.controller,
     this.scrollDirection = Axis.vertical,
     this.thickness = 10,
@@ -55,8 +55,8 @@ class SlimeScrollArea extends StatefulWidget {
   /// Content to scroll (default constructor).
   final Widget? child;
 
-  /// Builds a custom scrollable ([SlimeScrollArea.builder]).
-  final SlimeScrollAreaBuilder? builder;
+  /// Builds a custom scrollable ([RubberScrollArea.builder]).
+  final RubberScrollAreaBuilder? builder;
 
   /// One is created when omitted.
   final ScrollController? controller;
@@ -76,17 +76,17 @@ class SlimeScrollArea extends StatefulWidget {
   final bool alwaysShowScrollbar;
 
   /// Rubber of the thumb. Defaults to the theme's primary.
-  final SlimeColor? thumbColor;
+  final RubberColor? thumbColor;
 
   @override
-  State<SlimeScrollArea> createState() => _SlimeScrollAreaState();
+  State<RubberScrollArea> createState() => _RubberScrollAreaState();
 }
 
 class _Pulse extends ChangeNotifier {
   void ping() => notifyListeners();
 }
 
-class _SlimeScrollAreaState extends State<SlimeScrollArea> with TickerProviderStateMixin {
+class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProviderStateMixin {
   ScrollController? _ownController;
   late final AnimationController _fade = AnimationController(
     vsync: this,
@@ -139,7 +139,7 @@ class _SlimeScrollAreaState extends State<SlimeScrollArea> with TickerProviderSt
   }
 
   @override
-  void didUpdateWidget(SlimeScrollArea oldWidget) {
+  void didUpdateWidget(RubberScrollArea oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.alwaysShowScrollbar && !oldWidget.alwaysShowScrollbar) _fade.forward();
     if (!widget.alwaysShowScrollbar && oldWidget.alwaysShowScrollbar) _scheduleHide();
@@ -468,7 +468,7 @@ class _SlimeScrollAreaState extends State<SlimeScrollArea> with TickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     Widget scrollable = widget.builder != null
         ? widget.builder!(context, _controller)
         : SingleChildScrollView(
@@ -493,11 +493,11 @@ class _SlimeScrollAreaState extends State<SlimeScrollArea> with TickerProviderSt
         key: _trackKey,
         children: [
           Positioned.fill(
-            child: SlimeBody(
+            child: RubberBody(
               inset: true,
               circle: true,
               interactive: false,
-              texture: SlimeTexture.none,
+              texture: RubberTexture.none,
               elevation: 0,
               color: theme.surface,
             ),
@@ -505,7 +505,7 @@ class _SlimeScrollAreaState extends State<SlimeScrollArea> with TickerProviderSt
           Positioned.fill(
             child: CustomSingleChildLayout(
               delegate: _ThumbLayout(_pulse, _thumbRect),
-              child: SlimeBody(
+              child: RubberBody(
                 circle: true,
                 color: widget.thumbColor ?? theme.primary,
                 elevation: 0.7,

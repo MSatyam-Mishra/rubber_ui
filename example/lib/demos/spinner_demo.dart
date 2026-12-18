@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -20,11 +20,11 @@ Widget _build(BuildContext context) {
         child: DemoWrap(
           spacing: 26,
           children: [
-            SlimeSpinner(size: 16),
-            SlimeSpinner(size: 24),
-            SlimeSpinner(size: 36),
-            SlimeSpinner(size: 52, color: SlimeColor.lime),
-            SlimeSpinner(size: 52, color: SlimeColor.bubblegum),
+            RubberSpinner(size: 16),
+            RubberSpinner(size: 24),
+            RubberSpinner(size: 36),
+            RubberSpinner(size: 52, color: RubberColor.lime),
+            RubberSpinner(size: 52, color: RubberColor.bubblegum),
           ],
         ),
       ),
@@ -33,9 +33,9 @@ Widget _build(BuildContext context) {
         child: DemoWrap(
           spacing: 26,
           children: [
-            SlimeSpinner(style: SlimeSpinnerStyle.dots, size: 16),
-            SlimeSpinner(style: SlimeSpinnerStyle.dots, size: 26),
-            SlimeSpinner(style: SlimeSpinnerStyle.dots, size: 38, color: SlimeColor.honey),
+            RubberSpinner(style: RubberSpinnerStyle.dots, size: 16),
+            RubberSpinner(style: RubberSpinnerStyle.dots, size: 26),
+            RubberSpinner(style: RubberSpinnerStyle.dots, size: 38, color: RubberColor.honey),
           ],
         ),
       ),
@@ -43,9 +43,9 @@ Widget _build(BuildContext context) {
         title: 'In a button',
         child: DemoWrap(
           children: [
-            SlimeButton(loading: true, onPressed: () {}, child: const Text('Please wait')),
-            SlimeButton(
-              variant: SlimeButtonVariant.secondary,
+            RubberButton(loading: true, onPressed: () {}, child: const Text('Please wait')),
+            RubberButton(
+              variant: RubberButtonVariant.secondary,
               loading: true,
               onPressed: () {},
               child: const Text('Uploading'),

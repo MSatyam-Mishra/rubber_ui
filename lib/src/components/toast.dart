@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_theme.dart';
 import 'button.dart';
 import 'sonner.dart';
 
-/// Style of a [SlimeToast].
-enum SlimeToastVariant {
+/// Style of a [RubberToast].
+enum RubberToastVariant {
   /// Surface rubber.
   normal,
 
@@ -14,27 +14,27 @@ enum SlimeToastVariant {
   destructive,
 }
 
-/// Where [SlimeToast]s appear.
-enum SlimeToastPosition { topRight, bottomRight }
+/// Where [RubberToast]s appear.
+enum RubberToastPosition { topRight, bottomRight }
 
-/// The button of a [SlimeToast]. Pressing it also dismisses the toast.
+/// The button of a [RubberToast]. Pressing it also dismisses the toast.
 @immutable
-class SlimeToastAction {
-  const SlimeToastAction({required this.label, required this.onPressed});
+class RubberToastAction {
+  const RubberToastAction({required this.label, required this.onPressed});
 
   final String label;
   final VoidCallback onPressed;
 }
 
 /// The legacy toast API (shadcn's original `useToast`). Prefer
-/// [SlimeSonner] for new code.
+/// [RubberSonner] for new code.
 ///
 /// Shows one wide, single-column toast at a time (a new one replaces the
 /// current one) with a title, description, an optional action button on the
 /// right and a close button that appears on hover. It runs on the
-/// [SlimeSonner] toaster: it pops in with a splat, swipes away toward the
+/// [RubberSonner] toaster: it pops in with a splat, swipes away toward the
 /// screen edge, pauses while hovered and shrinks away when dismissed.
-abstract final class SlimeToast {
+abstract final class RubberToast {
   static Object? _current;
 
   /// Shows a toast and returns its id.
@@ -42,22 +42,22 @@ abstract final class SlimeToast {
     BuildContext context, {
     String? title,
     String? description,
-    SlimeToastAction? action,
-    SlimeToastVariant variant = SlimeToastVariant.normal,
+    RubberToastAction? action,
+    RubberToastVariant variant = RubberToastVariant.normal,
     Duration duration = const Duration(seconds: 5),
-    SlimeToastPosition position = SlimeToastPosition.bottomRight,
+    RubberToastPosition position = RubberToastPosition.bottomRight,
   }) {
     assert(title != null || description != null, 'A toast needs a title or a description.');
     final previous = _current;
-    if (previous != null) SlimeSonner.dismiss(previous);
-    final theme = SlimeTheme.of(context);
-    final destructive = variant == SlimeToastVariant.destructive;
-    final id = SlimeSonner.custom(
+    if (previous != null) RubberSonner.dismiss(previous);
+    final theme = RubberTheme.of(context);
+    final destructive = variant == RubberToastVariant.destructive;
+    final id = RubberSonner.custom(
       context,
       width: 420,
       duration: duration,
       color: destructive ? theme.destructive : theme.surface,
-      position: position == SlimeToastPosition.topRight ? SlimeSonnerPosition.topRight : SlimeSonnerPosition.bottomRight,
+      position: position == RubberToastPosition.topRight ? RubberSonnerPosition.topRight : RubberSonnerPosition.bottomRight,
       builder: (context, dismiss) => _LegacyToast(
         title: title,
         description: description,
@@ -73,7 +73,7 @@ abstract final class SlimeToast {
   /// Dismisses the toast with [id], or the current toast when [id] is null.
   static void dismiss([Object? id]) {
     final target = id ?? _current;
-    if (target != null) SlimeSonner.dismiss(target);
+    if (target != null) RubberSonner.dismiss(target);
   }
 }
 
@@ -88,7 +88,7 @@ class _LegacyToast extends StatefulWidget {
 
   final String? title;
   final String? description;
-  final SlimeToastAction? action;
+  final RubberToastAction? action;
   final bool destructive;
   final VoidCallback dismiss;
 
@@ -101,7 +101,7 @@ class _LegacyToastState extends State<_LegacyToast> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final on = DefaultTextStyle.of(context).style.color ?? theme.foreground;
     final action = widget.action;
 
@@ -133,9 +133,9 @@ class _LegacyToastState extends State<_LegacyToast> {
                 ),
                 if (action != null) ...[
                   const SizedBox(width: 14),
-                  SlimeButton(
-                    size: SlimeButtonSize.sm,
-                    variant: SlimeButtonVariant.outline,
+                  RubberButton(
+                    size: RubberButtonSize.sm,
+                    variant: RubberButtonVariant.outline,
                     color: widget.destructive ? theme.destructive : null,
                     onPressed: () {
                       action.onPressed();
@@ -163,7 +163,7 @@ class _LegacyToastState extends State<_LegacyToast> {
                     onTap: widget.dismiss,
                     child: Padding(
                       padding: const EdgeInsets.all(5),
-                      child: SlimeIcon(SlimeIcons.close, size: 14, color: on.withValues(alpha: 0.8)),
+                      child: RubberIcon(RubberIcons.close, size: 14, color: on.withValues(alpha: 0.8)),
                     ),
                   ),
                 ),

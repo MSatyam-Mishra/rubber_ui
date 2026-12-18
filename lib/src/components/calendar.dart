@@ -7,15 +7,15 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// How a [SlimeCalendar] selects days.
-enum SlimeCalendarMode {
+/// How a [RubberCalendar] selects days.
+enum RubberCalendarMode {
   /// One day: a single rubber blob travels to the picked day.
   single,
 
@@ -26,13 +26,13 @@ enum SlimeCalendarMode {
   range,
 }
 
-/// A span of days picked by a [SlimeCalendar] in range mode.
+/// A span of days picked by a [RubberCalendar] in range mode.
 ///
 /// [end] is null while only the start has been picked. [start] is never
 /// after [end].
 @immutable
-class SlimeCalendarRange {
-  const SlimeCalendarRange({required this.start, this.end});
+class RubberCalendarRange {
+  const RubberCalendarRange({required this.start, this.end});
 
   final DateTime start;
   final DateTime? end;
@@ -52,7 +52,7 @@ class SlimeCalendarRange {
 
   @override
   bool operator ==(Object other) =>
-      other is SlimeCalendarRange &&
+      other is RubberCalendarRange &&
       _dn(other.start) == _dn(start) &&
       (other.end == null ? end == null : end != null && _dn(other.end!) == _dn(end!));
 
@@ -60,8 +60,8 @@ class SlimeCalendarRange {
   int get hashCode => Object.hash(_dn(start), end == null ? null : _dn(end!));
 
   @override
-  String toString() => 'SlimeCalendarRange(${SlimeCalendar.formatDate(start, short: true)} - '
-      '${end == null ? '...' : SlimeCalendar.formatDate(end!, short: true)})';
+  String toString() => 'RubberCalendarRange(${RubberCalendar.formatDate(start, short: true)} - '
+      '${end == null ? '...' : RubberCalendar.formatDate(end!, short: true)})';
 }
 
 // ------------------------------------------------------------------ dates
@@ -95,10 +95,10 @@ int _daysIn(int year, int month) => DateTime.utc(year, month + 1, 0).day;
 /// [selectedDays] / [onSelectedDaysChanged], [selectedRange] /
 /// [onRangeChanged]. When the callback of the current mode is null the
 /// calendar is read-only.
-class SlimeCalendar extends StatefulWidget {
-  const SlimeCalendar({
+class RubberCalendar extends StatefulWidget {
+  const RubberCalendar({
     super.key,
-    this.mode = SlimeCalendarMode.single,
+    this.mode = RubberCalendarMode.single,
     this.selected,
     this.onSelected,
     this.selectedDays = const <DateTime>{},
@@ -125,23 +125,23 @@ class SlimeCalendar extends StatefulWidget {
   })  : assert(numberOfMonths >= 1),
         assert(weekStartsOn >= DateTime.monday && weekStartsOn <= DateTime.sunday);
 
-  final SlimeCalendarMode mode;
+  final RubberCalendarMode mode;
 
-  /// Selected day in [SlimeCalendarMode.single].
+  /// Selected day in [RubberCalendarMode.single].
   final DateTime? selected;
   final ValueChanged<DateTime>? onSelected;
 
-  /// Selected days in [SlimeCalendarMode.multiple].
+  /// Selected days in [RubberCalendarMode.multiple].
   final Set<DateTime> selectedDays;
   final ValueChanged<Set<DateTime>>? onSelectedDaysChanged;
 
   /// Upper limit of days in multiple mode (null = unlimited).
   final int? maxSelectedDays;
 
-  /// Selected span in [SlimeCalendarMode.range]. The first tap starts a new
+  /// Selected span in [RubberCalendarMode.range]. The first tap starts a new
   /// range, the second one completes it.
-  final SlimeCalendarRange? selectedRange;
-  final ValueChanged<SlimeCalendarRange>? onRangeChanged;
+  final RubberCalendarRange? selectedRange;
+  final ValueChanged<RubberCalendarRange>? onRangeChanged;
 
   /// First month shown. Defaults to the selection, then today.
   final DateTime? initialMonth;
@@ -176,7 +176,7 @@ class SlimeCalendar extends StatefulWidget {
   final bool surface;
 
   /// Rubber of the selection. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Size of a day cell. Shrinks (down to 24) when space is tight.
   final double cellSize;
@@ -220,7 +220,7 @@ class SlimeCalendar extends StatefulWidget {
   }
 
   @override
-  State<SlimeCalendar> createState() => _SlimeCalendarState();
+  State<RubberCalendar> createState() => _RubberCalendarState();
 }
 
 class _CalendarMoveIntent extends Intent {
@@ -233,7 +233,7 @@ class _CalendarMoveIntent extends Intent {
   final int weekEdge;
 }
 
-class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateMixin {
+class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStateMixin {
   static const _spring = SpringDescription(mass: 1, stiffness: 240, damping: 21);
 
   static const _shortcuts = <ShortcutActivator, Intent>{
@@ -254,7 +254,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
 
   late final AnimationController _slide = AnimationController.unbounded(vsync: this, value: 1);
   late final _CalendarFx _fx = _CalendarFx(this);
-  final SlimeController _card = SlimeController();
+  final RubberController _card = RubberController();
   FocusNode? _ownFocus;
 
   late DateTime _month;
@@ -265,20 +265,20 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
 
   DateTime? _single;
   Set<DateTime> _multi = {};
-  SlimeCalendarRange? _range;
+  RubberCalendarRange? _range;
 
   late int _focusDn;
   bool _showFocus = false;
   bool _hasFocus = false;
 
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeCalendar'));
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberCalendar'));
 
   DateTime get _today => _dateOnly(widget.today ?? DateTime.now());
 
   bool get _canSelect => switch (widget.mode) {
-        SlimeCalendarMode.single => widget.onSelected != null,
-        SlimeCalendarMode.multiple => widget.onSelectedDaysChanged != null,
-        SlimeCalendarMode.range => widget.onRangeChanged != null,
+        RubberCalendarMode.single => widget.onSelected != null,
+        RubberCalendarMode.multiple => widget.onSelectedDaysChanged != null,
+        RubberCalendarMode.range => widget.onRangeChanged != null,
       };
 
   @override
@@ -301,7 +301,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
   }
 
   @override
-  void didUpdateWidget(SlimeCalendar oldWidget) {
+  void didUpdateWidget(RubberCalendar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.selected != oldWidget.selected) {
       _single = widget.selected == null ? null : _dateOnly(widget.selected!);
@@ -326,12 +326,12 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
 
   // ------------------------------------------------------------- helpers
 
-  SlimeCalendarRange? _normalize(SlimeCalendarRange? r) {
+  RubberCalendarRange? _normalize(RubberCalendarRange? r) {
     if (r == null) return null;
     final s = _dateOnly(r.start);
     final e = r.end == null ? null : _dateOnly(r.end!);
-    if (e != null && e.isBefore(s)) return SlimeCalendarRange(start: e, end: s);
-    return SlimeCalendarRange(start: s, end: e);
+    if (e != null && e.isBefore(s)) return RubberCalendarRange(start: e, end: s);
+    return RubberCalendarRange(start: s, end: e);
   }
 
   DateTime _clampMonth(DateTime month) {
@@ -451,10 +451,10 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
     _focusDn = dn;
     _fx.setFocus(dn, _showFocus);
     switch (widget.mode) {
-      case SlimeCalendarMode.single:
+      case RubberCalendarMode.single:
         setState(() => _single = day);
         widget.onSelected!(day);
-      case SlimeCalendarMode.multiple:
+      case RubberCalendarMode.multiple:
         final next = {..._multi};
         if (!next.remove(day)) {
           final max = widget.maxSelectedDays;
@@ -467,15 +467,15 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
         setState(() => _multi = next);
         _fx.syncDiscs(next.map(_dn).toSet());
         widget.onSelectedDaysChanged!(Set.unmodifiable(next));
-      case SlimeCalendarMode.range:
+      case RubberCalendarMode.range:
         final r = _range;
-        final SlimeCalendarRange next;
+        final RubberCalendarRange next;
         if (r == null || r.end != null) {
-          next = SlimeCalendarRange(start: day);
+          next = RubberCalendarRange(start: day);
         } else if (dn < _dn(r.start)) {
-          next = SlimeCalendarRange(start: day, end: r.start);
+          next = RubberCalendarRange(start: day, end: r.start);
         } else {
-          next = SlimeCalendarRange(start: r.start, end: day);
+          next = RubberCalendarRange(start: r.start, end: day);
         }
         setState(() => _range = next);
         _fx.syncRange(next);
@@ -518,12 +518,12 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     _fx.reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return LayoutBuilder(builder: (context, constraints) => _buildCalendar(context, theme, constraints));
   }
 
-  Widget _buildCalendar(BuildContext context, SlimeThemeData theme, BoxConstraints constraints) {
+  Widget _buildCalendar(BuildContext context, RubberThemeData theme, BoxConstraints constraints) {
     final n = widget.numberOfMonths;
     const gap = 24.0, clipPad = 6.0;
     final pad = widget.surface ? 12.0 : 0.0;
@@ -558,7 +558,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
                   height: weekdayH,
                   child: Center(
                     child: Text(
-                      SlimeCalendar.weekdayNames[(widget.weekStartsOn - 1 + i) % 7].substring(0, 2),
+                      RubberCalendar.weekdayNames[(widget.weekStartsOn - 1 + i) % 7].substring(0, 2),
                       style: theme.typography.small.copyWith(color: theme.mutedForeground, fontSize: 12),
                     ),
                   ),
@@ -586,7 +586,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
             left: clipPad,
             top: 3,
             child: _NavButton(
-              icon: SlimeIcons.chevronLeft,
+              icon: RubberIcons.chevronLeft,
               label: _years ? 'Previous years' : 'Previous month',
               onPressed: _canPrev ? _prev : null,
             ),
@@ -595,7 +595,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
             right: clipPad,
             top: 3,
             child: _NavButton(
-              icon: SlimeIcons.chevronRight,
+              icon: RubberIcons.chevronRight,
               label: _years ? 'Next years' : 'Next month',
               onPressed: _canNext ? _next : null,
             ),
@@ -610,7 +610,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
     );
     result = DefaultTextStyle.merge(style: theme.textStyle, child: result);
     if (widget.surface) {
-      result = SlimeBody(
+      result = RubberBody(
         controller: _card,
         color: theme.surface,
         padding: EdgeInsets.all(pad),
@@ -621,9 +621,9 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
     return Semantics(container: true, label: widget.semanticLabel ?? 'Calendar', child: result);
   }
 
-  String _caption(DateTime month) => '${SlimeCalendar.monthNames[month.month - 1]} ${month.year}';
+  String _caption(DateTime month) => '${RubberCalendar.monthNames[month.month - 1]} ${month.year}';
 
-  Widget _buildCaptions(SlimeThemeData theme, double monthW, double gap, double clipPad) {
+  Widget _buildCaptions(RubberThemeData theme, double monthW, double gap, double clipPad) {
     final style = theme.textStyle.copyWith(fontSize: 14.5, fontWeight: FontWeight.w600, color: theme.foreground);
     if (_years) {
       return Center(
@@ -694,7 +694,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
 
   Widget _buildGridArea(
     BuildContext context,
-    SlimeThemeData theme,
+    RubberThemeData theme,
     double cell,
     double monthW,
     double totalW,
@@ -741,8 +741,8 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
       },
     );
 
-    grid = SlimeIndicator(
-      active: widget.mode == SlimeCalendarMode.single ? _single : null,
+    grid = RubberIndicator(
+      active: widget.mode == RubberCalendarMode.single ? _single : null,
       color: color,
       circle: true,
       inflate: const EdgeInsets.all(-2.5),
@@ -776,7 +776,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
     );
   }
 
-  Widget _buildMonth(SlimeThemeData theme, SlimeColor color, DateTime month, double cell, bool live) {
+  Widget _buildMonth(RubberThemeData theme, RubberColor color, DateTime month, double cell, bool live) {
     final first = _dn(month);
     final last = first + _daysIn(month.year, month.month) - 1;
     final firstCell = first - (month.weekday - widget.weekStartsOn + 7) % 7;
@@ -787,9 +787,9 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
     final base = theme.textStyle.copyWith(fontSize: 13.5, height: 1.1, fontWeight: FontWeight.w500, color: theme.foreground);
 
     bool marked(int dn) => switch (widget.mode) {
-          SlimeCalendarMode.single => dn == singleDn,
-          SlimeCalendarMode.multiple => _fx.discs[dn]?.on ?? false,
-          SlimeCalendarMode.range => dn == rangeStart || dn == rangeEnd,
+          RubberCalendarMode.single => dn == singleDn,
+          RubberCalendarMode.multiple => _fx.discs[dn]?.on ?? false,
+          RubberCalendarMode.range => dn == rangeStart || dn == rangeEnd,
         };
 
     Widget day(int dn) {
@@ -810,12 +810,12 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
         style = style.copyWith(fontWeight: FontWeight.w700);
       }
       final selected = switch (widget.mode) {
-        SlimeCalendarMode.single => dn == singleDn,
-        SlimeCalendarMode.multiple => _multi.contains(date),
-        SlimeCalendarMode.range => _range?.contains(date) ?? false,
+        RubberCalendarMode.single => dn == singleDn,
+        RubberCalendarMode.multiple => _multi.contains(date),
+        RubberCalendarMode.range => _range?.contains(date) ?? false,
       };
       final label = StringBuffer()
-        ..write('${SlimeCalendar.weekdayNames[date.weekday - 1]}, ${SlimeCalendar.formatDate(date)}');
+        ..write('${RubberCalendar.weekdayNames[date.weekday - 1]}, ${RubberCalendar.formatDate(date)}');
       if (isToday) label.write(', today');
       Widget w = _DayCell(
         size: cell,
@@ -827,8 +827,8 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
         onTap: () => _tapDay(date),
         onHover: () => _fx.hovered = dn,
       );
-      if (live && inMonth && widget.mode == SlimeCalendarMode.single) {
-        w = SlimeIndicatorTarget(id: date, child: w);
+      if (live && inMonth && widget.mode == RubberCalendarMode.single) {
+        w = RubberIndicatorTarget(id: date, child: w);
       }
       return w;
     }
@@ -871,14 +871,14 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
     );
   }
 
-  Widget _buildYears(SlimeThemeData theme) {
+  Widget _buildYears(RubberThemeData theme) {
     final color = theme.resolve(widget.color ?? theme.primary);
     final base = theme.textStyle.copyWith(fontSize: 14, fontWeight: FontWeight.w500, color: theme.foreground);
     Widget year(int y) {
       final disabled = (widget.minDate != null && y < widget.minDate!.year) || (widget.maxDate != null && y > widget.maxDate!.year);
       final current = y == _month.year;
       return Expanded(
-        child: SlimeIndicatorTarget(
+        child: RubberIndicatorTarget(
           id: y,
           child: Semantics(
             button: true,
@@ -909,7 +909,7 @@ class _SlimeCalendarState extends State<SlimeCalendar> with TickerProviderStateM
 
     return Padding(
       padding: const EdgeInsets.all(6),
-      child: SlimeIndicator(
+      child: RubberIndicator(
         active: _month.year,
         color: color,
         borderRadius: 12,
@@ -975,22 +975,22 @@ class _DayCell extends StatelessWidget {
 class _NavButton extends StatelessWidget {
   const _NavButton({required this.icon, required this.label, required this.onPressed});
 
-  final SlimeIcons icon;
+  final RubberIcons icon;
   final String label;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimePressable(
+    final theme = RubberTheme.of(context);
+    return RubberPressable(
       onPressed: onPressed,
       color: theme.secondary,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       circle: true,
       elevation: 0.6,
       padding: const EdgeInsets.all(7),
       semanticLabel: label,
-      child: SlimeIcon(icon, size: 16, color: theme.secondary.on),
+      child: RubberIcon(icon, size: 16, color: theme.secondary.on),
     );
   }
 }
@@ -1014,7 +1014,7 @@ class _CaptionButtonState extends State<_CaptionButton> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Semantics(
       button: true,
       expanded: widget.open,
@@ -1050,7 +1050,7 @@ class _CaptionButtonState extends State<_CaptionButton> {
                     turns: widget.open ? 0.5 : 0,
                     duration: const Duration(milliseconds: 420),
                     curve: Curves.elasticOut,
-                    child: SlimeIcon(SlimeIcons.chevronDown, size: 14, color: theme.mutedForeground),
+                    child: RubberIcon(RubberIcons.chevronDown, size: 14, color: theme.mutedForeground),
                   ),
                 ],
               ),
@@ -1150,7 +1150,7 @@ class _CalendarFx extends ChangeNotifier {
   int get startDn => _startDn;
   int? get endDn => _endDn;
 
-  void syncRange(SlimeCalendarRange? r, {bool animate = true}) {
+  void syncRange(RubberCalendarRange? r, {bool animate = true}) {
     if (r == null) {
       if (_band) {
         _band = false;
@@ -1279,10 +1279,10 @@ class _MonthPainter extends CustomPainter {
   final _CalendarFx fx;
   final int firstCell, first, last;
   final double cell;
-  final SlimeCalendarMode mode;
-  final SlimeColor color;
+  final RubberCalendarMode mode;
+  final RubberColor color;
   final bool dark;
-  final SlimeFinish finish;
+  final RubberFinish finish;
   final int today;
   final int? single;
   final bool showOutsideDays;
@@ -1290,9 +1290,9 @@ class _MonthPainter extends CustomPainter {
   final Color hoverColor, todayColor, focusColor;
 
   double get _shine => switch (finish) {
-        SlimeFinish.glossy => 1.0,
-        SlimeFinish.satin => 0.45,
-        SlimeFinish.matte => 0.0,
+        RubberFinish.glossy => 1.0,
+        RubberFinish.satin => 0.45,
+        RubberFinish.matte => 0.0,
       };
 
   bool _inMonth(int dn) => dn >= first && dn <= last;
@@ -1312,16 +1312,16 @@ class _MonthPainter extends CustomPainter {
     final h = fx.hovered;
     if (h != null && _shown(h) && canHover(h)) {
       final marked = switch (mode) {
-        SlimeCalendarMode.single => h == single,
-        SlimeCalendarMode.multiple => fx.discs[h]?.on ?? false,
-        SlimeCalendarMode.range => fx.band && (h == fx.startDn || h == fx.endDn),
+        RubberCalendarMode.single => h == single,
+        RubberCalendarMode.multiple => fx.discs[h]?.on ?? false,
+        RubberCalendarMode.range => fx.band && (h == fx.startDn || h == fx.endDn),
       };
       if (!marked) canvas.drawCircle(_center(h.toDouble()), r, Paint()..color = hoverColor);
     }
 
-    if (mode == SlimeCalendarMode.range && fx.band) _paintBand(canvas, r);
+    if (mode == RubberCalendarMode.range && fx.band) _paintBand(canvas, r);
 
-    if (mode == SlimeCalendarMode.multiple) {
+    if (mode == RubberCalendarMode.multiple) {
       for (final e in fx.discs.entries) {
         if (!_shown(e.key)) continue;
         final rr = r * e.value.scale;
@@ -1454,7 +1454,7 @@ List<double> _stops(int n) => [for (var i = 0; i < n; i++) n == 1 ? 0.0 : i / (n
 void _paintRubber(
   Canvas canvas,
   RRect rr,
-  SlimeColor color, {
+  RubberColor color, {
   required bool dark,
   double shine = 1,
   double opacity = 1,

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -47,15 +47,15 @@ class _TableDemoState extends State<_TableDemo> {
   int? _hovered;
 
   static const _columns = [
-    SlimeTableColumn(header: Text('Invoice'), width: 92),
-    SlimeTableColumn(header: Text('Status')),
-    SlimeTableColumn(header: Text('Method'), flex: 2),
-    SlimeTableColumn(header: Text('Amount'), alignment: AlignmentDirectional.centerEnd),
+    RubberTableColumn(header: Text('Invoice'), width: 92),
+    RubberTableColumn(header: Text('Status')),
+    RubberTableColumn(header: Text('Method'), flex: 2),
+    RubberTableColumn(header: Text('Amount'), alignment: AlignmentDirectional.centerEnd),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final total = _invoices.fold(0.0, (a, i) => a + i.amount);
     final pickedTotal = _invoices.where((i) => _picked.contains(i.id)).fold(0.0, (a, i) => a + i.amount);
     return Column(
@@ -64,14 +64,14 @@ class _TableDemoState extends State<_TableDemo> {
         DemoSection(
           title: 'Invoices',
           description: 'Header, body rows, a footer with the total and a caption. Move the pointer over the rows.',
-          child: SlimeTable(
+          child: RubberTable(
             caption: const Text('A list of your recent invoices.'),
             columns: _columns,
             minWidth: 440,
             onHoverChanged: (i) => setState(() => _hovered = i),
             rows: [
               for (final inv in _invoices)
-                SlimeTableRow(
+                RubberTableRow(
                   cells: [
                     Text(inv.id, style: const TextStyle(fontWeight: FontWeight.w600)),
                     Text(inv.status),
@@ -89,14 +89,14 @@ class _TableDemoState extends State<_TableDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SlimeTable(
+              RubberTable(
                 striped: true,
                 dense: true,
                 minWidth: 440,
                 columns: _columns,
                 rows: [
                   for (final inv in _invoices)
-                    SlimeTableRow(
+                    RubberTableRow(
                       selected: _picked.contains(inv.id),
                       semanticLabel: 'Invoice ${inv.id}',
                       onTap: () => setState(() => _picked.contains(inv.id) ? _picked.remove(inv.id) : _picked.add(inv.id)),
@@ -125,18 +125,18 @@ class _TableDemoState extends State<_TableDemo> {
         DemoSection(
           title: 'Plain',
           description: 'No hover blob, no footer.',
-          child: SlimeTable(
+          child: RubberTable(
             hoverHighlight: false,
             color: theme.secondary,
             columns: const [
-              SlimeTableColumn(header: Text('Flavor')),
-              SlimeTableColumn(header: Text('Squish'), alignment: AlignmentDirectional.center),
-              SlimeTableColumn(header: Text('Price'), alignment: AlignmentDirectional.centerEnd),
+              RubberTableColumn(header: Text('Flavor')),
+              RubberTableColumn(header: Text('Squish'), alignment: AlignmentDirectional.center),
+              RubberTableColumn(header: Text('Price'), alignment: AlignmentDirectional.centerEnd),
             ],
             rows: const [
-              SlimeTableRow(cells: [Text('Bubblegum'), Text('High'), Text('\$4.00')]),
-              SlimeTableRow(cells: [Text('Lime'), Text('Medium'), Text('\$3.50')]),
-              SlimeTableRow(cells: [Text('Honey'), Text('Low'), Text('\$5.25')]),
+              RubberTableRow(cells: [Text('Bubblegum'), Text('High'), Text('\$4.00')]),
+              RubberTableRow(cells: [Text('Lime'), Text('Medium'), Text('\$3.50')]),
+              RubberTableRow(cells: [Text('Honey'), Text('Low'), Text('\$5.25')]),
             ],
           ),
         ),
@@ -152,7 +152,7 @@ class _Status extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = switch (status) {
       'Paid' => theme.success,
       'Pending' => theme.warning,

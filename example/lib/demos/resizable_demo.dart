@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -27,11 +27,11 @@ class _ResizableDemoState extends State<_ResizableDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
 
     Widget frame(double height, Widget group) => SizedBox(
           height: height,
-          child: SlimeBody(
+          child: RubberBody(
             color: theme.surface,
             squishiness: 0.2,
             padding: const EdgeInsets.all(6),
@@ -51,31 +51,31 @@ class _ResizableDemoState extends State<_ResizableDemo> {
               constraints: const BoxConstraints(maxWidth: 520),
               child: frame(
                 240,
-                SlimeResizablePanelGroup(
+                RubberResizablePanelGroup(
                   children: [
-                    SlimeResizablePanel(
+                    RubberResizablePanel(
                       defaultSize: 0.5,
                       minSize: 0.2,
                       maxSize: 0.75,
                       child: _Tile(label: 'One', color: theme.primary),
                     ),
-                    const SlimeResizableHandle(),
-                    SlimeResizablePanel(
+                    const RubberResizableHandle(),
+                    RubberResizablePanel(
                       defaultSize: 0.5,
                       minSize: 0.25,
-                      child: SlimeResizablePanelGroup(
+                      child: RubberResizablePanelGroup(
                         direction: Axis.vertical,
                         children: [
-                          SlimeResizablePanel(
+                          RubberResizablePanel(
                             defaultSize: 0.25,
                             minSize: 0.2,
-                            child: _Tile(label: 'Two', color: SlimeColor.lime),
+                            child: _Tile(label: 'Two', color: RubberColor.lime),
                           ),
-                          const SlimeResizableHandle(),
-                          SlimeResizablePanel(
+                          const RubberResizableHandle(),
+                          RubberResizablePanel(
                             defaultSize: 0.75,
                             minSize: 0.25,
-                            child: _Tile(label: 'Three', color: SlimeColor.ocean),
+                            child: _Tile(label: 'Three', color: RubberColor.ocean),
                           ),
                         ],
                       ),
@@ -94,20 +94,20 @@ class _ResizableDemoState extends State<_ResizableDemo> {
               constraints: const BoxConstraints(maxWidth: 520),
               child: frame(
                 220,
-                SlimeResizablePanelGroup(
+                RubberResizablePanelGroup(
                   direction: Axis.vertical,
                   children: [
-                    SlimeResizablePanel(
+                    RubberResizablePanel(
                       defaultSize: 0.25,
                       minSize: 0.2,
                       maxSize: 0.6,
-                      child: _Tile(label: 'Header', color: SlimeColor.honey),
+                      child: _Tile(label: 'Header', color: RubberColor.honey),
                     ),
-                    const SlimeResizableHandle(),
-                    SlimeResizablePanel(
+                    const RubberResizableHandle(),
+                    RubberResizablePanel(
                       defaultSize: 0.75,
                       minSize: 0.3,
-                      child: _Tile(label: 'Content', color: SlimeColor.grape),
+                      child: _Tile(label: 'Content', color: RubberColor.grape),
                     ),
                   ],
                 ),
@@ -127,17 +127,17 @@ class _ResizableDemoState extends State<_ResizableDemo> {
                 children: [
                   frame(
                     220,
-                    SlimeResizablePanelGroup(
+                    RubberResizablePanelGroup(
                       onLayout: (sizes) => setState(() => _sizes = sizes),
                       children: [
-                        SlimeResizablePanel(
+                        RubberResizablePanel(
                           defaultSize: 0.25,
                           minSize: 0.15,
                           maxSize: 0.5,
-                          child: _Tile(label: 'Sidebar', color: SlimeColor.bubblegum),
+                          child: _Tile(label: 'Sidebar', color: RubberColor.bubblegum),
                         ),
-                        const SlimeResizableHandle(withHandle: true),
-                        SlimeResizablePanel(
+                        const RubberResizableHandle(withHandle: true),
+                        RubberResizablePanel(
                           defaultSize: 0.75,
                           child: _Tile(label: 'Content', color: theme.secondary),
                         ),
@@ -161,13 +161,13 @@ class _Tile extends StatelessWidget {
   const _Tile({required this.label, required this.color});
 
   final String label;
-  final SlimeColor color;
+  final RubberColor color;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(6),
-      child: SlimeBody(
+      child: RubberBody(
         color: color,
         squishiness: 0.6,
         child: SizedBox.expand(

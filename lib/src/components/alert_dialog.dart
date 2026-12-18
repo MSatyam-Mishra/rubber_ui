@@ -4,17 +4,17 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// Shows a modal [SlimeAlertDialog] (or any widget) above the current page.
+/// Shows a modal [RubberAlertDialog] (or any widget) above the current page.
 ///
 /// The dialog drops in, lands with a rubbery squash and bounce, and pops away
 /// when closed. Unlike a regular dialog it does not close on barrier tap by
 /// default: the user must pick an action (or press Escape).
-Future<T?> showSlimeAlertDialog<T>({
+Future<T?> showRubberAlertDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   bool barrierDismissible = false,
@@ -23,9 +23,9 @@ Future<T?> showSlimeAlertDialog<T>({
 }) {
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  final theme = SlimeTheme.of(context);
+  final theme = RubberTheme.of(context);
   return navigator.push<T>(
-    SlimeDialogRoute<T>(
+    RubberDialogRoute<T>(
       builder: builder,
       themes: themes,
       barrierColor: theme.barrierColor,
@@ -35,9 +35,9 @@ Future<T?> showSlimeAlertDialog<T>({
   );
 }
 
-/// The popup route used by [showSlimeAlertDialog].
-class SlimeDialogRoute<T> extends PopupRoute<T> {
-  SlimeDialogRoute({
+/// The popup route used by [showRubberAlertDialog].
+class RubberDialogRoute<T> extends PopupRoute<T> {
+  RubberDialogRoute({
     required this.builder,
     CapturedThemes? themes,
     Color? barrierColor,
@@ -83,12 +83,12 @@ class SlimeDialogRoute<T> extends PopupRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    return _SlimeDialogTransition(animation: animation, child: child);
+    return _RubberDialogTransition(animation: animation, child: child);
   }
 }
 
-class _SlimeDialogTransition extends StatelessWidget {
-  const _SlimeDialogTransition({required this.animation, required this.child});
+class _RubberDialogTransition extends StatelessWidget {
+  const _RubberDialogTransition({required this.animation, required this.child});
 
   final Animation<double> animation;
   final Widget child;
@@ -165,9 +165,9 @@ class _SlimeDialogTransition extends StatelessWidget {
 }
 
 /// A modal dialog that interrupts the user with important content and
-/// expects a response. Show it with [showSlimeAlertDialog].
-class SlimeAlertDialog extends StatelessWidget {
-  const SlimeAlertDialog({
+/// expects a response. Show it with [showRubberAlertDialog].
+class RubberAlertDialog extends StatelessWidget {
+  const RubberAlertDialog({
     super.key,
     required this.title,
     this.icon,
@@ -185,14 +185,14 @@ class SlimeAlertDialog extends StatelessWidget {
   /// Extra content below the description.
   final Widget? content;
 
-  /// Usually a [SlimeAlertDialogCancel] and a [SlimeAlertDialogAction].
+  /// Usually a [RubberAlertDialogCancel] and a [RubberAlertDialogAction].
   final List<Widget> actions;
-  final SlimeColor? color;
+  final RubberColor? color;
   final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final c = color ?? theme.surface;
     return Center(
       child: Padding(
@@ -210,11 +210,11 @@ class SlimeAlertDialog extends StatelessWidget {
               },
               child: FocusScope(
                 autofocus: true,
-                child: SlimeBody(
+                child: RubberBody(
                   color: c,
                   elevation: 2,
                   borderRadius: theme.radius + 8,
-                  entrance: SlimeEntrance.splat,
+                  entrance: RubberEntrance.splat,
                   entranceDelay: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.fromLTRB(26, 24, 26, 22),
                   child: Column(
@@ -261,9 +261,9 @@ class SlimeAlertDialog extends StatelessWidget {
   }
 }
 
-/// The confirming action of a [SlimeAlertDialog]. Closes the dialog with [result].
-class SlimeAlertDialogAction extends StatelessWidget {
-  const SlimeAlertDialogAction({
+/// The confirming action of a [RubberAlertDialog]. Closes the dialog with [result].
+class RubberAlertDialogAction extends StatelessWidget {
+  const RubberAlertDialogAction({
     super.key,
     required this.child,
     this.onPressed,
@@ -279,13 +279,13 @@ class SlimeAlertDialogAction extends StatelessWidget {
   /// Use the theme's destructive rubber.
   final bool destructive;
   final Object? result;
-  final SlimeColor? color;
+  final RubberColor? color;
   final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimePressable(
+    final theme = RubberTheme.of(context);
+    return RubberPressable(
       autofocus: autofocus,
       color: color ?? (destructive ? theme.destructive : theme.primary),
       onPressed: () {
@@ -297,9 +297,9 @@ class SlimeAlertDialogAction extends StatelessWidget {
   }
 }
 
-/// The dismissing action of a [SlimeAlertDialog]. Closes the dialog with [result].
-class SlimeAlertDialogCancel extends StatelessWidget {
-  const SlimeAlertDialogCancel({
+/// The dismissing action of a [RubberAlertDialog]. Closes the dialog with [result].
+class RubberAlertDialogCancel extends StatelessWidget {
+  const RubberAlertDialogCancel({
     super.key,
     required this.child,
     this.onPressed,
@@ -311,16 +311,16 @@ class SlimeAlertDialogCancel extends StatelessWidget {
   final Widget child;
   final VoidCallback? onPressed;
   final Object? result;
-  final SlimeColor? color;
+  final RubberColor? color;
   final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimePressable(
+    final theme = RubberTheme.of(context);
+    return RubberPressable(
       autofocus: autofocus,
       color: color ?? theme.secondary,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       onPressed: () {
         onPressed?.call();
         Navigator.of(context).pop(result);

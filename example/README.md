@@ -1,4 +1,4 @@
-# slime_ui_example
+# rubber_ui_example
 
 A new Flutter project.
 

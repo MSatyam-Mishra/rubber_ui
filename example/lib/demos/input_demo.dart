@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -32,23 +32,23 @@ class _InputDemoState extends State<_InputDemo> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const DemoSection(title: 'Default', child: SlimeInput(placeholder: 'Email')),
+          const DemoSection(title: 'Default', child: RubberInput(placeholder: 'Email')),
           DemoSection(
             title: 'With icons',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SlimeInput(placeholder: 'Search components...', leading: SlimeIcon(SlimeIcons.search)),
+                const RubberInput(placeholder: 'Search components...', leading: RubberIcon(RubberIcons.search)),
                 const SizedBox(height: 12),
-                SlimeInput(
+                RubberInput(
                   placeholder: 'Password',
                   obscureText: _obscure,
-                  leading: const SlimeIcon(SlimeIcons.lock),
+                  leading: const RubberIcon(RubberIcons.lock),
                   trailing: GestureDetector(
                     onTap: () => setState(() => _obscure = !_obscure),
                     child: MouseRegion(
                       cursor: SystemMouseCursors.click,
-                      child: SlimeIcon(_obscure ? SlimeIcons.eye : SlimeIcons.eyeOff, semanticLabel: 'Show password'),
+                      child: RubberIcon(_obscure ? RubberIcons.eye : RubberIcons.eyeOff, semanticLabel: 'Show password'),
                     ),
                   ),
                 ),
@@ -61,7 +61,7 @@ class _InputDemoState extends State<_InputDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SlimeInput(
+                RubberInput(
                   placeholder: 'you@example.com',
                   invalid: invalid,
                   onChanged: (v) => setState(() => _email = v),
@@ -73,11 +73,11 @@ class _InputDemoState extends State<_InputDemo> {
           ),
           const DemoSection(
             title: 'Disabled',
-            child: SlimeInput(placeholder: 'You cannot type here', enabled: false),
+            child: RubberInput(placeholder: 'You cannot type here', enabled: false),
           ),
           const DemoSection(
             title: 'Multi-line',
-            child: SlimeInput(placeholder: 'Tell us about your rubber...', maxLines: 5, minLines: 3),
+            child: RubberInput(placeholder: 'Tell us about your rubber...', maxLines: 5, minLines: 3),
           ),
         ],
       ),

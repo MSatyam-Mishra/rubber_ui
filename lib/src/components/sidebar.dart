@@ -5,43 +5,43 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_theme.dart';
 import 'button.dart';
 
-/// Which side of a [SlimeSidebarLayout] the sidebar is on.
-enum SlimeSidebarSide { left, right }
+/// Which side of a [RubberSidebarLayout] the sidebar is on.
+enum RubberSidebarSide { left, right }
 
-/// Height of a [SlimeSidebarItem]: [md] for navigation, [lg] for headers and
+/// Height of a [RubberSidebarItem]: [md] for navigation, [lg] for headers and
 /// footers (team switcher, user).
-enum SlimeSidebarItemSize { md, lg }
+enum RubberSidebarItemSize { md, lg }
 
 /// A sidebar next to the main content, with a collapsed "icon rail" state.
 ///
-/// Toggling [collapsed] (with a [SlimeSidebarTrigger] or Ctrl/Cmd+B) springs
+/// Toggling [collapsed] (with a [RubberSidebarTrigger] or Ctrl/Cmd+B) springs
 /// the sidebar between [width] and [railWidth] like jelly: it overshoots,
 /// the rubber's far edge trails behind and wobbles, and item labels fade and
 /// slide away. Below [mobileBreakpoint] the sidebar becomes an overlay that
 /// springs in over the content.
-class SlimeSidebarLayout extends StatefulWidget {
-  const SlimeSidebarLayout({
+class RubberSidebarLayout extends StatefulWidget {
+  const RubberSidebarLayout({
     super.key,
     required this.sidebar,
     required this.child,
     this.collapsed,
     this.defaultCollapsed = false,
     this.onCollapsedChanged,
-    this.side = SlimeSidebarSide.left,
+    this.side = RubberSidebarSide.left,
     this.width = 256,
     this.railWidth = 64,
     this.mobileBreakpoint = 600,
     this.enableShortcut = true,
   });
 
-  /// Usually a [SlimeSidebar].
+  /// Usually a [RubberSidebar].
   final Widget sidebar;
 
   /// The main content.
@@ -53,7 +53,7 @@ class SlimeSidebarLayout extends StatefulWidget {
   /// Initial state when [collapsed] is null.
   final bool defaultCollapsed;
   final ValueChanged<bool>? onCollapsedChanged;
-  final SlimeSidebarSide side;
+  final RubberSidebarSide side;
   final double width;
   final double railWidth;
 
@@ -64,21 +64,21 @@ class SlimeSidebarLayout extends StatefulWidget {
   final bool enableShortcut;
 
   /// The nearest layout's state, to read or toggle the sidebar.
-  static SlimeSidebarLayoutState? maybeOf(BuildContext context) =>
+  static RubberSidebarLayoutState? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_LayoutScope>()?.state;
 
-  static SlimeSidebarLayoutState of(BuildContext context) {
+  static RubberSidebarLayoutState of(BuildContext context) {
     final state = maybeOf(context);
-    assert(state != null, 'No SlimeSidebarLayout found in context.');
+    assert(state != null, 'No RubberSidebarLayout found in context.');
     return state!;
   }
 
   @override
-  State<SlimeSidebarLayout> createState() => SlimeSidebarLayoutState();
+  State<RubberSidebarLayout> createState() => RubberSidebarLayoutState();
 }
 
-/// The state of a [SlimeSidebarLayout]: read [collapsed], call [toggle].
-class SlimeSidebarLayoutState extends State<SlimeSidebarLayout> with TickerProviderStateMixin {
+/// The state of a [RubberSidebarLayout]: read [collapsed], call [toggle].
+class RubberSidebarLayoutState extends State<RubberSidebarLayout> with TickerProviderStateMixin {
   static final SpringDescription _spring = SpringDescription.withDampingRatio(mass: 1, stiffness: 250, ratio: 0.5);
 
   late bool _collapsedLocal = widget.defaultCollapsed;
@@ -142,7 +142,7 @@ class SlimeSidebarLayoutState extends State<SlimeSidebarLayout> with TickerProvi
   }
 
   @override
-  void didUpdateWidget(SlimeSidebarLayout oldWidget) {
+  void didUpdateWidget(RubberSidebarLayout oldWidget) {
     super.didUpdateWidget(oldWidget);
     final was = oldWidget.collapsed ?? _collapsedLocal;
     if (was != collapsed) _run(_expand, collapsed ? 0 : 1);
@@ -177,7 +177,7 @@ class SlimeSidebarLayoutState extends State<SlimeSidebarLayout> with TickerProvi
             if (mounted && !_mobileOpen) _overlay.value = 0;
           });
         }
-        final left = widget.side == SlimeSidebarSide.left;
+        final left = widget.side == RubberSidebarSide.left;
         Widget body;
         if (!mobile) {
           final sidebar = AnimatedBuilder(
@@ -195,7 +195,7 @@ class SlimeSidebarLayoutState extends State<SlimeSidebarLayout> with TickerProvi
                 : [Expanded(child: widget.child), sidebar],
           );
         } else {
-          final theme = SlimeTheme.of(context);
+          final theme = RubberTheme.of(context);
           final w = math.min(widget.width + 16, constraints.maxWidth * 0.86);
           body = Stack(
             children: [
@@ -255,7 +255,7 @@ class _LayoutScope extends InheritedWidget {
     required super.child,
   });
 
-  final SlimeSidebarLayoutState state;
+  final RubberSidebarLayoutState state;
   final bool collapsed;
   final bool mobile;
   final bool mobileOpen;
@@ -306,12 +306,12 @@ class _DepthScope extends InheritedWidget {
 }
 
 /// The sidebar itself: a slab of surface rubber with an optional [header],
-/// scrollable [children] (usually [SlimeSidebarGroup]s) and a [footer].
+/// scrollable [children] (usually [RubberSidebarGroup]s) and a [footer].
 ///
-/// The active [SlimeSidebarItem] is highlighted by a single rubber blob that
+/// The active [RubberSidebarItem] is highlighted by a single rubber blob that
 /// slides between items like goo.
-class SlimeSidebar extends StatefulWidget {
-  const SlimeSidebar({
+class RubberSidebar extends StatefulWidget {
+  const RubberSidebar({
     super.key,
     this.header,
     this.footer,
@@ -325,14 +325,14 @@ class SlimeSidebar extends StatefulWidget {
   final List<Widget> children;
 
   /// Rubber of the sidebar. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
   final String semanticLabel;
 
   @override
-  State<SlimeSidebar> createState() => _SlimeSidebarState();
+  State<RubberSidebar> createState() => _RubberSidebarState();
 }
 
-class _SlimeSidebarState extends State<SlimeSidebar> {
+class _RubberSidebarState extends State<RubberSidebar> {
   final _ActiveRegistry _registry = _ActiveRegistry();
 
   @override
@@ -344,7 +344,7 @@ class _SlimeSidebarState extends State<SlimeSidebar> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final c = widget.color ?? theme.surface;
     // Clipped so the blob never pokes out of the rubber while it shrinks.
     final scroll = ScrollConfiguration(
@@ -355,7 +355,7 @@ class _SlimeSidebarState extends State<SlimeSidebar> {
         child: ValueListenableBuilder<Object?>(
           valueListenable: _registry.owner,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
-          builder: (context, owner, child) => SlimeIndicator(
+          builder: (context, owner, child) => RubberIndicator(
             active: owner,
             color: theme.primary,
             borderRadius: theme.radius * 0.7,
@@ -373,7 +373,7 @@ class _SlimeSidebarState extends State<SlimeSidebar> {
         label: widget.semanticLabel,
         child: Padding(
           padding: const EdgeInsets.all(6),
-          child: SlimeBody(
+          child: RubberBody(
             color: c,
             borderRadius: theme.radius + 4,
             elevation: 1.3,
@@ -442,11 +442,11 @@ void _spring(AnimationController c, double target, BuildContext context) {
   );
 }
 
-/// A titled group of [SlimeSidebarItem]s. When [collapsible], tapping the
+/// A titled group of [RubberSidebarItem]s. When [collapsible], tapping the
 /// label springs the group open and shut. In the icon rail the label folds
 /// away.
-class SlimeSidebarGroup extends StatefulWidget {
-  const SlimeSidebarGroup({
+class RubberSidebarGroup extends StatefulWidget {
+  const RubberSidebarGroup({
     super.key,
     this.label,
     required this.children,
@@ -464,10 +464,10 @@ class SlimeSidebarGroup extends StatefulWidget {
   final Widget? action;
 
   @override
-  State<SlimeSidebarGroup> createState() => _SlimeSidebarGroupState();
+  State<RubberSidebarGroup> createState() => _RubberSidebarGroupState();
 }
 
-class _SlimeSidebarGroupState extends State<SlimeSidebarGroup> with SingleTickerProviderStateMixin {
+class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTickerProviderStateMixin {
   late bool _open = widget.initiallyExpanded || !widget.collapsible;
   late final AnimationController _anim = AnimationController.unbounded(vsync: this, value: _open ? 1 : 0);
   bool _hover = false;
@@ -487,8 +487,8 @@ class _SlimeSidebarGroupState extends State<SlimeSidebarGroup> with SingleTicker
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    final layout = SlimeSidebarLayout.maybeOf(context);
+    final theme = RubberTheme.of(context);
+    final layout = RubberSidebarLayout.maybeOf(context);
     final progress = layout?.labelProgress ?? kAlwaysCompleteAnimation;
     final muted = theme.foreground.withValues(alpha: _hover && widget.collapsible ? 0.85 : 0.6);
 
@@ -514,7 +514,7 @@ class _SlimeSidebarGroupState extends State<SlimeSidebarGroup> with SingleTicker
                   animation: _anim,
                   builder: (context, _) => Transform.rotate(
                     angle: _anim.value.clamp(0.0, 1.2) * math.pi / 2,
-                    child: SlimeIcon(SlimeIcons.chevronRight, size: 14, color: muted),
+                    child: RubberIcon(RubberIcons.chevronRight, size: 14, color: muted),
                   ),
                 ),
               if (widget.action != null) ...[
@@ -600,15 +600,15 @@ class _SlimeSidebarGroupState extends State<SlimeSidebarGroup> with SingleTicker
   }
 }
 
-/// A navigation entry of a [SlimeSidebar]: icon, label, optional subtitle,
-/// badge and trailing widget. Give it [items] (more [SlimeSidebarItem]s) to
+/// A navigation entry of a [RubberSidebar]: icon, label, optional subtitle,
+/// badge and trailing widget. Give it [items] (more [RubberSidebarItem]s) to
 /// make a collapsible sub-menu that springs open.
 ///
 /// When [active] it is highlighted by the sidebar's blob. A parent whose
 /// sub-menu is closed (or hidden in the icon rail) takes over the highlight
 /// of its active child.
-class SlimeSidebarItem extends StatefulWidget {
-  const SlimeSidebarItem({
+class RubberSidebarItem extends StatefulWidget {
+  const RubberSidebarItem({
     super.key,
     required this.label,
     this.icon,
@@ -619,13 +619,13 @@ class SlimeSidebarItem extends StatefulWidget {
     this.onPressed,
     this.items = const <Widget>[],
     this.initiallyOpen = false,
-    this.size = SlimeSidebarItemSize.md,
+    this.size = RubberSidebarItemSize.md,
     this.enabled = true,
   });
 
   final String label;
 
-  /// Leading icon (18 px for [SlimeSidebarItemSize.md], 32 px for lg).
+  /// Leading icon (18 px for [RubberSidebarItemSize.md], 32 px for lg).
   final Widget? icon;
 
   /// Second line (lg items: team plan, user email).
@@ -640,16 +640,16 @@ class SlimeSidebarItem extends StatefulWidget {
   /// Sub-items shown in a collapsible sub-menu.
   final List<Widget> items;
   final bool initiallyOpen;
-  final SlimeSidebarItemSize size;
+  final RubberSidebarItemSize size;
   final bool enabled;
 
-  bool get _hasActiveChild => items.any((w) => w is SlimeSidebarItem && (w.active || w._hasActiveChild));
+  bool get _hasActiveChild => items.any((w) => w is RubberSidebarItem && (w.active || w._hasActiveChild));
 
   @override
-  State<SlimeSidebarItem> createState() => _SlimeSidebarItemState();
+  State<RubberSidebarItem> createState() => _RubberSidebarItemState();
 }
 
-class _SlimeSidebarItemState extends State<SlimeSidebarItem> with SingleTickerProviderStateMixin {
+class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTickerProviderStateMixin {
   late bool _open = widget.initiallyOpen || widget._hasActiveChild;
   late final AnimationController _openAnim = AnimationController.unbounded(vsync: this, value: _open ? 1 : 0);
   bool _hover = false;
@@ -706,8 +706,8 @@ class _SlimeSidebarItemState extends State<SlimeSidebarItem> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    final layout = SlimeSidebarLayout.maybeOf(context);
+    final theme = RubberTheme.of(context);
+    final layout = RubberSidebarLayout.maybeOf(context);
     final rail = layout?.rail ?? false;
     final progress = layout?.labelProgress ?? kAlwaysCompleteAnimation;
     final depth = _DepthScope.of(context);
@@ -719,7 +719,7 @@ class _SlimeSidebarItemState extends State<SlimeSidebarItem> with SingleTickerPr
         : widget.active || (widget._hasActiveChild && (!_open || rail));
     _report(claims);
 
-    final lg = widget.size == SlimeSidebarItemSize.lg && !sub;
+    final lg = widget.size == RubberSidebarItemSize.lg && !sub;
     final height = sub ? 30.0 : (lg ? 48.0 : 36.0);
     final iconBox = lg ? 32.0 : 18.0;
     final padL = sub ? 10.0 : (36 - iconBox) / 2;
@@ -771,7 +771,7 @@ class _SlimeSidebarItemState extends State<SlimeSidebarItem> with SingleTickerPr
             animation: _openAnim,
             builder: (context, _) => Transform.rotate(
               angle: _openAnim.value.clamp(0.0, 1.2) * math.pi / 2,
-              child: SlimeIcon(SlimeIcons.chevronRight, size: 15, color: fg.withValues(alpha: 0.7)),
+              child: RubberIcon(RubberIcons.chevronRight, size: 15, color: fg.withValues(alpha: 0.7)),
             ),
           ),
         ],
@@ -842,7 +842,7 @@ class _SlimeSidebarItemState extends State<SlimeSidebarItem> with SingleTickerPr
     );
     item = Padding(
       padding: EdgeInsets.symmetric(vertical: sub ? 1 : 1.5),
-      child: SlimeIndicatorTarget(id: this, child: item),
+      child: RubberIndicatorTarget(id: this, child: item),
     );
     if (!hasItems) return item;
 
@@ -927,28 +927,28 @@ class _GuidePainter extends CustomPainter {
   bool shouldRepaint(_GuidePainter oldDelegate) => oldDelegate.color != color;
 }
 
-/// A button that toggles the nearest [SlimeSidebarLayout] (collapses it to
+/// A button that toggles the nearest [RubberSidebarLayout] (collapses it to
 /// the icon rail, or opens the overlay on narrow layouts).
-class SlimeSidebarTrigger extends StatelessWidget {
-  const SlimeSidebarTrigger({
+class RubberSidebarTrigger extends StatelessWidget {
+  const RubberSidebarTrigger({
     super.key,
-    this.variant = SlimeButtonVariant.ghost,
+    this.variant = RubberButtonVariant.ghost,
     this.icon,
     this.semanticLabel = 'Toggle sidebar',
   });
 
-  final SlimeButtonVariant variant;
+  final RubberButtonVariant variant;
 
-  /// Defaults to [SlimeIcons.panelLeft].
+  /// Defaults to [RubberIcons.panelLeft].
   final Widget? icon;
   final String semanticLabel;
 
   @override
   Widget build(BuildContext context) {
-    final layout = SlimeSidebarLayout.maybeOf(context);
-    return SlimeButton.icon(
+    final layout = RubberSidebarLayout.maybeOf(context);
+    return RubberButton.icon(
       variant: variant,
-      icon: icon ?? const SlimeIcon(SlimeIcons.panelLeft),
+      icon: icon ?? const RubberIcon(RubberIcons.panelLeft),
       semanticLabel: semanticLabel,
       onPressed: layout?.toggle,
     );

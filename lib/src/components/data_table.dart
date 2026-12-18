@@ -4,21 +4,21 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 import 'button.dart';
 import 'checkbox.dart';
 import 'input.dart';
 import 'popover.dart';
 import 'table.dart';
 
-/// Describes one data column of a [SlimeDataTable].
+/// Describes one data column of a [RubberDataTable].
 @immutable
-class SlimeDataTableColumn<T> {
-  const SlimeDataTableColumn({
+class RubberDataTableColumn<T> {
+  const RubberDataTableColumn({
     required this.id,
     required this.label,
     required this.cell,
@@ -52,10 +52,10 @@ class SlimeDataTableColumn<T> {
   final bool initiallyVisible;
 }
 
-/// An entry of the per-row actions menu of a [SlimeDataTable].
+/// An entry of the per-row actions menu of a [RubberDataTable].
 @immutable
-class SlimeDataTableAction<T> {
-  const SlimeDataTableAction({
+class RubberDataTableAction<T> {
+  const RubberDataTableAction({
     required this.label,
     required this.onSelected,
     this.icon,
@@ -65,7 +65,7 @@ class SlimeDataTableAction<T> {
 
   final String label;
   final void Function(T row) onSelected;
-  final SlimeIcons? icon;
+  final RubberIcons? icon;
 
   /// Draw the entry in the destructive color.
   final bool destructive;
@@ -74,13 +74,13 @@ class SlimeDataTableAction<T> {
   final bool separatorBefore;
 }
 
-/// A [SlimeTable] with the usual data-grid tools: a filter field, sortable
+/// A [RubberTable] with the usual data-grid tools: a filter field, sortable
 /// columns (click a header: ascending / descending, the chevron flips on a
 /// spring), row selection with a checkbox column (tri-state header), a
 /// "Columns" menu to hide columns, Previous / Next pagination with an
 /// "x of y row(s) selected" count, and a per-row actions menu.
-class SlimeDataTable<T> extends StatefulWidget {
-  const SlimeDataTable({
+class RubberDataTable<T> extends StatefulWidget {
+  const RubberDataTable({
     super.key,
     required this.data,
     required this.columns,
@@ -101,7 +101,7 @@ class SlimeDataTable<T> extends StatefulWidget {
   }) : assert(pageSize > 0);
 
   final List<T> data;
-  final List<SlimeDataTableColumn<T>> columns;
+  final List<RubberDataTableColumn<T>> columns;
 
   /// Stable id of a row (defaults to the row itself).
   final Object Function(T row)? rowId;
@@ -116,7 +116,7 @@ class SlimeDataTable<T> extends StatefulWidget {
   final ValueChanged<List<T>>? onSelectionChanged;
 
   /// Entries of the per-row "..." menu (null hides the column).
-  final List<SlimeDataTableAction<T>>? actions;
+  final List<RubberDataTableAction<T>>? actions;
 
   /// Title of the actions menu.
   final String actionsLabel;
@@ -137,10 +137,10 @@ class SlimeDataTable<T> extends StatefulWidget {
   final double? minWidth;
 
   @override
-  State<SlimeDataTable<T>> createState() => _SlimeDataTableState<T>();
+  State<RubberDataTable<T>> createState() => _RubberDataTableState<T>();
 }
 
-class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
+class _RubberDataTableState<T> extends State<RubberDataTable<T>> {
   final TextEditingController _filter = TextEditingController();
   final ValueNotifier<int> _columnsChanged = ValueNotifier(0);
   final Set<Object> _selected = {};
@@ -170,7 +170,7 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
             for (final r in widget.data)
               if (text(r).toLowerCase().contains(query)) r,
           ];
-    SlimeDataTableColumn<T>? sortBy;
+    RubberDataTableColumn<T>? sortBy;
     for (final c in widget.columns) {
       if (c.id == _sortId && c.sortValue != null) sortBy = c;
     }
@@ -237,7 +237,7 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final filtered = _filtered();
     final pageCount = math.max(1, (filtered.length / widget.pageSize).ceil());
     final page = _page.clamp(0, pageCount - 1);
@@ -252,11 +252,11 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
     final selectedCount = filtered.where((r) => _selected.contains(_id(r))).length;
     final actions = widget.actions;
 
-    final columns = <SlimeTableColumn>[
+    final columns = <RubberTableColumn>[
       if (widget.selectable)
-        SlimeTableColumn(
+        RubberTableColumn(
           width: 44,
-          header: SlimeCheckbox(
+          header: RubberCheckbox(
             value: headerValue,
             tristate: true,
             semanticLabel: 'Select all',
@@ -264,7 +264,7 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
           ),
         ),
       for (final c in visible)
-        SlimeTableColumn(
+        RubberTableColumn(
           width: c.width,
           flex: c.flex,
           alignment: c.alignment,
@@ -277,16 +277,16 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
                   onPressed: () => _sort(c.id),
                 ),
         ),
-      if (actions != null && actions.isNotEmpty) const SlimeTableColumn(width: 56, alignment: AlignmentDirectional.centerEnd),
+      if (actions != null && actions.isNotEmpty) const RubberTableColumn(width: 56, alignment: AlignmentDirectional.centerEnd),
     ];
 
     final rows = [
       for (final r in pageRows)
-        SlimeTableRow(
+        RubberTableRow(
           selected: _selected.contains(_id(r)),
           cells: [
             if (widget.selectable)
-              SlimeCheckbox(
+              RubberCheckbox(
                 value: _selected.contains(_id(r)),
                 semanticLabel: 'Select row',
                 onChanged: (_) => _toggleRow(r),
@@ -309,10 +309,10 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
           Flexible(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 300),
-              child: SlimeInput(
+              child: RubberInput(
                 controller: _filter,
                 placeholder: widget.filterPlaceholder,
-                leading: const SlimeIcon(SlimeIcons.search),
+                leading: const RubberIcon(RubberIcons.search),
                 onChanged: (_) => setState(() => _page = 0),
               ),
             ),
@@ -320,14 +320,14 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
         const Spacer(),
         if (widget.showColumnToggle && hideable.isNotEmpty) ...[
           const SizedBox(width: 12),
-          SlimePopover(
-            align: SlimeAlign.end,
+          RubberPopover(
+            align: RubberAlign.end,
             width: 200,
             padding: const EdgeInsets.all(12),
-            builder: (context, controller) => SlimeButton(
-              variant: SlimeButtonVariant.outline,
+            builder: (context, controller) => RubberButton(
+              variant: RubberButtonVariant.outline,
               onPressed: controller.toggle,
-              trailing: const SlimeIcon(SlimeIcons.chevronDown),
+              trailing: const RubberIcon(RubberIcons.chevronDown),
               child: const Text('Columns'),
             ),
             content: ValueListenableBuilder<int>(
@@ -338,7 +338,7 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
                 children: [
                   for (var i = 0; i < hideable.length; i++) ...[
                     if (i > 0) const SizedBox(height: 10),
-                    SlimeCheckbox(
+                    RubberCheckbox(
                       value: !_hidden.contains(hideable[i].id),
                       size: 20,
                       onChanged: (_) => _toggleColumn(hideable[i].id),
@@ -366,16 +366,16 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
           ),
         ),
         const SizedBox(width: 12),
-        SlimeButton(
-          variant: SlimeButtonVariant.outline,
-          size: SlimeButtonSize.sm,
+        RubberButton(
+          variant: RubberButtonVariant.outline,
+          size: RubberButtonSize.sm,
           onPressed: page > 0 ? () => setState(() => _page = page - 1) : null,
           child: const Text('Previous'),
         ),
         const SizedBox(width: 8),
-        SlimeButton(
-          variant: SlimeButtonVariant.outline,
-          size: SlimeButtonSize.sm,
+        RubberButton(
+          variant: RubberButtonVariant.outline,
+          size: RubberButtonSize.sm,
           onPressed: page < pageCount - 1 ? () => setState(() => _page = page + 1) : null,
           child: const Text('Next'),
         ),
@@ -388,7 +388,7 @@ class _SlimeDataTableState<T> extends State<SlimeDataTable<T>> {
       children: [
         toolbar,
         const SizedBox(height: 14),
-        SlimeTable(
+        RubberTable(
           columns: columns,
           rows: rows,
           striped: widget.striped,
@@ -416,9 +416,9 @@ class _SortHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final end = alignment.resolve(Directionality.of(context)).x > 0.5;
-    final button = SlimeButton(
-      variant: SlimeButtonVariant.ghost,
-      size: SlimeButtonSize.sm,
+    final button = RubberButton(
+      variant: RubberButtonVariant.ghost,
+      size: RubberButtonSize.sm,
       onPressed: onPressed,
       semanticLabel: direction == 0
           ? 'Sort by $label'
@@ -469,9 +469,9 @@ class _SortChevronState extends State<_SortChevron> with SingleTickerProviderSta
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     if (widget.direction == 0) {
-      return SlimeIcon(SlimeIcons.chevronsUpDown, size: 14, color: theme.mutedForeground);
+      return RubberIcon(RubberIcons.chevronsUpDown, size: 14, color: theme.mutedForeground);
     }
     return TweenAnimationBuilder<double>(
       key: const ValueKey('sorted'),
@@ -482,7 +482,7 @@ class _SortChevronState extends State<_SortChevron> with SingleTickerProviderSta
       child: AnimatedBuilder(
         animation: _turn,
         builder: (context, child) => Transform.rotate(angle: _turn.value * math.pi, child: child),
-        child: const SlimeIcon(SlimeIcons.chevronUp, size: 14),
+        child: const RubberIcon(RubberIcons.chevronUp, size: 14),
       ),
     );
   }
@@ -493,30 +493,30 @@ class _RowActions<T> extends StatelessWidget {
   const _RowActions({required this.row, required this.actions, required this.title});
 
   final T row;
-  final List<SlimeDataTableAction<T>> actions;
+  final List<RubberDataTableAction<T>> actions;
   final String title;
 
   @override
   Widget build(BuildContext context) {
-    return SlimeAnchor(
-      side: SlimeSide.bottom,
-      align: SlimeAlign.end,
+    return RubberAnchor(
+      side: RubberSide.bottom,
+      align: RubberAlign.end,
       shortcuts: const <ShortcutActivator, Intent>{
         SingleActivator(LogicalKeyboardKey.arrowDown): NextFocusIntent(),
         SingleActivator(LogicalKeyboardKey.arrowUp): PreviousFocusIntent(),
       },
-      builder: (context, controller, _) => SlimeButton.icon(
-        variant: SlimeButtonVariant.ghost,
+      builder: (context, controller, _) => RubberButton.icon(
+        variant: RubberButtonVariant.ghost,
         semanticLabel: 'Open menu',
         onPressed: controller.toggle,
-        icon: const SlimeIcon(SlimeIcons.moreHorizontal),
+        icon: const RubberIcon(RubberIcons.moreHorizontal),
       ),
       overlayBuilder: (context, controller) => Semantics(
         container: true,
         explicitChildNodes: true,
         child: FocusScope(
           autofocus: true,
-          child: SlimePanel(
+          child: RubberPanel(
             width: 220,
             padding: const EdgeInsets.all(6),
             child: _ActionMenu<T>(
@@ -538,8 +538,8 @@ class _ActionMenu<T> extends StatefulWidget {
   const _ActionMenu({required this.title, required this.actions, required this.onPick});
 
   final String title;
-  final List<SlimeDataTableAction<T>> actions;
-  final ValueChanged<SlimeDataTableAction<T>> onPick;
+  final List<RubberDataTableAction<T>> actions;
+  final ValueChanged<RubberDataTableAction<T>> onPick;
 
   @override
   State<_ActionMenu<T>> createState() => _ActionMenuState<T>();
@@ -551,7 +551,7 @@ class _ActionMenuState<T> extends State<_ActionMenu<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final active = _focused ?? _hovered;
     final children = <Widget>[];
     for (var i = 0; i < widget.actions.length; i++) {
@@ -575,7 +575,7 @@ class _ActionMenuState<T> extends State<_ActionMenu<T>> {
       final color = a.destructive
           ? (theme.glow ? theme.destructive.colors.first : theme.destructive.deep)
           : (active == i ? theme.secondary.on : theme.foreground);
-      children.add(SlimeIndicatorTarget(
+      children.add(RubberIndicatorTarget(
         id: i,
         child: Semantics(
           button: true,
@@ -600,7 +600,7 @@ class _ActionMenuState<T> extends State<_ActionMenu<T>> {
                   child: Row(
                     children: [
                       if (a.icon != null) ...[
-                        SlimeIcon(a.icon!, size: 15, color: color),
+                        RubberIcon(a.icon!, size: 15, color: color),
                         const SizedBox(width: 9),
                       ],
                       Expanded(child: Text(a.label, style: theme.textStyle.copyWith(fontSize: 13.5, color: color))),
@@ -624,10 +624,10 @@ class _ActionMenuState<T> extends State<_ActionMenu<T>> {
             style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w600),
           ),
         ),
-        SlimeIndicator(
+        RubberIndicator(
           active: active,
           color: theme.secondary,
-          texture: SlimeTexture.none,
+          texture: RubberTexture.none,
           elevation: 0.4,
           borderRadius: 10,
           child: MouseRegion(

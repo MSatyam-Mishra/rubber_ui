@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -30,13 +30,13 @@ class _Profile {
 final RegExp _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
 class _FormDemoState extends State<_FormDemo> {
-  final GlobalKey<SlimeFormState> _profileForm = GlobalKey<SlimeFormState>();
+  final GlobalKey<RubberFormState> _profileForm = GlobalKey<RubberFormState>();
   final _Profile _profile = _Profile();
   int _submits = 0;
   String? _result;
   int? _invalidCount;
 
-  final GlobalKey<SlimeFormState> _signUpForm = GlobalKey<SlimeFormState>();
+  final GlobalKey<RubberFormState> _signUpForm = GlobalKey<RubberFormState>();
   final TextEditingController _password = TextEditingController();
   bool _signedUp = false;
 
@@ -68,21 +68,21 @@ class _FormDemoState extends State<_FormDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
 
-    final profile = SlimeForm(
+    final profile = RubberForm(
       key: _profileForm,
       onSubmit: _onProfileSaved,
-      child: SlimeFieldGroup(
+      child: RubberFieldGroup(
         spacing: 22,
         children: [
-          SlimeTextFormField(
+          RubberTextFormField(
             label: const Text('Username'),
             required: true,
             description: const Text('This is your public display name.'),
             placeholder: 'squishy_duck',
-            leading: const SlimeIcon(SlimeIcons.user),
+            leading: const RubberIcon(RubberIcons.user),
             validator: (v) {
               final text = (v ?? '').trim();
               if (text.isEmpty) return 'Pick a username.';
@@ -92,16 +92,16 @@ class _FormDemoState extends State<_FormDemo> {
             },
             onSaved: (v) => _profile.username = v?.trim() ?? '',
           ),
-          SlimeTextFormField(
+          RubberTextFormField(
             label: const Text('Email'),
             required: true,
             placeholder: 'you@example.com',
-            leading: const SlimeIcon(SlimeIcons.mail),
+            leading: const RubberIcon(RubberIcons.mail),
             keyboardType: TextInputType.emailAddress,
             validator: (v) => _emailPattern.hasMatch((v ?? '').trim()) ? null : 'Enter a valid email address.',
             onSaved: (v) => _profile.email = v?.trim() ?? '',
           ),
-          SlimeTextFormField(
+          RubberTextFormField(
             label: const Text('Bio'),
             description: const Text('Tell us a little bit about yourself (160 characters max).'),
             placeholder: 'I bounce back from everything.',
@@ -110,11 +110,11 @@ class _FormDemoState extends State<_FormDemo> {
             validator: (v) => (v ?? '').length > 160 ? 'Keep it under 160 characters.' : null,
             onSaved: (v) => _profile.bio = v?.trim() ?? '',
           ),
-          SlimeFormField<bool>(
+          RubberFormField<bool>(
             initialValue: false,
             validator: (v) => v == true ? null : 'You must accept the terms to continue.',
             onSaved: (v) => _profile.terms = v ?? false,
-            builder: (field) => SlimeCheckbox(
+            builder: (field) => RubberCheckbox(
               value: field.value ?? false,
               invalid: field.hasError,
               onChanged: field.didChange,
@@ -126,9 +126,9 @@ class _FormDemoState extends State<_FormDemo> {
             spacing: 12,
             runSpacing: 12,
             children: [
-              SlimeButton(onPressed: _submitProfile, child: const Text('Submit')),
-              SlimeButton(
-                variant: SlimeButtonVariant.outline,
+              RubberButton(onPressed: _submitProfile, child: const Text('Submit')),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
                 onPressed: () {
                   _profileForm.currentState!.reset();
                   setState(() {
@@ -141,16 +141,16 @@ class _FormDemoState extends State<_FormDemo> {
             ],
           ),
           if (_result != null)
-            SlimeAlert(
+            RubberAlert(
               key: ValueKey('ok$_submits'),
-              variant: SlimeAlertVariant.success,
+              variant: RubberAlertVariant.success,
               title: const Text('You submitted the following values'),
               description: Text(_result!, style: const TextStyle(height: 1.6)),
             ),
           if (_invalidCount != null)
-            SlimeAlert(
+            RubberAlert(
               key: ValueKey('bad$_submits'),
-              variant: SlimeAlertVariant.destructive,
+              variant: RubberAlertVariant.destructive,
               title: Text(_invalidCount == 1 ? '1 field needs attention' : '$_invalidCount fields need attention'),
               description: const Text('Fix the highlighted fields and submit again.'),
             ),
@@ -158,19 +158,19 @@ class _FormDemoState extends State<_FormDemo> {
       ),
     );
 
-    final signUp = SlimeForm(
+    final signUp = RubberForm(
       key: _signUpForm,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       onSubmit: () => setState(() => _signedUp = true),
       child: Builder(
-        builder: (context) => SlimeFieldGroup(
+        builder: (context) => RubberFieldGroup(
           children: [
-            SlimeTextFormField(
+            RubberTextFormField(
               controller: _password,
               label: const Text('Password'),
               obscureText: true,
               placeholder: 'At least 8 characters',
-              leading: const SlimeIcon(SlimeIcons.lock),
+              leading: const RubberIcon(RubberIcons.lock),
               validator: (v) {
                 final text = v ?? '';
                 if (text.length < 8) return 'Use at least 8 characters.';
@@ -178,17 +178,17 @@ class _FormDemoState extends State<_FormDemo> {
                 return null;
               },
             ),
-            SlimeTextFormField(
+            RubberTextFormField(
               label: const Text('Confirm password'),
               obscureText: true,
               placeholder: 'Type it again',
-              leading: const SlimeIcon(SlimeIcons.lock),
+              leading: const RubberIcon(RubberIcons.lock),
               validator: (v) => v == _password.text ? null : 'Passwords do not match.',
             ),
             Row(
               children: [
-                SlimeButton(
-                  onPressed: () => SlimeForm.of(context).submit(),
+                RubberButton(
+                  onPressed: () => RubberForm.of(context).submit(),
                   child: const Text('Create account'),
                 ),
                 const SizedBox(width: 14),
@@ -221,7 +221,7 @@ class _FormDemoState extends State<_FormDemo> {
             alignment: Alignment.topLeft,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
-              child: SlimeBody(
+              child: RubberBody(
                 color: theme.surface,
                 squishiness: 0.3,
                 padding: const EdgeInsets.all(24),

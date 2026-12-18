@@ -3,43 +3,43 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import 'slime_body.dart';
-import 'slime_color.dart';
-import 'slime_surface.dart';
-import 'slime_theme.dart';
+import 'rubber_body.dart';
+import 'rubber_color.dart';
+import 'rubber_surface.dart';
+import 'rubber_theme.dart';
 
 /// Which side of its anchor a floating panel opens on.
-enum SlimeSide { top, bottom, left, right }
+enum RubberSide { top, bottom, left, right }
 
 /// How a floating panel lines up with its anchor along that side.
-enum SlimeAlign { start, center, end }
+enum RubberAlign { start, center, end }
 
 /// Convenience for opening and closing anchored overlays.
-extension SlimeMenuControllerToggle on MenuController {
+extension RubberMenuControllerToggle on MenuController {
   /// Opens the overlay if it is closed, closes it otherwise.
   void toggle({Offset? position}) => isOpen ? close() : open(position: position);
 }
 
 /// Where a floating panel goes next to an anchor.
 @immutable
-class SlimePlacement {
-  const SlimePlacement(this.offset, this.side);
+class RubberPlacement {
+  const RubberPlacement(this.offset, this.side);
 
   /// Top-left corner of the panel, in overlay coordinates.
   final Offset offset;
 
   /// The side actually used (it flips when there is not enough room).
-  final SlimeSide side;
+  final RubberSide side;
 
   /// Places a [panel] of the given size next to [anchor] inside [overlay],
   /// flipping to the opposite side when it does not fit and clamping it to
   /// stay [margin] away from the overlay's edges.
-  static SlimePlacement compute({
+  static RubberPlacement compute({
     required Rect anchor,
     required Size panel,
     required Size overlay,
-    SlimeSide side = SlimeSide.bottom,
-    SlimeAlign align = SlimeAlign.center,
+    RubberSide side = RubberSide.bottom,
+    RubberAlign align = RubberAlign.center,
     double gap = 6,
     double margin = 8,
     bool flip = true,
@@ -51,62 +51,62 @@ class SlimePlacement {
       final after = overlay.width - margin - (anchor.right + gap);
       final before = anchor.left - gap - margin;
       switch (side) {
-        case SlimeSide.bottom:
-          if (panel.height > below && above > below) s = SlimeSide.top;
-        case SlimeSide.top:
-          if (panel.height > above && below > above) s = SlimeSide.bottom;
-        case SlimeSide.right:
-          if (panel.width > after && before > after) s = SlimeSide.left;
-        case SlimeSide.left:
-          if (panel.width > before && after > before) s = SlimeSide.right;
+        case RubberSide.bottom:
+          if (panel.height > below && above > below) s = RubberSide.top;
+        case RubberSide.top:
+          if (panel.height > above && below > above) s = RubberSide.bottom;
+        case RubberSide.right:
+          if (panel.width > after && before > after) s = RubberSide.left;
+        case RubberSide.left:
+          if (panel.width > before && after > before) s = RubberSide.right;
       }
     }
     double x, y;
-    if (s == SlimeSide.top || s == SlimeSide.bottom) {
-      y = s == SlimeSide.bottom ? anchor.bottom + gap : anchor.top - gap - panel.height;
+    if (s == RubberSide.top || s == RubberSide.bottom) {
+      y = s == RubberSide.bottom ? anchor.bottom + gap : anchor.top - gap - panel.height;
       x = switch (align) {
-        SlimeAlign.start => anchor.left,
-        SlimeAlign.center => anchor.center.dx - panel.width / 2,
-        SlimeAlign.end => anchor.right - panel.width,
+        RubberAlign.start => anchor.left,
+        RubberAlign.center => anchor.center.dx - panel.width / 2,
+        RubberAlign.end => anchor.right - panel.width,
       };
     } else {
-      x = s == SlimeSide.right ? anchor.right + gap : anchor.left - gap - panel.width;
+      x = s == RubberSide.right ? anchor.right + gap : anchor.left - gap - panel.width;
       y = switch (align) {
-        SlimeAlign.start => anchor.top,
-        SlimeAlign.center => anchor.center.dy - panel.height / 2,
-        SlimeAlign.end => anchor.bottom - panel.height,
+        RubberAlign.start => anchor.top,
+        RubberAlign.center => anchor.center.dy - panel.height / 2,
+        RubberAlign.end => anchor.bottom - panel.height,
       };
     }
     x = x.clamp(margin, math.max(margin, overlay.width - margin - panel.width));
     y = y.clamp(margin, math.max(margin, overlay.height - margin - panel.height));
-    return SlimePlacement(Offset(x, y), s);
+    return RubberPlacement(Offset(x, y), s);
   }
 }
 
-/// Builds the floating panel of a [SlimeAnchor].
-typedef SlimeAnchorOverlayBuilder = Widget Function(BuildContext context, MenuController controller);
+/// Builds the floating panel of a [RubberAnchor].
+typedef RubberAnchorOverlayBuilder = Widget Function(BuildContext context, MenuController controller);
 
 /// Anchors a floating panel (popover, menu, select list, hover card) to a
 /// widget.
 ///
 /// Built on [RawMenuAnchor], so it gets outside-tap dismissal, Escape to
-/// close, nested submenus (a [SlimeAnchor] inside another's panel becomes
+/// close, nested submenus (a [RubberAnchor] inside another's panel becomes
 /// its submenu) and a [MenuController] for opening and closing. On top of
 /// that it positions the panel on [side] of the anchor (flipping when it
 /// does not fit), and pops it open like rubber: the panel grows out of the
 /// anchor, overshoots and wobbles, then shrinks away when closed.
 ///
-/// [overlayBuilder] returns the panel itself, usually a [SlimePanel]; do
+/// [overlayBuilder] returns the panel itself, usually a [RubberPanel]; do
 /// not position it.
-class SlimeAnchor extends StatefulWidget {
-  const SlimeAnchor({
+class RubberAnchor extends StatefulWidget {
+  const RubberAnchor({
     super.key,
     required this.overlayBuilder,
     this.controller,
     this.builder,
     this.child,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.start,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.start,
     this.gap = 6,
     this.margin = 8,
     this.flip = true,
@@ -121,7 +121,7 @@ class SlimeAnchor extends StatefulWidget {
     this.closeOnOutsideTap = true,
   });
 
-  final SlimeAnchorOverlayBuilder overlayBuilder;
+  final RubberAnchorOverlayBuilder overlayBuilder;
 
   /// Opens and closes the panel. One is created when omitted.
   final MenuController? controller;
@@ -131,8 +131,8 @@ class SlimeAnchor extends StatefulWidget {
   final RawMenuAnchorChildBuilder? builder;
   final Widget? child;
 
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
 
   /// Space between the anchor and the panel.
   final double gap;
@@ -166,10 +166,10 @@ class SlimeAnchor extends StatefulWidget {
   final bool closeOnOutsideTap;
 
   @override
-  State<SlimeAnchor> createState() => _SlimeAnchorState();
+  State<RubberAnchor> createState() => _RubberAnchorState();
 }
 
-class _SlimeAnchorState extends State<SlimeAnchor> with SingleTickerProviderStateMixin {
+class _RubberAnchorState extends State<RubberAnchor> with SingleTickerProviderStateMixin {
   late final AnimationController _anim = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -228,7 +228,7 @@ class _SlimeAnchorState extends State<SlimeAnchor> with SingleTickerProviderStat
             delegate: _FloatingDelegate(
               anchor: anchor,
               side: widget.side,
-              align: info.position != null ? SlimeAlign.start : widget.align,
+              align: info.position != null ? RubberAlign.start : widget.align,
               gap: info.position != null ? 2 : widget.gap,
               margin: widget.margin,
               flip: widget.flip,
@@ -269,15 +269,15 @@ class _FloatingDelegate extends FlowDelegate {
   }) : super(repaint: animation);
 
   final Rect anchor;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
   final double gap;
   final double margin;
   final bool flip;
   final double minWidth;
   final Animation<double> animation;
 
-  bool get _vertical => side == SlimeSide.top || side == SlimeSide.bottom;
+  bool get _vertical => side == RubberSide.top || side == RubberSide.bottom;
 
   @override
   BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) {
@@ -287,11 +287,11 @@ class _FloatingDelegate extends FlowDelegate {
       maxW = size.width - 2 * margin;
       maxH = flip
           ? math.max(anchor.top, size.height - anchor.bottom) - gap - margin
-          : (side == SlimeSide.bottom ? size.height - anchor.bottom : anchor.top) - gap - margin;
+          : (side == RubberSide.bottom ? size.height - anchor.bottom : anchor.top) - gap - margin;
     } else {
       maxW = flip
           ? math.max(anchor.left, size.width - anchor.right) - gap - margin
-          : (side == SlimeSide.right ? size.width - anchor.right : anchor.left) - gap - margin;
+          : (side == RubberSide.right ? size.width - anchor.right : anchor.left) - gap - margin;
       maxH = size.height - 2 * margin;
     }
     final w = math.max(0.0, maxW), h = math.max(0.0, maxH);
@@ -307,7 +307,7 @@ class _FloatingDelegate extends FlowDelegate {
   void paintChildren(FlowPaintingContext context) {
     final childSize = context.getChildSize(0);
     if (childSize == null) return;
-    final place = SlimePlacement.compute(
+    final place = RubberPlacement.compute(
       anchor: anchor,
       panel: childSize,
       overlay: context.size,
@@ -319,10 +319,10 @@ class _FloatingDelegate extends FlowDelegate {
     );
     final r = place.offset & childSize;
     final origin = switch (place.side) {
-      SlimeSide.bottom => Offset(anchor.center.dx.clamp(r.left, r.right), r.top),
-      SlimeSide.top => Offset(anchor.center.dx.clamp(r.left, r.right), r.bottom),
-      SlimeSide.right => Offset(r.left, anchor.center.dy.clamp(r.top, r.bottom)),
-      SlimeSide.left => Offset(r.right, anchor.center.dy.clamp(r.top, r.bottom)),
+      RubberSide.bottom => Offset(anchor.center.dx.clamp(r.left, r.right), r.top),
+      RubberSide.top => Offset(anchor.center.dx.clamp(r.left, r.right), r.bottom),
+      RubberSide.right => Offset(r.left, anchor.center.dy.clamp(r.top, r.bottom)),
+      RubberSide.left => Offset(r.right, anchor.center.dy.clamp(r.top, r.bottom)),
     };
     final v = animation.value;
     double sx, sy, opacity;
@@ -332,7 +332,7 @@ class _FloatingDelegate extends FlowDelegate {
     } else {
       final along = 0.3 + 0.7 * _elastic(v, 10, 5.5);
       final across = 0.62 + 0.38 * _elastic(v, 8, 4.5);
-      final vertical = place.side == SlimeSide.top || place.side == SlimeSide.bottom;
+      final vertical = place.side == RubberSide.top || place.side == RubberSide.bottom;
       sx = vertical ? across : along;
       sy = vertical ? along : across;
       opacity = (v * 5).clamp(0.0, 1.0);
@@ -358,8 +358,8 @@ class _FloatingDelegate extends FlowDelegate {
 
 /// The rubber container used for floating panels: popovers, menus, select
 /// lists, hover cards. Wobbles when it pops open.
-class SlimePanel extends StatelessWidget {
-  const SlimePanel({
+class RubberPanel extends StatelessWidget {
+  const RubberPanel({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(6),
@@ -376,20 +376,20 @@ class SlimePanel extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   /// Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Fixed width; otherwise the panel sizes to its content.
   final double? width;
   final double? borderRadius;
-  final SlimeTexture? texture;
-  final SlimeFinish? finish;
+  final RubberTexture? texture;
+  final RubberFinish? finish;
   final double elevation;
   final double squishiness;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    Widget panel = SlimeBody(
+    final theme = RubberTheme.of(context);
+    Widget panel = RubberBody(
       color: color ?? theme.surface,
       elevation: elevation,
       borderRadius: borderRadius ?? theme.radius,
@@ -397,7 +397,7 @@ class SlimePanel extends StatelessWidget {
       texture: texture,
       finish: finish,
       squishiness: squishiness,
-      entrance: SlimeEntrance.jiggle,
+      entrance: RubberEntrance.jiggle,
       child: DefaultTextStyle.merge(style: theme.textStyle.copyWith(color: (color ?? theme.surface).on), child: child),
     );
     if (width != null) panel = SizedBox(width: width, child: panel);

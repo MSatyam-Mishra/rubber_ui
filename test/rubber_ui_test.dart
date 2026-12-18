@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 /// Runs the simulation for [seconds] at 60 fps; returns whether it was still moving.
-bool run(SlimeSim sim, double seconds) {
+bool run(RubberSim sim, double seconds) {
   var moving = true;
   for (var t = 0.0; t < seconds; t += 1 / 60) {
     moving = sim.step(1 / 60);
@@ -11,15 +11,15 @@ bool run(SlimeSim sim, double seconds) {
   return moving;
 }
 
-Widget app(Widget child, {SlimeThemeData? theme}) => SlimeApp(
-      theme: theme ?? SlimeThemeData.light(alive: false),
+Widget app(Widget child, {RubberThemeData? theme}) => RubberApp(
+      theme: theme ?? RubberThemeData.light(alive: false),
       home: Center(child: SizedBox(width: 500, child: child)),
     );
 
 void main() {
-  group('SlimeSim', () {
-    late SlimeSim sim;
-    setUp(() => sim = SlimeSim(seed: 1)..layout(const Size(200, 80), 16));
+  group('RubberSim', () {
+    late RubberSim sim;
+    setUp(() => sim = RubberSim(seed: 1)..layout(const Size(200, 80), 16));
 
     test('starts at rest with the rounded-rect outline', () {
       final b = sim.outline.getBounds();
@@ -72,23 +72,23 @@ void main() {
     });
   });
 
-  group('SlimeColor', () {
+  group('RubberColor', () {
     test('twoTone keeps both ends', () {
-      final c = SlimeColor.twoTone(const Color(0xFFFF0000), const Color(0xFF0000FF));
+      final c = RubberColor.twoTone(const Color(0xFFFF0000), const Color(0xFF0000FF));
       expect(c.colors.first, const Color(0xFFFF0000));
       expect(c.colors.last, const Color(0xFF0000FF));
     });
 
     test('pick is stable', () {
-      expect(SlimeColor.pick('Ada'), SlimeColor.pick('Ada'));
+      expect(RubberColor.pick('Ada'), RubberColor.pick('Ada'));
     });
   });
 
   testWidgets('accordion toggles in single mode', (tester) async {
-    await tester.pumpWidget(app(const SlimeAccordion(
+    await tester.pumpWidget(app(const RubberAccordion(
       items: [
-        SlimeAccordionItem(value: 'a', title: Text('A'), content: Text('Content A')),
-        SlimeAccordionItem(value: 'b', title: Text('B'), content: Text('Content B')),
+        RubberAccordionItem(value: 'a', title: Text('A'), content: Text('Content A')),
+        RubberAccordionItem(value: 'b', title: Text('B'), content: Text('Content B')),
       ],
     )));
     expect(find.text('Content A'), findsNothing);
@@ -104,15 +104,15 @@ void main() {
   testWidgets('alert dialog returns the chosen action', (tester) async {
     bool? result;
     await tester.pumpWidget(app(Builder(
-      builder: (context) => SlimePressable(
+      builder: (context) => RubberPressable(
         onPressed: () async {
-          result = await showSlimeAlertDialog<bool>(
+          result = await showRubberAlertDialog<bool>(
             context: context,
-            builder: (_) => const SlimeAlertDialog(
+            builder: (_) => const RubberAlertDialog(
               title: Text('Sure?'),
               actions: [
-                SlimeAlertDialogCancel(child: Text('Cancel')),
-                SlimeAlertDialogAction(child: Text('Continue')),
+                RubberAlertDialogCancel(child: Text('Cancel')),
+                RubberAlertDialogAction(child: Text('Continue')),
               ],
             ),
           );
@@ -130,40 +130,40 @@ void main() {
   });
 
   testWidgets('aspect ratio sizes its child and springs to a new ratio', (tester) async {
-    Widget build(double r) => app(SlimeAspectRatio(ratio: r, child: const SizedBox()));
+    Widget build(double r) => app(RubberAspectRatio(ratio: r, child: const SizedBox()));
     await tester.pumpWidget(build(2));
-    expect(tester.getSize(find.byType(SlimeAspectRatio)), const Size(500, 250));
+    expect(tester.getSize(find.byType(RubberAspectRatio)), const Size(500, 250));
     await tester.pumpWidget(build(1));
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byType(SlimeAspectRatio)), const Size(500, 500));
+    expect(tester.getSize(find.byType(RubberAspectRatio)), const Size(500, 500));
   });
 
   testWidgets('avatar shows initials and the group caps with +N', (tester) async {
-    expect(SlimeAvatar.initialsOf('Ada Lovelace'), 'AL');
-    expect(SlimeAvatar.initialsOf('plato'), 'PL');
-    await tester.pumpWidget(app(const SlimeAvatarGroup(
+    expect(RubberAvatar.initialsOf('Ada Lovelace'), 'AL');
+    expect(RubberAvatar.initialsOf('plato'), 'PL');
+    await tester.pumpWidget(app(const RubberAvatarGroup(
       max: 2,
-      children: [SlimeAvatar(name: 'Ada Lovelace'), SlimeAvatar(name: 'Bo Kim'), SlimeAvatar(name: 'Cy Li')],
+      children: [RubberAvatar(name: 'Ada Lovelace'), RubberAvatar(name: 'Bo Kim'), RubberAvatar(name: 'Cy Li')],
     )));
     expect(find.text('AL'), findsOneWidget);
     expect(find.text('+1'), findsOneWidget);
   });
 
   testWidgets('every texture paints in every finish, light and dark', (tester) async {
-    final custom = SlimeTexture.custom((canvas, ctx) => canvas.drawCircle(Offset.zero, 3, Paint()));
+    final custom = RubberTexture.custom((canvas, ctx) => canvas.drawCircle(Offset.zero, 3, Paint()));
     final textures = [
-      for (final (_, t) in SlimeTexture.builtIns) t,
+      for (final (_, t) in RubberTexture.builtIns) t,
       custom,
-      SlimeTexture.layered([SlimeTexture.bubbles, SlimeTexture.grain]),
+      RubberTexture.layered([RubberTexture.bubbles, RubberTexture.grain]),
     ];
     for (final dark in [false, true]) {
-      for (final finish in SlimeFinish.values) {
-        final base = dark ? SlimeThemeData.dark() : SlimeThemeData.light();
+      for (final finish in RubberFinish.values) {
+        final base = dark ? RubberThemeData.dark() : RubberThemeData.light();
         await tester.pumpWidget(app(
           Wrap(children: [
             for (final t in textures)
-              SizedBox(width: 120, height: 70, child: SlimeBody(texture: t, finish: finish)),
-            const SlimeAvatar(name: 'Ada Lovelace'),
+              SizedBox(width: 120, height: 70, child: RubberBody(texture: t, finish: finish)),
+            const RubberAvatar(name: 'Ada Lovelace'),
           ]),
           theme: base.copyWith(finish: finish),
         ));
@@ -174,14 +174,14 @@ void main() {
   });
 
   test('wobble presets are ordered from firm to jelly', () {
-    expect(SlimeWobble.firm.damping, greaterThan(SlimeWobble.rubber.damping));
-    expect(SlimeWobble.rubber.damping, greaterThan(SlimeWobble.jelly.damping));
-    expect(SlimeWobble.jelly.idle, greaterThan(SlimeWobble.rubber.idle));
+    expect(RubberWobble.firm.damping, greaterThan(RubberWobble.rubber.damping));
+    expect(RubberWobble.rubber.damping, greaterThan(RubberWobble.jelly.damping));
+    expect(RubberWobble.jelly.idle, greaterThan(RubberWobble.rubber.idle));
   });
 
   testWidgets('alert renders title and description', (tester) async {
-    await tester.pumpWidget(app(const SlimeAlert(
-      variant: SlimeAlertVariant.destructive,
+    await tester.pumpWidget(app(const RubberAlert(
+      variant: RubberAlertVariant.destructive,
       title: Text('Error'),
       description: Text('Something broke'),
     )));

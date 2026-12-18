@@ -4,14 +4,14 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import 'slime_color.dart';
-import 'slime_painter.dart';
-import 'slime_physics.dart';
-import 'slime_surface.dart';
-import 'slime_theme.dart';
+import 'rubber_color.dart';
+import 'rubber_painter.dart';
+import 'rubber_physics.dart';
+import 'rubber_surface.dart';
+import 'rubber_theme.dart';
 
-/// What a [SlimeBody] does when it first appears.
-enum SlimeEntrance {
+/// What a [RubberBody] does when it first appears.
+enum RubberEntrance {
   none,
 
   /// Stretch tall, land, squash and wobble.
@@ -21,9 +21,9 @@ enum SlimeEntrance {
   jiggle,
 }
 
-/// Lets a parent trigger physics on a [SlimeBody].
-class SlimeController {
-  _SlimeBodyState? _state;
+/// Lets a parent trigger physics on a [RubberBody].
+class RubberController {
+  _RubberBodyState? _state;
 
   bool get isAttached => _state != null;
 
@@ -32,15 +32,15 @@ class SlimeController {
   void poke(Offset localPosition, [double strength = 1]) => _state?._sim.poke(localPosition, strength);
 }
 
-/// The building block of Slime UI: a wobbly, glossy rubber surface.
+/// The building block of Rubber UI: a wobbly, glossy rubber surface.
 ///
 /// It sizes itself to [child] (plus [padding]), paints the holographic
 /// rubber behind it, and runs a soft-body simulation that reacts to hover
 /// (the edge leans toward the cursor and the sheen shifts), press (squash),
 /// drag (the edge stretches after the pointer and snaps back) and layout
 /// changes (edges trail behind and wobble into place).
-class SlimeBody extends StatefulWidget {
-  const SlimeBody({
+class RubberBody extends StatefulWidget {
+  const RubberBody({
     super.key,
     this.child,
     this.color,
@@ -59,7 +59,7 @@ class SlimeBody extends StatefulWidget {
     this.elevation = 1,
     this.ringColor,
     this.ringWidth = 0,
-    this.entrance = SlimeEntrance.none,
+    this.entrance = RubberEntrance.none,
     this.entranceDelay = Duration.zero,
     this.inset = false,
     this.surfaceOpacity = 1,
@@ -68,7 +68,7 @@ class SlimeBody extends StatefulWidget {
   final Widget? child;
 
   /// Rubber material. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Corner radius. Defaults to the theme radius. Ignored when [circle].
   final double? borderRadius;
@@ -76,7 +76,7 @@ class SlimeBody extends StatefulWidget {
   /// Make a circle/capsule (radius = half of the shortest side).
   final bool circle;
   final EdgeInsetsGeometry? padding;
-  final SlimeController? controller;
+  final RubberController? controller;
 
   /// Whether hover / press / drag deform the surface.
   final bool interactive;
@@ -85,13 +85,13 @@ class SlimeBody extends StatefulWidget {
   final double squishiness;
 
   /// Overrides the theme's spring constants.
-  final SlimeWobble? wobble;
+  final RubberWobble? wobble;
 
   /// Pattern inside the rubber. Overrides the theme's texture.
-  final SlimeTexture? texture;
+  final RubberTexture? texture;
 
   /// Glossy, satin or matte. Overrides the theme's finish.
-  final SlimeFinish? finish;
+  final RubberFinish? finish;
 
   /// Overrides the theme's ambient animation setting.
   final bool? alive;
@@ -110,7 +110,7 @@ class SlimeBody extends StatefulWidget {
   final Color? ringColor;
   final double ringWidth;
 
-  final SlimeEntrance entrance;
+  final RubberEntrance entrance;
   final Duration entranceDelay;
 
   /// Paint a recessed well (text fields, tracks, slots) instead of raised
@@ -122,13 +122,13 @@ class SlimeBody extends StatefulWidget {
   final double surfaceOpacity;
 
   @override
-  State<SlimeBody> createState() => _SlimeBodyState();
+  State<RubberBody> createState() => _RubberBodyState();
 }
 
-class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMixin {
+class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateMixin {
   static int _seedCounter = 1;
 
-  late final SlimeSim _sim;
+  late final RubberSim _sim;
   late final Ticker _ticker;
   Duration _last = Duration.zero;
   bool _alive = false;
@@ -138,10 +138,10 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
   @override
   void initState() {
     super.initState();
-    _sim = SlimeSim(seed: _seedCounter++ * 7919)..onWake = _wake;
+    _sim = RubberSim(seed: _seedCounter++ * 7919)..onWake = _wake;
     _ticker = createTicker(_tick);
     widget.controller?._state = this;
-    if (widget.entrance != SlimeEntrance.none) {
+    if (widget.entrance != RubberEntrance.none) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         if (widget.entranceDelay == Duration.zero) {
@@ -156,11 +156,11 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
   void _runEntrance() {
     if (!mounted) return;
     switch (widget.entrance) {
-      case SlimeEntrance.splat:
+      case RubberEntrance.splat:
         _sim.splat();
-      case SlimeEntrance.jiggle:
+      case RubberEntrance.jiggle:
         _sim.jiggle(0.8);
-      case SlimeEntrance.none:
+      case RubberEntrance.none:
         break;
     }
   }
@@ -172,7 +172,7 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
   }
 
   @override
-  void didUpdateWidget(SlimeBody oldWidget) {
+  void didUpdateWidget(RubberBody oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
       if (oldWidget.controller?._state == this) oldWidget.controller?._state = null;
@@ -187,7 +187,7 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
   }
 
   void _syncConfig() {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     _sim.wobble = widget.wobble ?? theme.wobble;
     _sim.squishiness = widget.squishiness;
@@ -223,7 +223,7 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = theme.resolve(widget.color ?? theme.surface);
     final radius = widget.circle ? double.infinity : (widget.borderRadius ?? theme.radius);
     final texture = widget.texture ?? theme.texture;
@@ -236,13 +236,13 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
       child: DefaultTextStyle.merge(style: TextStyle(color: color.on), child: content),
     );
     content = RepaintBoundary(child: content);
-    if (widget.clipChild) content = ClipPath(clipper: SlimeClipper(_sim), child: content);
+    if (widget.clipChild) content = ClipPath(clipper: RubberClipper(_sim), child: content);
 
     Widget body = CustomPaint(
-      painter: SlimePainter(
+      painter: RubberPainter(
         sim: _sim,
         color: color,
-        layer: SlimeLayer.back,
+        layer: RubberLayer.back,
         glow: theme.glow,
         elevation: widget.elevation,
         texture: texture,
@@ -256,10 +256,10 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
         inset: widget.inset,
         surfaceOpacity: widget.surfaceOpacity,
       ),
-      foregroundPainter: SlimePainter(
+      foregroundPainter: RubberPainter(
         sim: _sim,
         color: color,
-        layer: SlimeLayer.front,
+        layer: RubberLayer.front,
         glow: theme.glow,
         texture: texture,
         finish: finish,
@@ -301,33 +301,33 @@ class _SlimeBodyState extends State<SlimeBody> with SingleTickerProviderStateMix
       );
     }
 
-    return RepaintBoundary(child: _SlimeLayout(sim: _sim, radius: radius, child: body));
+    return RepaintBoundary(child: _RubberLayout(sim: _sim, radius: radius, child: body));
   }
 }
 
 /// Reports the laid-out size to the simulation.
-class _SlimeLayout extends SingleChildRenderObjectWidget {
-  const _SlimeLayout({required this.sim, required this.radius, super.child});
+class _RubberLayout extends SingleChildRenderObjectWidget {
+  const _RubberLayout({required this.sim, required this.radius, super.child});
 
-  final SlimeSim sim;
+  final RubberSim sim;
   final double radius;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderSlimeLayout(sim, radius);
+  RenderObject createRenderObject(BuildContext context) => _RenderRubberLayout(sim, radius);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderSlimeLayout renderObject) {
+  void updateRenderObject(BuildContext context, _RenderRubberLayout renderObject) {
     renderObject
       ..sim = sim
       ..radius = radius;
   }
 }
 
-class _RenderSlimeLayout extends RenderProxyBox {
-  _RenderSlimeLayout(this._sim, this._radius);
+class _RenderRubberLayout extends RenderProxyBox {
+  _RenderRubberLayout(this._sim, this._radius);
 
-  SlimeSim _sim;
-  set sim(SlimeSim value) {
+  RubberSim _sim;
+  set sim(RubberSim value) {
     if (value == _sim) return;
     _sim = value;
     markNeedsLayout();
@@ -351,7 +351,7 @@ class _RenderSlimeLayout extends RenderProxyBox {
 class _SquashBox extends SingleChildRenderObjectWidget {
   const _SquashBox({required this.sim, super.child});
 
-  final SlimeSim sim;
+  final RubberSim sim;
 
   @override
   RenderObject createRenderObject(BuildContext context) => _RenderSquash(sim);
@@ -363,8 +363,8 @@ class _SquashBox extends SingleChildRenderObjectWidget {
 class _RenderSquash extends RenderProxyBox {
   _RenderSquash(this._sim);
 
-  SlimeSim _sim;
-  set sim(SlimeSim value) {
+  RubberSim _sim;
+  set sim(RubberSim value) {
     if (value == _sim) return;
     if (attached) _sim.removeListener(_changed);
     _sim = value;
@@ -423,8 +423,8 @@ class _RenderSquash extends RenderProxyBox {
 ///
 /// The foundation for buttons and other pressables: squashes when pressed,
 /// bounces back on release, jiggles on keyboard activation.
-class SlimePressable extends StatefulWidget {
-  const SlimePressable({
+class RubberPressable extends StatefulWidget {
+  const RubberPressable({
     super.key,
     required this.child,
     this.onPressed,
@@ -443,24 +443,24 @@ class SlimePressable extends StatefulWidget {
 
   final Widget child;
   final VoidCallback? onPressed;
-  final SlimeColor? color;
+  final RubberColor? color;
   final EdgeInsetsGeometry padding;
   final double? borderRadius;
   final bool circle;
   final FocusNode? focusNode;
   final bool autofocus;
-  final SlimeTexture? texture;
-  final SlimeFinish? finish;
+  final RubberTexture? texture;
+  final RubberFinish? finish;
   final double elevation;
   final double squishiness;
   final String? semanticLabel;
 
   @override
-  State<SlimePressable> createState() => _SlimePressableState();
+  State<RubberPressable> createState() => _RubberPressableState();
 }
 
-class _SlimePressableState extends State<SlimePressable> {
-  final SlimeController _controller = SlimeController();
+class _RubberPressableState extends State<RubberPressable> {
+  final RubberController _controller = RubberController();
   bool _focused = false;
 
   bool get _enabled => widget.onPressed != null;
@@ -473,7 +473,7 @@ class _SlimePressableState extends State<SlimePressable> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Semantics(
       button: true,
       enabled: _enabled,
@@ -495,7 +495,7 @@ class _SlimePressableState extends State<SlimePressable> {
           onTap: _enabled ? widget.onPressed : null,
           child: Opacity(
             opacity: _enabled ? 1 : 0.5,
-            child: SlimeBody(
+            child: RubberBody(
               controller: _controller,
               color: widget.color ?? theme.primary,
               padding: widget.padding,

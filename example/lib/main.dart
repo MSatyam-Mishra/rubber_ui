@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import 'demos/registry.dart';
 import 'gallery.dart';
@@ -20,26 +20,26 @@ String startRoute() {
 class ShowcaseSettings {
   const ShowcaseSettings({
     this.dark = true,
-    this.wobble = SlimeWobble.rubber,
-    this.texture = SlimeTexture.glitter,
-    this.finish = SlimeFinish.glossy,
-    this.scheme = SlimeScheme.holo,
+    this.wobble = RubberWobble.rubber,
+    this.texture = RubberTexture.glitter,
+    this.finish = RubberFinish.glossy,
+    this.scheme = RubberScheme.holo,
     this.gradient = true,
   });
 
   final bool dark;
-  final SlimeWobble wobble;
-  final SlimeTexture texture;
-  final SlimeFinish finish;
-  final SlimeScheme scheme;
+  final RubberWobble wobble;
+  final RubberTexture texture;
+  final RubberFinish finish;
+  final RubberScheme scheme;
   final bool gradient;
 
   ShowcaseSettings copyWith({
     bool? dark,
-    SlimeWobble? wobble,
-    SlimeTexture? texture,
-    SlimeFinish? finish,
-    SlimeScheme? scheme,
+    RubberWobble? wobble,
+    RubberTexture? texture,
+    RubberFinish? finish,
+    RubberScheme? scheme,
     bool? gradient,
   }) {
     return ShowcaseSettings(
@@ -78,7 +78,7 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
     }
     // URL options (web), handy for screenshots: #/button?light&scheme=ocean&solid
     final query = Uri.tryParse(startRoute())?.queryParameters ?? const <String, String>{};
-    final scheme = SlimeScheme.values.where((s) => s.name == query['scheme']).firstOrNull;
+    final scheme = RubberScheme.values.where((s) => s.name == query['scheme']).firstOrNull;
     _settings = _settings.copyWith(
       dark: query.containsKey('light') ? false : null,
       gradient: query.containsKey('solid') ? false : null,
@@ -90,22 +90,22 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
   Widget build(BuildContext context) {
     final s = _settings;
     final theme = s.dark
-        ? SlimeThemeData.dark(
+        ? RubberThemeData.dark(
             scheme: s.scheme,
             gradient: s.gradient,
             wobble: s.wobble,
             texture: s.texture,
             finish: s.finish,
           )
-        : SlimeThemeData.light(
+        : RubberThemeData.light(
             scheme: s.scheme,
             gradient: s.gradient,
             wobble: s.wobble,
             texture: s.texture,
             finish: s.finish,
           );
-    return SlimeApp(
-      title: 'Slime UI',
+    return RubberApp(
+      title: 'Rubber UI',
       debugShowCheckedModeBanner: false,
       theme: theme,
       home: ShowcaseControls(
@@ -196,7 +196,7 @@ class _Nav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     final children = <Widget>[];
     String? group;
@@ -215,7 +215,7 @@ class _Nav extends StatelessWidget {
         );
       }
       children.add(
-        SlimeIndicatorTarget(
+        RubberIndicatorTarget(
           id: i,
           child: _NavItem(label: d.name, selected: i == selected, onTap: () => onSelect(i)),
         ),
@@ -234,22 +234,22 @@ class _Nav extends StatelessWidget {
                 children: [
                   SizedBox.square(
                     dimension: 38,
-                    child: SlimeBody(
+                    child: RubberBody(
                       circle: true,
                       color: theme.primary,
-                      child: const Center(child: SlimeIcon(SlimeIcons.sparkles, size: 18)),
+                      child: const Center(child: RubberIcon(RubberIcons.sparkles, size: 18)),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text('Slime UI', style: type.h4),
+                  Text('Rubber UI', style: type.h4),
                 ],
               ),
             ),
-            SlimeIndicator(
+            RubberIndicator(
               active: selected,
               circle: true,
               color: theme.primary,
-              texture: SlimeTexture.none,
+              texture: RubberTexture.none,
               elevation: 0.6,
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
             ),
@@ -276,7 +276,7 @@ class _NavItemState extends State<_NavItem> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.selected
         ? theme.primary.on
         : (_hover ? theme.foreground : theme.foreground.withValues(alpha: 0.72));
@@ -325,7 +325,7 @@ class _DemoPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     return SingleChildScrollView(
       controller: controller,
@@ -345,22 +345,22 @@ class _DemoPage extends StatelessWidget {
               const SizedBox(height: 34),
               Builder(builder: demo.builder),
               const SizedBox(height: 20),
-              const SlimeSeparator(),
+              const RubberSeparator(),
               const SizedBox(height: 20),
               Row(
                 children: [
                   if (prev != null)
-                    SlimeButton(
-                      variant: SlimeButtonVariant.ghost,
-                      leading: const SlimeIcon(SlimeIcons.chevronLeft),
+                    RubberButton(
+                      variant: RubberButtonVariant.ghost,
+                      leading: const RubberIcon(RubberIcons.chevronLeft),
                       onPressed: prev,
                       child: Text(prevName!),
                     ),
                   const Spacer(),
                   if (next != null)
-                    SlimeButton(
-                      variant: SlimeButtonVariant.ghost,
-                      trailing: const SlimeIcon(SlimeIcons.chevronRight),
+                    RubberButton(
+                      variant: RubberButtonVariant.ghost,
+                      trailing: const RubberIcon(RubberIcons.chevronRight),
                       onPressed: next,
                       child: Text(nextName!),
                     ),
@@ -382,14 +382,14 @@ class _SettingsBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final s = settings;
-    Widget pill(String label, bool selected, VoidCallback onPressed, {SlimeIcons? icon, Widget? leading}) =>
-        SlimeButton(
-          size: SlimeButtonSize.sm,
+    Widget pill(String label, bool selected, VoidCallback onPressed, {RubberIcons? icon, Widget? leading}) =>
+        RubberButton(
+          size: RubberButtonSize.sm,
           pill: true,
-          variant: selected ? SlimeButtonVariant.primary : SlimeButtonVariant.ghost,
-          leading: leading ?? (icon == null ? null : SlimeIcon(icon)),
+          variant: selected ? RubberButtonVariant.primary : RubberButtonVariant.ghost,
+          leading: leading ?? (icon == null ? null : RubberIcon(icon)),
           onPressed: onPressed,
           child: Text(label),
         );
@@ -413,27 +413,27 @@ class _SettingsBar extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         row('Theme', [
-          pill('Dark', s.dark, () => onChanged(s.copyWith(dark: true)), icon: SlimeIcons.moon),
-          pill('Light', !s.dark, () => onChanged(s.copyWith(dark: false)), icon: SlimeIcons.sun),
+          pill('Dark', s.dark, () => onChanged(s.copyWith(dark: true)), icon: RubberIcons.moon),
+          pill('Light', !s.dark, () => onChanged(s.copyWith(dark: false)), icon: RubberIcons.sun),
           const SizedBox(width: 18),
           for (final (name, preset) in const [
-            ('Firm', SlimeWobble.firm),
-            ('Rubber', SlimeWobble.rubber),
-            ('Jelly', SlimeWobble.jelly),
+            ('Firm', RubberWobble.firm),
+            ('Rubber', RubberWobble.rubber),
+            ('Jelly', RubberWobble.jelly),
           ])
             pill(name, s.wobble == preset, () => onChanged(s.copyWith(wobble: preset))),
           const SizedBox(width: 18),
-          for (final f in SlimeFinish.values)
+          for (final f in RubberFinish.values)
             pill(finishName(f), s.finish == f, () => onChanged(s.copyWith(finish: f))),
         ]),
         row('Color', [
-          for (final scheme in SlimeScheme.values)
+          for (final scheme in RubberScheme.values)
             pill(
               scheme.label,
               s.scheme == scheme,
               () => onChanged(s.copyWith(scheme: scheme)),
               leading: ColorSwatchDot(
-                color: SlimeThemeData.light(scheme: scheme, gradient: s.gradient).primary,
+                color: RubberThemeData.light(scheme: scheme, gradient: s.gradient).primary,
               ),
             ),
         ]),

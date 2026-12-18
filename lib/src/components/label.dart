@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A caption for a form control.
 ///
 /// Give it the control's [focusNode] (or an [onTap]) and tapping the label
 /// focuses / toggles the control, like an HTML `<label for>`.
-class SlimeLabel extends StatelessWidget {
-  const SlimeLabel(
+class RubberLabel extends StatelessWidget {
+  const RubberLabel(
     this.text, {
     super.key,
     this.focusNode,
@@ -18,7 +18,7 @@ class SlimeLabel extends StatelessWidget {
   }) : child = null;
 
   /// A label with arbitrary content (e.g. an icon and text).
-  const SlimeLabel.rich({
+  const RubberLabel.rich({
     super.key,
     required Widget this.child,
     this.focusNode,
@@ -42,7 +42,7 @@ class SlimeLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final base = theme.textStyle
         .copyWith(fontSize: 13.5, fontWeight: FontWeight.w600, height: 1.3)
         .merge(style)

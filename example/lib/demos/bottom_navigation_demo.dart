@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -64,12 +64,12 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
         DemoSection(
           title: 'Floating, with badges',
           description: 'A rubber capsule hovering above the edge. Opening Inbox clears its count; the dot on '
-              'Profile is a SlimeBadge.dot.',
+              'Profile is a RubberBadge.dot.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _Phone(
-                bar: SlimeBottomNavBar<String>(
+                bar: RubberBottomNavBar<String>(
                   semanticLabel: 'Main navigation',
                   value: _tab,
                   onChanged: (v) => setState(() {
@@ -85,25 +85,25 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
                     setState(() => _note = '${_label(v)} again: scrolled back to the top.');
                   },
                   items: [
-                    const SlimeBottomNavItem(value: 'home', icon: SlimeIcon(SlimeIcons.home), label: 'Home'),
-                    const SlimeBottomNavItem(value: 'search', icon: SlimeIcon(SlimeIcons.search), label: 'Search'),
-                    SlimeBottomNavItem(
+                    const RubberBottomNavItem(value: 'home', icon: RubberIcon(RubberIcons.home), label: 'Home'),
+                    const RubberBottomNavItem(value: 'search', icon: RubberIcon(RubberIcons.search), label: 'Search'),
+                    RubberBottomNavItem(
                       value: 'inbox',
-                      icon: const SlimeIcon(SlimeIcons.inbox),
+                      icon: const RubberIcon(RubberIcons.inbox),
                       label: 'Inbox',
                       badge: _unread == 0
                           ? null
-                          : SlimeBadge(
-                              variant: SlimeBadgeVariant.destructive,
+                          : RubberBadge(
+                              variant: RubberBadgeVariant.destructive,
                               semanticLabel: '$_unread unread',
                               child: Text('$_unread'),
                             ),
                     ),
-                    const SlimeBottomNavItem(
+                    const RubberBottomNavItem(
                       value: 'me',
-                      icon: SlimeIcon(SlimeIcons.user),
+                      icon: RubberIcon(RubberIcons.user),
                       label: 'Profile',
-                      badge: SlimeBadge.dot(semanticLabel: 'New follower'),
+                      badge: RubberBadge.dot(semanticLabel: 'New follower'),
                     ),
                   ],
                 ),
@@ -115,9 +115,9 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
                   Flexible(child: DemoCaption(_note)),
                   if (_unread == 0) ...[
                     const SizedBox(width: 10),
-                    SlimeButton(
-                      size: SlimeButtonSize.sm,
-                      variant: SlimeButtonVariant.outline,
+                    RubberButton(
+                      size: RubberButtonSize.sm,
+                      variant: RubberButtonVariant.outline,
                       onPressed: () => setState(() => _unread = 3),
                       child: const Text('New messages'),
                     ),
@@ -134,14 +134,14 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: _Phone(
-              bar: SlimeBottomNavBar<String>(
+              bar: RubberBottomNavBar<String>(
                 semanticLabel: 'Feed navigation',
-                style: SlimeBottomNavStyle.docked,
-                labels: SlimeBottomNavLabels.selected,
+                style: RubberBottomNavStyle.docked,
+                labels: RubberBottomNavLabels.selected,
                 value: _tab2,
                 onChanged: (v) => setState(() => _tab2 = v),
-                action: SlimeBottomNavAction(
-                  icon: const SlimeIcon(SlimeIcons.plus),
+                action: RubberBottomNavAction(
+                  icon: const RubberIcon(RubberIcons.plus),
                   semanticLabel: 'New post',
                   onPressed: () => setState(() {
                     _posts.insert(0, _ideas[_posts.length % _ideas.length]);
@@ -149,10 +149,10 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
                   }),
                 ),
                 items: const [
-                  SlimeBottomNavItem(value: 'feed', icon: SlimeIcon(SlimeIcons.home), label: 'Feed'),
-                  SlimeBottomNavItem(value: 'explore', icon: SlimeIcon(SlimeIcons.globe), label: 'Explore'),
-                  SlimeBottomNavItem(value: 'saved', icon: SlimeIcon(SlimeIcons.heart), label: 'Saved'),
-                  SlimeBottomNavItem(value: 'settings', icon: SlimeIcon(SlimeIcons.settings), label: 'Settings'),
+                  RubberBottomNavItem(value: 'feed', icon: RubberIcon(RubberIcons.home), label: 'Feed'),
+                  RubberBottomNavItem(value: 'explore', icon: RubberIcon(RubberIcons.globe), label: 'Explore'),
+                  RubberBottomNavItem(value: 'saved', icon: RubberIcon(RubberIcons.heart), label: 'Saved'),
+                  RubberBottomNavItem(value: 'settings', icon: RubberIcon(RubberIcons.settings), label: 'Settings'),
                 ],
               ),
               child: _Fade(key: ValueKey(_tab2), child: _feedScreen(context)),
@@ -161,14 +161,14 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
         ),
         DemoSection(
           title: 'Label modes and colors',
-          description: 'labels: always, selected or never (the names still reach screen readers). Any SlimeColor '
+          description: 'labels: always, selected or never (the names still reach screen readers). Any RubberColor '
               'works for the bar and for the blob.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
                 width: 380,
-                child: SlimeBottomNavBar<String>(
+                child: RubberBottomNavBar<String>(
                   value: _always,
                   onChanged: (v) => setState(() => _always = v),
                   margin: EdgeInsets.zero,
@@ -178,11 +178,11 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
               const SizedBox(height: 18),
               SizedBox(
                 width: 380,
-                child: SlimeBottomNavBar<String>(
+                child: RubberBottomNavBar<String>(
                   value: _selected,
                   onChanged: (v) => setState(() => _selected = v),
-                  labels: SlimeBottomNavLabels.selected,
-                  indicatorColor: SlimeColor.bubblegum,
+                  labels: RubberBottomNavLabels.selected,
+                  indicatorColor: RubberColor.bubblegum,
                   margin: EdgeInsets.zero,
                   items: _plain,
                 ),
@@ -190,12 +190,12 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
               const SizedBox(height: 18),
               SizedBox(
                 width: 320,
-                child: SlimeBottomNavBar<String>(
+                child: RubberBottomNavBar<String>(
                   value: _never,
                   onChanged: (v) => setState(() => _never = v),
-                  labels: SlimeBottomNavLabels.never,
-                  color: SlimeTheme.of(context).glow ? SlimeColor.nebula : SlimeColor.frost,
-                  indicatorColor: SlimeColor.ocean,
+                  labels: RubberBottomNavLabels.never,
+                  color: RubberTheme.of(context).glow ? RubberColor.nebula : RubberColor.frost,
+                  indicatorColor: RubberColor.ocean,
                   margin: EdgeInsets.zero,
                   items: _plain,
                 ),
@@ -210,10 +210,10 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
   }
 
   static const _plain = [
-    SlimeBottomNavItem(value: 'home', icon: SlimeIcon(SlimeIcons.home), label: 'Home'),
-    SlimeBottomNavItem(value: 'search', icon: SlimeIcon(SlimeIcons.search), label: 'Search'),
-    SlimeBottomNavItem(value: 'heart', icon: SlimeIcon(SlimeIcons.heart), label: 'Likes'),
-    SlimeBottomNavItem(value: 'bell', icon: SlimeIcon(SlimeIcons.bell), label: 'Alerts'),
+    RubberBottomNavItem(value: 'home', icon: RubberIcon(RubberIcons.home), label: 'Home'),
+    RubberBottomNavItem(value: 'search', icon: RubberIcon(RubberIcons.search), label: 'Search'),
+    RubberBottomNavItem(value: 'heart', icon: RubberIcon(RubberIcons.heart), label: 'Likes'),
+    RubberBottomNavItem(value: 'bell', icon: RubberIcon(RubberIcons.bell), label: 'Alerts'),
   ];
 
   static String _label(String tab) => switch (tab) {
@@ -224,7 +224,7 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
       };
 
   Widget _screen(BuildContext context, String tab) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     final List<Widget> body;
     switch (tab) {
@@ -235,11 +235,11 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
           Text('Three bouncy things are waiting for you.', style: type.muted),
           const SizedBox(height: 16),
           for (final (title, sub, color) in const [
-            ('Daily stretch', '5 min, very bouncy', SlimeColor.lime),
-            ('Rubber duck digest', 'Squeak of the week', SlimeColor.honey),
-            ('Glitter forecast', 'Sparkly, then wobbly', SlimeColor.grape),
+            ('Daily stretch', '5 min, very bouncy', RubberColor.lime),
+            ('Rubber duck digest', 'Squeak of the week', RubberColor.honey),
+            ('Glitter forecast', 'Sparkly, then wobbly', RubberColor.grape),
           ]) ...[
-            SlimeBody(
+            RubberBody(
               color: color,
               squishiness: 0.5,
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
@@ -260,14 +260,14 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
         body = [
           Text('Search', style: type.h3),
           const SizedBox(height: 12),
-          const SlimeInput(placeholder: 'Search rubber things', leading: SlimeIcon(SlimeIcons.search)),
+          const RubberInput(placeholder: 'Search rubber things', leading: RubberIcon(RubberIcons.search)),
           const SizedBox(height: 14),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               for (final t in ['Bouncy', 'Glossy', 'Squishy', 'Jelly', 'Matte', 'Glitter'])
-                SlimeBadge(variant: SlimeBadgeVariant.secondary, child: Text(t)),
+                RubberBadge(variant: RubberBadgeVariant.secondary, child: Text(t)),
             ],
           ),
           const SizedBox(height: 18),
@@ -292,7 +292,7 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
               padding: const EdgeInsets.symmetric(vertical: 7),
               child: Row(
                 children: [
-                  SlimeAvatar(name: name, size: 36, interactive: false),
+                  RubberAvatar(name: name, size: 36, interactive: false),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -310,7 +310,7 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
       default:
         body = [
           const SizedBox(height: 12),
-          const Center(child: SlimeAvatar(name: 'Rae Bounce', size: 76, interactive: false)),
+          const Center(child: RubberAvatar(name: 'Rae Bounce', size: 76, interactive: false)),
           const SizedBox(height: 12),
           Center(child: Text('Rae Bounce', style: type.h4)),
           Center(child: Text('@raebounce', style: type.muted)),
@@ -339,7 +339,7 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
   }
 
   Widget _feedScreen(BuildContext context) {
-    final type = SlimeTheme.of(context).typography;
+    final type = RubberTheme.of(context).typography;
     final title = switch (_tab2) {
       'feed' => 'Feed',
       'explore' => 'Explore',
@@ -381,7 +381,7 @@ class _Phone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final edge = theme.foreground.withValues(alpha: theme.glow ? 0.14 : 0.1);
     return Container(
       width: 340,
@@ -447,7 +447,7 @@ class _Line extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: FractionallySizedBox(
@@ -473,10 +473,10 @@ class _Post extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final row = Row(
       children: [
-        const SlimeIcon(SlimeIcons.sparkles, size: 18),
+        const RubberIcon(RubberIcons.sparkles, size: 18),
         const SizedBox(width: 10),
         Expanded(child: Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
       ],
@@ -492,10 +492,10 @@ class _Post extends StatelessWidget {
       );
     }
     // The newest post drops in as rubber.
-    return SlimeBody(
+    return RubberBody(
       key: ValueKey(text),
       color: theme.primary,
-      entrance: SlimeEntrance.splat,
+      entrance: RubberEntrance.splat,
       squishiness: 0.6,
       padding: const EdgeInsets.all(14),
       child: row,

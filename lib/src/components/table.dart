@@ -1,15 +1,15 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// Layout of one column of a [SlimeTable].
+/// Layout of one column of a [RubberTable].
 @immutable
-class SlimeTableColumn {
-  const SlimeTableColumn({
+class RubberTableColumn {
+  const RubberTableColumn({
     this.header,
     this.width,
     this.flex = 1,
@@ -27,10 +27,10 @@ class SlimeTableColumn {
   final AlignmentGeometry alignment;
 }
 
-/// One body row of a [SlimeTable].
+/// One body row of a [RubberTable].
 @immutable
-class SlimeTableRow {
-  const SlimeTableRow({
+class RubberTableRow {
+  const RubberTableRow({
     required this.cells,
     this.selected = false,
     this.onTap,
@@ -54,8 +54,8 @@ class SlimeTableRow {
 /// One rubber blob highlights the hovered row and slides from row to row
 /// like goo as the pointer moves (turn off with [hoverHighlight]). Selected
 /// rows are tinted. Cells are plain widgets, so tables stay cheap.
-class SlimeTable extends StatefulWidget {
-  const SlimeTable({
+class RubberTable extends StatefulWidget {
+  const RubberTable({
     super.key,
     required this.columns,
     required this.rows,
@@ -70,8 +70,8 @@ class SlimeTable extends StatefulWidget {
     this.onHoverChanged,
   });
 
-  final List<SlimeTableColumn> columns;
-  final List<SlimeTableRow> rows;
+  final List<RubberTableColumn> columns;
+  final List<RubberTableRow> rows;
 
   /// Muted text under the table ("A list of your recent invoices.").
   final Widget? caption;
@@ -95,16 +95,16 @@ class SlimeTable extends StatefulWidget {
   final double? minWidth;
 
   /// Rubber of the card. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Reports the index of the hovered row (null when none).
   final ValueChanged<int?>? onHoverChanged;
 
   @override
-  State<SlimeTable> createState() => _SlimeTableState();
+  State<RubberTable> createState() => _RubberTableState();
 }
 
-class _SlimeTableState extends State<SlimeTable> {
+class _RubberTableState extends State<RubberTable> {
   final ValueNotifier<int?> _hovered = ValueNotifier(null);
 
   @override
@@ -116,7 +116,7 @@ class _SlimeTableState extends State<SlimeTable> {
   void _report() => widget.onHoverChanged?.call(_hovered.value);
 
   @override
-  void didUpdateWidget(SlimeTable oldWidget) {
+  void didUpdateWidget(RubberTable oldWidget) {
     super.didUpdateWidget(oldWidget);
     final h = _hovered.value;
     if (h != null && h >= widget.rows.length) _hovered.value = null;
@@ -144,12 +144,12 @@ class _SlimeTableState extends State<SlimeTable> {
     );
   }
 
-  Widget _sized(SlimeTableColumn col, Widget child) =>
+  Widget _sized(RubberTableColumn col, Widget child) =>
       col.width != null ? SizedBox(width: col.width, child: child) : Expanded(flex: col.flex, child: child);
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = theme.resolve(widget.color ?? theme.surface);
     final radius = theme.radius * 0.6;
     final vPad = widget.dense ? 7.0 : 11.0;
@@ -183,7 +183,7 @@ class _SlimeTableState extends State<SlimeTable> {
         final tint = !row.selected && widget.striped && i.isOdd
             ? theme.foreground.withValues(alpha: theme.glow ? 0.04 : 0.03)
             : null;
-        children.add(SlimeIndicatorTarget(
+        children.add(RubberIndicatorTarget(
           id: i,
           child: _RowView(
             row: row,
@@ -208,10 +208,10 @@ class _SlimeTableState extends State<SlimeTable> {
         onExit: (_) => _hovered.value = null,
         child: ValueListenableBuilder<int?>(
           valueListenable: _hovered,
-          builder: (context, hovered, child) => SlimeIndicator(
+          builder: (context, hovered, child) => RubberIndicator(
             active: widget.hoverHighlight ? hovered : null,
             color: theme.secondary,
-            texture: SlimeTexture.none,
+            texture: RubberTexture.none,
             elevation: 0.35,
             surfaceOpacity: theme.glow ? 0.8 : 0.95,
             borderRadius: radius,
@@ -261,7 +261,7 @@ class _SlimeTableState extends State<SlimeTable> {
       ],
     );
 
-    table = SlimeBody(
+    table = RubberBody(
       color: color,
       padding: const EdgeInsets.all(6),
       squishiness: 0.25,
@@ -299,10 +299,10 @@ class _RowView extends StatefulWidget {
     required this.child,
   });
 
-  final SlimeTableRow row;
+  final RubberTableRow row;
   final double radius;
   final Color? tint;
-  final SlimeColor? selectedColor;
+  final RubberColor? selectedColor;
   final bool dark;
   final EdgeInsets padding;
   final VoidCallback onHover;
@@ -318,7 +318,7 @@ class _RowViewState extends State<_RowView> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final sel = widget.selectedColor;
     BoxDecoration? decoration;
     if (sel != null) {

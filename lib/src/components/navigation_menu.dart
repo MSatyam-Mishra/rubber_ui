@@ -5,13 +5,13 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_indicator.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// Damped spring: overshoots a little and wobbles into place.
 class _JellyCurve extends Curve {
@@ -38,24 +38,24 @@ bool _fromKeyboard() => HardwareKeyboard.instance.logicalKeysPressed.any((k) => 
 /// rubber panel below them.
 ///
 /// ```dart
-/// SlimeNavigationMenu(children: [
-///   SlimeNavigationMenuItem(label: const Text('Components'), content: myGrid),
-///   SlimeNavigationMenuLink(onPressed: () {}, child: const Text('Docs')),
+/// RubberNavigationMenu(children: [
+///   RubberNavigationMenuItem(label: const Text('Components'), content: myGrid),
+///   RubberNavigationMenuLink(onPressed: () {}, child: const Text('Docs')),
 /// ])
 /// ```
 ///
-/// Hover (or click) a [SlimeNavigationMenuItem] to open its content. While
+/// Hover (or click) a [RubberNavigationMenuItem] to open its content. While
 /// the pointer moves between triggers the panel stays open: the new content
 /// slides in from the side it came from and the panel springs to its new
 /// size like jelly. ONE rubber blob marks the hovered / open trigger and
 /// slides between them; chevrons flip with a wobble. Keyboard: ArrowLeft/
 /// Right move between triggers, Enter/Space toggle, ArrowDown jumps into the
 /// content, Escape closes and returns focus to the trigger.
-class SlimeNavigationMenu extends StatefulWidget {
-  const SlimeNavigationMenu({
+class RubberNavigationMenu extends StatefulWidget {
+  const RubberNavigationMenu({
     super.key,
     required this.children,
-    this.align = SlimeAlign.start,
+    this.align = RubberAlign.start,
     this.gap = 8,
     this.openDelay = const Duration(milliseconds: 150),
     this.closeDelay = const Duration(milliseconds: 200),
@@ -63,11 +63,11 @@ class SlimeNavigationMenu extends StatefulWidget {
     this.semanticLabel,
   });
 
-  /// [SlimeNavigationMenuItem]s and [SlimeNavigationMenuLink]s.
+  /// [RubberNavigationMenuItem]s and [RubberNavigationMenuLink]s.
   final List<Widget> children;
 
   /// How the panel lines up under the row of triggers.
-  final SlimeAlign align;
+  final RubberAlign align;
 
   /// Space between the triggers and the panel.
   final double gap;
@@ -79,7 +79,7 @@ class SlimeNavigationMenu extends StatefulWidget {
   final Duration closeDelay;
 
   /// Rubber of the panel (defaults to the theme's surface).
-  final SlimeColor? color;
+  final RubberColor? color;
   final String? semanticLabel;
 
   /// Closes the navigation menu around [context], e.g. from a custom card
@@ -91,18 +91,18 @@ class SlimeNavigationMenu extends StatefulWidget {
   }
 
   @override
-  State<SlimeNavigationMenu> createState() => _SlimeNavigationMenuState();
+  State<RubberNavigationMenu> createState() => _RubberNavigationMenuState();
 }
 
-class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
+class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
   final MenuController _controller = MenuController();
   final List<FocusNode> _nodes = [];
   final FocusNode _contentNode = FocusNode(
-    debugLabel: 'SlimeNavigationMenu content',
+    debugLabel: 'RubberNavigationMenu content',
     canRequestFocus: false,
     skipTraversal: true,
   );
-  final SlimeController _panel = SlimeController();
+  final RubberController _panel = RubberController();
   int? _active;
   bool _closing = false;
   int? _hover;
@@ -123,7 +123,7 @@ class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
   }
 
   @override
-  void didUpdateWidget(SlimeNavigationMenu oldWidget) {
+  void didUpdateWidget(RubberNavigationMenu oldWidget) {
     super.didUpdateWidget(oldWidget);
     _sync();
     if (_active != null && _active! >= widget.children.length) _close();
@@ -131,7 +131,7 @@ class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
 
   void _sync() {
     while (_nodes.length < widget.children.length) {
-      _nodes.add(FocusNode(debugLabel: 'SlimeNavigationMenu trigger ${_nodes.length}'));
+      _nodes.add(FocusNode(debugLabel: 'RubberNavigationMenu trigger ${_nodes.length}'));
     }
     while (_nodes.length > widget.children.length) {
       _nodes.removeLast().dispose();
@@ -149,9 +149,9 @@ class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
     super.dispose();
   }
 
-  SlimeNavigationMenuItem? _item(int i) {
+  RubberNavigationMenuItem? _item(int i) {
     final child = i < widget.children.length ? widget.children[i] : null;
-    return child is SlimeNavigationMenuItem && child.enabled ? child : null;
+    return child is RubberNavigationMenuItem && child.enabled ? child : null;
   }
 
   void _cancelTimers() {
@@ -330,7 +330,7 @@ class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
   }
 
   Widget _buildBar(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final blob = _hover ?? (_shownOpen ? _active : null) ?? (_keyboard ? _focused : null);
     // A Wrap is a plain row while everything fits, and wraps the triggers
     // instead of overflowing on narrow screens.
@@ -348,10 +348,10 @@ class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
           ),
       ],
     );
-    row = SlimeIndicator(
+    row = RubberIndicator(
       active: blob,
       color: theme.secondary,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       borderRadius: theme.radius * 0.6,
       elevation: 0.6,
       surfaceOpacity: _shownOpen ? 1 : 0.8,
@@ -374,7 +374,7 @@ class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
   }
 
   Widget _buildPanel(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.surface;
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final i = _active;
@@ -396,21 +396,21 @@ class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [_SettlePing(key: ValueKey<int?>(i)), body],
     );
-    body = SlimeIndicator(
+    body = RubberIndicator(
       active: _contentHover,
       color: theme.secondary,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       borderRadius: theme.radius * 0.6,
       elevation: 0.4,
       child: body,
     );
-    Widget panel = SlimeBody(
+    Widget panel = RubberBody(
       controller: _panel,
       color: color,
       padding: const EdgeInsets.all(8),
       elevation: 2,
       squishiness: 0.6,
-      entrance: SlimeEntrance.jiggle,
+      entrance: RubberEntrance.jiggle,
       child: DefaultTextStyle.merge(style: theme.textStyle.copyWith(color: color.on), child: body),
     );
     panel = Focus(focusNode: _contentNode, onKeyEvent: _contentKey, child: FocusTraversalGroup(child: panel));
@@ -423,9 +423,9 @@ class _SlimeNavigationMenuState extends State<SlimeNavigationMenu> {
 
   @override
   Widget build(BuildContext context) {
-    return SlimeAnchor(
+    return RubberAnchor(
       controller: _controller,
-      side: SlimeSide.bottom,
+      side: RubberSide.bottom,
       align: widget.align,
       gap: widget.gap,
       closeOnOutsideTap: false,
@@ -479,7 +479,7 @@ class _NavSlot extends InheritedWidget {
     required super.child,
   });
 
-  final _SlimeNavigationMenuState nav;
+  final _RubberNavigationMenuState nav;
   final int index;
   final bool open;
   final bool highlighted;
@@ -497,7 +497,7 @@ class _NavSlot extends InheritedWidget {
 class _NavContentScope extends InheritedWidget {
   const _NavContentScope({required this.nav, required super.child});
 
-  final _SlimeNavigationMenuState nav;
+  final _RubberNavigationMenuState nav;
 
   @override
   bool updateShouldNotify(_NavContentScope oldWidget) => oldWidget.nav != nav;
@@ -617,7 +617,7 @@ class _NavTrigger extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final nav = slot.nav;
     final i = slot.index;
     final ink = slot.highlighted ? theme.secondary.on : null;
@@ -655,7 +655,7 @@ class _NavTrigger extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
             onTap: enabled ? onActivate : null,
-            child: SlimeIndicatorTarget(id: i, child: Opacity(opacity: enabled ? 1 : 0.5, child: content)),
+            child: RubberIndicatorTarget(id: i, child: Opacity(opacity: enabled ? 1 : 0.5, child: content)),
           ),
         ),
       ),
@@ -675,27 +675,27 @@ class _NavChevron extends StatelessWidget {
       turns: open ? 0.5 : 0,
       duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 560),
       curve: const _JellyCurve(),
-      child: const SlimeIcon(SlimeIcons.chevronDown, size: 14),
+      child: const RubberIcon(RubberIcons.chevronDown, size: 14),
     );
   }
 }
 
-/// A trigger of a [SlimeNavigationMenu] whose [content] opens in the
+/// A trigger of a [RubberNavigationMenu] whose [content] opens in the
 /// shared rubber panel below the menu.
-class SlimeNavigationMenuItem extends StatelessWidget {
-  const SlimeNavigationMenuItem({super.key, required this.label, required this.content, this.enabled = true});
+class RubberNavigationMenuItem extends StatelessWidget {
+  const RubberNavigationMenuItem({super.key, required this.label, required this.content, this.enabled = true});
 
   final Widget label;
 
   /// Shown in the panel while this item is open: usually a grid of
-  /// [SlimeNavigationMenuLink]s.
+  /// [RubberNavigationMenuLink]s.
   final Widget content;
   final bool enabled;
 
   @override
   Widget build(BuildContext context) {
     final slot = context.dependOnInheritedWidgetOfExactType<_NavSlot>();
-    assert(slot != null, 'SlimeNavigationMenuItem must be a child of a SlimeNavigationMenu.');
+    assert(slot != null, 'RubberNavigationMenuItem must be a child of a RubberNavigationMenu.');
     if (slot == null) return label;
     return _NavTrigger(
       slot: slot,
@@ -707,14 +707,14 @@ class SlimeNavigationMenuItem extends StatelessWidget {
   }
 }
 
-/// A link of a [SlimeNavigationMenu].
+/// A link of a [RubberNavigationMenu].
 ///
 /// As a direct child of the menu it is a plain trigger (no panel). Inside an
 /// item's content it becomes a card with a title ([child]) and an optional
 /// [description]; ONE blob slides between the hovered / focused cards.
 /// Pressing it closes the menu.
-class SlimeNavigationMenuLink extends StatefulWidget {
-  const SlimeNavigationMenuLink({
+class RubberNavigationMenuLink extends StatefulWidget {
+  const RubberNavigationMenuLink({
     super.key,
     required this.child,
     this.description,
@@ -741,20 +741,20 @@ class SlimeNavigationMenuLink extends StatefulWidget {
   final bool closeOnPressed;
 
   @override
-  State<SlimeNavigationMenuLink> createState() => _SlimeNavigationMenuLinkState();
+  State<RubberNavigationMenuLink> createState() => _RubberNavigationMenuLinkState();
 }
 
-class _SlimeNavigationMenuLinkState extends State<SlimeNavigationMenuLink> {
+class _RubberNavigationMenuLinkState extends State<RubberNavigationMenuLink> {
   bool _hovered = false;
   bool _focused = false;
 
-  void _press(_SlimeNavigationMenuState? nav) {
+  void _press(_RubberNavigationMenuState? nav) {
     if (widget.onPressed == null) return;
     if (widget.closeOnPressed) nav?._close(focusTrigger: true);
     widget.onPressed!();
   }
 
-  void _sync(_SlimeNavigationMenuState nav) {
+  void _sync(_RubberNavigationMenuState nav) {
     if (_hovered || _focused) {
       nav._setContentHover(this);
     } else if (nav._contentHover == this) {
@@ -764,7 +764,7 @@ class _SlimeNavigationMenuLinkState extends State<SlimeNavigationMenuLink> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final enabled = widget.onPressed != null;
     final activeInk = theme.glow ? theme.primary.colors.first : theme.primary.deep;
     Widget title = widget.child;
@@ -817,7 +817,7 @@ class _SlimeNavigationMenuLinkState extends State<SlimeNavigationMenuLink> {
       ],
     );
     body = Padding(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10), child: body);
-    if (nav != null) body = SlimeIndicatorTarget(id: this, child: body);
+    if (nav != null) body = RubberIndicatorTarget(id: this, child: body);
     return Semantics(
       link: true,
       enabled: enabled,

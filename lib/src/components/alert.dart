@@ -1,27 +1,27 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_icons.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_theme.dart';
 
-enum SlimeAlertVariant { neutral, info, success, warning, destructive }
+enum RubberAlertVariant { neutral, info, success, warning, destructive }
 
 /// A callout that draws attention to a message. It lands with a splat when
 /// it appears and stays squishy to the touch.
-class SlimeAlert extends StatelessWidget {
-  const SlimeAlert({
+class RubberAlert extends StatelessWidget {
+  const RubberAlert({
     super.key,
-    this.variant = SlimeAlertVariant.neutral,
+    this.variant = RubberAlertVariant.neutral,
     this.icon,
     this.title,
     this.description,
     this.action,
     this.color,
-    this.entrance = SlimeEntrance.splat,
+    this.entrance = RubberEntrance.splat,
   });
 
-  final SlimeAlertVariant variant;
+  final RubberAlertVariant variant;
 
   /// Leading icon. Defaults to one that matches [variant].
   final Widget? icon;
@@ -32,32 +32,32 @@ class SlimeAlert extends StatelessWidget {
   final Widget? action;
 
   /// Overrides the variant's rubber material.
-  final SlimeColor? color;
-  final SlimeEntrance entrance;
+  final RubberColor? color;
+  final RubberEntrance entrance;
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final c = color ??
         switch (variant) {
-          SlimeAlertVariant.neutral => theme.surface,
-          SlimeAlertVariant.info => theme.info,
-          SlimeAlertVariant.success => theme.success,
-          SlimeAlertVariant.warning => theme.warning,
-          SlimeAlertVariant.destructive => theme.destructive,
+          RubberAlertVariant.neutral => theme.surface,
+          RubberAlertVariant.info => theme.info,
+          RubberAlertVariant.success => theme.success,
+          RubberAlertVariant.warning => theme.warning,
+          RubberAlertVariant.destructive => theme.destructive,
         };
     final defaultIcon = switch (variant) {
-      SlimeAlertVariant.neutral => SlimeIcons.terminal,
-      SlimeAlertVariant.info => SlimeIcons.info,
-      SlimeAlertVariant.success => SlimeIcons.circleCheck,
-      SlimeAlertVariant.warning => SlimeIcons.triangleAlert,
-      SlimeAlertVariant.destructive => SlimeIcons.circleAlert,
+      RubberAlertVariant.neutral => RubberIcons.terminal,
+      RubberAlertVariant.info => RubberIcons.info,
+      RubberAlertVariant.success => RubberIcons.circleCheck,
+      RubberAlertVariant.warning => RubberIcons.triangleAlert,
+      RubberAlertVariant.destructive => RubberIcons.circleAlert,
     };
 
     return Semantics(
       container: true,
-      liveRegion: variant == SlimeAlertVariant.destructive,
-      child: SlimeBody(
+      liveRegion: variant == RubberAlertVariant.destructive,
+      child: RubberBody(
         color: c,
         entrance: entrance,
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
@@ -66,7 +66,7 @@ class SlimeAlert extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(top: 1),
-              child: icon ?? SlimeIcon(defaultIcon, size: 20),
+              child: icon ?? RubberIcon(defaultIcon, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(

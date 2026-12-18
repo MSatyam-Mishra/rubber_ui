@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -39,12 +39,12 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
   static const _plans = {
     'starter': _Plan('Starter', 'For side projects. 1 workspace, community support.', r'$0'),
     'pro': _Plan('Pro', 'For growing teams. Unlimited workspaces and priority support.', r'$12'),
-    'team': _Plan('Team', 'For organisations. SSO, audit log and a dedicated slime wrangler.', r'$29'),
+    'team': _Plan('Team', 'For organisations. SSO, audit log and a dedicated rubber wrangler.', r'$29'),
   };
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -54,18 +54,18 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeRadioGroup<_Notify>(
+              RubberRadioGroup<_Notify>(
                 semanticLabel: 'Notify me about',
                 value: _notify,
                 onChanged: (v) => setState(() => _notify = v),
                 items: const [
-                  SlimeRadioGroupItem(value: _Notify.all, label: Text('All new messages')),
-                  SlimeRadioGroupItem(
+                  RubberRadioGroupItem(value: _Notify.all, label: Text('All new messages')),
+                  RubberRadioGroupItem(
                     value: _Notify.mentions,
                     label: Text('Direct messages and mentions'),
                     description: Text('Only when someone talks to you directly.'),
                   ),
-                  SlimeRadioGroupItem(value: _Notify.none, label: Text('Nothing')),
+                  RubberRadioGroupItem(value: _Notify.none, label: Text('Nothing')),
                 ],
               ),
               const SizedBox(height: 14),
@@ -80,25 +80,25 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
             alignment: Alignment.centerLeft,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
-              child: SlimeRadioGroup<String>(
+              child: RubberRadioGroup<String>(
                 semanticLabel: 'Plan',
                 value: _plan,
                 spacing: 12,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 onChanged: (v) => setState(() => _plan = v),
                 items: [
-                  for (final key in _plans.keys) SlimeRadioGroupItem(value: key, semanticLabel: _plans[key]!.name),
+                  for (final key in _plans.keys) RubberRadioGroupItem(value: key, semanticLabel: _plans[key]!.name),
                 ],
                 itemBuilder: (context, item, selected, radio) {
                   final plan = _plans[item.value]!;
                   return TweenAnimationBuilder<double>(
                     tween: Tween(end: selected ? 1 : 0),
                     duration: const Duration(milliseconds: 220),
-                    builder: (context, t, child) => SlimeBody(
-                      color: SlimeColor.lerp(
+                    builder: (context, t, child) => RubberBody(
+                      color: RubberColor.lerp(
                         theme.surface,
                         theme.brightness == Brightness.dark
-                            ? SlimeColor.lerp(theme.secondary, theme.primary, 0.22)
+                            ? RubberColor.lerp(theme.secondary, theme.primary, 0.22)
                                 .copyWith(on: theme.secondary.on)
                             : theme.secondary,
                         t,
@@ -154,16 +154,16 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
         DemoSection(
           title: 'Horizontal, with a disabled option',
           description: 'Extra large is sold out, so the ball skips it.',
-          child: SlimeRadioGroup<String>(
+          child: RubberRadioGroup<String>(
             semanticLabel: 'Size',
             direction: Axis.horizontal,
             value: _size,
             onChanged: (v) => setState(() => _size = v),
             items: const [
-              SlimeRadioGroupItem(value: 's', label: Text('Small')),
-              SlimeRadioGroupItem(value: 'm', label: Text('Medium')),
-              SlimeRadioGroupItem(value: 'l', label: Text('Large')),
-              SlimeRadioGroupItem(value: 'xl', label: Text('Extra large'), enabled: false),
+              RubberRadioGroupItem(value: 's', label: Text('Small')),
+              RubberRadioGroupItem(value: 'm', label: Text('Medium')),
+              RubberRadioGroupItem(value: 'l', label: Text('Large')),
+              RubberRadioGroupItem(value: 'xl', label: Text('Extra large'), enabled: false),
             ],
           ),
         ),
@@ -176,26 +176,26 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SlimeRadioGroup<String>(
+                  RubberRadioGroup<String>(
                     semanticLabel: 'Density',
                     value: _density,
                     invalid: _density == null,
                     onChanged: (v) => setState(() => _density = v),
                     items: const [
-                      SlimeRadioGroupItem(value: 'compact', label: Text('Compact')),
-                      SlimeRadioGroupItem(value: 'comfy', label: Text('Comfortable')),
+                      RubberRadioGroupItem(value: 'compact', label: Text('Compact')),
+                      RubberRadioGroupItem(value: 'comfy', label: Text('Comfortable')),
                     ],
                   ),
                   const SizedBox(height: 10),
                   DemoCaption(_density == null ? 'Please pick a density.' : 'Thanks!'),
                 ],
               ),
-              const SlimeRadioGroup<String>(
+              const RubberRadioGroup<String>(
                 value: 'b',
                 onChanged: null,
                 items: [
-                  SlimeRadioGroupItem(value: 'a', label: Text('Disabled')),
-                  SlimeRadioGroupItem(value: 'b', label: Text('Group')),
+                  RubberRadioGroupItem(value: 'a', label: Text('Disabled')),
+                  RubberRadioGroupItem(value: 'b', label: Text('Group')),
                 ],
               ),
             ],

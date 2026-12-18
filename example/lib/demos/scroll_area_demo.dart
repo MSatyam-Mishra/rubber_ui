@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -37,18 +37,18 @@ class _ScrollAreaDemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     final tags = [for (var i = 50; i > 0; i--) 'v1.2.0-beta.$i'];
 
     final tagList = SizedBox(
       width: 230,
       height: 300,
-      child: SlimeBody(
+      child: RubberBody(
         color: theme.surface,
         squishiness: 0.3,
         padding: const EdgeInsets.all(4),
-        child: SlimeScrollArea(
+        child: RubberScrollArea(
           padding: const EdgeInsets.fromLTRB(16, 14, 22, 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,7 +60,7 @@ class _ScrollAreaDemo extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Text(tags[i], style: type.body.copyWith(fontSize: 13.5)),
                 ),
-                if (i < tags.length - 1) const SlimeSeparator(interactive: false),
+                if (i < tags.length - 1) const RubberSeparator(interactive: false),
               ],
             ],
           ),
@@ -70,11 +70,11 @@ class _ScrollAreaDemo extends StatelessWidget {
 
     final gallery = SizedBox(
       height: 300,
-      child: SlimeBody(
+      child: RubberBody(
         color: theme.surface,
         squishiness: 0.3,
         padding: const EdgeInsets.all(4),
-        child: SlimeScrollArea(
+        child: RubberScrollArea(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           child: Row(
@@ -92,11 +92,11 @@ class _ScrollAreaDemo extends StatelessWidget {
 
     final inbox = SizedBox(
       height: 280,
-      child: SlimeBody(
+      child: RubberBody(
         color: theme.surface,
         squishiness: 0.3,
         padding: const EdgeInsets.all(4),
-        child: SlimeScrollArea.builder(
+        child: RubberScrollArea.builder(
           alwaysShowScrollbar: true,
           builder: (context, controller) => ListView.builder(
             controller: controller,
@@ -124,7 +124,7 @@ class _ScrollAreaDemo extends StatelessWidget {
         ),
         DemoSection(
           title: 'Wrapping a ListView',
-          description: 'SlimeScrollArea.builder wraps any scrollable: here 1,000 rows with the bar always shown.',
+          description: 'RubberScrollArea.builder wraps any scrollable: here 1,000 rows with the bar always shown.',
           child: inbox,
         ),
       ],
@@ -139,7 +139,7 @@ class _ArtworkTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     return SizedBox(
       width: 150,
@@ -233,11 +233,11 @@ class _InboxRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     final sender = _senders[index % _senders.length];
     final subject = _subjects[index % _subjects.length];
-    final dot = SlimeColor.pick(sender).base;
+    final dot = RubberColor.pick(sender).base;
     return Row(
       children: [
         Container(

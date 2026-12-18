@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -32,7 +32,7 @@ class _MenubarDemoState extends State<_MenubarDemo> {
 
   void _pick(String what) => setState(() => _last = what);
 
-  SlimeMenuItem _item(String label, {String? shortcut, bool enabled = true, bool inset = false}) => SlimeMenuItem(
+  RubberMenuItem _item(String label, {String? shortcut, bool enabled = true, bool inset = false}) => RubberMenuItem(
         shortcut: shortcut,
         enabled: enabled,
         inset: inset,
@@ -40,8 +40,8 @@ class _MenubarDemoState extends State<_MenubarDemo> {
         child: Text(label),
       );
 
-  SlimeMenuItem _tool(String label, SlimeIcons icon, {String? keys, bool destructive = false}) => SlimeMenuItem(
-        leading: SlimeIcon(icon),
+  RubberMenuItem _tool(String label, RubberIcons icon, {String? keys, bool destructive = false}) => RubberMenuItem(
+        leading: RubberIcon(icon),
         shortcut: keys,
         destructive: destructive,
         onSelected: () => setState(() => _editor = label),
@@ -59,70 +59,70 @@ class _MenubarDemoState extends State<_MenubarDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeMenubar(
+              RubberMenubar(
                 semanticLabel: 'Browser menu',
                 children: [
-                  SlimeMenubarMenu(label: const Text('File'), children: [
+                  RubberMenubarMenu(label: const Text('File'), children: [
                     _item('New Tab', shortcut: '⌘T'),
                     _item('New Window', shortcut: '⌘N'),
                     _item('New Incognito Window', enabled: false),
-                    const SlimeMenuSeparator(),
-                    SlimeSubmenu(label: const Text('Share'), children: [
+                    const RubberMenuSeparator(),
+                    RubberSubmenu(label: const Text('Share'), children: [
                       _item('Email link'),
                       _item('Messages'),
                       _item('Notes'),
                     ]),
-                    const SlimeMenuSeparator(),
+                    const RubberMenuSeparator(),
                     _item('Print...', shortcut: '⌘P'),
                   ]),
-                  SlimeMenubarMenu(label: const Text('Edit'), children: [
+                  RubberMenubarMenu(label: const Text('Edit'), children: [
                     _item('Undo', shortcut: '⌘Z'),
                     _item('Redo', shortcut: '⇧⌘Z'),
-                    const SlimeMenuSeparator(),
-                    SlimeSubmenu(label: const Text('Find'), children: [
+                    const RubberMenuSeparator(),
+                    RubberSubmenu(label: const Text('Find'), children: [
                       _item('Search the web'),
-                      const SlimeMenuSeparator(),
+                      const RubberMenuSeparator(),
                       _item('Find...'),
                       _item('Find Next'),
                       _item('Find Previous'),
                     ]),
-                    const SlimeMenuSeparator(),
+                    const RubberMenuSeparator(),
                     _item('Cut'),
                     _item('Copy'),
                     _item('Paste'),
                   ]),
-                  SlimeMenubarMenu(label: const Text('View'), children: [
-                    SlimeMenuCheckboxItem(
+                  RubberMenubarMenu(label: const Text('View'), children: [
+                    RubberMenuCheckboxItem(
                       value: _bookmarks,
                       onChanged: (v) => setState(() => _bookmarks = v),
                       child: const Text('Always Show Bookmarks Bar'),
                     ),
-                    SlimeMenuCheckboxItem(
+                    RubberMenuCheckboxItem(
                       value: _fullUrls,
                       onChanged: (v) => setState(() => _fullUrls = v),
                       child: const Text('Always Show Full URLs'),
                     ),
-                    const SlimeMenuSeparator(),
+                    const RubberMenuSeparator(),
                     _item('Reload', shortcut: '⌘R', inset: true),
                     _item('Force Reload', shortcut: '⇧⌘R', enabled: false, inset: true),
-                    const SlimeMenuSeparator(),
+                    const RubberMenuSeparator(),
                     _item('Toggle Fullscreen', inset: true),
-                    const SlimeMenuSeparator(),
+                    const RubberMenuSeparator(),
                     _item('Hide Sidebar', inset: true),
                   ]),
-                  SlimeMenubarMenu(label: const Text('Profiles'), children: [
-                    SlimeMenuRadioGroup<String>(
+                  RubberMenubarMenu(label: const Text('Profiles'), children: [
+                    RubberMenuRadioGroup<String>(
                       value: _profile,
                       onChanged: (v) => setState(() => _profile = v),
                       children: const [
-                        SlimeMenuRadioItem(value: 'andy', child: Text('Andy')),
-                        SlimeMenuRadioItem(value: 'benoit', child: Text('Benoit')),
-                        SlimeMenuRadioItem(value: 'luis', child: Text('Luis')),
+                        RubberMenuRadioItem(value: 'andy', child: Text('Andy')),
+                        RubberMenuRadioItem(value: 'benoit', child: Text('Benoit')),
+                        RubberMenuRadioItem(value: 'luis', child: Text('Luis')),
                       ],
                     ),
-                    const SlimeMenuSeparator(),
+                    const RubberMenuSeparator(),
                     _item('Edit...', inset: true),
-                    const SlimeMenuSeparator(),
+                    const RubberMenuSeparator(),
                     _item('Add Profile...', inset: true),
                   ]),
                 ],
@@ -140,54 +140,54 @@ class _MenubarDemoState extends State<_MenubarDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeMenubar(
+              RubberMenubar(
                 semanticLabel: 'Editor menu',
                 children: [
-                  SlimeMenubarMenu(
+                  RubberMenubarMenu(
                     label: const Text('Shape'),
-                    shortcutStyle: SlimeMenuShortcutStyle.keycaps,
+                    shortcutStyle: RubberMenuShortcutStyle.keycaps,
                     children: [
-                      _tool('Circle', SlimeIcons.circle, keys: 'O'),
-                      _tool('Star', SlimeIcons.star, keys: 'S'),
-                      _tool('Heart', SlimeIcons.heart, keys: 'H'),
-                      const SlimeMenuSeparator(),
-                      _tool('Duplicate', SlimeIcons.copy, keys: 'Ctrl+D'),
-                      _tool('Delete shape', SlimeIcons.trash, keys: 'Del', destructive: true),
+                      _tool('Circle', RubberIcons.circle, keys: 'O'),
+                      _tool('Star', RubberIcons.star, keys: 'S'),
+                      _tool('Heart', RubberIcons.heart, keys: 'H'),
+                      const RubberMenuSeparator(),
+                      _tool('Duplicate', RubberIcons.copy, keys: 'Ctrl+D'),
+                      _tool('Delete shape', RubberIcons.trash, keys: 'Del', destructive: true),
                     ],
                   ),
-                  SlimeMenubarMenu(
+                  RubberMenubarMenu(
                     label: const Text('Arrange'),
-                    shortcutStyle: SlimeMenuShortcutStyle.keycaps,
+                    shortcutStyle: RubberMenuShortcutStyle.keycaps,
                     children: [
-                      _tool('Align left', SlimeIcons.alignLeft, keys: 'Alt+A'),
-                      _tool('Align center', SlimeIcons.alignCenter, keys: 'Alt+H'),
-                      _tool('Align right', SlimeIcons.alignRight, keys: 'Alt+D'),
-                      const SlimeMenuSeparator(),
-                      SlimeMenuCheckboxItem(
+                      _tool('Align left', RubberIcons.alignLeft, keys: 'Alt+A'),
+                      _tool('Align center', RubberIcons.alignCenter, keys: 'Alt+H'),
+                      _tool('Align right', RubberIcons.alignRight, keys: 'Alt+D'),
+                      const RubberMenuSeparator(),
+                      RubberMenuCheckboxItem(
                         value: _grid,
                         onChanged: (v) => setState(() => _grid = v),
                         child: const Text('Show grid'),
                       ),
-                      SlimeMenuCheckboxItem(
+                      RubberMenuCheckboxItem(
                         value: _snap,
                         onChanged: (v) => setState(() => _snap = v),
                         child: const Text('Snap to grid'),
                       ),
                     ],
                   ),
-                  SlimeMenubarMenu(
+                  RubberMenubarMenu(
                     label: const Text('Zoom'),
                     children: [
-                      SlimeMenuRadioGroup<String>(
+                      RubberMenuRadioGroup<String>(
                         value: _zoom,
                         onChanged: (v) => setState(() => _zoom = v),
                         children: [
-                          for (final z in ['50%', '100%', '200%']) SlimeMenuRadioItem(value: z, child: Text(z)),
+                          for (final z in ['50%', '100%', '200%']) RubberMenuRadioItem(value: z, child: Text(z)),
                         ],
                       ),
                     ],
                   ),
-                  const SlimeMenubarMenu(enabled: false, label: Text('Plugins'), children: []),
+                  const RubberMenubarMenu(enabled: false, label: Text('Plugins'), children: []),
                 ],
               ),
               const SizedBox(height: 14),

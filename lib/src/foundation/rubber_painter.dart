@@ -4,12 +4,12 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 
-import 'slime_color.dart';
-import 'slime_physics.dart';
-import 'slime_surface.dart';
+import 'rubber_color.dart';
+import 'rubber_physics.dart';
+import 'rubber_surface.dart';
 
-/// Which half of a surface a [SlimePainter] draws.
-enum SlimeLayer {
+/// Which half of a surface a [RubberPainter] draws.
+enum RubberLayer {
   /// Shadow/glow, the rubber body, texture, lip and highlights (behind content).
   back,
 
@@ -18,14 +18,14 @@ enum SlimeLayer {
   front,
 }
 
-/// Paints a rubber surface from a [SlimeSim].
-class SlimePainter extends CustomPainter {
-  SlimePainter({
+/// Paints a rubber surface from a [RubberSim].
+class RubberPainter extends CustomPainter {
+  RubberPainter({
     required this.sim,
     required this.color,
     required this.layer,
-    this.texture = SlimeTexture.glitter,
-    this.finish = SlimeFinish.glossy,
+    this.texture = RubberTexture.glitter,
+    this.finish = RubberFinish.glossy,
     this.glow = false,
     this.elevation = 1,
     this.alive = true,
@@ -38,11 +38,11 @@ class SlimePainter extends CustomPainter {
     this.surfaceOpacity = 1,
   }) : super(repaint: sim);
 
-  final SlimeSim sim;
-  final SlimeColor color;
-  final SlimeLayer layer;
-  final SlimeTexture texture;
-  final SlimeFinish finish;
+  final RubberSim sim;
+  final RubberColor color;
+  final RubberLayer layer;
+  final RubberTexture texture;
+  final RubberFinish finish;
   final bool glow;
   final double elevation;
   final bool alive;
@@ -65,9 +65,9 @@ class SlimePainter extends CustomPainter {
 
   /// How strong reflections are for this finish (glossy 1, satin ~0.45, matte 0).
   double get _shine => switch (finish) {
-        SlimeFinish.glossy => 1.0,
-        SlimeFinish.satin => 0.45,
-        SlimeFinish.matte => 0.0,
+        RubberFinish.glossy => 1.0,
+        RubberFinish.satin => 0.45,
+        RubberFinish.matte => 0.0,
       };
 
   @override
@@ -81,8 +81,8 @@ class SlimePainter extends CustomPainter {
     final path = sim.outline;
     final lip = (size.shortestSide * 0.075).clamp(2.5, 8.0);
     if (inset) {
-      if (layer == SlimeLayer.back) _paintWell(canvas, size, path);
-    } else if (layer == SlimeLayer.back) {
+      if (layer == RubberLayer.back) _paintWell(canvas, size, path);
+    } else if (layer == RubberLayer.back) {
       _paintBack(canvas, size, path, lip);
     } else {
       if (overlay) _paintFinish(canvas, size, path, lip, tint: true);
@@ -105,7 +105,7 @@ class SlimePainter extends CustomPainter {
     canvas.clipPath(path);
     texture.paint(
       canvas,
-      SlimeTextureContext(sim, size: size, color: color, alive: alive, dark: glow, strength: 0.5),
+      RubberTextureContext(sim, size: size, color: color, alive: alive, dark: glow, strength: 0.5),
     );
     final bounds = (Offset.zero & size).inflate(30);
     Path hole(Offset shift) => Path()
@@ -174,7 +174,7 @@ class SlimePainter extends CustomPainter {
         canvas.drawPath(
           path,
           Paint()
-            ..color = color.colors.first.withValues(alpha: (finish == SlimeFinish.matte ? 0.16 : 0.28) * math.min(1.0, e))
+            ..color = color.colors.first.withValues(alpha: (finish == RubberFinish.matte ? 0.16 : 0.28) * math.min(1.0, e))
             ..maskFilter = MaskFilter.blur(BlurStyle.normal, 10 + 6 * e),
         );
       }
@@ -198,7 +198,7 @@ class SlimePainter extends CustomPainter {
     );
 
     // The rubber body (matte rubber is fully opaque).
-    final opacity = finish == SlimeFinish.matte ? 1.0 : color.opacity;
+    final opacity = finish == RubberFinish.matte ? 1.0 : color.opacity;
     canvas.drawPath(path, Paint()..shader = _holoShader(size, opacity));
 
     canvas.save();
@@ -215,9 +215,9 @@ class SlimePainter extends CustomPainter {
     );
     // Soft inner light, as if light scatters inside the rubber.
     final inner = switch (finish) {
-      SlimeFinish.glossy => glow ? 0.10 : 0.22,
-      SlimeFinish.satin => glow ? 0.12 : 0.26,
-      SlimeFinish.matte => glow ? 0.05 : 0.12,
+      RubberFinish.glossy => glow ? 0.10 : 0.22,
+      RubberFinish.satin => glow ? 0.12 : 0.26,
+      RubberFinish.matte => glow ? 0.05 : 0.12,
     };
     canvas.drawRect(
       bounds,
@@ -246,10 +246,10 @@ class SlimePainter extends CustomPainter {
 
     texture.paint(
       canvas,
-      SlimeTextureContext(sim, size: size, color: color, alive: alive, dark: glow, strength: tint ? 0.75 : 1.0),
+      RubberTextureContext(sim, size: size, color: color, alive: alive, dark: glow, strength: tint ? 0.75 : 1.0),
     );
 
-    if (finish == SlimeFinish.matte) {
+    if (finish == RubberFinish.matte) {
       // Matte: no lip, just a soft bevel (light top-left, shade bottom-right).
       canvas.drawPath(
         path.shift(const Offset(2, 3)),
@@ -274,7 +274,7 @@ class SlimePainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = lip * 1.1
           ..color = color.rim.withValues(alpha: (glow ? 0.18 : 0.3) * (0.4 + 0.6 * shine))
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, lip * (finish == SlimeFinish.satin ? 0.8 : 0.35)),
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, lip * (finish == RubberFinish.satin ? 0.8 : 0.35)),
       );
 
       // Inset groove: the inner edge of the lip, embossed.
@@ -299,9 +299,9 @@ class SlimePainter extends CustomPainter {
           inset,
           Paint()
             ..style = PaintingStyle.stroke
-            ..strokeWidth = finish == SlimeFinish.satin ? 1.6 : 1.2
+            ..strokeWidth = finish == RubberFinish.satin ? 1.6 : 1.2
             ..color = color.rim.withValues(alpha: (glow ? 0.45 : 0.8) * (0.3 + 0.7 * shine))
-            ..maskFilter = finish == SlimeFinish.satin ? const MaskFilter.blur(BlurStyle.normal, 0.8) : null,
+            ..maskFilter = finish == RubberFinish.satin ? const MaskFilter.blur(BlurStyle.normal, 0.8) : null,
         );
       }
     }
@@ -311,16 +311,16 @@ class SlimePainter extends CustomPainter {
       path.shift(const Offset(-1.5, -2.5)),
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = finish == SlimeFinish.matte ? 7 : 5
-        ..color = color.deep.withValues(alpha: glow ? 0.35 : (finish == SlimeFinish.matte ? 0.26 : 0.2))
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, finish == SlimeFinish.matte ? 4 : 3),
+        ..strokeWidth = finish == RubberFinish.matte ? 7 : 5
+        ..color = color.deep.withValues(alpha: glow ? 0.35 : (finish == RubberFinish.matte ? 0.26 : 0.2))
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, finish == RubberFinish.matte ? 4 : 3),
     );
 
     if (shine > 0) _paintStreaks(canvas, size, lip, shine);
     canvas.restore();
 
     // Outer edge: bright and glossy, soft for satin, a quiet line for matte.
-    if (finish == SlimeFinish.matte) {
+    if (finish == RubberFinish.matte) {
       canvas.drawPath(
         path,
         Paint()
@@ -361,7 +361,7 @@ class SlimePainter extends CustomPainter {
   /// the wobble because they are built from the deformed outline).
   void _paintStreaks(Canvas canvas, Size size, double lip, double shine) {
     final w = size.width, h = size.height;
-    final satin = finish == SlimeFinish.satin;
+    final satin = finish == RubberFinish.satin;
     final inset = lip * (satin ? 0.9 : 0.55) + 1.2;
     final leftEnd = math.min(w * 0.5, w * 0.1 + 240);
     final widthScale = satin ? 2.4 : 1.0;
@@ -449,7 +449,7 @@ class SlimePainter extends CustomPainter {
   // --------------------------------------------------------------- glints
 
   void _paintGlints(Canvas canvas, Size size, double lip) {
-    if (finish == SlimeFinish.matte) return;
+    if (finish == RubberFinish.matte) return;
     final m = sim.sampleCount;
     if (m == 0) return;
     // Sample whose normal points most towards the top-left.
@@ -469,7 +469,7 @@ class SlimePainter extends CustomPainter {
     final c = p - n * (lip * 0.7 + r * 0.6);
     final t = alive ? sim.time : 0.0;
     final pulse = alive ? 0.85 + 0.15 * math.sin(t * 1.7) : 1.0;
-    if (finish == SlimeFinish.satin) {
+    if (finish == RubberFinish.satin) {
       // Satin: a soft diffuse hotspot, no sharp star.
       canvas.drawCircle(
         c,
@@ -487,11 +487,11 @@ class SlimePainter extends CustomPainter {
         ..color = _white.withValues(alpha: 0.5 * pulse)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.6),
     );
-    canvas.drawPath(SlimeGlitterTexture.starPath(c, r * 1.25 * pulse), Paint()..color = _white.withValues(alpha: 0.95));
+    canvas.drawPath(RubberGlitterTexture.starPath(c, r * 1.25 * pulse), Paint()..color = _white.withValues(alpha: 0.95));
   }
 
   @override
-  bool shouldRepaint(SlimePainter old) =>
+  bool shouldRepaint(RubberPainter old) =>
       old.sim != sim ||
       old.color != color ||
       old.layer != layer ||
@@ -516,9 +516,9 @@ class _Run {
 }
 
 /// Clips content to the current deformed outline.
-class SlimeClipper extends CustomClipper<Path> {
-  SlimeClipper(this.sim) : super(reclip: sim);
-  final SlimeSim sim;
+class RubberClipper extends CustomClipper<Path> {
+  RubberClipper(this.sim) : super(reclip: sim);
+  final RubberSim sim;
 
   @override
   Path getClip(Size size) {
@@ -529,5 +529,5 @@ class SlimeClipper extends CustomClipper<Path> {
   }
 
   @override
-  bool shouldReclip(SlimeClipper oldClipper) => oldClipper.sim != sim;
+  bool shouldReclip(RubberClipper oldClipper) => oldClipper.sim != sim;
 }

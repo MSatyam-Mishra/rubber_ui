@@ -1,23 +1,23 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:slime_ui/src/components/input_group.dart';
-import 'package:slime_ui/src/components/input_otp.dart';
-import 'package:slime_ui/src/components/native_select.dart';
-import 'package:slime_ui/src/components/radio_group.dart';
-import 'package:slime_ui/src/components/slider.dart';
-import 'package:slime_ui/src/components/switch.dart';
-import 'package:slime_ui/src/components/textarea.dart';
-import 'package:slime_ui/src/components/toggle.dart';
-import 'package:slime_ui/src/components/toggle_group.dart';
-import 'package:slime_ui/src/foundation/slime_app.dart';
-import 'package:slime_ui/src/foundation/slime_icons.dart';
-import 'package:slime_ui/src/foundation/slime_indicator.dart';
-import 'package:slime_ui/src/foundation/slime_overlay.dart';
-import 'package:slime_ui/src/foundation/slime_theme.dart';
+import 'package:rubber_ui/src/components/input_group.dart';
+import 'package:rubber_ui/src/components/input_otp.dart';
+import 'package:rubber_ui/src/components/native_select.dart';
+import 'package:rubber_ui/src/components/radio_group.dart';
+import 'package:rubber_ui/src/components/slider.dart';
+import 'package:rubber_ui/src/components/switch.dart';
+import 'package:rubber_ui/src/components/textarea.dart';
+import 'package:rubber_ui/src/components/toggle.dart';
+import 'package:rubber_ui/src/components/toggle_group.dart';
+import 'package:rubber_ui/src/foundation/rubber_app.dart';
+import 'package:rubber_ui/src/foundation/rubber_icons.dart';
+import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
+import 'package:rubber_ui/src/foundation/rubber_overlay.dart';
+import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
-Widget app(Widget child) => SlimeApp(
-      theme: SlimeThemeData.light(alive: false),
+Widget app(Widget child) => RubberApp(
+      theme: RubberThemeData.light(alive: false),
       home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
     );
 
@@ -47,12 +47,12 @@ class _HostState<T> extends State<Host<T>> {
 
 void main() {
   // ------------------------------------------------------------------ switch
-  group('SlimeSwitch', () {
+  group('RubberSwitch', () {
     testWidgets('tapping the switch or its label toggles it', (tester) async {
       final changes = <bool>[];
       await tester.pumpWidget(app(Host<bool>(
         initial: false,
-        builder: (v, set) => SlimeSwitch(
+        builder: (v, set) => RubberSwitch(
           value: v,
           onChanged: (x) {
             changes.add(x);
@@ -61,7 +61,7 @@ void main() {
           label: const Text('Airplane mode'),
         ),
       )));
-      await tester.tap(find.byType(SlimeSwitch));
+      await tester.tap(find.byType(RubberSwitch));
       await frames(tester);
       expect(changes, [true]);
       await tester.tap(find.text('Airplane mode'));
@@ -71,8 +71,8 @@ void main() {
 
     testWidgets('dragging the thumb flicks it on', (tester) async {
       bool? changed;
-      await tester.pumpWidget(app(SlimeSwitch(value: false, onChanged: (v) => changed = v)));
-      final rect = tester.getRect(find.byType(SlimeSwitch));
+      await tester.pumpWidget(app(RubberSwitch(value: false, onChanged: (v) => changed = v)));
+      final rect = tester.getRect(find.byType(RubberSwitch));
       await tester.dragFrom(rect.centerLeft + const Offset(8, 0), const Offset(40, 0));
       await frames(tester);
       expect(changed, isTrue);
@@ -82,7 +82,7 @@ void main() {
       final handle = tester.ensureSemantics();
       var value = true;
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeSwitch(
+        builder: (context, setState) => RubberSwitch(
           value: value,
           autofocus: true,
           semanticLabel: 'Wi-Fi',
@@ -90,18 +90,18 @@ void main() {
         ),
       )));
       await tester.pump();
-      expect(tester.getSemantics(find.byType(SlimeSwitch)), isSemantics(hasToggledState: true, isToggled: true, label: 'Wi-Fi'));
+      expect(tester.getSemantics(find.byType(RubberSwitch)), isSemantics(hasToggledState: true, isToggled: true, label: 'Wi-Fi'));
       await tester.sendKeyEvent(LogicalKeyboardKey.space);
       await frames(tester);
       expect(value, isFalse);
-      expect(tester.getSemantics(find.byType(SlimeSwitch)), isSemantics(hasToggledState: true, isToggled: false));
+      expect(tester.getSemantics(find.byType(RubberSwitch)), isSemantics(hasToggledState: true, isToggled: false));
       handle.dispose();
     });
 
     testWidgets('disabled switch ignores taps and drags', (tester) async {
-      await tester.pumpWidget(app(const SlimeSwitch(value: false, onChanged: null, label: Text('Off'))));
-      await tester.tap(find.byType(SlimeSwitch));
-      await tester.drag(find.byType(SlimeSwitch), const Offset(40, 0));
+      await tester.pumpWidget(app(const RubberSwitch(value: false, onChanged: null, label: Text('Off'))));
+      await tester.tap(find.byType(RubberSwitch));
+      await tester.drag(find.byType(RubberSwitch), const Offset(40, 0));
       await frames(tester);
       // Nothing to call; it must simply not throw.
       expect(find.text('Off'), findsOneWidget);
@@ -109,24 +109,24 @@ void main() {
   });
 
   // ------------------------------------------------------------- radio group
-  group('SlimeRadioGroup', () {
+  group('RubberRadioGroup', () {
     const items = [
-      SlimeRadioGroupItem(value: 'all', label: Text('All new messages')),
-      SlimeRadioGroupItem(value: 'mentions', label: Text('Direct messages and mentions')),
-      SlimeRadioGroupItem(value: 'none', label: Text('Nothing'), enabled: false),
-      SlimeRadioGroupItem(value: 'digest', label: Text('Daily digest')),
+      RubberRadioGroupItem(value: 'all', label: Text('All new messages')),
+      RubberRadioGroupItem(value: 'mentions', label: Text('Direct messages and mentions')),
+      RubberRadioGroupItem(value: 'none', label: Text('Nothing'), enabled: false),
+      RubberRadioGroupItem(value: 'digest', label: Text('Daily digest')),
     ];
 
     testWidgets('tapping an option selects it; disabled options do nothing', (tester) async {
       String? value = 'all';
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeRadioGroup<String>(
+        builder: (context, setState) => RubberRadioGroup<String>(
           items: items,
           value: value,
           onChanged: (v) => setState(() => value = v),
         ),
       )));
-      expect(find.byType(SlimeIndicator), findsOneWidget);
+      expect(find.byType(RubberIndicator), findsOneWidget);
       await tester.tap(find.text('Direct messages and mentions'));
       await frames(tester);
       expect(value, 'mentions');
@@ -138,7 +138,7 @@ void main() {
     testWidgets('arrow keys move the selection and skip disabled options', (tester) async {
       String? value = 'mentions';
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeRadioGroup<String>(
+        builder: (context, setState) => RubberRadioGroup<String>(
           items: items,
           value: value,
           autofocus: true,
@@ -160,7 +160,7 @@ void main() {
 
     testWidgets('semantics mark the checked radio', (tester) async {
       final handle = tester.ensureSemantics();
-      await tester.pumpWidget(app(SlimeRadioGroup<String>(items: items, value: 'all', onChanged: (_) {})));
+      await tester.pumpWidget(app(RubberRadioGroup<String>(items: items, value: 'all', onChanged: (_) {})));
       expect(
         tester.getSemantics(find.text('All new messages')),
         isSemantics(isInMutuallyExclusiveGroup: true, hasCheckedState: true, isChecked: true),
@@ -173,7 +173,7 @@ void main() {
     });
 
     testWidgets('a disabled group ignores taps and custom builders get the radio', (tester) async {
-      await tester.pumpWidget(app(SlimeRadioGroup<String>(
+      await tester.pumpWidget(app(RubberRadioGroup<String>(
         items: items,
         value: null,
         onChanged: null,
@@ -186,26 +186,26 @@ void main() {
       await tester.tap(find.text('card digest'));
       await frames(tester);
       expect(tester.takeException(), isNull);
-      expect(find.byType(SlimeIndicatorTarget), findsNWidgets(items.length));
+      expect(find.byType(RubberIndicatorTarget), findsNWidgets(items.length));
     });
   });
 
   // ------------------------------------------------------------------ slider
-  group('SlimeSlider', () {
+  group('RubberSlider', () {
     testWidgets('tapping the track jumps there and reports start/end', (tester) async {
       double value = 0.2;
       double? ended;
       await tester.pumpWidget(app(SizedBox(
         width: 300,
         child: StatefulBuilder(
-          builder: (context, setState) => SlimeSlider(
+          builder: (context, setState) => RubberSlider(
             value: value,
             onChanged: (v) => setState(() => value = v),
             onChangeEnd: (v) => ended = v,
           ),
         ),
       )));
-      final rect = tester.getRect(find.byType(SlimeSlider));
+      final rect = tester.getRect(find.byType(RubberSlider));
       await tester.tapAt(rect.centerRight - const Offset(2, 0));
       await frames(tester);
       expect(value, closeTo(1, 0.02));
@@ -217,7 +217,7 @@ void main() {
       await tester.pumpWidget(app(SizedBox(
         width: 320,
         child: StatefulBuilder(
-          builder: (context, setState) => SlimeSlider(
+          builder: (context, setState) => RubberSlider(
             value: value,
             min: 0,
             max: 100,
@@ -226,7 +226,7 @@ void main() {
           ),
         ),
       )));
-      await tester.drag(find.byType(SlimeSlider), const Offset(70, 0));
+      await tester.drag(find.byType(RubberSlider), const Offset(70, 0));
       await frames(tester);
       expect(value, greaterThan(50));
       expect(value % 10, 0);
@@ -238,7 +238,7 @@ void main() {
       await tester.pumpWidget(app(SizedBox(
         width: 300,
         child: StatefulBuilder(
-          builder: (context, setState) => SlimeSlider(
+          builder: (context, setState) => RubberSlider(
             value: value,
             max: 100,
             step: 1,
@@ -270,20 +270,20 @@ void main() {
     });
 
     testWidgets('disabled slider does not change', (tester) async {
-      await tester.pumpWidget(app(const SizedBox(width: 300, child: SlimeSlider(value: 0.5, onChanged: null))));
-      final rect = tester.getRect(find.byType(SlimeSlider));
+      await tester.pumpWidget(app(const SizedBox(width: 300, child: RubberSlider(value: 0.5, onChanged: null))));
+      final rect = tester.getRect(find.byType(RubberSlider));
       await tester.tapAt(rect.centerRight - const Offset(2, 0));
-      await tester.drag(find.byType(SlimeSlider), const Offset(-100, 0));
+      await tester.drag(find.byType(RubberSlider), const Offset(-100, 0));
       await frames(tester);
-      expect(find.byType(SlimeSlider), findsOneWidget);
+      expect(find.byType(RubberSlider), findsOneWidget);
     });
 
     testWidgets('range thumbs move independently and never cross', (tester) async {
-      SlimeSliderRangeValues values = (start: 20, end: 60);
+      RubberSliderRangeValues values = (start: 20, end: 60);
       await tester.pumpWidget(app(SizedBox(
         width: 300,
         child: StatefulBuilder(
-          builder: (context, setState) => SlimeSliderRange(
+          builder: (context, setState) => RubberSliderRange(
             values: values,
             max: 100,
             step: 5,
@@ -291,7 +291,7 @@ void main() {
           ),
         ),
       )));
-      final rect = tester.getRect(find.byType(SlimeSliderRange));
+      final rect = tester.getRect(find.byType(RubberSliderRange));
       // Tap near the right end: the end thumb is closest.
       await tester.tapAt(rect.centerRight - const Offset(2, 0));
       await frames(tester);
@@ -316,35 +316,35 @@ void main() {
       await tester.pumpWidget(app(SizedBox(
         height: 220,
         child: StatefulBuilder(
-          builder: (context, setState) => SlimeSlider(
+          builder: (context, setState) => RubberSlider(
             value: value,
             axis: Axis.vertical,
             onChanged: (v) => setState(() => value = v),
           ),
         ),
       )));
-      await tester.drag(find.byType(SlimeSlider), const Offset(0, -60));
+      await tester.drag(find.byType(RubberSlider), const Offset(0, -60));
       await frames(tester);
       expect(value, greaterThan(0.5));
     });
   });
 
   // ------------------------------------------------------------------ toggle
-  group('SlimeToggle', () {
+  group('RubberToggle', () {
     testWidgets('tap and keyboard toggle; disabled does nothing', (tester) async {
       var bold = false;
       await tester.pumpWidget(app(StatefulBuilder(
         builder: (context, setState) => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SlimeToggle(
+            RubberToggle(
               pressed: bold,
               autofocus: true,
-              icon: const SlimeIcon(SlimeIcons.bold),
+              icon: const RubberIcon(RubberIcons.bold),
               semanticLabel: 'Bold',
               onPressedChanged: (v) => setState(() => bold = v),
             ),
-            SlimeToggle(pressed: false, onPressedChanged: null, label: const Text('Off')),
+            RubberToggle(pressed: false, onPressedChanged: null, label: const Text('Off')),
           ],
         ),
       )));
@@ -363,23 +363,23 @@ void main() {
   });
 
   // ------------------------------------------------------------ toggle group
-  group('SlimeToggleGroup', () {
+  group('RubberToggleGroup', () {
     const items = [
-      SlimeToggleGroupItem(value: 'left', label: Text('Left')),
-      SlimeToggleGroupItem(value: 'center', label: Text('Center')),
-      SlimeToggleGroupItem(value: 'right', label: Text('Right')),
+      RubberToggleGroupItem(value: 'left', label: Text('Left')),
+      RubberToggleGroupItem(value: 'center', label: Text('Center')),
+      RubberToggleGroupItem(value: 'right', label: Text('Right')),
     ];
 
     testWidgets('single mode keeps at most one item on, with one sliding blob', (tester) async {
       Set<String> value = {'left'};
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeToggleGroup<String>(
+        builder: (context, setState) => RubberToggleGroup<String>(
           items: items,
           value: value,
           onChanged: (v) => setState(() => value = v),
         ),
       )));
-      expect(find.byType(SlimeIndicator), findsOneWidget);
+      expect(find.byType(RubberIndicator), findsOneWidget);
       await tester.tap(find.text('Right'));
       await frames(tester);
       expect(value, {'right'});
@@ -391,7 +391,7 @@ void main() {
     testWidgets('single mode can forbid an empty selection', (tester) async {
       Set<String> value = {'center'};
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeToggleGroup<String>(
+        builder: (context, setState) => RubberToggleGroup<String>(
           items: items,
           value: value,
           allowEmpty: false,
@@ -406,18 +406,18 @@ void main() {
     testWidgets('multiple mode toggles items independently', (tester) async {
       Set<String> value = {};
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeToggleGroup<String>(
-          type: SlimeToggleGroupType.multiple,
+        builder: (context, setState) => RubberToggleGroup<String>(
+          type: RubberToggleGroupType.multiple,
           items: const [
-            SlimeToggleGroupItem(value: 'b', icon: SlimeIcon(SlimeIcons.bold), semanticLabel: 'Bold'),
-            SlimeToggleGroupItem(value: 'i', icon: SlimeIcon(SlimeIcons.italic), semanticLabel: 'Italic'),
-            SlimeToggleGroupItem(value: 'u', icon: SlimeIcon(SlimeIcons.underline), semanticLabel: 'Underline', enabled: false),
+            RubberToggleGroupItem(value: 'b', icon: RubberIcon(RubberIcons.bold), semanticLabel: 'Bold'),
+            RubberToggleGroupItem(value: 'i', icon: RubberIcon(RubberIcons.italic), semanticLabel: 'Italic'),
+            RubberToggleGroupItem(value: 'u', icon: RubberIcon(RubberIcons.underline), semanticLabel: 'Underline', enabled: false),
           ],
           value: value,
           onChanged: (v) => setState(() => value = v),
         ),
       )));
-      expect(find.byType(SlimeIndicator), findsNothing);
+      expect(find.byType(RubberIndicator), findsNothing);
       await tester.tap(find.bySemanticsLabel('Bold'));
       await frames(tester, 6);
       await tester.tap(find.bySemanticsLabel('Italic'));
@@ -434,7 +434,7 @@ void main() {
     testWidgets('arrow keys move focus between items, Space toggles', (tester) async {
       Set<String> value = {'left'};
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeToggleGroup<String>(
+        builder: (context, setState) => RubberToggleGroup<String>(
           items: items,
           value: value,
           onChanged: (v) => setState(() => value = v),
@@ -457,7 +457,7 @@ void main() {
     });
 
     testWidgets('a disabled group does nothing', (tester) async {
-      await tester.pumpWidget(app(SlimeToggleGroup<String>(items: items, value: const {'left'}, onChanged: null)));
+      await tester.pumpWidget(app(RubberToggleGroup<String>(items: items, value: const {'left'}, onChanged: null)));
       await tester.tap(find.text('Right'));
       await frames(tester);
       expect(find.text('Right'), findsOneWidget);
@@ -465,14 +465,14 @@ void main() {
   });
 
   // ---------------------------------------------------------------- textarea
-  group('SlimeTextarea', () {
+  group('RubberTextarea', () {
     testWidgets('shows a counter and enforces the limit', (tester) async {
       final controller = TextEditingController();
       addTearDown(controller.dispose);
       String? changed;
       await tester.pumpWidget(app(SizedBox(
         width: 320,
-        child: SlimeTextarea(
+        child: RubberTextarea(
           controller: controller,
           placeholder: 'Type your message here.',
           maxLength: 10,
@@ -496,42 +496,42 @@ void main() {
       addTearDown(controller.dispose);
       await tester.pumpWidget(app(SizedBox(
         width: 320,
-        child: SlimeTextarea(controller: controller, maxLines: 5),
+        child: RubberTextarea(controller: controller, maxLines: 5),
       )));
-      final empty = tester.getSize(find.byType(SlimeTextarea)).height;
+      final empty = tester.getSize(find.byType(RubberTextarea)).height;
       await tester.enterText(find.byType(EditableText), 'a\nb\nc\nd');
       await frames(tester, 4);
-      final four = tester.getSize(find.byType(SlimeTextarea)).height;
+      final four = tester.getSize(find.byType(RubberTextarea)).height;
       expect(four, greaterThan(empty));
       await tester.enterText(find.byType(EditableText), '1\n2\n3\n4\n5\n6\n7\n8');
       await frames(tester, 4);
-      final capped = tester.getSize(find.byType(SlimeTextarea)).height;
+      final capped = tester.getSize(find.byType(RubberTextarea)).height;
       await tester.enterText(find.byType(EditableText), '1\n2\n3\n4\n5\n6\n7\n8\n9\n10');
       await frames(tester, 4);
-      expect(tester.getSize(find.byType(SlimeTextarea)).height, capped);
+      expect(tester.getSize(find.byType(RubberTextarea)).height, capped);
     });
 
     testWidgets('disabled textarea cannot be edited', (tester) async {
-      await tester.pumpWidget(app(const SizedBox(width: 300, child: SlimeTextarea(enabled: false, placeholder: 'Nope'))));
+      await tester.pumpWidget(app(const SizedBox(width: 300, child: RubberTextarea(enabled: false, placeholder: 'Nope'))));
       final editable = tester.widget<EditableText>(find.byType(EditableText));
       expect(editable.readOnly, isTrue);
     });
   });
 
   // --------------------------------------------------------------- input otp
-  group('SlimeInputOtp', () {
+  group('RubberInputOtp', () {
     testWidgets('fills slots with digits only and completes', (tester) async {
       final controller = TextEditingController();
       addTearDown(controller.dispose);
       String? completed;
       final changes = <String>[];
-      await tester.pumpWidget(app(SlimeInputOtp(
+      await tester.pumpWidget(app(RubberInputOtp(
         controller: controller,
         groups: const [3, 3],
         onChanged: changes.add,
         onCompleted: (v) => completed = v,
       )));
-      await tester.tap(find.byType(SlimeInputOtp));
+      await tester.tap(find.byType(RubberInputOtp));
       await tester.pump();
       await tester.enterText(find.byType(EditableText), '12a3');
       await frames(tester, 6);
@@ -552,8 +552,8 @@ void main() {
     testWidgets('a pasted code replaces what was typed', (tester) async {
       final controller = TextEditingController();
       addTearDown(controller.dispose);
-      await tester.pumpWidget(app(SlimeInputOtp(controller: controller, length: 4)));
-      await tester.tap(find.byType(SlimeInputOtp));
+      await tester.pumpWidget(app(RubberInputOtp(controller: controller, length: 4)));
+      await tester.tap(find.byType(RubberInputOtp));
       await tester.pump();
       await tester.enterText(find.byType(EditableText), '12');
       await tester.pump();
@@ -575,8 +575,8 @@ void main() {
     testWidgets('alphanumeric codes and obscured slots', (tester) async {
       final controller = TextEditingController();
       addTearDown(controller.dispose);
-      await tester.pumpWidget(app(SlimeInputOtp(controller: controller, alphanumeric: true, obscureText: true)));
-      await tester.tap(find.byType(SlimeInputOtp));
+      await tester.pumpWidget(app(RubberInputOtp(controller: controller, alphanumeric: true, obscureText: true)));
+      await tester.tap(find.byType(RubberInputOtp));
       await tester.pump();
       await tester.enterText(find.byType(EditableText), 'ab-12');
       await frames(tester);
@@ -585,11 +585,11 @@ void main() {
     });
 
     testWidgets('invalid shakes and disabled ignores input', (tester) async {
-      await tester.pumpWidget(app(const SlimeInputOtp(length: 4)));
-      await tester.pumpWidget(app(const SlimeInputOtp(length: 4, invalid: true)));
+      await tester.pumpWidget(app(const RubberInputOtp(length: 4)));
+      await tester.pumpWidget(app(const RubberInputOtp(length: 4, invalid: true)));
       await frames(tester);
-      await tester.pumpWidget(app(const SlimeInputOtp(length: 4, enabled: false)));
-      await tester.tap(find.byType(SlimeInputOtp));
+      await tester.pumpWidget(app(const RubberInputOtp(length: 4, enabled: false)));
+      await tester.tap(find.byType(RubberInputOtp));
       await frames(tester);
       final editable = tester.widget<EditableText>(find.byType(EditableText));
       expect(editable.readOnly, isTrue);
@@ -598,23 +598,23 @@ void main() {
   });
 
   // ------------------------------------------------------------- input group
-  group('SlimeInputGroup', () {
+  group('RubberInputGroup', () {
     testWidgets('renders addons, edits text and presses inline buttons', (tester) async {
       final controller = TextEditingController();
       addTearDown(controller.dispose);
       var sent = 0;
       await tester.pumpWidget(app(SizedBox(
         width: 360,
-        child: SlimeInputGroup(
+        child: RubberInputGroup(
           controller: controller,
           placeholder: 'example.com',
           addons: [
-            const SlimeInputGroupAddon(child: SlimeInputGroupText('https://')),
-            const SlimeInputGroupAddon(align: SlimeInputGroupAlign.inlineEnd, child: SlimeInputGroupText('.com')),
-            SlimeInputGroupAddon(
-              align: SlimeInputGroupAlign.inlineEnd,
-              child: SlimeInputGroupButton.icon(
-                icon: const SlimeIcon(SlimeIcons.arrowUp),
+            const RubberInputGroupAddon(child: RubberInputGroupText('https://')),
+            const RubberInputGroupAddon(align: RubberInputGroupAlign.inlineEnd, child: RubberInputGroupText('.com')),
+            RubberInputGroupAddon(
+              align: RubberInputGroupAlign.inlineEnd,
+              child: RubberInputGroupButton.icon(
+                icon: const RubberIcon(RubberIcons.arrowUp),
                 semanticLabel: 'Send',
                 onPressed: () => sent++,
               ),
@@ -628,9 +628,9 @@ void main() {
       await tester.tap(find.text('https://'));
       await tester.pump();
       expect(tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus, isTrue);
-      await tester.enterText(find.byType(EditableText), 'slime');
+      await tester.enterText(find.byType(EditableText), 'rubber');
       await frames(tester, 4);
-      expect(controller.text, 'slime');
+      expect(controller.text, 'rubber');
       expect(find.text('example.com'), findsNothing);
       await tester.tap(find.bySemanticsLabel('Send'));
       await frames(tester);
@@ -640,16 +640,16 @@ void main() {
     testWidgets('block addons sit above and below a multi-line field', (tester) async {
       await tester.pumpWidget(app(SizedBox(
         width: 360,
-        child: SlimeInputGroup(
+        child: RubberInputGroup(
           maxLines: null,
           minLines: 3,
           placeholder: 'Ask anything',
           addons: [
-            const SlimeInputGroupAddon(align: SlimeInputGroupAlign.blockStart, child: Text('Header')),
-            SlimeInputGroupAddon(
-              align: SlimeInputGroupAlign.blockEnd,
+            const RubberInputGroupAddon(align: RubberInputGroupAlign.blockStart, child: Text('Header')),
+            RubberInputGroupAddon(
+              align: RubberInputGroupAlign.blockEnd,
               child: Row(children: [
-                SlimeInputGroupButton(onPressed: () {}, child: const Text('Auto')),
+                RubberInputGroupButton(onPressed: () {}, child: const Text('Auto')),
                 const Spacer(),
                 const Text('52% used'),
               ]),
@@ -665,55 +665,55 @@ void main() {
     });
 
     testWidgets('disabled group is read-only', (tester) async {
-      await tester.pumpWidget(app(const SizedBox(width: 300, child: SlimeInputGroup(enabled: false))));
+      await tester.pumpWidget(app(const SizedBox(width: 300, child: RubberInputGroup(enabled: false))));
       expect(tester.widget<EditableText>(find.byType(EditableText)).readOnly, isTrue);
     });
   });
 
   // ----------------------------------------------------------- native select
-  group('SlimeNativeSelect', () {
-    const fruits = <SlimeNativeSelectEntry<String>>[
-      SlimeNativeSelectOption(value: 'apple', label: 'Apple'),
-      SlimeNativeSelectOption(value: 'banana', label: 'Banana'),
-      SlimeNativeSelectOption(value: 'cherry', label: 'Cherry', enabled: false),
-      SlimeNativeSelectGroup(label: 'Citrus', options: [
-        SlimeNativeSelectOption(value: 'lemon', label: 'Lemon'),
-        SlimeNativeSelectOption(value: 'lime', label: 'Lime'),
+  group('RubberNativeSelect', () {
+    const fruits = <RubberNativeSelectEntry<String>>[
+      RubberNativeSelectOption(value: 'apple', label: 'Apple'),
+      RubberNativeSelectOption(value: 'banana', label: 'Banana'),
+      RubberNativeSelectOption(value: 'cherry', label: 'Cherry', enabled: false),
+      RubberNativeSelectGroup(label: 'Citrus', options: [
+        RubberNativeSelectOption(value: 'lemon', label: 'Lemon'),
+        RubberNativeSelectOption(value: 'lime', label: 'Lime'),
       ]),
     ];
 
-    Finder inPanel(String text) => find.descendant(of: find.byType(SlimePanel), matching: find.text(text));
+    Finder inPanel(String text) => find.descendant(of: find.byType(RubberPanel), matching: find.text(text));
 
     testWidgets('opens on tap, picks an option and closes', (tester) async {
       String? value;
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeNativeSelect<String>(
+        builder: (context, setState) => RubberNativeSelect<String>(
           items: fruits,
           value: value,
           placeholder: 'Pick a fruit',
           onChanged: (v) => setState(() => value = v),
         ),
       )));
-      expect(find.byType(SlimePanel), findsNothing);
-      await tester.tap(find.byType(SlimeNativeSelect<String>));
+      expect(find.byType(RubberPanel), findsNothing);
+      await tester.tap(find.byType(RubberNativeSelect<String>));
       await frames(tester);
-      expect(find.byType(SlimePanel), findsOneWidget);
+      expect(find.byType(RubberPanel), findsOneWidget);
       expect(inPanel('Citrus'), findsOneWidget);
       // Disabled options cannot be picked.
       await tester.tap(inPanel('Cherry'));
       await frames(tester);
       expect(value, isNull);
-      expect(find.byType(SlimePanel), findsOneWidget);
+      expect(find.byType(RubberPanel), findsOneWidget);
       await tester.tap(inPanel('Lemon'));
       await frames(tester);
       expect(value, 'lemon');
-      expect(find.byType(SlimePanel), findsNothing);
+      expect(find.byType(RubberPanel), findsNothing);
     });
 
     testWidgets('arrow keys on the closed trigger change the value', (tester) async {
       String? value = 'apple';
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeNativeSelect<String>(
+        builder: (context, setState) => RubberNativeSelect<String>(
           items: fruits,
           value: value,
           autofocus: true,
@@ -734,14 +734,14 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.end);
       await tester.pump();
       expect(value, 'lime');
-      expect(find.byType(SlimePanel), findsNothing);
+      expect(find.byType(RubberPanel), findsNothing);
       await frames(tester);
     });
 
     testWidgets('Enter opens; arrows move the highlight; Enter picks; Escape closes', (tester) async {
       String? value = 'banana';
       await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => SlimeNativeSelect<String>(
+        builder: (context, setState) => RubberNativeSelect<String>(
           items: fruits,
           value: value,
           autofocus: true,
@@ -751,19 +751,19 @@ void main() {
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await frames(tester);
-      expect(find.byType(SlimePanel), findsOneWidget);
+      expect(find.byType(RubberPanel), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await frames(tester);
       expect(value, 'lemon');
-      expect(find.byType(SlimePanel), findsNothing);
+      expect(find.byType(RubberPanel), findsNothing);
       await tester.sendKeyEvent(LogicalKeyboardKey.space);
       await frames(tester);
-      expect(find.byType(SlimePanel), findsOneWidget);
+      expect(find.byType(RubberPanel), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await frames(tester);
-      expect(find.byType(SlimePanel), findsNothing);
+      expect(find.byType(RubberPanel), findsNothing);
       expect(value, 'lemon');
     });
 
@@ -772,20 +772,20 @@ void main() {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SlimeNativeSelect<String>(items: fruits, value: 'apple', onChanged: (_) {}),
+          RubberNativeSelect<String>(items: fruits, value: 'apple', onChanged: (_) {}),
           const SizedBox(height: 300),
-          const SlimeNativeSelect<String>(items: fruits, value: 'lime', onChanged: null),
+          const RubberNativeSelect<String>(items: fruits, value: 'lime', onChanged: null),
         ],
       )));
-      await tester.tap(find.byType(SlimeNativeSelect<String>).first);
+      await tester.tap(find.byType(RubberNativeSelect<String>).first);
       await frames(tester);
-      expect(find.byType(SlimePanel), findsOneWidget);
+      expect(find.byType(RubberPanel), findsOneWidget);
       await tester.tapAt(const Offset(700, 560));
       await frames(tester);
-      expect(find.byType(SlimePanel), findsNothing);
-      await tester.tap(find.byType(SlimeNativeSelect<String>).last);
+      expect(find.byType(RubberPanel), findsNothing);
+      await tester.tap(find.byType(RubberNativeSelect<String>).last);
       await frames(tester);
-      expect(find.byType(SlimePanel), findsNothing);
+      expect(find.byType(RubberPanel), findsNothing);
     });
   });
 }

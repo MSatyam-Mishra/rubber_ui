@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -16,32 +16,32 @@ const Demo comboboxDemo = Demo(
 Widget _build(BuildContext context) => const _ComboboxDemo();
 
 const _frameworks = [
-  SlimeComboboxItem(value: 'next', label: 'Next.js', keywords: ['react', 'vercel']),
-  SlimeComboboxItem(value: 'sveltekit', label: 'SvelteKit', keywords: ['svelte']),
-  SlimeComboboxItem(value: 'nuxt', label: 'Nuxt.js', keywords: ['vue']),
-  SlimeComboboxItem(value: 'remix', label: 'Remix', keywords: ['react']),
-  SlimeComboboxItem(value: 'astro', label: 'Astro', keywords: ['islands']),
+  RubberComboboxItem(value: 'next', label: 'Next.js', keywords: ['react', 'vercel']),
+  RubberComboboxItem(value: 'sveltekit', label: 'SvelteKit', keywords: ['svelte']),
+  RubberComboboxItem(value: 'nuxt', label: 'Nuxt.js', keywords: ['vue']),
+  RubberComboboxItem(value: 'remix', label: 'Remix', keywords: ['react']),
+  RubberComboboxItem(value: 'astro', label: 'Astro', keywords: ['islands']),
 ];
 
 const _statuses = [
-  SlimeComboboxItem(value: 'backlog', label: 'Backlog', icon: SlimeIcon(SlimeIcons.info)),
-  SlimeComboboxItem(value: 'todo', label: 'Todo', icon: SlimeIcon(SlimeIcons.circle)),
-  SlimeComboboxItem(value: 'in-progress', label: 'In Progress', icon: SlimeIcon(SlimeIcons.loader)),
-  SlimeComboboxItem(value: 'done', label: 'Done', icon: SlimeIcon(SlimeIcons.circleCheck)),
-  SlimeComboboxItem(value: 'canceled', label: 'Canceled', icon: SlimeIcon(SlimeIcons.close)),
+  RubberComboboxItem(value: 'backlog', label: 'Backlog', icon: RubberIcon(RubberIcons.info)),
+  RubberComboboxItem(value: 'todo', label: 'Todo', icon: RubberIcon(RubberIcons.circle)),
+  RubberComboboxItem(value: 'in-progress', label: 'In Progress', icon: RubberIcon(RubberIcons.loader)),
+  RubberComboboxItem(value: 'done', label: 'Done', icon: RubberIcon(RubberIcons.circleCheck)),
+  RubberComboboxItem(value: 'canceled', label: 'Canceled', icon: RubberIcon(RubberIcons.close)),
 ];
 
 const _languages = [
-  SlimeComboboxItem(value: 'dart', label: 'Dart'),
-  SlimeComboboxItem(value: 'kotlin', label: 'Kotlin'),
-  SlimeComboboxItem(value: 'swift', label: 'Swift'),
-  SlimeComboboxItem(value: 'typescript', label: 'TypeScript', keywords: ['javascript', 'ts']),
-  SlimeComboboxItem(value: 'rust', label: 'Rust'),
-  SlimeComboboxItem(value: 'go', label: 'Go', keywords: ['golang']),
-  SlimeComboboxItem(value: 'python', label: 'Python'),
-  SlimeComboboxItem(value: 'cobol', label: 'COBOL (retired)', enabled: false),
-  SlimeComboboxItem(value: 'elixir', label: 'Elixir'),
-  SlimeComboboxItem(value: 'zig', label: 'Zig'),
+  RubberComboboxItem(value: 'dart', label: 'Dart'),
+  RubberComboboxItem(value: 'kotlin', label: 'Kotlin'),
+  RubberComboboxItem(value: 'swift', label: 'Swift'),
+  RubberComboboxItem(value: 'typescript', label: 'TypeScript', keywords: ['javascript', 'ts']),
+  RubberComboboxItem(value: 'rust', label: 'Rust'),
+  RubberComboboxItem(value: 'go', label: 'Go', keywords: ['golang']),
+  RubberComboboxItem(value: 'python', label: 'Python'),
+  RubberComboboxItem(value: 'cobol', label: 'COBOL (retired)', enabled: false),
+  RubberComboboxItem(value: 'elixir', label: 'Elixir'),
+  RubberComboboxItem(value: 'zig', label: 'Zig'),
 ];
 
 class _ComboboxDemo extends StatefulWidget {
@@ -59,7 +59,7 @@ class _ComboboxDemoState extends State<_ComboboxDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -73,7 +73,7 @@ class _ComboboxDemoState extends State<_ComboboxDemo> {
             runSpacing: 10,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              SlimeCombobox<String>(
+              RubberCombobox<String>(
                 width: 220,
                 items: _frameworks,
                 value: _framework,
@@ -93,10 +93,10 @@ class _ComboboxDemoState extends State<_ComboboxDemo> {
             children: [
               Text('Status', style: theme.typography.muted),
               const SizedBox(width: 14),
-              SlimeCombobox<String>(
+              RubberCombobox<String>(
                 width: 160,
                 panelWidth: 210,
-                side: SlimeSide.right,
+                side: RubberSide.right,
                 items: _statuses,
                 value: _status,
                 placeholder: '+ Set status',
@@ -114,7 +114,7 @@ class _ComboboxDemoState extends State<_ComboboxDemo> {
               'Press the x on a chip to remove it.',
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SlimeCombobox<String>.multiple(
+            child: RubberCombobox<String>.multiple(
               width: 340,
               items: _languages,
               values: _picked,
@@ -133,19 +133,19 @@ class _ComboboxDemoState extends State<_ComboboxDemo> {
             runSpacing: 12,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              SlimeCombobox<String>(
+              RubberCombobox<String>(
                 width: 200,
                 invalid: _owner == null,
                 items: const [
-                  SlimeComboboxItem(value: 'ada', label: 'Ada Lovelace'),
-                  SlimeComboboxItem(value: 'grace', label: 'Grace Hopper'),
-                  SlimeComboboxItem(value: 'alan', label: 'Alan Turing'),
+                  RubberComboboxItem(value: 'ada', label: 'Ada Lovelace'),
+                  RubberComboboxItem(value: 'grace', label: 'Grace Hopper'),
+                  RubberComboboxItem(value: 'alan', label: 'Alan Turing'),
                 ],
                 value: _owner,
                 placeholder: 'Assign an owner',
                 onChanged: (v) => setState(() => _owner = v),
               ),
-              const SlimeCombobox<String>(width: 180, enabled: false, items: _frameworks, placeholder: 'Disabled'),
+              const RubberCombobox<String>(width: 180, enabled: false, items: _frameworks, placeholder: 'Disabled'),
             ],
           ),
         ),

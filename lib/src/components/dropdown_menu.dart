@@ -1,24 +1,24 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_color.dart';
-import '../foundation/slime_overlay.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_overlay.dart';
 import 'menu.dart';
 
 /// A menu of actions that pops out of a trigger button.
 ///
 /// ```dart
-/// SlimeDropdownMenu(
-///   builder: (context, controller) => SlimeButton(
-///     variant: SlimeButtonVariant.outline,
+/// RubberDropdownMenu(
+///   builder: (context, controller) => RubberButton(
+///     variant: RubberButtonVariant.outline,
 ///     onPressed: controller.toggle,
 ///     child: const Text('Open'),
 ///   ),
 ///   children: [
-///     const SlimeMenuLabel(child: Text('My Account')),
-///     SlimeMenuItem(shortcut: '⇧⌘P', onSelected: () {}, child: const Text('Profile')),
-///     const SlimeMenuSeparator(),
-///     SlimeMenuItem(onSelected: () {}, child: const Text('Log out')),
+///     const RubberMenuLabel(child: Text('My Account')),
+///     RubberMenuItem(shortcut: '⇧⌘P', onSelected: () {}, child: const Text('Profile')),
+///     const RubberMenuSeparator(),
+///     RubberMenuItem(onSelected: () {}, child: const Text('Log out')),
 ///   ],
 /// )
 /// ```
@@ -28,20 +28,20 @@ import 'menu.dart';
 /// the focused trigger opens it with the first entry highlighted; entries
 /// are traversed with the arrow keys or type-ahead, Enter selects, Escape
 /// closes and returns focus to the trigger.
-class SlimeDropdownMenu extends StatelessWidget {
-  const SlimeDropdownMenu({
+class RubberDropdownMenu extends StatelessWidget {
+  const RubberDropdownMenu({
     super.key,
     required this.builder,
     required this.children,
     this.controller,
-    this.side = SlimeSide.bottom,
-    this.align = SlimeAlign.start,
+    this.side = RubberSide.bottom,
+    this.align = RubberAlign.start,
     this.gap = 6,
     this.width,
     this.minWidth = 180,
     this.color,
     this.highlightColor,
-    this.shortcutStyle = SlimeMenuShortcutStyle.text,
+    this.shortcutStyle = RubberMenuShortcutStyle.text,
     this.onOpen,
     this.onClose,
     this.semanticLabel,
@@ -50,13 +50,13 @@ class SlimeDropdownMenu extends StatelessWidget {
   /// Builds the trigger; call `controller.toggle()` from it.
   final Widget Function(BuildContext context, MenuController controller) builder;
 
-  /// Menu entries ([SlimeMenuItem], [SlimeMenuCheckboxItem],
-  /// [SlimeMenuRadioGroup], [SlimeSubmenu], [SlimeMenuLabel],
-  /// [SlimeMenuSeparator], [SlimeMenuGroup]).
+  /// Menu entries ([RubberMenuItem], [RubberMenuCheckboxItem],
+  /// [RubberMenuRadioGroup], [RubberSubmenu], [RubberMenuLabel],
+  /// [RubberMenuSeparator], [RubberMenuGroup]).
   final List<Widget> children;
   final MenuController? controller;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
 
   /// Space between the trigger and the panel.
   final double gap;
@@ -66,18 +66,18 @@ class SlimeDropdownMenu extends StatelessWidget {
   final double minWidth;
 
   /// Rubber of the panel (defaults to the theme's surface).
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Rubber of the highlight blob (defaults to the theme's secondary).
-  final SlimeColor? highlightColor;
-  final SlimeMenuShortcutStyle shortcutStyle;
+  final RubberColor? highlightColor;
+  final RubberMenuShortcutStyle shortcutStyle;
   final VoidCallback? onOpen;
   final VoidCallback? onClose;
   final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
-    return SlimeMenuAnchor(
+    return RubberMenuAnchor(
       controller: controller,
       side: side,
       align: align,

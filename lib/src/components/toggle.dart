@@ -2,13 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
-/// Look of a [SlimeToggle] (and of the items of a toggle group).
-enum SlimeToggleVariant {
+/// Look of a [RubberToggle] (and of the items of a toggle group).
+enum RubberToggleVariant {
   /// No surface while off (just a hover tint), like shadcn's default toggle.
   standard,
 
@@ -16,8 +16,8 @@ enum SlimeToggleVariant {
   outline,
 }
 
-/// Size of a [SlimeToggle].
-enum SlimeToggleSize { sm, md, lg }
+/// Size of a [RubberToggle].
+enum RubberToggleSize { sm, md, lg }
 
 /// A two-state button (pressed or not), e.g. Bold in a text toolbar.
 ///
@@ -25,15 +25,15 @@ enum SlimeToggleSize { sm, md, lg }
 /// filled [color] rubber pops in with a splat (it stretches, lands and
 /// wobbles) and fades back out when switched off. Activates with tap,
 /// Enter or Space.
-class SlimeToggle extends StatefulWidget {
-  const SlimeToggle({
+class RubberToggle extends StatefulWidget {
+  const RubberToggle({
     super.key,
     required this.pressed,
     required this.onPressedChanged,
     this.icon,
     this.label,
-    this.variant = SlimeToggleVariant.standard,
-    this.size = SlimeToggleSize.md,
+    this.variant = RubberToggleVariant.standard,
+    this.size = RubberToggleSize.md,
     this.color,
     this.focusNode,
     this.autofocus = false,
@@ -46,11 +46,11 @@ class SlimeToggle extends StatefulWidget {
   final ValueChanged<bool>? onPressedChanged;
   final Widget? icon;
   final Widget? label;
-  final SlimeToggleVariant variant;
-  final SlimeToggleSize size;
+  final RubberToggleVariant variant;
+  final RubberToggleSize size;
 
   /// Rubber shown while pressed. Defaults to the theme's primary.
-  final SlimeColor? color;
+  final RubberColor? color;
   final FocusNode? focusNode;
   final bool autofocus;
 
@@ -58,19 +58,19 @@ class SlimeToggle extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<SlimeToggle> createState() => _SlimeToggleState();
+  State<RubberToggle> createState() => _RubberToggleState();
 }
 
 /// Sizes shared by toggles.
-({double height, double padding, double icon, double font, double gap}) _metrics(SlimeToggleSize size) {
+({double height, double padding, double icon, double font, double gap}) _metrics(RubberToggleSize size) {
   return switch (size) {
-    SlimeToggleSize.sm => (height: 32.0, padding: 9.0, icon: 15.0, font: 13.0, gap: 6.0),
-    SlimeToggleSize.md => (height: 38.0, padding: 11.0, icon: 16.0, font: 14.0, gap: 7.0),
-    SlimeToggleSize.lg => (height: 44.0, padding: 14.0, icon: 18.0, font: 15.0, gap: 8.0),
+    RubberToggleSize.sm => (height: 32.0, padding: 9.0, icon: 15.0, font: 13.0, gap: 6.0),
+    RubberToggleSize.md => (height: 38.0, padding: 11.0, icon: 16.0, font: 14.0, gap: 7.0),
+    RubberToggleSize.lg => (height: 44.0, padding: 14.0, icon: 18.0, font: 15.0, gap: 8.0),
   };
 }
 
-class _SlimeToggleState extends State<SlimeToggle> with TickerProviderStateMixin {
+class _RubberToggleState extends State<RubberToggle> with TickerProviderStateMixin {
   late final AnimationController _on = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 200),
@@ -82,14 +82,14 @@ class _SlimeToggleState extends State<SlimeToggle> with TickerProviderStateMixin
     duration: const Duration(milliseconds: 560),
     value: 1,
   );
-  final SlimeController _body = SlimeController();
+  final RubberController _body = RubberController();
   bool _hovered = false;
   bool _focused = false;
 
   bool get _enabled => widget.onPressedChanged != null;
 
   @override
-  void didUpdateWidget(SlimeToggle oldWidget) {
+  void didUpdateWidget(RubberToggle oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.pressed != widget.pressed) {
       final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -118,10 +118,10 @@ class _SlimeToggleState extends State<SlimeToggle> with TickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final m = _metrics(widget.size);
     final iconOnly = widget.label == null;
-    final outline = widget.variant == SlimeToggleVariant.outline;
+    final outline = widget.variant == RubberToggleVariant.outline;
     final offColor = outline ? theme.surface : theme.secondary;
     final onColor = widget.color ?? theme.primary;
 
@@ -162,12 +162,12 @@ class _SlimeToggleState extends State<SlimeToggle> with TickerProviderStateMixin
         final scale = _pop.isAnimating ? 1 + 0.22 * math.sin(v * 13) * math.exp(-5.5 * v) : 1.0;
         return Transform.scale(
           scale: scale,
-          child: SlimeBody(
+          child: RubberBody(
             controller: _body,
-            color: SlimeColor.lerp(offColor, onColor, t),
+            color: RubberColor.lerp(offColor, onColor, t),
             padding: padding,
-            borderRadius: theme.radius * (widget.size == SlimeToggleSize.sm ? 0.6 : 0.7),
-            texture: t > 0.5 ? null : SlimeTexture.none,
+            borderRadius: theme.radius * (widget.size == RubberToggleSize.sm ? 0.6 : 0.7),
+            texture: t > 0.5 ? null : RubberTexture.none,
             elevation: outline ? 0.55 + 0.45 * t : opacity,
             interactive: _enabled,
             focused: _focused,

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -44,12 +44,12 @@ class _ButtonDemoState extends State<_ButtonDemo> {
             children: [
               DemoWrap(
                 children: [
-                  SlimeButton(onPressed: _tap, child: const Text('Primary')),
-                  SlimeButton(variant: SlimeButtonVariant.secondary, onPressed: _tap, child: const Text('Secondary')),
-                  SlimeButton(variant: SlimeButtonVariant.outline, onPressed: _tap, child: const Text('Outline')),
-                  SlimeButton(variant: SlimeButtonVariant.ghost, onPressed: _tap, child: const Text('Ghost')),
-                  SlimeButton(variant: SlimeButtonVariant.destructive, onPressed: _tap, child: const Text('Destructive')),
-                  SlimeButton(variant: SlimeButtonVariant.link, onPressed: _tap, child: const Text('Link')),
+                  RubberButton(onPressed: _tap, child: const Text('Primary')),
+                  RubberButton(variant: RubberButtonVariant.secondary, onPressed: _tap, child: const Text('Secondary')),
+                  RubberButton(variant: RubberButtonVariant.outline, onPressed: _tap, child: const Text('Outline')),
+                  RubberButton(variant: RubberButtonVariant.ghost, onPressed: _tap, child: const Text('Ghost')),
+                  RubberButton(variant: RubberButtonVariant.destructive, onPressed: _tap, child: const Text('Destructive')),
+                  RubberButton(variant: RubberButtonVariant.link, onPressed: _tap, child: const Text('Link')),
                 ],
               ),
               const SizedBox(height: 12),
@@ -61,18 +61,18 @@ class _ButtonDemoState extends State<_ButtonDemo> {
           title: 'Sizes',
           child: DemoWrap(
             children: [
-              SlimeButton(size: SlimeButtonSize.sm, onPressed: _tap, child: const Text('Small')),
-              SlimeButton(onPressed: _tap, child: const Text('Default')),
-              SlimeButton(size: SlimeButtonSize.lg, onPressed: _tap, child: const Text('Large')),
-              SlimeButton.icon(
-                icon: const SlimeIcon(SlimeIcons.plus),
+              RubberButton(size: RubberButtonSize.sm, onPressed: _tap, child: const Text('Small')),
+              RubberButton(onPressed: _tap, child: const Text('Default')),
+              RubberButton(size: RubberButtonSize.lg, onPressed: _tap, child: const Text('Large')),
+              RubberButton.icon(
+                icon: const RubberIcon(RubberIcons.plus),
                 semanticLabel: 'Add',
                 onPressed: _tap,
               ),
-              SlimeButton.icon(
-                icon: const SlimeIcon(SlimeIcons.heart),
+              RubberButton.icon(
+                icon: const RubberIcon(RubberIcons.heart),
                 semanticLabel: 'Like',
-                variant: SlimeButtonVariant.primary,
+                variant: RubberButtonVariant.primary,
                 pill: true,
                 onPressed: _tap,
               ),
@@ -83,40 +83,40 @@ class _ButtonDemoState extends State<_ButtonDemo> {
           title: 'With icons, pill, loading and disabled',
           child: DemoWrap(
             children: [
-              SlimeButton(
-                leading: const SlimeIcon(SlimeIcons.mail),
+              RubberButton(
+                leading: const RubberIcon(RubberIcons.mail),
                 onPressed: _tap,
                 child: const Text('Login with Email'),
               ),
-              SlimeButton(
-                variant: SlimeButtonVariant.secondary,
-                trailing: const SlimeIcon(SlimeIcons.arrowRight),
+              RubberButton(
+                variant: RubberButtonVariant.secondary,
+                trailing: const RubberIcon(RubberIcons.arrowRight),
                 pill: true,
                 onPressed: _tap,
                 child: const Text('Continue'),
               ),
-              SlimeButton(
+              RubberButton(
                 loading: _loading,
                 onPressed: _save,
                 child: Text(_loading ? 'Saving...' : 'Save (2 s)'),
               ),
-              const SlimeButton(onPressed: null, child: Text('Disabled')),
+              const RubberButton(onPressed: null, child: Text('Disabled')),
             ],
           ),
         ),
         DemoSection(
           title: 'Materials',
-          description: 'Any SlimeColor works: presets, two-tone gradients, or a seed color.',
+          description: 'Any RubberColor works: presets, two-tone gradients, or a seed color.',
           child: DemoWrap(
             children: [
               for (final (name, color) in [
-                ('Lime', SlimeColor.lime),
-                ('Ocean', SlimeColor.ocean),
-                ('Honey', SlimeColor.honey),
-                ('Bubblegum', SlimeColor.bubblegum),
-                ('Peach / sky', SlimeColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF))),
+                ('Lime', RubberColor.lime),
+                ('Ocean', RubberColor.ocean),
+                ('Honey', RubberColor.honey),
+                ('Bubblegum', RubberColor.bubblegum),
+                ('Peach / sky', RubberColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF))),
               ])
-                SlimeButton(color: color, onPressed: _tap, child: Text(name)),
+                RubberButton(color: color, onPressed: _tap, child: Text(name)),
             ],
           ),
         ),

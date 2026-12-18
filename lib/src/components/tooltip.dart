@@ -5,11 +5,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_overlay.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_overlay.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A small rubber bubble that explains [child].
 ///
@@ -24,19 +24,19 @@ import '../foundation/slime_theme.dart';
 /// ones.
 ///
 /// ```dart
-/// SlimeTooltip(
+/// RubberTooltip(
 ///   message: 'Add to library',
-///   child: SlimeButton.icon(icon: SlimeIcon(SlimeIcons.plus), semanticLabel: 'Add', onPressed: add),
+///   child: RubberButton.icon(icon: RubberIcon(RubberIcons.plus), semanticLabel: 'Add', onPressed: add),
 /// )
 /// ```
-class SlimeTooltip extends StatefulWidget {
-  const SlimeTooltip({
+class RubberTooltip extends StatefulWidget {
+  const RubberTooltip({
     super.key,
     required this.child,
     this.message,
     this.content,
-    this.side = SlimeSide.top,
-    this.align = SlimeAlign.center,
+    this.side = RubberSide.top,
+    this.align = RubberAlign.center,
     this.gap = 8,
     this.waitDuration = const Duration(milliseconds: 500),
     this.exitDuration = const Duration(milliseconds: 100),
@@ -46,7 +46,7 @@ class SlimeTooltip extends StatefulWidget {
     this.color,
     this.texture,
     this.semanticLabel,
-  }) : assert(message != null || content != null, 'SlimeTooltip needs a message or content.');
+  }) : assert(message != null || content != null, 'RubberTooltip needs a message or content.');
 
   /// The trigger.
   final Widget child;
@@ -55,13 +55,13 @@ class SlimeTooltip extends StatefulWidget {
   /// of [child].
   final String? message;
 
-  /// Rich bubble content (e.g. a label and a [SlimeKbd]). Replaces [message]
+  /// Rich bubble content (e.g. a label and a [RubberKbd]). Replaces [message]
   /// in the bubble; [message] still serves as the semantic tooltip.
   final Widget? content;
 
   /// Side of [child] the bubble prefers (it flips when there is no room).
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
 
   /// Space between [child] and the bubble.
   final double gap;
@@ -83,10 +83,10 @@ class SlimeTooltip extends StatefulWidget {
 
   /// Rubber of the bubble. Defaults to the inverse of the page: nebula on
   /// light themes, frost on dark ones.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Pattern inside the bubble. Defaults to the theme's texture.
-  final SlimeTexture? texture;
+  final RubberTexture? texture;
 
   /// Semantic tooltip for [child] when only [content] is given. Defaults to
   /// [message].
@@ -94,7 +94,7 @@ class SlimeTooltip extends StatefulWidget {
 
   /// Hides every visible tooltip. Returns whether one was showing.
   static bool dismissAll() {
-    final open = _SlimeTooltipState._visible.toList();
+    final open = _RubberTooltipState._visible.toList();
     for (final tooltip in open) {
       tooltip._hide();
     }
@@ -102,12 +102,12 @@ class SlimeTooltip extends StatefulWidget {
   }
 
   @override
-  State<SlimeTooltip> createState() => _SlimeTooltipState();
+  State<RubberTooltip> createState() => _RubberTooltipState();
 }
 
-class _SlimeTooltipState extends State<SlimeTooltip> with SingleTickerProviderStateMixin {
+class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProviderStateMixin {
   /// Tooltips that are showing (or popping in), in the order they opened.
-  static final Set<_SlimeTooltipState> _visible = <_SlimeTooltipState>{};
+  static final Set<_RubberTooltipState> _visible = <_RubberTooltipState>{};
 
   static const Set<PointerDeviceKind> _touchKinds = <PointerDeviceKind>{
     PointerDeviceKind.touch,
@@ -116,7 +116,7 @@ class _SlimeTooltipState extends State<SlimeTooltip> with SingleTickerProviderSt
     PointerDeviceKind.unknown,
   };
 
-  final OverlayPortalController _portal = OverlayPortalController(debugLabel: 'SlimeTooltip');
+  final OverlayPortalController _portal = OverlayPortalController(debugLabel: 'RubberTooltip');
   late final AnimationController _anim = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -142,7 +142,7 @@ class _SlimeTooltipState extends State<SlimeTooltip> with SingleTickerProviderSt
   }
 
   @override
-  void didUpdateWidget(SlimeTooltip oldWidget) {
+  void didUpdateWidget(RubberTooltip oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!widget.enabled && oldWidget.enabled) {
       _timer?.cancel();
@@ -225,7 +225,7 @@ class _SlimeTooltipState extends State<SlimeTooltip> with SingleTickerProviderSt
 
   static KeyEventResult _handleEscape(KeyEvent event) {
     if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.escape && _visible.isNotEmpty) {
-      return SlimeTooltip.dismissAll() ? KeyEventResult.handled : KeyEventResult.ignored;
+      return RubberTooltip.dismissAll() ? KeyEventResult.handled : KeyEventResult.ignored;
     }
     return KeyEventResult.ignored;
   }
@@ -303,8 +303,8 @@ class _SlimeTooltipState extends State<SlimeTooltip> with SingleTickerProviderSt
   Widget _buildBubble(BuildContext context, OverlayChildLayoutInfo info) {
     if (info.childPaintTransform.determinant() == 0) return const SizedBox.shrink();
     final anchor = MatrixUtils.transformRect(info.childPaintTransform, Offset.zero & info.childSize);
-    final theme = SlimeTheme.of(context);
-    final color = widget.color ?? (theme.glow ? SlimeColor.frost : SlimeColor.nebula);
+    final theme = RubberTheme.of(context);
+    final color = widget.color ?? (theme.glow ? RubberColor.frost : RubberColor.nebula);
 
     Widget content = widget.content ?? Text(widget.message!);
     content = DefaultTextStyle(
@@ -320,13 +320,13 @@ class _SlimeTooltipState extends State<SlimeTooltip> with SingleTickerProviderSt
     final bubble = MouseRegion(
       onEnter: _enterBubble,
       onExit: _exitBubble,
-      child: SlimeBody(
+      child: RubberBody(
         color: color,
         texture: widget.texture,
         borderRadius: math.min(theme.radius, 11),
         elevation: 1.3,
         squishiness: 0.75,
-        entrance: SlimeEntrance.jiggle,
+        entrance: RubberEntrance.jiggle,
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
         child: content,
       ),
@@ -373,7 +373,7 @@ class _SlimeTooltipState extends State<SlimeTooltip> with SingleTickerProviderSt
 
 /// Places the bubble next to its trigger and pops it open like rubber: it
 /// grows out of the trigger with a damped wobble that differs along and
-/// across the opening direction (the same motion as [SlimeAnchor] panels).
+/// across the opening direction (the same motion as [RubberAnchor] panels).
 class _BubbleFlow extends FlowDelegate {
   _BubbleFlow({
     required this.anchor,
@@ -387,8 +387,8 @@ class _BubbleFlow extends FlowDelegate {
   static const double _margin = 8;
 
   final Rect anchor;
-  final SlimeSide side;
-  final SlimeAlign align;
+  final RubberSide side;
+  final RubberAlign align;
   final double gap;
   final double maxWidth;
   final Animation<double> animation;
@@ -409,7 +409,7 @@ class _BubbleFlow extends FlowDelegate {
   void paintChildren(FlowPaintingContext context) {
     final childSize = context.getChildSize(0);
     if (childSize == null) return;
-    final place = SlimePlacement.compute(
+    final place = RubberPlacement.compute(
       anchor: anchor,
       panel: childSize,
       overlay: context.size,
@@ -420,10 +420,10 @@ class _BubbleFlow extends FlowDelegate {
     );
     final r = place.offset & childSize;
     final origin = switch (place.side) {
-      SlimeSide.bottom => Offset(anchor.center.dx.clamp(r.left, r.right), r.top),
-      SlimeSide.top => Offset(anchor.center.dx.clamp(r.left, r.right), r.bottom),
-      SlimeSide.right => Offset(r.left, anchor.center.dy.clamp(r.top, r.bottom)),
-      SlimeSide.left => Offset(r.right, anchor.center.dy.clamp(r.top, r.bottom)),
+      RubberSide.bottom => Offset(anchor.center.dx.clamp(r.left, r.right), r.top),
+      RubberSide.top => Offset(anchor.center.dx.clamp(r.left, r.right), r.bottom),
+      RubberSide.right => Offset(r.left, anchor.center.dy.clamp(r.top, r.bottom)),
+      RubberSide.left => Offset(r.right, anchor.center.dy.clamp(r.top, r.bottom)),
     };
     final v = animation.value;
     double sx, sy, opacity;
@@ -433,7 +433,7 @@ class _BubbleFlow extends FlowDelegate {
     } else {
       final along = 0.3 + 0.7 * _elastic(v, 10, 5.5);
       final across = 0.62 + 0.38 * _elastic(v, 8, 4.5);
-      final vertical = place.side == SlimeSide.top || place.side == SlimeSide.bottom;
+      final vertical = place.side == RubberSide.top || place.side == RubberSide.bottom;
       sx = vertical ? across : along;
       sy = vertical ? along : across;
       opacity = (v * 5).clamp(0.0, 1.0);

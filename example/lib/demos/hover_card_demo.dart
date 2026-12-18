@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -13,7 +13,7 @@ const Demo hoverCardDemo = Demo(
 );
 
 Widget _build(BuildContext context) {
-  final theme = SlimeTheme.of(context);
+  final theme = RubberTheme.of(context);
   final type = theme.typography;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -23,7 +23,7 @@ Widget _build(BuildContext context) {
         description: 'Hover the handle. The card opens after 600 ms and closes 300 ms after the pointer leaves it.',
         child: Align(
           alignment: Alignment.centerLeft,
-          child: SlimeHoverCard(
+          child: RubberHoverCard(
             content: const _Profile(
               handle: '@flutterdev',
               name: 'Flutter',
@@ -32,7 +32,7 @@ Widget _build(BuildContext context) {
                   'created and maintained by Google.',
               joined: 'Joined December 2021',
             ),
-            child: SlimeButton(variant: SlimeButtonVariant.link, onPressed: () {}, child: const Text('@flutterdev')),
+            child: RubberButton(variant: RubberButtonVariant.link, onPressed: () {}, child: const Text('@flutterdev')),
           ),
         ),
       ),
@@ -73,21 +73,21 @@ Widget _build(BuildContext context) {
         description: 'Pick a side, open instantly, or linger longer before closing.',
         child: DemoWrap(
           children: [
-            SlimeHoverCard(
-              side: SlimeSide.right,
-              align: SlimeAlign.start,
+            RubberHoverCard(
+              side: RubberSide.right,
+              align: RubberAlign.start,
               width: 230,
               content: Text('I open on the right side of my trigger.', style: type.body),
               child: _chip(context, 'Right side'),
             ),
-            SlimeHoverCard(
-              side: SlimeSide.top,
+            RubberHoverCard(
+              side: RubberSide.top,
               openDelay: Duration.zero,
               width: 230,
               content: Text('No waiting: I pop as soon as you arrive.', style: type.body),
               child: _chip(context, 'Instant'),
             ),
-            SlimeHoverCard(
+            RubberHoverCard(
               closeDelay: const Duration(milliseconds: 1200),
               width: 230,
               content: Text('I hang around for over a second after you leave.', style: type.body),
@@ -101,12 +101,12 @@ Widget _build(BuildContext context) {
 }
 
 InlineSpan _mention(BuildContext context, _Profile profile) {
-  final theme = SlimeTheme.of(context);
+  final theme = RubberTheme.of(context);
   final ink = theme.glow ? theme.primary.colors.first : theme.primary.deep;
   return WidgetSpan(
     alignment: PlaceholderAlignment.baseline,
     baseline: TextBaseline.alphabetic,
-    child: SlimeHoverCard(
+    child: RubberHoverCard(
       content: profile,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
@@ -120,10 +120,10 @@ InlineSpan _mention(BuildContext context, _Profile profile) {
 }
 
 Widget _chip(BuildContext context, String label) {
-  final theme = SlimeTheme.of(context);
-  return SlimeBody(
+  final theme = RubberTheme.of(context);
+  return RubberBody(
     color: theme.secondary,
-    texture: SlimeTexture.none,
+    texture: RubberTexture.none,
     borderRadius: 999,
     elevation: 0.7,
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
@@ -141,12 +141,12 @@ class _Profile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final type = theme.typography;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SlimeAvatar(name: name, size: 46),
+        RubberAvatar(name: name, size: 46),
         const SizedBox(width: 14),
         Expanded(
           child: Column(
@@ -159,7 +159,7 @@ class _Profile extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  SlimeIcon(SlimeIcons.calendar, size: 14, color: theme.mutedForeground),
+                  RubberIcon(RubberIcons.calendar, size: 14, color: theme.mutedForeground),
                   const SizedBox(width: 7),
                   Flexible(
                     child: Text(

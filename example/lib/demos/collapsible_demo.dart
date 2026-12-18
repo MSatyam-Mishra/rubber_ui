@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -26,7 +26,7 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -36,7 +36,7 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
             alignment: Alignment.centerLeft,
             child: SizedBox(
               width: 350,
-              child: SlimeCollapsible(
+              child: RubberCollapsible(
                 gap: 8,
                 builder: (context, open, toggle) => Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,10 +52,10 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          SlimeButton.icon(
-                            icon: const SlimeIcon(SlimeIcons.chevronsUpDown),
+                          RubberButton.icon(
+                            icon: const RubberIcon(RubberIcons.chevronsUpDown),
                             semanticLabel: open ? 'Hide repositories' : 'Show repositories',
-                            variant: SlimeButtonVariant.ghost,
+                            variant: RubberButtonVariant.ghost,
                             onPressed: toggle,
                           ),
                         ],
@@ -82,19 +82,19 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
           description: 'The checkbox owns the open state; the collapsible just follows it.',
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
-            child: SlimeCollapsible(
+            child: RubberCollapsible(
               open: _advanced,
               onOpenChanged: (v) => setState(() => _advanced = v),
               gap: 14,
-              builder: (context, open, toggle) => SlimeCheckbox(
+              builder: (context, open, toggle) => RubberCheckbox(
                 value: open,
                 onChanged: (_) => toggle(),
                 label: const Text('Show advanced options'),
                 description: Text(open ? 'Careful: these get wobbly.' : 'Hidden by default.'),
               ),
-              child: SlimeBody(
+              child: RubberBody(
                 inset: true,
-                texture: SlimeTexture.none,
+                texture: RubberTexture.none,
                 elevation: 0,
                 interactive: false,
                 padding: const EdgeInsets.all(16),
@@ -104,7 +104,7 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                     for (final entry in _options.entries)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: SlimeCheckbox(
+                        child: RubberCheckbox(
                           value: entry.value,
                           size: 20,
                           onChanged: (v) => setState(() => _options[entry.key] = v ?? false),
@@ -124,9 +124,9 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
             alignment: Alignment.centerLeft,
             child: SizedBox(
               width: 380,
-              child: SlimeCard(
+              child: RubberCard(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
-                child: SlimeCollapsible(
+                child: RubberCollapsible(
                   initiallyOpen: true,
                   gap: 12,
                   builder: (context, open, toggle) => Row(
@@ -137,19 +137,19 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                           children: [
                             Text('Order #3102', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                             SizedBox(height: 2),
-                            SlimeBadge(variant: SlimeBadgeVariant.success, child: Text('Shipped')),
+                            RubberBadge(variant: RubberBadgeVariant.success, child: Text('Shipped')),
                           ],
                         ),
                       ),
-                      SlimeButton(
-                        variant: SlimeButtonVariant.ghost,
-                        size: SlimeButtonSize.sm,
+                      RubberButton(
+                        variant: RubberButtonVariant.ghost,
+                        size: RubberButtonSize.sm,
                         onPressed: toggle,
                         trailing: AnimatedRotation(
                           turns: open ? 0.5 : 0,
                           duration: const Duration(milliseconds: 260),
                           curve: Curves.easeOutBack,
-                          child: const SlimeIcon(SlimeIcons.chevronDown),
+                          child: const RubberIcon(RubberIcons.chevronDown),
                         ),
                         child: Text(open ? 'Hide' : 'Details'),
                       ),
@@ -171,7 +171,7 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                             ],
                           ),
                         ),
-                      const SlimeSeparator(margin: 4),
+                      const RubberSeparator(margin: 4),
                       const Row(
                         children: [
                           Expanded(child: Text('Total', style: TextStyle(fontWeight: FontWeight.w700))),
@@ -198,10 +198,10 @@ class _RepoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
-    return SlimeBody(
+    final theme = RubberTheme.of(context);
+    return RubberBody(
       color: theme.surface,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       elevation: 0.6,
       borderRadius: theme.radius * 0.7,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),

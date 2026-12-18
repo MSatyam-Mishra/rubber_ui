@@ -1,28 +1,28 @@
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_theme.dart';
 
 /// Buttons fused into one rubber bar.
 ///
 /// The group is a single rubber body; its children sit inside it as
 /// segments separated by pressed-in grooves. Use ghost buttons for the
-/// segments (`SlimeButton(variant: SlimeButtonVariant.ghost, ...)`): each
+/// segments (`RubberButton(variant: RubberButtonVariant.ghost, ...)`): each
 /// lights up on hover and squashes on press, and the whole bar dimples where
-/// you press it. A [SlimeButtonGroupText] makes a label segment and a
-/// `SlimeInput` (wrap it in `Expanded` to let it grow) an input segment.
+/// you press it. A [RubberButtonGroupText] makes a label segment and a
+/// `RubberInput` (wrap it in `Expanded` to let it grow) an input segment.
 ///
 /// Nest groups to make separate bars with a gap between them:
 ///
 /// ```dart
-/// SlimeButtonGroup(children: [
-///   SlimeButtonGroup(children: [back, forward]),
-///   SlimeButtonGroup(children: [archive, report, snooze]),
+/// RubberButtonGroup(children: [
+///   RubberButtonGroup(children: [back, forward]),
+///   RubberButtonGroup(children: [archive, report, snooze]),
 /// ])
 /// ```
-class SlimeButtonGroup extends StatelessWidget {
-  const SlimeButtonGroup({
+class RubberButtonGroup extends StatelessWidget {
+  const RubberButtonGroup({
     super.key,
     required this.children,
     this.orientation = Axis.horizontal,
@@ -34,15 +34,15 @@ class SlimeButtonGroup extends StatelessWidget {
     this.semanticLabel,
   });
 
-  /// Segments: buttons, [SlimeButtonGroupText], inputs, popover triggers,
-  /// [SlimeButtonGroupSeparator]s, or nested [SlimeButtonGroup]s.
+  /// Segments: buttons, [RubberButtonGroupText], inputs, popover triggers,
+  /// [RubberButtonGroupSeparator]s, or nested [RubberButtonGroup]s.
   final List<Widget> children;
 
   /// [Axis.vertical] stacks the segments (they share the widest width).
   final Axis orientation;
 
   /// Put a groove between every two segments automatically. Turn it off to
-  /// place [SlimeButtonGroupSeparator]s yourself.
+  /// place [RubberButtonGroupSeparator]s yourself.
   final bool separators;
 
   /// Gap between nested groups.
@@ -52,7 +52,7 @@ class SlimeButtonGroup extends StatelessWidget {
   final double padding;
 
   /// Rubber of the bar. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
 
   /// Corner radius of the segments; the bar adds [padding] to it.
   final double? borderRadius;
@@ -76,7 +76,7 @@ class SlimeButtonGroup extends StatelessWidget {
     }
 
     for (final child in children) {
-      if (child is SlimeButtonGroup) {
+      if (child is RubberButtonGroup) {
         flush();
         pieces.add(child);
       } else {
@@ -129,7 +129,7 @@ class _GroupBar extends StatefulWidget {
   final Axis orientation;
   final bool separators;
   final double padding;
-  final SlimeColor? color;
+  final RubberColor? color;
   final double? borderRadius;
 
   @override
@@ -137,7 +137,7 @@ class _GroupBar extends StatefulWidget {
 }
 
 class _GroupBarState extends State<_GroupBar> {
-  final SlimeController _bar = SlimeController();
+  final RubberController _bar = RubberController();
   final GlobalKey _barKey = GlobalKey();
 
   /// The bar dimples where a segment is pressed.
@@ -160,14 +160,14 @@ class _GroupBarState extends State<_GroupBar> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final horizontal = widget.orientation == Axis.horizontal;
     final kids = widget.children;
     final segments = <Widget>[];
     for (var i = 0; i < kids.length; i++) {
       final child = kids[i];
-      final isSeparator = child is SlimeButtonGroupSeparator;
-      if (i > 0 && widget.separators && !isSeparator && kids[i - 1] is! SlimeButtonGroupSeparator) {
+      final isSeparator = child is RubberButtonGroupSeparator;
+      if (i > 0 && widget.separators && !isSeparator && kids[i - 1] is! RubberButtonGroupSeparator) {
         segments.add(_Groove(axis: horizontal ? Axis.vertical : Axis.horizontal));
       }
       segments.add(isSeparator ? child : _segment(child));
@@ -183,7 +183,7 @@ class _GroupBarState extends State<_GroupBar> {
 
     return _ButtonGroupScope(
       orientation: widget.orientation,
-      child: SlimeBody(
+      child: RubberBody(
         key: _barKey,
         controller: _bar,
         color: widget.color ?? theme.surface,
@@ -196,12 +196,12 @@ class _GroupBarState extends State<_GroupBar> {
   }
 }
 
-/// A groove between two segments of a [SlimeButtonGroup].
+/// A groove between two segments of a [RubberButtonGroup].
 ///
 /// Grooves are added automatically; place this yourself when the group's
 /// `separators` is off.
-class SlimeButtonGroupSeparator extends StatelessWidget {
-  const SlimeButtonGroupSeparator({super.key});
+class RubberButtonGroupSeparator extends StatelessWidget {
+  const RubberButtonGroupSeparator({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -210,10 +210,10 @@ class SlimeButtonGroupSeparator extends StatelessWidget {
   }
 }
 
-/// A non-interactive label segment of a [SlimeButtonGroup] (e.g. a unit or
+/// A non-interactive label segment of a [RubberButtonGroup] (e.g. a unit or
 /// a URL scheme next to an input).
-class SlimeButtonGroupText extends StatelessWidget {
-  const SlimeButtonGroupText({super.key, required this.child, this.leading});
+class RubberButtonGroupText extends StatelessWidget {
+  const RubberButtonGroupText({super.key, required this.child, this.leading});
 
   final Widget child;
 
@@ -222,7 +222,7 @@ class SlimeButtonGroupText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final ink = theme.mutedForeground;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 40),
@@ -259,7 +259,7 @@ class _Groove extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final vertical = axis == Axis.vertical;
     return CustomPaint(
       painter: _GroovePainter(

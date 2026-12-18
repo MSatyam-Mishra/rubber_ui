@@ -2,10 +2,10 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../foundation/slime_body.dart';
-import '../foundation/slime_color.dart';
-import '../foundation/slime_surface.dart';
-import '../foundation/slime_theme.dart';
+import '../foundation/rubber_body.dart';
+import '../foundation/rubber_color.dart';
+import '../foundation/rubber_surface.dart';
+import '../foundation/rubber_theme.dart';
 
 /// A text field pressed into the rubber like a well.
 ///
@@ -14,8 +14,8 @@ import '../foundation/slime_theme.dart';
 /// it gains focus and dimples where the caret is as you type.
 ///
 /// Set [maxLines] to null (or above 1) for multi-line text.
-class SlimeInput extends StatefulWidget {
-  const SlimeInput({
+class RubberInput extends StatefulWidget {
+  const RubberInput({
     super.key,
     this.controller,
     this.focusNode,
@@ -85,7 +85,7 @@ class SlimeInput extends StatefulWidget {
   final EdgeInsetsGeometry? padding;
 
   /// Tint of the well. Defaults to the theme's surface.
-  final SlimeColor? color;
+  final RubberColor? color;
   final double? borderRadius;
   final String? semanticLabel;
 
@@ -93,14 +93,14 @@ class SlimeInput extends StatefulWidget {
   final bool wobble;
 
   @override
-  State<SlimeInput> createState() => _SlimeInputState();
+  State<RubberInput> createState() => _RubberInputState();
 }
 
-class _SlimeInputState extends State<SlimeInput> implements TextSelectionGestureDetectorBuilderDelegate {
+class _RubberInputState extends State<RubberInput> implements TextSelectionGestureDetectorBuilderDelegate {
   @override
   final GlobalKey<EditableTextState> editableTextKey = GlobalKey<EditableTextState>();
   final GlobalKey _bodyKey = GlobalKey();
-  final SlimeController _body = SlimeController();
+  final RubberController _body = RubberController();
   late final _GestureBuilder _gestures = _GestureBuilder(this);
 
   TextEditingController? _ownController;
@@ -110,7 +110,7 @@ class _SlimeInputState extends State<SlimeInput> implements TextSelectionGesture
   String _lastText = '';
 
   TextEditingController get _controller => widget.controller ?? (_ownController ??= TextEditingController());
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'SlimeInput'));
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberInput'));
 
   @override
   bool get forcePressEnabled => false;
@@ -128,7 +128,7 @@ class _SlimeInputState extends State<SlimeInput> implements TextSelectionGesture
   }
 
   @override
-  void didUpdateWidget(SlimeInput oldWidget) {
+  void didUpdateWidget(RubberInput oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.focusNode != widget.focusNode) {
       (oldWidget.focusNode ?? _ownFocus)?.removeListener(_focusChanged);
@@ -178,7 +178,7 @@ class _SlimeInputState extends State<SlimeInput> implements TextSelectionGesture
 
   @override
   Widget build(BuildContext context) {
-    final theme = SlimeTheme.of(context);
+    final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.surface;
     final multiline = widget.maxLines != 1;
     final textStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.4, color: theme.foreground).merge(widget.style);
@@ -259,12 +259,12 @@ class _SlimeInputState extends State<SlimeInput> implements TextSelectionGesture
       ],
     );
 
-    Widget body = SlimeBody(
+    Widget body = RubberBody(
       key: _bodyKey,
       controller: _body,
       color: color,
       inset: true,
-      texture: SlimeTexture.none,
+      texture: RubberTexture.none,
       borderRadius: widget.borderRadius ?? theme.radius * 0.75,
       squishiness: 0.45,
       elevation: 0,
@@ -297,7 +297,7 @@ class _SlimeInputState extends State<SlimeInput> implements TextSelectionGesture
 class _GestureBuilder extends TextSelectionGestureDetectorBuilder {
   _GestureBuilder(this._state) : super(delegate: _state);
 
-  final _SlimeInputState _state;
+  final _RubberInputState _state;
 
   @override
   void onSingleTapUp(TapDragUpDetails details) {

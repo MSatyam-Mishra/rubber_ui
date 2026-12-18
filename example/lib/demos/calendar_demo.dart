@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:slime_ui/slime_ui.dart';
+import 'package:rubber_ui/rubber_ui.dart';
 
 import '../gallery.dart';
 
@@ -24,7 +24,7 @@ class _CalendarDemo extends StatefulWidget {
 class _CalendarDemoState extends State<_CalendarDemo> {
   late final DateTime _today = _dateOnly(DateTime.now());
   late DateTime? _single = _today;
-  late SlimeCalendarRange? _range = SlimeCalendarRange(
+  late RubberCalendarRange? _range = RubberCalendarRange(
     start: DateTime(_today.year, _today.month, _today.day + 3),
     end: DateTime(_today.year, _today.month, _today.day + 12),
   );
@@ -43,8 +43,8 @@ class _CalendarDemoState extends State<_CalendarDemo> {
   String _rangeText() {
     final r = _range;
     if (r == null) return 'Pick the first day.';
-    if (r.end == null) return 'From ${SlimeCalendar.formatDate(r.start)}: now pick the last day.';
-    return '${SlimeCalendar.formatDate(r.start, short: true)} - ${SlimeCalendar.formatDate(r.end!, short: true)} '
+    if (r.end == null) return 'From ${RubberCalendar.formatDate(r.start)}: now pick the last day.';
+    return '${RubberCalendar.formatDate(r.start, short: true)} - ${RubberCalendar.formatDate(r.end!, short: true)} '
         '(${r.lengthInDays} days)';
   }
 
@@ -59,12 +59,12 @@ class _CalendarDemoState extends State<_CalendarDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeCalendar(
+              RubberCalendar(
                 selected: _single,
                 onSelected: (d) => setState(() => _single = d),
               ),
               const SizedBox(height: 12),
-              DemoCaption(_single == null ? 'No date selected.' : 'Selected: ${SlimeCalendar.formatDate(_single!)}'),
+              DemoCaption(_single == null ? 'No date selected.' : 'Selected: ${RubberCalendar.formatDate(_single!)}'),
             ],
           ),
         ),
@@ -74,8 +74,8 @@ class _CalendarDemoState extends State<_CalendarDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeCalendar(
-                mode: SlimeCalendarMode.range,
+              RubberCalendar(
+                mode: RubberCalendarMode.range,
                 numberOfMonths: 2,
                 selectedRange: _range,
                 onRangeChanged: (r) => setState(() => _range = r),
@@ -91,11 +91,11 @@ class _CalendarDemoState extends State<_CalendarDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SlimeCalendar(
-                mode: SlimeCalendarMode.multiple,
+              RubberCalendar(
+                mode: RubberCalendarMode.multiple,
                 selectedDays: _days,
                 maxSelectedDays: 6,
-                color: SlimeColor.bubblegum,
+                color: RubberColor.bubblegum,
                 onSelectedDaysChanged: (d) => setState(() => _days = d),
               ),
               const SizedBox(height: 12),
@@ -114,22 +114,22 @@ class _CalendarDemoState extends State<_CalendarDemo> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SlimeCalendar(
+                  RubberCalendar(
                     selected: _meeting,
                     minDate: _today,
                     isDayDisabled: _weekend,
-                    color: SlimeColor.lime,
+                    color: RubberColor.lime,
                     onSelected: (d) => setState(() => _meeting = d),
                   ),
                   const SizedBox(height: 10),
-                  DemoCaption(_meeting == null ? 'Book a weekday.' : 'Meeting on ${SlimeCalendar.formatDate(_meeting!)}'),
+                  DemoCaption(_meeting == null ? 'Book a weekday.' : 'Meeting on ${RubberCalendar.formatDate(_meeting!)}'),
                 ],
               ),
-              SlimeCalendar(
+              RubberCalendar(
                 selected: _sunday,
                 weekStartsOn: DateTime.sunday,
                 showOutsideDays: false,
-                color: SlimeColor.honey,
+                color: RubberColor.honey,
                 onSelected: (d) => setState(() => _sunday = d),
               ),
             ],
