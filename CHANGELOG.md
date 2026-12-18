@@ -1,3 +1,8 @@
+## 0.1.1
+
+* README: opens with what rubber_ui is for (games and apps) and shows screenshots.
+* pubspec: eight screenshots for the pub.dev page.
+
 ## 0.1.0
 
 * Color schemes are now 30 gradients (`ember`, `honey`, `citrus`, `scarlet`, `raspberry`, `sorbet`, `blush`, `magenta`, `berry`, `wine`, `orchid`, `plum`, `dusk`, `amethyst`, `royal`, `cobalt`, `twilight`, `deepSea`, `harbor`, `steel`, `teal`, `emerald`, `lagoon`, `fern`, `moss`, `olive`, `clay`, `slate`, `graphite`, `onyx`). A scheme's gradient is the primary rubber exactly as given (`RubberScheme.colors`, `RubberScheme.primary`). The default is `royal`. **Breaking:** `holo`, `ocean`, `mint`, `sunset`, `cherry`, `grape`, `lemon` and `mono` are gone (the `RubberColor` presets of the same names stay).
