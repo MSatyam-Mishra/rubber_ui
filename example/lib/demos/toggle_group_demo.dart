@@ -34,19 +34,39 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
   Set<String> _view = {'list'};
 
   static const _alignItems = [
-    RubberToggleGroupItem(value: TextAlign.left, icon: RubberIcon(RubberIcons.alignLeft), semanticLabel: 'Align left'),
+    RubberToggleGroupItem(
+      value: TextAlign.left,
+      icon: RubberIcon(RubberIcons.alignLeft),
+      semanticLabel: 'Align left',
+    ),
     RubberToggleGroupItem(
       value: TextAlign.center,
       icon: RubberIcon(RubberIcons.alignCenter),
       semanticLabel: 'Align center',
     ),
-    RubberToggleGroupItem(value: TextAlign.right, icon: RubberIcon(RubberIcons.alignRight), semanticLabel: 'Align right'),
+    RubberToggleGroupItem(
+      value: TextAlign.right,
+      icon: RubberIcon(RubberIcons.alignRight),
+      semanticLabel: 'Align right',
+    ),
   ];
 
   static const _styleItems = [
-    RubberToggleGroupItem(value: 'bold', icon: RubberIcon(RubberIcons.bold), semanticLabel: 'Bold'),
-    RubberToggleGroupItem(value: 'italic', icon: RubberIcon(RubberIcons.italic), semanticLabel: 'Italic'),
-    RubberToggleGroupItem(value: 'underline', icon: RubberIcon(RubberIcons.underline), semanticLabel: 'Underline'),
+    RubberToggleGroupItem(
+      value: 'bold',
+      icon: RubberIcon(RubberIcons.bold),
+      semanticLabel: 'Bold',
+    ),
+    RubberToggleGroupItem(
+      value: 'italic',
+      icon: RubberIcon(RubberIcons.italic),
+      semanticLabel: 'Italic',
+    ),
+    RubberToggleGroupItem(
+      value: 'underline',
+      icon: RubberIcon(RubberIcons.underline),
+      semanticLabel: 'Underline',
+    ),
   ];
 
   @override
@@ -98,9 +118,15 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
               Text(
                 'Bouncy, bendy, stretchy text.',
                 style: preview.copyWith(
-                  fontWeight: _style.contains('bold') ? FontWeight.w800 : FontWeight.w400,
-                  fontStyle: _style.contains('italic') ? FontStyle.italic : FontStyle.normal,
-                  decoration: _style.contains('underline') ? TextDecoration.underline : TextDecoration.none,
+                  fontWeight: _style.contains('bold')
+                      ? FontWeight.w800
+                      : FontWeight.w400,
+                  fontStyle: _style.contains('italic')
+                      ? FontStyle.italic
+                      : FontStyle.normal,
+                  decoration: _style.contains('underline')
+                      ? TextDecoration.underline
+                      : TextDecoration.none,
                   decorationColor: theme.foreground,
                 ),
               ),
@@ -117,9 +143,21 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
                   semanticLabel: const ['Small', 'Medium', 'Large'][i],
                   size: RubberToggleSize.values[i],
                   items: const [
-                    RubberToggleGroupItem(value: 'b', icon: RubberIcon(RubberIcons.bold), semanticLabel: 'Bold'),
-                    RubberToggleGroupItem(value: 'i', icon: RubberIcon(RubberIcons.italic), semanticLabel: 'Italic'),
-                    RubberToggleGroupItem(value: 'u', icon: RubberIcon(RubberIcons.underline), semanticLabel: 'Underline'),
+                    RubberToggleGroupItem(
+                      value: 'b',
+                      icon: RubberIcon(RubberIcons.bold),
+                      semanticLabel: 'Bold',
+                    ),
+                    RubberToggleGroupItem(
+                      value: 'i',
+                      icon: RubberIcon(RubberIcons.italic),
+                      semanticLabel: 'Italic',
+                    ),
+                    RubberToggleGroupItem(
+                      value: 'u',
+                      icon: RubberIcon(RubberIcons.underline),
+                      semanticLabel: 'Underline',
+                    ),
                   ],
                   value: _sizes[i],
                   onChanged: (v) => setState(() => _sizes[i] = v),
@@ -157,8 +195,16 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
               RubberToggleGroup<String>(
                 semanticLabel: 'View',
                 items: const [
-                  RubberToggleGroupItem(value: 'list', icon: RubberIcon(RubberIcons.menu), label: Text('List')),
-                  RubberToggleGroupItem(value: 'grid', icon: RubberIcon(RubberIcons.layers), label: Text('Grid')),
+                  RubberToggleGroupItem(
+                    value: 'list',
+                    icon: RubberIcon(RubberIcons.menu),
+                    label: Text('List'),
+                  ),
+                  RubberToggleGroupItem(
+                    value: 'grid',
+                    icon: RubberIcon(RubberIcons.layers),
+                    label: Text('Grid'),
+                  ),
                   RubberToggleGroupItem(
                     value: 'chart',
                     icon: RubberIcon(RubberIcons.chart),
@@ -173,8 +219,16 @@ class _ToggleGroupDemoState extends State<_ToggleGroupDemo> {
                 semanticLabel: 'Disabled',
                 type: RubberToggleGroupType.multiple,
                 items: [
-                  RubberToggleGroupItem(value: 'b', icon: RubberIcon(RubberIcons.bold), semanticLabel: 'Bold'),
-                  RubberToggleGroupItem(value: 'i', icon: RubberIcon(RubberIcons.italic), semanticLabel: 'Italic'),
+                  RubberToggleGroupItem(
+                    value: 'b',
+                    icon: RubberIcon(RubberIcons.bold),
+                    semanticLabel: 'Bold',
+                  ),
+                  RubberToggleGroupItem(
+                    value: 'i',
+                    icon: RubberIcon(RubberIcons.italic),
+                    semanticLabel: 'Italic',
+                  ),
                 ],
                 value: {'b'},
                 onChanged: null,

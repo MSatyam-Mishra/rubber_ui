@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo paginationDemo = Demo(
   name: 'Pagination',
   group: 'Navigation',
-  description: 'Pagination with page navigation, next and previous links. The current page sits under one rubber '
+  description:
+      'Pagination with page navigation, next and previous links. The current page sits under one rubber '
       'blob that slides from number to number like goo and wobbles into place.',
   builder: _build,
 );
@@ -27,7 +28,16 @@ class _Duck {
   final int squeak;
 }
 
-const List<String> _adjectives = ['Bouncy', 'Glossy', 'Wobbly', 'Squishy', 'Sparkly', 'Jelly', 'Stretchy', 'Bubbly'];
+const List<String> _adjectives = [
+  'Bouncy',
+  'Glossy',
+  'Wobbly',
+  'Squishy',
+  'Sparkly',
+  'Jelly',
+  'Stretchy',
+  'Bubbly',
+];
 const List<String> _nouns = ['Duck', 'Blob', 'Bean', 'Drop', 'Gummy', 'Puff'];
 
 final List<_Duck> _ducks = [
@@ -53,7 +63,10 @@ class _PaginationDemoState extends State<_PaginationDemo> {
     final type = theme.typography;
     final pages = (_ducks.length / _perPage).ceil();
     final start = (_listPage - 1) * _perPage;
-    final visible = _ducks.sublist(start, (start + _perPage).clamp(0, _ducks.length));
+    final visible = _ducks.sublist(
+      start,
+      (start + _perPage).clamp(0, _ducks.length),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -109,14 +122,19 @@ class _PaginationDemoState extends State<_PaginationDemo> {
                   RubberBody(
                     color: theme.surface,
                     squishiness: 0.3,
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 10,
+                    ),
                     child: Column(
                       children: [
                         for (var i = 0; i < _perPage; i++) ...[
                           if (i > 0) const RubberSeparator(interactive: false),
                           SizedBox(
                             height: 48,
-                            child: i < visible.length ? _DuckRow(duck: visible[i]) : null,
+                            child: i < visible.length
+                                ? _DuckRow(duck: visible[i])
+                                : null,
                           ),
                         ],
                       ],
@@ -134,7 +152,10 @@ class _PaginationDemoState extends State<_PaginationDemo> {
                   Center(
                     child: Text(
                       'Showing ${start + 1}-${start + visible.length} of ${_ducks.length}',
-                      style: type.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+                      style: type.small.copyWith(
+                        color: theme.mutedForeground,
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
                   ),
                 ],
@@ -167,8 +188,20 @@ class _DuckRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 14),
-        Expanded(child: Text(duck.name, style: type.body.copyWith(fontWeight: FontWeight.w500), maxLines: 1)),
-        Text('${duck.squeak} dB squeak', style: type.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400)),
+        Expanded(
+          child: Text(
+            duck.name,
+            style: type.body.copyWith(fontWeight: FontWeight.w500),
+            maxLines: 1,
+          ),
+        ),
+        Text(
+          '${duck.squeak} dB squeak',
+          style: type.small.copyWith(
+            color: theme.mutedForeground,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
       ],
     );
   }

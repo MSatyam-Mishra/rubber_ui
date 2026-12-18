@@ -79,8 +79,11 @@ class RubberSheetRoute<T> extends PopupRoute<T> {
     this.initialSnap = 0,
     this.semanticLabel = 'Sheet',
     super.settings,
-  })  : assert(snapPoints == null || snapPoints.isNotEmpty),
-        assert(snapPoints == null || (initialSnap >= 0 && initialSnap < snapPoints.length));
+  }) : assert(snapPoints == null || snapPoints.isNotEmpty),
+       assert(
+         snapPoints == null ||
+             (initialSnap >= 0 && initialSnap < snapPoints.length),
+       );
 
   /// Builds the content of the panel.
   final WidgetBuilder builder;
@@ -137,7 +140,10 @@ class RubberSheetRoute<T> extends PopupRoute<T> {
     if (c == null) return;
     if (velocity > 250) {
       _exitCurve = Curves.easeOutCubic;
-      final ms = (distance / math.max(velocity, 500) * 1000 * 1.7).clamp(110.0, 320.0);
+      final ms = (distance / math.max(velocity, 500) * 1000 * 1.7).clamp(
+        110.0,
+        320.0,
+      );
       c.reverseDuration = Duration(milliseconds: ms.round());
     } else {
       _exitCurve = Curves.easeInCubic;
@@ -151,7 +157,11 @@ class RubberSheetRoute<T> extends PopupRoute<T> {
   }
 
   @override
-  Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) {
+  Widget buildPage(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+  ) {
     final page = Builder(builder: builder);
     return themes?.wrap(page) ?? page;
   }
@@ -171,19 +181,29 @@ class RubberSheetRoute<T> extends PopupRoute<T> {
 /// Lets the content of a sheet know which edge it is attached to and how
 /// far the rubber is stretched.
 class _SheetScope extends InheritedWidget {
-  const _SheetScope({required this.side, required this.stretch, required super.child});
+  const _SheetScope({
+    required this.side,
+    required this.stretch,
+    required super.child,
+  });
 
   final RubberSide side;
   final ValueListenable<double> stretch;
 
-  static _SheetScope? maybeOf(BuildContext context) => context.getInheritedWidgetOfExactType<_SheetScope>();
+  static _SheetScope? maybeOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<_SheetScope>();
 
   @override
-  bool updateShouldNotify(_SheetScope oldWidget) => oldWidget.side != side || oldWidget.stretch != stretch;
+  bool updateShouldNotify(_SheetScope oldWidget) =>
+      oldWidget.side != side || oldWidget.stretch != stretch;
 }
 
 class _SheetFrame extends StatefulWidget {
-  const _SheetFrame({required this.route, required this.animation, required this.child});
+  const _SheetFrame({
+    required this.route,
+    required this.animation,
+    required this.child,
+  });
 
   final RubberSheetRoute<dynamic> route;
   final Animation<double> animation;
@@ -193,7 +213,8 @@ class _SheetFrame extends StatefulWidget {
   State<_SheetFrame> createState() => _SheetFrameState();
 }
 
-class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderStateMixin {
+class _SheetFrameState extends State<_SheetFrame>
+    with SingleTickerProviderStateMixin {
   /// Rubber hidden behind the screen edge, so the panel can stretch and
   /// overshoot without showing a gap.
   static const double _bleed = 48;
@@ -204,11 +225,18 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
   /// Maximum rubber-band stretch in pixels.
   static const double _rubber = 110;
 
-  static final SpringDescription _spring = SpringDescription.withDampingRatio(mass: 1, stiffness: 240, ratio: 0.56);
+  static final SpringDescription _spring = SpringDescription.withDampingRatio(
+    mass: 1,
+    stiffness: 240,
+    ratio: 0.56,
+  );
 
   /// Fraction of the panel hidden behind its edge: 1 = off screen, 0 = fully
   /// open, negative = stretched further into the screen.
-  late final AnimationController _pos = AnimationController.unbounded(vsync: this, value: 1)..addListener(_onPos);
+  late final AnimationController _pos = AnimationController.unbounded(
+    vsync: this,
+    value: 1,
+  )..addListener(_onPos);
   final ValueNotifier<double> _stretch = ValueNotifier<double>(0);
   final RubberController _body = RubberController();
   final GlobalKey _panelKey = GlobalKey();
@@ -228,7 +256,8 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
   bool get _vertical => _side == RubberSide.top || _side == RubberSide.bottom;
 
   /// +1 when "toward the edge" is the positive axis direction.
-  double get _outward => _side == RubberSide.right || _side == RubberSide.bottom ? 1 : -1;
+  double get _outward =>
+      _side == RubberSide.right || _side == RubberSide.bottom ? 1 : -1;
 
   /// Rest positions (in [_pos] units), one per snap point.
   List<double> get _rests {
@@ -271,10 +300,13 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
       final rests = _rests;
       final rest = rests[_route.initialSnap.clamp(0, rests.length - 1)];
       _target = rest;
-      if (_reduceMotion || widget.animation.status == AnimationStatus.completed) {
+      if (_reduceMotion ||
+          widget.animation.status == AnimationStatus.completed) {
         _pos.value = rest;
       } else {
-        _pos.animateWith(SpringSimulation(_spring, 1, rest, 0, snapToEnd: true));
+        _pos.animateWith(
+          SpringSimulation(_spring, 1, rest, 0, snapToEnd: true),
+        );
       }
     }
   }
@@ -310,7 +342,8 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
     return from + (1 - from) * curve.transform(t);
   }
 
-  double _stretchFor(double p) => p < 0 ? math.min(-p * _extentOr, _rubber) : 0.0;
+  double _stretchFor(double p) =>
+      p < 0 ? math.min(-p * _extentOr, _rubber) : 0.0;
 
   void _syncStretch() {
     if (!mounted) return;
@@ -321,7 +354,11 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
     _syncStretch();
     final p = _pos.value;
     // The panel just arrived (or sprang back): its leading edge bulges.
-    if (!_dragging && _exitFrom == null && _prev > _target + 0.002 && p <= _target && _pos.velocity < -0.5) {
+    if (!_dragging &&
+        _exitFrom == null &&
+        _prev > _target + 0.002 &&
+        p <= _target &&
+        _pos.velocity < -0.5) {
       _bulge((-_pos.velocity * 0.2).clamp(0.35, 1.4));
     }
     _prev = p;
@@ -346,7 +383,9 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
       _pos.value = target;
       return;
     }
-    _pos.animateWith(SpringSimulation(_spring, _pos.value, target, velocity, snapToEnd: true));
+    _pos.animateWith(
+      SpringSimulation(_spring, _pos.value, target, velocity, snapToEnd: true),
+    );
   }
 
   double _rubberBand(double x) => _rubber * (1 - 1 / (x * 0.55 / _rubber + 1));
@@ -395,7 +434,10 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
   }
 
   Future<void> _dismiss(double velocity, double extent) async {
-    _route._prepareDragExit(velocity, (1 - _pos.value).clamp(0.0, 1.0) * (extent + _shadow));
+    _route._prepareDragExit(
+      velocity,
+      (1 - _pos.value).clamp(0.0, 1.0) * (extent + _shadow),
+    );
     final popped = await Navigator.of(context).maybePop();
     if (!popped && mounted) {
       _route._resetExit();
@@ -413,14 +455,32 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
     final safe = MediaQuery.paddingOf(context);
     final snaps = route.snapPoints;
     final mainScreen = vertical ? screen.height : screen.width;
-    final double? forced = snaps == null ? null : snaps.reduce(math.max).clamp(0.05, 1.0) * mainScreen;
+    final double? forced = snaps == null
+        ? null
+        : snaps.reduce(math.max).clamp(0.05, 1.0) * mainScreen;
 
     // The content keeps clear of system insets on the edges it touches.
     final insets = switch (side) {
-      RubberSide.right => EdgeInsets.only(top: safe.top, bottom: safe.bottom, right: safe.right),
-      RubberSide.left => EdgeInsets.only(top: safe.top, bottom: safe.bottom, left: safe.left),
-      RubberSide.bottom => EdgeInsets.only(left: safe.left, right: safe.right, bottom: safe.bottom),
-      RubberSide.top => EdgeInsets.only(left: safe.left, right: safe.right, top: safe.top),
+      RubberSide.right => EdgeInsets.only(
+        top: safe.top,
+        bottom: safe.bottom,
+        right: safe.right,
+      ),
+      RubberSide.left => EdgeInsets.only(
+        top: safe.top,
+        bottom: safe.bottom,
+        left: safe.left,
+      ),
+      RubberSide.bottom => EdgeInsets.only(
+        left: safe.left,
+        right: safe.right,
+        bottom: safe.bottom,
+      ),
+      RubberSide.top => EdgeInsets.only(
+        left: safe.left,
+        right: safe.right,
+        top: safe.top,
+      ),
     };
     Widget content = _SheetScope(
       side: side,
@@ -438,11 +498,21 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
       final fixed = forced ?? route.size;
       content = fixed != null
           ? SizedBox(height: math.min(fixed, screen.height), child: content)
-          : ConstrainedBox(constraints: BoxConstraints(maxHeight: screen.height * 0.88), child: content);
+          : ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: screen.height * 0.88),
+              child: content,
+            );
     } else {
-      content = SizedBox(width: forced ?? math.min(route.size ?? 384, screen.width * 0.86), child: content);
+      content = SizedBox(
+        width: forced ?? math.min(route.size ?? 384, screen.width * 0.86),
+        child: content,
+      );
     }
-    content = _ExtentReporter(vertical: vertical, onExtent: (v) => _extent = v, child: content);
+    content = _ExtentReporter(
+      vertical: vertical,
+      onExtent: (v) => _extent = v,
+      child: content,
+    );
 
     final drag = route.enableDrag;
     final color = route.color ?? theme.surface;
@@ -453,7 +523,9 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
       builder: (context, content) {
         final p = _effectivePos;
         final stretch = _stretchFor(p);
-        final spacer = vertical ? SizedBox(height: _bleed + stretch) : SizedBox(width: _bleed + stretch);
+        final spacer = vertical
+            ? SizedBox(height: _bleed + stretch)
+            : SizedBox(width: _bleed + stretch);
         final outerFirst = side == RubberSide.left || side == RubberSide.top;
         Widget panel = RubberBody(
           key: _panelKey,
@@ -483,7 +555,9 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
         );
 
         final shown = (1 - p).clamp(0.0, 1.0);
-        Widget scrim = ColoredBox(color: route.scrimColor.withValues(alpha: route.scrimColor.a * shown));
+        Widget scrim = ColoredBox(
+          color: route.scrimColor.withValues(alpha: route.scrimColor.a * shown),
+        );
         if (!_reduceMotion && shown > 0.02) {
           scrim = BackdropFilter(
             filter: ui.ImageFilter.blur(sigmaX: 4 * shown, sigmaY: 4 * shown),
@@ -496,7 +570,13 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
           children: [
             IgnorePointer(child: scrim),
             CustomSingleChildLayout(
-              delegate: _SheetLayout(side: side, hidden: math.max(0, p), bleed: _bleed, stretch: stretch, shadow: _shadow),
+              delegate: _SheetLayout(
+                side: side,
+                hidden: math.max(0, p),
+                bleed: _bleed,
+                stretch: stretch,
+                shadow: _shadow,
+              ),
               child: panel,
             ),
           ],
@@ -511,7 +591,8 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
       label: route.semanticLabel,
       child: CallbackShortcuts(
         bindings: <ShortcutActivator, VoidCallback>{
-          const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).maybePop(),
+          const SingleActivator(LogicalKeyboardKey.escape): () =>
+              Navigator.of(context).maybePop(),
         },
         child: FocusScope(autofocus: true, child: frame),
       ),
@@ -541,8 +622,16 @@ class _SheetLayout extends SingleChildLayoutDelegate {
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final s = constraints.biggest;
     return _vertical
-        ? BoxConstraints(minWidth: s.width, maxWidth: s.width, maxHeight: s.height + bleed + stretch)
-        : BoxConstraints(minHeight: s.height, maxHeight: s.height, maxWidth: s.width + bleed + stretch);
+        ? BoxConstraints(
+            minWidth: s.width,
+            maxWidth: s.width,
+            maxHeight: s.height + bleed + stretch,
+          )
+        : BoxConstraints(
+            minHeight: s.height,
+            maxHeight: s.height,
+            maxWidth: s.width + bleed + stretch,
+          );
   }
 
   @override
@@ -568,16 +657,24 @@ class _SheetLayout extends SingleChildLayoutDelegate {
 
 /// Reports the laid-out extent of its child along the slide axis.
 class _ExtentReporter extends SingleChildRenderObjectWidget {
-  const _ExtentReporter({required this.vertical, required this.onExtent, super.child});
+  const _ExtentReporter({
+    required this.vertical,
+    required this.onExtent,
+    super.child,
+  });
 
   final bool vertical;
   final ValueChanged<double> onExtent;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderExtentReporter(vertical, onExtent);
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderExtentReporter(vertical, onExtent);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderExtentReporter renderObject) {
+  void updateRenderObject(
+    BuildContext context,
+    _RenderExtentReporter renderObject,
+  ) {
     renderObject
       ..vertical = vertical
       ..onExtent = onExtent;
@@ -630,7 +727,8 @@ class RubberSheet extends StatelessWidget {
   final EdgeInsets padding;
 
   /// The edge the enclosing sheet is attached to (null outside a sheet).
-  static RubberSide? sideOf(BuildContext context) => _SheetScope.maybeOf(context)?.side;
+  static RubberSide? sideOf(BuildContext context) =>
+      _SheetScope.maybeOf(context)?.side;
 
   @override
   Widget build(BuildContext context) {
@@ -642,20 +740,33 @@ class RubberSheet extends StatelessWidget {
     final closeGap = showCloseButton ? 38.0 : 0.0;
 
     final header = Padding(
-      padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right + closeGap, 0),
+      padding: EdgeInsets.fromLTRB(
+        padding.left,
+        padding.top,
+        padding.right + closeGap,
+        0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           if (title != null)
             DefaultTextStyle.merge(
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.3),
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                height: 1.3,
+              ),
               child: title!,
             ),
           if (description != null) ...[
             if (title != null) const SizedBox(height: 6),
             DefaultTextStyle.merge(
-              style: TextStyle(fontSize: 13.5, height: 1.5, color: on.withValues(alpha: 0.72)),
+              style: TextStyle(
+                fontSize: 13.5,
+                height: 1.5,
+                color: on.withValues(alpha: 0.72),
+              ),
               child: description!,
             ),
           ],
@@ -666,14 +777,24 @@ class RubberSheet extends StatelessWidget {
     final body = child == null
         ? null
         : SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(padding.left, hasHeader ? 20 : 0, padding.right, 4),
+            padding: EdgeInsets.fromLTRB(
+              padding.left,
+              hasHeader ? 20 : 0,
+              padding.right,
+              4,
+            ),
             child: child,
           );
 
     final footer = actions.isEmpty
         ? SizedBox(height: padding.bottom)
         : Padding(
-            padding: EdgeInsets.fromLTRB(padding.left, 18, padding.right, padding.bottom),
+            padding: EdgeInsets.fromLTRB(
+              padding.left,
+              18,
+              padding.right,
+              padding.bottom,
+            ),
             child: Wrap(
               alignment: WrapAlignment.end,
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -687,7 +808,10 @@ class RubberSheet extends StatelessWidget {
       mainAxisSize: vertical ? MainAxisSize.min : MainAxisSize.max,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (hasHeader) header else SizedBox(height: showCloseButton ? padding.top + 28 : padding.top),
+        if (hasHeader)
+          header
+        else
+          SizedBox(height: showCloseButton ? padding.top + 28 : padding.top),
         if (body != null)
           vertical ? Flexible(child: body) : Expanded(child: body)
         else if (!vertical)
@@ -718,7 +842,11 @@ class RubberSheet extends StatelessWidget {
 /// A grab handle for sheets and drawers: a little groove that stretches
 /// wider while the rubber is pulled.
 class RubberSheetHandle extends StatelessWidget {
-  const RubberSheetHandle({super.key, this.width = 46, this.padding = const EdgeInsets.only(top: 12, bottom: 4)});
+  const RubberSheetHandle({
+    super.key,
+    this.width = 46,
+    this.padding = const EdgeInsets.only(top: 12, bottom: 4),
+  });
 
   final double width;
   final EdgeInsetsGeometry padding;
@@ -755,7 +883,10 @@ class RubberSheetHandle extends StatelessWidget {
         padding: padding,
         child: stretch == null
             ? groove(0)
-            : ValueListenableBuilder<double>(valueListenable: stretch, builder: (context, s, _) => groove(s)),
+            : ValueListenableBuilder<double>(
+                valueListenable: stretch,
+                builder: (context, s, _) => groove(s),
+              ),
       ),
     );
   }

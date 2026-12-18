@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo toastDemo = Demo(
   name: 'Toast',
   group: 'Overlays',
-  description: 'The legacy toast: one wide rubber card at a time in the corner of the screen. '
+  description:
+      'The legacy toast: one wide rubber card at a time in the corner of the screen. '
       'It runs on the Sonner engine, so it splats in, pauses on hover and swipes away the same way.',
   builder: _build,
 );
@@ -23,7 +24,8 @@ class _ToastDemo extends StatefulWidget {
 class _ToastDemoState extends State<_ToastDemo> {
   bool _top = false;
 
-  RubberToastPosition get _position => _top ? RubberToastPosition.topRight : RubberToastPosition.bottomRight;
+  RubberToastPosition get _position =>
+      _top ? RubberToastPosition.topRight : RubberToastPosition.bottomRight;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +45,8 @@ class _ToastDemoState extends State<_ToastDemo> {
         ),
         DemoSection(
           title: 'Simple',
-          description: 'Just a description. A new toast replaces the one on screen.',
+          description:
+              'Just a description. A new toast replaces the one on screen.',
           child: Align(
             alignment: Alignment.centerLeft,
             child: RubberButton(
@@ -118,7 +121,8 @@ class _ToastDemoState extends State<_ToastDemo> {
         ),
         DemoSection(
           title: 'Position',
-          description: 'Legacy toasts live in the top-right or bottom-right corner.',
+          description:
+              'Legacy toasts live in the top-right or bottom-right corner.',
           child: Align(
             alignment: Alignment.centerLeft,
             child: RubberCheckbox(

@@ -29,7 +29,8 @@ class RubberController {
 
   void jiggle([double strength = 1]) => _state?._sim.jiggle(strength);
   void splat([double strength = 1]) => _state?._sim.splat(strength);
-  void poke(Offset localPosition, [double strength = 1]) => _state?._sim.poke(localPosition, strength);
+  void poke(Offset localPosition, [double strength = 1]) =>
+      _state?._sim.poke(localPosition, strength);
 }
 
 /// The building block of Rubber UI: a wobbly, glossy rubber surface.
@@ -125,7 +126,8 @@ class RubberBody extends StatefulWidget {
   State<RubberBody> createState() => _RubberBodyState();
 }
 
-class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateMixin {
+class _RubberBodyState extends State<RubberBody>
+    with SingleTickerProviderStateMixin {
   static int _seedCounter = 1;
 
   late final RubberSim _sim;
@@ -175,7 +177,9 @@ class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateM
   void didUpdateWidget(RubberBody oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      if (oldWidget.controller?._state == this) oldWidget.controller?._state = null;
+      if (oldWidget.controller?._state == this) {
+        oldWidget.controller?._state = null;
+      }
       widget.controller?._state = this;
     }
     if (!widget.interactive && oldWidget.interactive) {
@@ -225,18 +229,27 @@ class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final color = theme.resolve(widget.color ?? theme.surface);
-    final radius = widget.circle ? double.infinity : (widget.borderRadius ?? theme.radius);
+    final radius = widget.circle
+        ? double.infinity
+        : (widget.borderRadius ?? theme.radius);
     final texture = widget.texture ?? theme.texture;
     final finish = widget.finish ?? theme.finish;
 
     Widget content = widget.child ?? const SizedBox.shrink();
-    if (widget.padding != null) content = Padding(padding: widget.padding!, child: content);
+    if (widget.padding != null) {
+      content = Padding(padding: widget.padding!, child: content);
+    }
     content = IconTheme.merge(
       data: IconThemeData(color: color.on),
-      child: DefaultTextStyle.merge(style: TextStyle(color: color.on), child: content),
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: color.on),
+        child: content,
+      ),
     );
     content = RepaintBoundary(child: content);
-    if (widget.clipChild) content = ClipPath(clipper: RubberClipper(_sim), child: content);
+    if (widget.clipChild) {
+      content = ClipPath(clipper: RubberClipper(_sim), child: content);
+    }
 
     Widget body = CustomPaint(
       painter: RubberPainter(
@@ -301,7 +314,9 @@ class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateM
       );
     }
 
-    return RepaintBoundary(child: _RubberLayout(sim: _sim, radius: radius, child: body));
+    return RepaintBoundary(
+      child: _RubberLayout(sim: _sim, radius: radius, child: body),
+    );
   }
 }
 
@@ -313,10 +328,14 @@ class _RubberLayout extends SingleChildRenderObjectWidget {
   final double radius;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderRubberLayout(sim, radius);
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderRubberLayout(sim, radius);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderRubberLayout renderObject) {
+  void updateRenderObject(
+    BuildContext context,
+    _RenderRubberLayout renderObject,
+  ) {
     renderObject
       ..sim = sim
       ..radius = radius;
@@ -357,7 +376,8 @@ class _SquashBox extends SingleChildRenderObjectWidget {
   RenderObject createRenderObject(BuildContext context) => _RenderSquash(sim);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderSquash renderObject) => renderObject.sim = sim;
+  void updateRenderObject(BuildContext context, _RenderSquash renderObject) =>
+      renderObject.sim = sim;
 }
 
 class _RenderSquash extends RenderProxyBox {
@@ -387,12 +407,15 @@ class _RenderSquash extends RenderProxyBox {
   }
 
   void _changed() {
-    if ((_sim.scaleX - _sx).abs() > 1e-4 || (_sim.scaleY - _sy).abs() > 1e-4) markNeedsPaint();
+    if ((_sim.scaleX - _sx).abs() > 1e-4 || (_sim.scaleY - _sy).abs() > 1e-4) {
+      markNeedsPaint();
+    }
   }
 
   Matrix4 get _matrix {
     final cx = size.width / 2, cy = size.height / 2;
-    return Matrix4.diagonal3Values(_sx, _sy, 1)..setTranslationRaw(cx - _sx * cx, cy - _sy * cy, 0);
+    return Matrix4.diagonal3Values(_sx, _sy, 1)
+      ..setTranslationRaw(cx - _sx * cx, cy - _sy * cy, 0);
   }
 
   @override
@@ -482,13 +505,17 @@ class _RubberPressableState extends State<RubberPressable> {
         enabled: _enabled,
         focusNode: widget.focusNode,
         autofocus: widget.autofocus,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.basic,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -508,7 +535,10 @@ class _RubberPressableState extends State<RubberPressable> {
               interactive: _enabled,
               focused: _focused,
               child: DefaultTextStyle.merge(
-                style: const TextStyle(fontWeight: FontWeight.w600, height: 1.2),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  height: 1.2,
+                ),
                 child: widget.child,
               ),
             ),

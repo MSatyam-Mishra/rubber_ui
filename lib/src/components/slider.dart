@@ -281,14 +281,28 @@ class _SliderCore extends StatefulWidget {
   State<_SliderCore> createState() => _SliderCoreState();
 }
 
-class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderStateMixin {
-  static const Map<ShortcutActivator, Intent> _shortcuts = <ShortcutActivator, Intent>{
-    SingleActivator(LogicalKeyboardKey.arrowRight): _SliderKeyIntent(_SliderKey.increase),
-    SingleActivator(LogicalKeyboardKey.arrowUp): _SliderKeyIntent(_SliderKey.increase),
-    SingleActivator(LogicalKeyboardKey.arrowLeft): _SliderKeyIntent(_SliderKey.decrease),
-    SingleActivator(LogicalKeyboardKey.arrowDown): _SliderKeyIntent(_SliderKey.decrease),
-    SingleActivator(LogicalKeyboardKey.pageUp): _SliderKeyIntent(_SliderKey.pageUp),
-    SingleActivator(LogicalKeyboardKey.pageDown): _SliderKeyIntent(_SliderKey.pageDown),
+class _SliderCoreState extends State<_SliderCore>
+    with SingleTickerProviderStateMixin {
+  static const Map<ShortcutActivator, Intent>
+  _shortcuts = <ShortcutActivator, Intent>{
+    SingleActivator(LogicalKeyboardKey.arrowRight): _SliderKeyIntent(
+      _SliderKey.increase,
+    ),
+    SingleActivator(LogicalKeyboardKey.arrowUp): _SliderKeyIntent(
+      _SliderKey.increase,
+    ),
+    SingleActivator(LogicalKeyboardKey.arrowLeft): _SliderKeyIntent(
+      _SliderKey.decrease,
+    ),
+    SingleActivator(LogicalKeyboardKey.arrowDown): _SliderKeyIntent(
+      _SliderKey.decrease,
+    ),
+    SingleActivator(LogicalKeyboardKey.pageUp): _SliderKeyIntent(
+      _SliderKey.pageUp,
+    ),
+    SingleActivator(LogicalKeyboardKey.pageDown): _SliderKeyIntent(
+      _SliderKey.pageDown,
+    ),
     SingleActivator(LogicalKeyboardKey.home): _SliderKeyIntent(_SliderKey.home),
     SingleActivator(LogicalKeyboardKey.end): _SliderKeyIntent(_SliderKey.end),
   };
@@ -312,7 +326,8 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
   bool get _enabled => widget.onChanged != null;
   bool get _horizontal => widget.axis == Axis.horizontal;
   double get _span => widget.max - widget.min;
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   double? get _stepSize {
     final s = widget.step;
@@ -322,7 +337,8 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
     return null;
   }
 
-  double _frac(double v) => _span <= 0 ? 0 : ((v - widget.min) / _span).clamp(0.0, 1.0);
+  double _frac(double v) =>
+      _span <= 0 ? 0 : ((v - widget.min) / _span).clamp(0.0, 1.0);
 
   @override
   void initState() {
@@ -352,12 +368,15 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
       _reset();
       return;
     }
-    final rangeChanged = oldWidget.min != widget.min || oldWidget.max != widget.max;
+    final rangeChanged =
+        oldWidget.min != widget.min || oldWidget.max != widget.max;
     for (var i = 0; i < _n; i++) {
       final v = widget.values[i].clamp(widget.min, widget.max);
       if (v != _live[i] || rangeChanged) {
         _live[i] = v;
-        if (!(_dragging && _active == i)) _seek(i, _frac(v), k: 520, zeta: 0.42);
+        if (!(_dragging && _active == i)) {
+          _seek(i, _frac(v), k: 520, zeta: 0.42);
+        }
       }
     }
     if (!_enabled && (_dragging || _active != null)) {
@@ -380,7 +399,9 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
     final given = i < widget.focusNodes.length ? widget.focusNodes[i] : null;
     if (given != null) return given;
     while (_ownFocus.length <= i) {
-      _ownFocus.add(FocusNode(debugLabel: 'RubberSlider thumb ${_ownFocus.length}'));
+      _ownFocus.add(
+        FocusNode(debugLabel: 'RubberSlider thumb ${_ownFocus.length}'),
+      );
     }
     return _ownFocus[i];
   }
@@ -586,7 +607,8 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
   // ------------------------------------------------------------------ layout
 
   /// Distance of thumb [i]'s resting centre from the min end, in pixels.
-  double _center(int i) => widget.thumbSize / 2 + _pos[i].x.clamp(0.0, 1.0) * _length;
+  double _center(int i) =>
+      widget.thumbSize / 2 + _pos[i].x.clamp(0.0, 1.0) * _length;
 
   ({Offset center, double sx, double sy}) _thumbGeometry(int i) {
     final t = widget.thumbSize;
@@ -605,8 +627,14 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
     } else if (over < 0) {
       c -= (t - t * along) / 2;
     }
-    final center = _horizontal ? Offset(c, _box.height / 2) : Offset(_box.width / 2, _box.height - c);
-    return (center: center, sx: _horizontal ? along : across, sy: _horizontal ? across : along);
+    final center = _horizontal
+        ? Offset(c, _box.height / 2)
+        : Offset(_box.width / 2, _box.height - c);
+    return (
+      center: center,
+      sx: _horizontal ? along : across,
+      sy: _horizontal ? across : along,
+    );
   }
 
   Rect get _trackRect {
@@ -640,13 +668,20 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
     final track = _trackRect;
     return _horizontal
         ? Rect.fromLTRB(lo, track.top, hi, track.bottom)
-        : Rect.fromLTRB(track.left, _box.height - hi, track.right, _box.height - lo);
+        : Rect.fromLTRB(
+            track.left,
+            _box.height - hi,
+            track.right,
+            _box.height - lo,
+          );
   }
 
   Widget _buildThumb(RubberThemeData theme, int i) {
     final color = widget.color ?? theme.primary;
     final s = _stepSize ?? _span / 100;
-    final label = i < widget.semanticLabels.length ? widget.semanticLabels[i] : null;
+    final label = i < widget.semanticLabels.length
+        ? widget.semanticLabels[i]
+        : null;
     return Semantics(
       container: true,
       slider: true,
@@ -661,14 +696,19 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
         enabled: _enabled,
         focusNode: _focusFor(i),
         autofocus: widget.autofocus && i == 0,
-        mouseCursor: _enabled ? SystemMouseCursors.grab : SystemMouseCursors.forbidden,
-        onShowFocusHighlight: (v) => setState(() => v ? _focusVisible.add(i) : _focusVisible.remove(i)),
+        mouseCursor: _enabled
+            ? SystemMouseCursors.grab
+            : SystemMouseCursors.forbidden,
+        onShowFocusHighlight: (v) =>
+            setState(() => v ? _focusVisible.add(i) : _focusVisible.remove(i)),
         shortcuts: _shortcuts,
         actions: <Type, Action<Intent>>{
-          _SliderKeyIntent: CallbackAction<_SliderKeyIntent>(onInvoke: (intent) {
-            _nudge(i, intent.key);
-            return null;
-          }),
+          _SliderKeyIntent: CallbackAction<_SliderKeyIntent>(
+            onInvoke: (intent) {
+              _nudge(i, intent.key);
+              return null;
+            },
+          ),
         },
         child: RubberBody(
           controller: _thumbs[i],
@@ -678,7 +718,9 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
           elevation: 1,
           squishiness: 0.8,
           focused: _focusVisible.contains(i),
-          ringColor: (theme.glow ? color.colors.first : color.deep).withValues(alpha: theme.glow ? 0.7 : 0.4),
+          ringColor: (theme.glow ? color.colors.first : color.deep).withValues(
+            alpha: theme.glow ? 0.7 : 0.4,
+          ),
           ringWidth: 1.4,
           child: const SizedBox.expand(),
         ),
@@ -703,7 +745,9 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
             texture: RubberTexture.none,
             elevation: 0,
             squishiness: 0.5,
-            ringColor: _hovered && _enabled ? theme.focusRing.withValues(alpha: 0.28) : null,
+            ringColor: _hovered && _enabled
+                ? theme.focusRing.withValues(alpha: 0.28)
+                : null,
             ringWidth: 1,
           ),
         ),
@@ -711,9 +755,18 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
           animation: _frame,
           builder: (context, child) {
             final span = _fillSpan;
-            return Positioned.fromRect(rect: _alongTrack(span.lo, span.hi), child: child!);
+            return Positioned.fromRect(
+              rect: _alongTrack(span.lo, span.hi),
+              child: child!,
+            );
           },
-          child: RubberBody(color: color, circle: true, interactive: false, elevation: 0.5, squishiness: 0.7),
+          child: RubberBody(
+            color: color,
+            circle: true,
+            interactive: false,
+            elevation: 0.5,
+            squishiness: 0.7,
+          ),
         ),
         if (widget.ticks && tickCount > 0 && tickCount <= 100)
           Positioned.fill(
@@ -767,7 +820,9 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
         return Opacity(
           opacity: _enabled ? 1 : 0.5,
           child: MouseRegion(
-            cursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+            cursor: _enabled
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.forbidden,
             onEnter: (_) => setState(() => _hovered = true),
             onExit: (_) => setState(() => _hovered = false),
             child: Listener(
@@ -775,18 +830,37 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 dragStartBehavior: DragStartBehavior.down,
-                onHorizontalDragStart: _enabled && _horizontal ? _dragStart : null,
-                onHorizontalDragUpdate: _enabled && _horizontal ? _dragUpdate : null,
-                onHorizontalDragEnd: _enabled && _horizontal ? (_) => _dragEnd() : null,
-                onHorizontalDragCancel: _enabled && _horizontal ? _dragCancel : null,
-                onVerticalDragStart: _enabled && !_horizontal ? _dragStart : null,
-                onVerticalDragUpdate: _enabled && !_horizontal ? _dragUpdate : null,
-                onVerticalDragEnd: _enabled && !_horizontal ? (_) => _dragEnd() : null,
-                onVerticalDragCancel: _enabled && !_horizontal ? _dragCancel : null,
+                onHorizontalDragStart: _enabled && _horizontal
+                    ? _dragStart
+                    : null,
+                onHorizontalDragUpdate: _enabled && _horizontal
+                    ? _dragUpdate
+                    : null,
+                onHorizontalDragEnd: _enabled && _horizontal
+                    ? (_) => _dragEnd()
+                    : null,
+                onHorizontalDragCancel: _enabled && _horizontal
+                    ? _dragCancel
+                    : null,
+                onVerticalDragStart: _enabled && !_horizontal
+                    ? _dragStart
+                    : null,
+                onVerticalDragUpdate: _enabled && !_horizontal
+                    ? _dragUpdate
+                    : null,
+                onVerticalDragEnd: _enabled && !_horizontal
+                    ? (_) => _dragEnd()
+                    : null,
+                onVerticalDragCancel: _enabled && !_horizontal
+                    ? _dragCancel
+                    : null,
                 onTapUp: _enabled ? _tapUp : null,
                 onTapCancel: _enabled ? _deferRelease : null,
                 child: RepaintBoundary(
-                  child: SizedBox.fromSize(size: _box, child: _buildStack(theme)),
+                  child: SizedBox.fromSize(
+                    size: _box,
+                    child: _buildStack(theme),
+                  ),
                 ),
               ),
             ),
@@ -816,8 +890,12 @@ class _SliderCoreState extends State<_SliderCore> with SingleTickerProviderState
 
 /// Dots at every step; the ones on the fill use the fill's content color.
 class _TickPainter extends CustomPainter {
-  _TickPainter({required this.state, required this.count, required this.color, required this.onColor})
-      : super(repaint: state._frame);
+  _TickPainter({
+    required this.state,
+    required this.count,
+    required this.color,
+    required this.onColor,
+  }) : super(repaint: state._frame);
 
   final _SliderCoreState state;
   final int count;
@@ -833,12 +911,22 @@ class _TickPainter extends CustomPainter {
     for (var k = 0; k <= count; k++) {
       final along = r + k / count * state._length;
       final on = along >= span.lo - 0.5 && along <= span.hi + 0.5;
-      final p = state._horizontal ? Offset(along, track.center.dy) : Offset(track.center.dx, size.height - along);
-      canvas.drawCircle(p, dot, Paint()..color = (on ? onColor : color).withValues(alpha: on ? 0.45 : 0.4));
+      final p = state._horizontal
+          ? Offset(along, track.center.dy)
+          : Offset(track.center.dx, size.height - along);
+      canvas.drawCircle(
+        p,
+        dot,
+        Paint()
+          ..color = (on ? onColor : color).withValues(alpha: on ? 0.45 : 0.4),
+      );
     }
   }
 
   @override
   bool shouldRepaint(_TickPainter old) =>
-      old.count != count || old.color != color || old.onColor != onColor || old.state != state;
+      old.count != count ||
+      old.color != color ||
+      old.onColor != onColor ||
+      old.state != state;
 }

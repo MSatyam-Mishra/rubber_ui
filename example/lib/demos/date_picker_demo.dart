@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo datePickerDemo = Demo(
   name: 'Date Picker',
   group: 'Forms',
-  description: 'A rubber field that pops a calendar open. The panel grows out of the field with a wobble, the '
+  description:
+      'A rubber field that pops a calendar open. The panel grows out of the field with a wobble, the '
       'selection blob oozes to the day you pick and the panel snaps shut.',
   builder: _build,
 );
@@ -30,14 +31,21 @@ class _DatePickerDemoState extends State<_DatePickerDemo> {
     if (birthday == null) return null;
     final now = DateTime.now();
     var age = now.year - birthday.year;
-    if (now.month < birthday.month || (now.month == birthday.month && now.day < birthday.day)) age--;
+    if (now.month < birthday.month ||
+        (now.month == birthday.month && now.day < birthday.day)) {
+      age--;
+    }
     return age;
   }
 
   String _relative(DateTime? d) {
     if (d == null) return 'No due date yet.';
     final now = DateTime.now();
-    final days = DateTime.utc(d.year, d.month, d.day).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+    final days = DateTime.utc(
+      d.year,
+      d.month,
+      d.day,
+    ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
     return switch (days) {
       0 => 'Due today.',
       1 => 'Due tomorrow.',
@@ -58,9 +66,16 @@ class _DatePickerDemoState extends State<_DatePickerDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              RubberDatePicker(value: _date, onChanged: (d) => setState(() => _date = d)),
+              RubberDatePicker(
+                value: _date,
+                onChanged: (d) => setState(() => _date = d),
+              ),
               const SizedBox(height: 12),
-              const RubberDatePicker(value: null, onChanged: null, placeholder: 'Disabled'),
+              const RubberDatePicker(
+                value: null,
+                onChanged: null,
+                placeholder: 'Disabled',
+              ),
             ],
           ),
         ),
@@ -111,7 +126,11 @@ class _DatePickerDemoState extends State<_DatePickerDemo> {
                 onChanged: (d) => setState(() => _birthday = d),
               ),
               const SizedBox(height: 10),
-              DemoCaption(age == null ? 'Your date of birth is used to calculate your age.' : 'You are $age years old.'),
+              DemoCaption(
+                age == null
+                    ? 'Your date of birth is used to calculate your age.'
+                    : 'You are $age years old.',
+              ),
             ],
           ),
         ),

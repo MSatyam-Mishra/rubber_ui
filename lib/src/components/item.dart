@@ -55,7 +55,10 @@ class RubberItem extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
     this.semanticLabel,
-  }) : assert(leading == null || icon == null, 'Give either leading or icon, not both.');
+  }) : assert(
+         leading == null || icon == null,
+         'Give either leading or icon, not both.',
+       );
 
   /// Media shown as is: an avatar, an image, a custom widget.
   final Widget? leading;
@@ -99,7 +102,9 @@ class _RubberItemState extends State<RubberItem> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final group = context.dependOnInheritedWidgetOfExactType<_ItemGroupScope>()?.state;
+    final group = context
+        .dependOnInheritedWidgetOfExactType<_ItemGroupScope>()
+        ?.state;
     if (group != _group) {
       _group?._release(this);
       _group = group;
@@ -132,25 +137,32 @@ class _RubberItemState extends State<RubberItem> {
     widget.onPressed!();
   }
 
-  ({EdgeInsets padding, double gap, double title, double description, double tile, double iconSize}) get _metrics =>
-      switch (widget.size) {
-        RubberItemSize.md => (
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-            gap: 14,
-            title: 14.5,
-            description: 13.5,
-            tile: 40,
-            iconSize: 19,
-          ),
-        RubberItemSize.sm => (
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-            gap: 11,
-            title: 14,
-            description: 12.5,
-            tile: 32,
-            iconSize: 16,
-          ),
-      };
+  ({
+    EdgeInsets padding,
+    double gap,
+    double title,
+    double description,
+    double tile,
+    double iconSize,
+  })
+  get _metrics => switch (widget.size) {
+    RubberItemSize.md => (
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+      gap: 14,
+      title: 14.5,
+      description: 13.5,
+      tile: 40,
+      iconSize: 19,
+    ),
+    RubberItemSize.sm => (
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      gap: 11,
+      title: 14,
+      description: 12.5,
+      tile: 32,
+      iconSize: 16,
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +173,8 @@ class _RubberItemState extends State<RubberItem> {
     Widget? media = widget.leading;
     if (widget.icon != null) {
       // On quiet secondary rubber the tile switches to surface for contrast.
-      final onMuted = (group?.widget.variant ?? widget.variant) == RubberItemVariant.muted;
+      final onMuted =
+          (group?.widget.variant ?? widget.variant) == RubberItemVariant.muted;
       media = _IconTile(
         size: m.tile,
         color: onMuted ? theme.surface : theme.secondary,
@@ -174,13 +187,22 @@ class _RubberItemState extends State<RubberItem> {
     final text = <Widget>[
       if (widget.title != null)
         DefaultTextStyle.merge(
-          style: TextStyle(fontSize: m.title, fontWeight: FontWeight.w600, height: 1.3),
+          style: TextStyle(
+            fontSize: m.title,
+            fontWeight: FontWeight.w600,
+            height: 1.3,
+          ),
           child: widget.title!,
         ),
-      if (widget.title != null && widget.description != null) const SizedBox(height: 2),
+      if (widget.title != null && widget.description != null)
+        const SizedBox(height: 2),
       if (widget.description != null)
         DefaultTextStyle.merge(
-          style: TextStyle(fontSize: m.description, height: 1.4, color: theme.mutedForeground),
+          style: TextStyle(
+            fontSize: m.description,
+            height: 1.4,
+            color: theme.mutedForeground,
+          ),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           child: widget.description!,
@@ -199,7 +221,10 @@ class _RubberItemState extends State<RubberItem> {
         ),
         if (widget.trailing != null) ...[
           SizedBox(width: m.gap),
-          IconTheme.merge(data: IconThemeData(size: 18, color: theme.mutedForeground), child: widget.trailing!),
+          IconTheme.merge(
+            data: IconThemeData(size: 18, color: theme.mutedForeground),
+            child: widget.trailing!,
+          ),
         ],
       ],
     );
@@ -213,7 +238,10 @@ class _RubberItemState extends State<RubberItem> {
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(theme.radius * 0.7),
-            border: Border.all(color: theme.focusRing.withValues(alpha: 0.85), width: 2),
+            border: Border.all(
+              color: theme.focusRing.withValues(alpha: 0.85),
+              width: 2,
+            ),
           ),
           child: visual,
         );
@@ -221,7 +249,11 @@ class _RubberItemState extends State<RubberItem> {
       visual = RubberIndicatorTarget(id: this, child: visual);
     } else {
       final variant = widget.variant;
-      final color = widget.color ?? (variant == RubberItemVariant.muted ? theme.secondary : theme.surface);
+      final color =
+          widget.color ??
+          (variant == RubberItemVariant.muted
+              ? theme.secondary
+              : theme.surface);
       final rest = switch (variant) {
         RubberItemVariant.plain => 0.0,
         RubberItemVariant.outline => 0.5,
@@ -257,7 +289,13 @@ class _RubberItemState extends State<RubberItem> {
       }
     }
 
-    if (!_enabled) return Semantics(container: true, label: widget.semanticLabel, child: visual);
+    if (!_enabled) {
+      return Semantics(
+        container: true,
+        label: widget.semanticLabel,
+        child: visual,
+      );
+    }
 
     return Semantics(
       button: true,
@@ -271,10 +309,12 @@ class _RubberItemState extends State<RubberItem> {
           group?._focus(this, v);
         },
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate();
+              return null;
+            },
+          ),
         },
         // Plain MouseRegion: a hovered row lights up whatever the focus
         // highlight mode is.
@@ -283,7 +323,9 @@ class _RubberItemState extends State<RubberItem> {
           onExit: (_) => _setHovered(false),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTapDown: group == null ? null : (d) => group._press(this, d.localPosition),
+            onTapDown: group == null
+                ? null
+                : (d) => group._press(this, d.localPosition),
             onTapUp: group == null ? null : (_) => group._press(this, null),
             onTapCancel: group == null ? null : () => group._press(this, null),
             onTap: widget.onPressed,
@@ -352,20 +394,20 @@ class _RubberItemGroupState extends State<RubberItemGroup> {
   }
 
   void _hover(Object item, bool on) => _set(() {
-        if (on) {
-          _hovered = item;
-        } else if (_hovered == item) {
-          _hovered = null;
-        }
-      });
+    if (on) {
+      _hovered = item;
+    } else if (_hovered == item) {
+      _hovered = null;
+    }
+  });
 
   void _focus(Object item, bool on) => _set(() {
-        if (on) {
-          _focused = item;
-        } else if (_focused == item) {
-          _focused = null;
-        }
-      });
+    if (on) {
+      _focused = item;
+    } else if (_focused == item) {
+      _focused = null;
+    }
+  });
 
   void _press(Object item, Offset? at) {
     _set(() {
@@ -388,11 +430,13 @@ class _RubberItemGroupState extends State<RubberItemGroup> {
   void _release(Object item) {
     if (_hovered != item && _focused != item && _pressed != item) return;
     // Called while items unmount: defer the rebuild.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _set(() {
-          if (_hovered == item) _hovered = null;
-          if (_focused == item) _focused = null;
-          if (_pressed == item) _pressed = null;
-        }));
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _set(() {
+        if (_hovered == item) _hovered = null;
+        if (_focused == item) _focused = null;
+        if (_pressed == item) _pressed = null;
+      }),
+    );
   }
 
   @override
@@ -407,7 +451,10 @@ class _RubberItemGroupState extends State<RubberItemGroup> {
       children: [
         for (var i = 0; i < children.length; i++) ...[
           if (i > 0 && widget.separators)
-            const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: RubberSeparator()),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 14),
+              child: RubberSeparator(),
+            ),
           children[i],
         ],
       ],
@@ -415,7 +462,11 @@ class _RubberItemGroupState extends State<RubberItemGroup> {
     list = RubberIndicator(
       active: _active,
       controller: _blob,
-      color: widget.highlightColor ?? (variant == RubberItemVariant.muted ? theme.surface : theme.secondary),
+      color:
+          widget.highlightColor ??
+          (variant == RubberItemVariant.muted
+              ? theme.surface
+              : theme.secondary),
       texture: RubberTexture.none,
       borderRadius: theme.radius * 0.7,
       elevation: 0.6,
@@ -423,7 +474,11 @@ class _RubberItemGroupState extends State<RubberItemGroup> {
     );
     if (variant != RubberItemVariant.plain) {
       list = RubberBody(
-        color: widget.color ?? (variant == RubberItemVariant.muted ? theme.secondary : theme.surface),
+        color:
+            widget.color ??
+            (variant == RubberItemVariant.muted
+                ? theme.secondary
+                : theme.surface),
         texture: variant == RubberItemVariant.muted ? RubberTexture.none : null,
         interactive: false,
         elevation: variant == RubberItemVariant.muted ? 0.6 : 0.9,
@@ -444,7 +499,8 @@ class _ItemGroupScope extends InheritedWidget {
   final _RubberItemGroupState state;
 
   @override
-  bool updateShouldNotify(_ItemGroupScope oldWidget) => oldWidget.state != state;
+  bool updateShouldNotify(_ItemGroupScope oldWidget) =>
+      oldWidget.state != state;
 }
 
 /// A small glossy rubber tile for item icons, painted in a few strokes (no
@@ -471,7 +527,10 @@ class _IconTile extends StatelessWidget {
       child: SizedBox.square(
         dimension: size,
         child: Center(
-          child: IconTheme.merge(data: IconThemeData(size: iconSize, color: color.on), child: child),
+          child: IconTheme.merge(
+            data: IconThemeData(size: iconSize, color: color.on),
+            child: child,
+          ),
         ),
       ),
     );
@@ -487,7 +546,10 @@ class _TilePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
-    final rrect = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(w * 0.28));
+    final rrect = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(w * 0.28),
+    );
     canvas.drawRRect(
       rrect.shift(const Offset(0, 2)),
       Paint()
@@ -498,20 +560,22 @@ class _TilePainter extends CustomPainter {
     canvas.drawRRect(
       rrect,
       Paint()
-        ..shader = ui.Gradient.linear(
-          Offset.zero,
-          Offset(w, h),
-          colors,
-          [for (var i = 0; i < colors.length; i++) i / (colors.length - 1)],
-        ),
+        ..shader = ui.Gradient.linear(Offset.zero, Offset(w, h), colors, [
+          for (var i = 0; i < colors.length; i++) i / (colors.length - 1),
+        ]),
     );
     canvas.drawRRect(
       rrect,
       Paint()
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [
-          const Color(0x00000000),
-          color.deep.withValues(alpha: glow ? 0.3 : 0.14),
-        ], const [0.45, 1.0]),
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, h),
+          [
+            const Color(0x00000000),
+            color.deep.withValues(alpha: glow ? 0.3 : 0.14),
+          ],
+          const [0.45, 1.0],
+        ),
     );
     // Glossy lip: bright at the top-left, fading towards the bottom.
     canvas.drawRRect(
@@ -534,5 +598,6 @@ class _TilePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_TilePainter old) => old.color != color || old.glow != glow;
+  bool shouldRepaint(_TilePainter old) =>
+      old.color != color || old.glow != glow;
 }

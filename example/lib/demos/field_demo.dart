@@ -7,7 +7,8 @@ import '../gallery.dart';
 const Demo fieldDemo = Demo(
   name: 'Field',
   group: 'Forms',
-  description: 'Combines a label, a control, helper text and a validation message into one accessible field. '
+  description:
+      'Combines a label, a control, helper text and a validation message into one accessible field. '
       'When a field turns invalid it shakes like a jolted block of rubber and the message drops in with a bounce.',
   builder: _build,
 );
@@ -82,11 +83,21 @@ class _FieldDemoState extends State<_FieldDemo> {
     final year = int.tryParse(_year.text);
     setState(() {
       _attempts++;
-      _nameError = _name.text.trim().isEmpty ? 'Enter the name printed on your card.' : null;
+      _nameError = _name.text.trim().isEmpty
+          ? 'Enter the name printed on your card.'
+          : null;
       _cardError = digits.length != 16 ? 'Card numbers have 16 digits.' : null;
-      _expiryError = month == null || month < 1 || month > 12 || year == null ? 'Use a valid MM / YY.' : null;
-      _cvvError = RegExp(r'^\d{3,4}$').hasMatch(_cvv.text) ? null : '3 or 4 digits.';
-      _paid = _nameError == null && _cardError == null && _expiryError == null && _cvvError == null;
+      _expiryError = month == null || month < 1 || month > 12 || year == null
+          ? 'Use a valid MM / YY.'
+          : null;
+      _cvvError = RegExp(r'^\d{3,4}$').hasMatch(_cvv.text)
+          ? null
+          : '3 or 4 digits.';
+      _paid =
+          _nameError == null &&
+          _cardError == null &&
+          _expiryError == null &&
+          _cvvError == null;
     });
   }
 
@@ -114,7 +125,9 @@ class _FieldDemoState extends State<_FieldDemo> {
         children: [
           RubberFieldSet(
             legend: const Text('Payment method'),
-            description: const Text('All transactions are secure and encrypted.'),
+            description: const Text(
+              'All transactions are secure and encrypted.',
+            ),
             children: [
               RubberField(
                 label: const Text('Name on card'),
@@ -122,7 +135,11 @@ class _FieldDemoState extends State<_FieldDemo> {
                 error: _nameError,
                 shakeToken: _attempts,
                 focusNode: _nameFocus,
-                child: RubberInput(controller: _name, focusNode: _nameFocus, placeholder: 'Mira Okafor'),
+                child: RubberInput(
+                  controller: _name,
+                  focusNode: _nameFocus,
+                  placeholder: 'Mira Okafor',
+                ),
               ),
               RubberField(
                 label: const Text('Card number'),
@@ -138,7 +155,9 @@ class _FieldDemoState extends State<_FieldDemo> {
                   leading: const RubberIcon(RubberIcons.creditCard),
                   keyboardType: TextInputType.number,
                   maxLength: 19,
-                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d ]'))],
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[\d ]')),
+                  ],
                   invalid: _cardError != null,
                 ),
               ),
@@ -195,15 +214,19 @@ class _FieldDemoState extends State<_FieldDemo> {
           const RubberSeparator(),
           RubberFieldSet(
             legend: const Text('Billing address'),
-            description: const Text('The billing address associated with your payment method.'),
+            description: const Text(
+              'The billing address associated with your payment method.',
+            ),
             children: [
               RubberField(
                 orientation: RubberFieldOrientation.horizontal,
                 label: const Text('Same as shipping address'),
-                onLabelTap: () => setState(() => _sameAsShipping = !_sameAsShipping),
+                onLabelTap: () =>
+                    setState(() => _sameAsShipping = !_sameAsShipping),
                 child: RubberCheckbox(
                   value: _sameAsShipping,
-                  onChanged: (v) => setState(() => _sameAsShipping = v ?? false),
+                  onChanged: (v) =>
+                      setState(() => _sameAsShipping = v ?? false),
                 ),
               ),
             ],
@@ -222,7 +245,11 @@ class _FieldDemoState extends State<_FieldDemo> {
             runSpacing: 12,
             children: [
               RubberButton(onPressed: _pay, child: const Text('Submit')),
-              RubberButton(variant: RubberButtonVariant.outline, onPressed: _cancel, child: const Text('Cancel')),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
+                onPressed: _cancel,
+                child: const Text('Cancel'),
+              ),
             ],
           ),
           if (_paid)
@@ -243,7 +270,10 @@ class _FieldDemoState extends State<_FieldDemo> {
           description: 'Field sets group related fields. Press Submit with empty fields to see them shake.',
           child: Align(
             alignment: Alignment.topLeft,
-            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: payment),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: payment,
+            ),
           ),
         ),
         DemoSection(
@@ -255,17 +285,21 @@ class _FieldDemoState extends State<_FieldDemo> {
               constraints: const BoxConstraints(maxWidth: 520),
               child: RubberFieldSet(
                 legend: const Text('Show these items on the desktop'),
-                description: const Text('Select the items you want to show on the desktop.'),
+                description: const Text(
+                  'Select the items you want to show on the desktop.',
+                ),
                 spacing: 14,
                 children: [
                   for (final entry in _desktop.entries)
                     RubberField(
                       orientation: RubberFieldOrientation.horizontal,
                       label: Text(entry.key),
-                      onLabelTap: () => setState(() => _desktop[entry.key] = !entry.value),
+                      onLabelTap: () =>
+                          setState(() => _desktop[entry.key] = !entry.value),
                       child: RubberCheckbox(
                         value: entry.value,
-                        onChanged: (v) => setState(() => _desktop[entry.key] = v ?? false),
+                        onChanged: (v) =>
+                            setState(() => _desktop[entry.key] = v ?? false),
                       ),
                     ),
                 ],
@@ -286,17 +320,27 @@ class _FieldDemoState extends State<_FieldDemo> {
                     orientation: RubberFieldOrientation.horizontal,
                     trailingControl: true,
                     label: const Text('Sync settings'),
-                    description: const Text('Keep your theme and shortcuts the same on every device.'),
+                    description: const Text(
+                      'Keep your theme and shortcuts the same on every device.',
+                    ),
                     onLabelTap: () => setState(() => _sync = !_sync),
-                    child: RubberCheckbox(value: _sync, onChanged: (v) => setState(() => _sync = v ?? false)),
+                    child: RubberCheckbox(
+                      value: _sync,
+                      onChanged: (v) => setState(() => _sync = v ?? false),
+                    ),
                   ),
                   RubberField(
                     orientation: RubberFieldOrientation.horizontal,
                     trailingControl: true,
                     label: const Text('Beta features'),
-                    description: const Text('Try new rubber before it has fully set.'),
+                    description: const Text(
+                      'Try new rubber before it has fully set.',
+                    ),
                     onLabelTap: () => setState(() => _beta = !_beta),
-                    child: RubberCheckbox(value: _beta, onChanged: (v) => setState(() => _beta = v ?? false)),
+                    child: RubberCheckbox(
+                      value: _beta,
+                      onChanged: (v) => setState(() => _beta = v ?? false),
+                    ),
                   ),
                   const RubberField(
                     orientation: RubberFieldOrientation.horizontal,
@@ -334,7 +378,10 @@ class _FieldDemoState extends State<_FieldDemo> {
                     label: Text('Workspace URL'),
                     description: Text('Ask an owner to change it.'),
                     disabled: true,
-                    child: RubberInput(placeholder: 'rubber.ui/jelly', enabled: false),
+                    child: RubberInput(
+                      placeholder: 'rubber.ui/jelly',
+                      enabled: false,
+                    ),
                   ),
                 ],
               ),

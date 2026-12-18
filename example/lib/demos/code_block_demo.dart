@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo codeBlockDemo = Demo(
   name: 'Code Block',
   group: 'Display',
-  description: 'Displays highlighted code in a sunken piece of rubber. It wears the theme: the texture and finish '
+  description:
+      'Displays highlighted code in a sunken piece of rubber. It wears the theme: the texture and finish '
       'show through, and keywords and types take the hues of the color scheme, so switching either recolors the code.',
   builder: _build,
 );
@@ -36,7 +37,8 @@ Widget _build(BuildContext context) {
     children: [
       const DemoSection(
         title: 'Highlighted Dart',
-        description: 'Copy puts the code on the clipboard; wide lines scroll sideways.',
+        description:
+            'Copy puts the code on the clipboard; wide lines scroll sideways.',
         child: RubberCodeBlock(
           "final theme = RubberThemeData.dark(scheme: RubberScheme.cobalt, texture: RubberTexture.bubbles);\n"
           "RubberApp(theme: theme, home: const Home());",
@@ -54,7 +56,8 @@ Widget _build(BuildContext context) {
       ),
       DemoSection(
         title: 'Other languages',
-        description: 'YAML, JSON and shell commands, or plain text with no colors.',
+        description:
+            'YAML, JSON and shell commands, or plain text with no colors.',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 14,

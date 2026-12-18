@@ -21,7 +21,9 @@ final Set<LogicalKeyboardKey> _modifiers = <LogicalKeyboardKey>{
 };
 
 /// Whether a non-modifier key is held down (the action came from a keyboard).
-bool _fromKeyboard() => HardwareKeyboard.instance.logicalKeysPressed.any((k) => !_modifiers.contains(k));
+bool _fromKeyboard() => HardwareKeyboard.instance.logicalKeysPressed.any(
+  (k) => !_modifiers.contains(k),
+);
 
 /// A horizontal rubber bar of menus, like a desktop application's menubar.
 ///
@@ -41,7 +43,12 @@ bool _fromKeyboard() => HardwareKeyboard.instance.logicalKeysPressed.any((k) => 
 /// ArrowDown open a menu, and inside an open menu ArrowLeft/Right jump to the
 /// neighbouring menu.
 class RubberMenubar extends StatefulWidget {
-  const RubberMenubar({super.key, required this.children, this.color, this.semanticLabel});
+  const RubberMenubar({
+    super.key,
+    required this.children,
+    this.color,
+    this.semanticLabel,
+  });
 
   /// Usually [RubberMenubarMenu]s.
   final List<Widget> children;
@@ -79,7 +86,9 @@ class _RubberMenubarState extends State<RubberMenubar> {
   void _sync() {
     while (_controllers.length < widget.children.length) {
       _controllers.add(MenuController());
-      _nodes.add(FocusNode(debugLabel: 'RubberMenubar trigger ${_nodes.length}'));
+      _nodes.add(
+        FocusNode(debugLabel: 'RubberMenubar trigger ${_nodes.length}'),
+      );
     }
     while (_controllers.length > widget.children.length) {
       _controllers.removeLast();
@@ -129,7 +138,9 @@ class _RubberMenubarState extends State<RubberMenubar> {
 
   void _hoverTrigger(int i) {
     if (_hover != i) setState(() => _hover = i);
-    if (_open != null && _open != i && _group.isOpen && _enabled(i)) _openMenu(i);
+    if (_open != null && _open != i && _group.isOpen && _enabled(i)) {
+      _openMenu(i);
+    }
   }
 
   void _exitTrigger(int i) {
@@ -176,7 +187,9 @@ class _RubberMenubarState extends State<RubberMenubar> {
   }
 
   KeyEventResult _triggerKey(int i, KeyEvent event) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
     if (!_keyboard) setState(() => _keyboard = true);
     final key = event.logicalKey;
     if (key == LogicalKeyboardKey.arrowRight) {
@@ -314,7 +327,10 @@ class RubberMenubarMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final slot = context.dependOnInheritedWidgetOfExactType<_MenubarSlot>();
-    assert(slot != null, 'RubberMenubarMenu must be a child of a RubberMenubar.');
+    assert(
+      slot != null,
+      'RubberMenubarMenu must be a child of a RubberMenubar.',
+    );
     if (slot == null) return label;
     final bar = slot.bar;
     final i = slot.index;
@@ -335,15 +351,24 @@ class RubberMenubarMenu extends StatelessWidget {
         bar._closed(i);
         onClose?.call();
       },
-      onKeyboardExit: (direction) => bar._move(i, direction == TraversalDirection.right ? 1 : -1, open: true),
-      builder: (context, controller, _) => _MenubarTrigger(slot: slot, enabled: enabled, label: label),
+      onKeyboardExit: (direction) => bar._move(
+        i,
+        direction == TraversalDirection.right ? 1 : -1,
+        open: true,
+      ),
+      builder: (context, controller, _) =>
+          _MenubarTrigger(slot: slot, enabled: enabled, label: label),
       children: children,
     );
   }
 }
 
 class _MenubarTrigger extends StatelessWidget {
-  const _MenubarTrigger({required this.slot, required this.enabled, required this.label});
+  const _MenubarTrigger({
+    required this.slot,
+    required this.enabled,
+    required this.label,
+  });
 
   final _MenubarSlot slot;
   final bool enabled;
@@ -397,7 +422,10 @@ class _MenubarTrigger extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
             onTap: enabled ? () => bar._toggle(i) : null,
-            child: RubberIndicatorTarget(id: i, child: Opacity(opacity: enabled ? 1 : 0.5, child: content)),
+            child: RubberIndicatorTarget(
+              id: i,
+              child: Opacity(opacity: enabled ? 1 : 0.5, child: content),
+            ),
           ),
         ),
       ),

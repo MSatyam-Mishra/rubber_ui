@@ -38,8 +38,14 @@ Future<TestGesture> mouseAt(WidgetTester tester, Offset position) async {
 }
 
 /// The rect of the highlight blob inside the open list.
-Rect blobRect(WidgetTester tester) =>
-    tester.getRect(find.descendant(of: find.byType(RubberIndicator), matching: find.byType(RubberBody)).first);
+Rect blobRect(WidgetTester tester) => tester.getRect(
+  find
+      .descendant(
+        of: find.byType(RubberIndicator),
+        matching: find.byType(RubberBody),
+      )
+      .first,
+);
 
 const _fruits = <RubberSelectEntry<String>>[
   RubberSelectGroup(
@@ -58,31 +64,44 @@ const _fruits = <RubberSelectEntry<String>>[
 
 void main() {
   group('RubberTooltip', () {
-    testWidgets('shows after hovering for the wait duration and hides on exit', (tester) async {
-      await tester.pumpWidget(
-        app(
-          const Padding(
-            padding: EdgeInsets.only(top: 120),
-            child: RubberTooltip(message: 'Add to library', child: SizedBox(width: 60, height: 40)),
+    testWidgets(
+      'shows after hovering for the wait duration and hides on exit',
+      (tester) async {
+        await tester.pumpWidget(
+          app(
+            const Padding(
+              padding: EdgeInsets.only(top: 120),
+              child: RubberTooltip(
+                message: 'Add to library',
+                child: SizedBox(width: 60, height: 40),
+              ),
+            ),
           ),
-        ),
-      );
-      final mouse = await mouseAt(tester, const Offset(400, 400));
-      await mouse.moveTo(tester.getCenter(find.byType(SizedBox).last));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('Add to library'), findsNothing, reason: 'still waiting');
-      await tester.pump(const Duration(milliseconds: 300));
-      await frames(tester);
-      expect(find.text('Add to library'), findsOneWidget);
+        );
+        final mouse = await mouseAt(tester, const Offset(400, 400));
+        await mouse.moveTo(tester.getCenter(find.byType(SizedBox).last));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(
+          find.text('Add to library'),
+          findsNothing,
+          reason: 'still waiting',
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+        await frames(tester);
+        expect(find.text('Add to library'), findsOneWidget);
 
-      // The bubble sits above the trigger (side: top).
-      final bubble = tester.getRect(find.text('Add to library'));
-      expect(bubble.bottom, lessThan(tester.getRect(find.byType(SizedBox).last).top));
+        // The bubble sits above the trigger (side: top).
+        final bubble = tester.getRect(find.text('Add to library'));
+        expect(
+          bubble.bottom,
+          lessThan(tester.getRect(find.byType(SizedBox).last).top),
+        );
 
-      await mouse.moveTo(const Offset(700, 500));
-      await frames(tester);
-      expect(find.text('Add to library'), findsNothing);
-    });
+        await mouse.moveTo(const Offset(700, 500));
+        await frames(tester);
+        expect(find.text('Add to library'), findsNothing);
+      },
+    );
 
     testWidgets('exposes the message as a semantic tooltip', (tester) async {
       final handle = tester.ensureSemantics();
@@ -114,7 +133,9 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('shows on keyboard focus, hides on blur and on Escape', (tester) async {
+    testWidgets('shows on keyboard focus, hides on blur and on Escape', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         app(
           Row(
@@ -150,7 +171,9 @@ void main() {
       expect(find.text('Bold'), findsNothing);
     });
 
-    testWidgets('long-press on touch shows it, and it hides after release', (tester) async {
+    testWidgets('long-press on touch shows it, and it hides after release', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         app(
           const RubberTooltip(
@@ -160,7 +183,9 @@ void main() {
           ),
         ),
       );
-      final gesture = await tester.startGesture(tester.getCenter(find.byType(SizedBox).last));
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byType(SizedBox).last),
+      );
       await tester.pump(const Duration(milliseconds: 700));
       await frames(tester, 6);
       expect(find.text('Touch tip'), findsOneWidget);
@@ -169,20 +194,32 @@ void main() {
       expect(find.text('Touch tip'), findsNothing);
     });
 
-    testWidgets('a disabled tooltip never shows; any pointer down hides', (tester) async {
+    testWidgets('a disabled tooltip never shows; any pointer down hides', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         app(
           const Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              RubberTooltip(message: 'Off', enabled: false, child: SizedBox(width: 60, height: 40)),
+              RubberTooltip(
+                message: 'Off',
+                enabled: false,
+                child: SizedBox(width: 60, height: 40),
+              ),
               SizedBox(height: 30),
-              RubberTooltip(message: 'On', waitDuration: Duration.zero, child: SizedBox(width: 60, height: 40)),
+              RubberTooltip(
+                message: 'On',
+                waitDuration: Duration.zero,
+                child: SizedBox(width: 60, height: 40),
+              ),
             ],
           ),
         ),
       );
-      final boxes = find.byWidgetPredicate((w) => w is SizedBox && w.width == 60);
+      final boxes = find.byWidgetPredicate(
+        (w) => w is SizedBox && w.width == 60,
+      );
       final mouse = await mouseAt(tester, const Offset(500, 500));
       await mouse.moveTo(tester.getCenter(boxes.first));
       await frames(tester);
@@ -198,42 +235,55 @@ void main() {
   });
 
   group('RubberHoverCard', () {
-    testWidgets('opens after the delay, survives the trip to the card, closes after leaving', (tester) async {
-      final changes = <bool>[];
-      await tester.pumpWidget(
-        app(
-          RubberHoverCard(
-            onOpenChanged: changes.add,
-            content: const SizedBox(width: 200, height: 80, child: Text('Profile card')),
-            child: const SizedBox(width: 100, height: 30, child: Text('@flutterdev')),
+    testWidgets(
+      'opens after the delay, survives the trip to the card, closes after leaving',
+      (tester) async {
+        final changes = <bool>[];
+        await tester.pumpWidget(
+          app(
+            RubberHoverCard(
+              onOpenChanged: changes.add,
+              content: const SizedBox(
+                width: 200,
+                height: 80,
+                child: Text('Profile card'),
+              ),
+              child: const SizedBox(
+                width: 100,
+                height: 30,
+                child: Text('@flutterdev'),
+              ),
+            ),
           ),
-        ),
-      );
-      final trigger = tester.getCenter(find.text('@flutterdev'));
-      final mouse = await mouseAt(tester, const Offset(700, 560));
-      await mouse.moveTo(trigger);
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('Profile card'), findsNothing);
-      await tester.pump(const Duration(milliseconds: 300));
-      await frames(tester);
-      expect(find.text('Profile card'), findsOneWidget);
-      expect(changes, [true]);
+        );
+        final trigger = tester.getCenter(find.text('@flutterdev'));
+        final mouse = await mouseAt(tester, const Offset(700, 560));
+        await mouse.moveTo(trigger);
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Profile card'), findsNothing);
+        await tester.pump(const Duration(milliseconds: 300));
+        await frames(tester);
+        expect(find.text('Profile card'), findsOneWidget);
+        expect(changes, [true]);
 
-      // Leave the trigger for the card: it stays open.
-      await mouse.moveTo(tester.getCenter(find.text('Profile card')));
-      await frames(tester, 12);
-      expect(find.text('Profile card'), findsOneWidget);
+        // Leave the trigger for the card: it stays open.
+        await mouse.moveTo(tester.getCenter(find.text('Profile card')));
+        await frames(tester, 12);
+        expect(find.text('Profile card'), findsOneWidget);
 
-      // Leave both: it closes after the close delay.
-      await mouse.moveTo(const Offset(700, 560));
-      await tester.pump(const Duration(milliseconds: 150));
-      expect(find.text('Profile card'), findsOneWidget);
-      await frames(tester);
-      expect(find.text('Profile card'), findsNothing);
-      expect(changes, [true, false]);
-    });
+        // Leave both: it closes after the close delay.
+        await mouse.moveTo(const Offset(700, 560));
+        await tester.pump(const Duration(milliseconds: 150));
+        expect(find.text('Profile card'), findsOneWidget);
+        await frames(tester);
+        expect(find.text('Profile card'), findsNothing);
+        expect(changes, [true, false]);
+      },
+    );
 
-    testWidgets('a quick pass over the trigger does not open it', (tester) async {
+    testWidgets('a quick pass over the trigger does not open it', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         app(
           const RubberHoverCard(
@@ -252,7 +302,9 @@ void main() {
   });
 
   group('RubberSelect', () {
-    testWidgets('opens on tap, shows groups, picks with a tap and closes', (tester) async {
+    testWidgets('opens on tap, shows groups, picks with a tap and closes', (
+      tester,
+    ) async {
       String? value;
       await tester.pumpWidget(
         app(
@@ -272,18 +324,30 @@ void main() {
       expect(find.text('Fruits'), findsOneWidget);
       expect(find.text('Banana'), findsOneWidget);
       // The panel is at least as wide as the trigger.
-      expect(tester.getSize(find.byType(RubberPanel)).width, greaterThanOrEqualTo(180));
+      expect(
+        tester.getSize(find.byType(RubberPanel)).width,
+        greaterThanOrEqualTo(180),
+      );
 
       await tester.tap(find.text('Banana'));
       await frames(tester);
       expect(value, 'banana');
       expect(find.text('Fruits'), findsNothing);
-      expect(find.text('Banana'), findsOneWidget, reason: 'the trigger shows the selection');
+      expect(
+        find.text('Banana'),
+        findsOneWidget,
+        reason: 'the trigger shows the selection',
+      );
 
       // Reopen: the selected item has a check and the blob sits on it.
       await tester.tap(find.text('Banana'));
       await frames(tester, 30);
-      expect(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.check), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is RubberIcon && w.icon == RubberIcons.check,
+        ),
+        findsOneWidget,
+      );
       final row = tester.getRect(find.text('Banana').last);
       final blob = blobRect(tester);
       expect(blob.top, lessThanOrEqualTo(row.top));
@@ -295,7 +359,9 @@ void main() {
 
     testWidgets('disabled items cannot be picked', (tester) async {
       String? value;
-      await tester.pumpWidget(app(RubberSelect<String>(items: _fruits, onChanged: (v) => value = v)));
+      await tester.pumpWidget(
+        app(RubberSelect<String>(items: _fruits, onChanged: (v) => value = v)),
+      );
       await tester.tap(find.byType(RubberSelect<String>));
       await frames(tester);
       await tester.tap(find.text('Grapes'));
@@ -304,62 +370,73 @@ void main() {
       expect(find.text('Fruits'), findsOneWidget, reason: 'still open');
     });
 
-    testWidgets('keyboard: open, move past disabled items, pick, Escape, type-ahead', (tester) async {
-      String? value = 'blueberry';
+    testWidgets(
+      'keyboard: open, move past disabled items, pick, Escape, type-ahead',
+      (tester) async {
+        String? value = 'blueberry';
+        await tester.pumpWidget(
+          app(
+            StatefulBuilder(
+              builder: (context, setState) => RubberSelect<String>(
+                items: _fruits,
+                value: value,
+                autofocus: true,
+                onChanged: (v) => setState(() => value = v),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await frames(tester);
+        expect(find.text('Fruits'), findsOneWidget);
+        // Blueberry -> (Grapes is disabled) -> Pineapple.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await frames(tester);
+        expect(value, 'pineapple');
+        expect(find.text('Fruits'), findsNothing);
+
+        // Escape closes without changing anything.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await frames(tester);
+        expect(find.text('Fruits'), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await frames(tester);
+        expect(find.text('Fruits'), findsNothing);
+        expect(value, 'pineapple');
+
+        // Type-ahead on the closed trigger selects directly; repeating a
+        // letter cycles through the matches.
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
+        await tester.pump();
+        expect(value, 'banana');
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
+        await tester.pump();
+        expect(value, 'blueberry');
+        await frames(tester);
+
+        // Type-ahead while open moves the highlight; Enter picks it.
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await frames(tester);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyT);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await frames(tester);
+        expect(value, 'tomato');
+      },
+    );
+
+    testWidgets('a disabled select does not open', (tester) async {
       await tester.pumpWidget(
         app(
-          StatefulBuilder(
-            builder: (context, setState) => RubberSelect<String>(
-              items: _fruits,
-              value: value,
-              autofocus: true,
-              onChanged: (v) => setState(() => value = v),
-            ),
+          RubberSelect<String>(
+            items: _fruits,
+            enabled: false,
+            onChanged: (_) {},
           ),
         ),
       );
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await frames(tester);
-      expect(find.text('Fruits'), findsOneWidget);
-      // Blueberry -> (Grapes is disabled) -> Pineapple.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await frames(tester);
-      expect(value, 'pineapple');
-      expect(find.text('Fruits'), findsNothing);
-
-      // Escape closes without changing anything.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await frames(tester);
-      expect(find.text('Fruits'), findsOneWidget);
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await frames(tester);
-      expect(find.text('Fruits'), findsNothing);
-      expect(value, 'pineapple');
-
-      // Type-ahead on the closed trigger selects directly; repeating a
-      // letter cycles through the matches.
-      await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
-      await tester.pump();
-      expect(value, 'banana');
-      await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
-      await tester.pump();
-      expect(value, 'blueberry');
-      await frames(tester);
-
-      // Type-ahead while open moves the highlight; Enter picks it.
-      await tester.sendKeyEvent(LogicalKeyboardKey.space);
-      await frames(tester);
-      await tester.sendKeyEvent(LogicalKeyboardKey.keyT);
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await frames(tester);
-      expect(value, 'tomato');
-    });
-
-    testWidgets('a disabled select does not open', (tester) async {
-      await tester.pumpWidget(app(RubberSelect<String>(items: _fruits, enabled: false, onChanged: (_) {})));
       await tester.tap(find.byType(RubberSelect<String>));
       await frames(tester);
       expect(find.text('Fruits'), findsNothing);
@@ -369,13 +446,18 @@ void main() {
       expect(find.text('Fruits'), findsNothing);
     });
 
-    testWidgets('long lists scroll the highlighted item into view', (tester) async {
+    testWidgets('long lists scroll the highlighted item into view', (
+      tester,
+    ) async {
       String? value = 'item 39';
       await tester.pumpWidget(
         app(
           StatefulBuilder(
             builder: (context, setState) => RubberSelect<String>(
-              items: [for (var i = 0; i < 40; i++) RubberSelectItem(value: 'item $i', label: 'Item $i')],
+              items: [
+                for (var i = 0; i < 40; i++)
+                  RubberSelectItem(value: 'item $i', label: 'Item $i'),
+              ],
               value: value,
               maxHeight: 200,
               onChanged: (v) => setState(() => value = v),
@@ -400,79 +482,130 @@ void main() {
       RubberCommandGroup(
         heading: 'Suggestions',
         items: [
-          RubberCommandItem(label: 'Calendar', onSelected: () => log.add('calendar')),
-          RubberCommandItem(label: 'Search Emoji', keywords: const ['smile'], onSelected: () => log.add('emoji')),
-          RubberCommandItem(label: 'Calculator', enabled: false, onSelected: () => log.add('calculator')),
+          RubberCommandItem(
+            label: 'Calendar',
+            onSelected: () => log.add('calendar'),
+          ),
+          RubberCommandItem(
+            label: 'Search Emoji',
+            keywords: const ['smile'],
+            onSelected: () => log.add('emoji'),
+          ),
+          RubberCommandItem(
+            label: 'Calculator',
+            enabled: false,
+            onSelected: () => log.add('calculator'),
+          ),
         ],
       ),
       const RubberCommandSeparator(),
       RubberCommandGroup(
         heading: 'Settings',
         items: [
-          RubberCommandItem(label: 'Profile', onSelected: () => log.add('profile')),
-          RubberCommandItem(label: 'Billing', onSelected: () => log.add('billing')),
-          RubberCommandItem(label: 'Settings', onSelected: () => log.add('settings')),
+          RubberCommandItem(
+            label: 'Profile',
+            onSelected: () => log.add('profile'),
+          ),
+          RubberCommandItem(
+            label: 'Billing',
+            onSelected: () => log.add('billing'),
+          ),
+          RubberCommandItem(
+            label: 'Settings',
+            onSelected: () => log.add('settings'),
+          ),
         ],
       ),
     ];
 
-    testWidgets('filters by label and keywords, hides empty groups, shows the empty state', (tester) async {
+    testWidgets(
+      'filters by label and keywords, hides empty groups, shows the empty state',
+      (tester) async {
+        final log = <String>[];
+        await tester.pumpWidget(
+          app(
+            SizedBox(width: 420, child: RubberCommand(children: entries(log))),
+          ),
+        );
+        await tester.pump();
+        expect(find.text('Suggestions'), findsOneWidget);
+        expect(find.text('Profile'), findsOneWidget);
+
+        await tester.enterText(find.byType(EditableText), 'bil');
+        await frames(tester, 4);
+        expect(find.text('Billing'), findsOneWidget);
+        expect(find.text('Calendar'), findsNothing);
+        expect(
+          find.text('Suggestions'),
+          findsNothing,
+          reason: 'empty groups disappear',
+        );
+
+        await tester.enterText(find.byType(EditableText), 'SMILE');
+        await frames(tester, 4);
+        expect(
+          find.text('Search Emoji'),
+          findsOneWidget,
+          reason: 'keywords match, case-insensitively',
+        );
+
+        await tester.enterText(find.byType(EditableText), 'clndr');
+        await frames(tester, 4);
+        expect(find.text('Calendar'), findsOneWidget, reason: 'fuzzy match');
+
+        await tester.enterText(find.byType(EditableText), 'zzz');
+        await frames(tester, 4);
+        expect(find.text('No results found.'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'arrow keys move the highlight (skipping disabled items), Enter runs',
+      (tester) async {
+        final log = <String>[];
+        await tester.pumpWidget(
+          app(
+            SizedBox(
+              width: 420,
+              child: RubberCommand(autofocus: true, children: entries(log)),
+            ),
+          ),
+        );
+        await frames(tester);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // Search Emoji
+        await tester.sendKeyEvent(
+          LogicalKeyboardKey.arrowDown,
+        ); // Profile (Calculator disabled)
+        await frames(tester);
+        final blob = blobRect(tester);
+        final profile = tester.getRect(find.text('Profile'));
+        expect(blob.top, lessThanOrEqualTo(profile.top));
+        expect(blob.bottom, greaterThanOrEqualTo(profile.bottom));
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pump();
+        expect(log, ['profile']);
+
+        // Typing re-highlights the best match.
+        await tester.enterText(find.byType(EditableText), 'set');
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pump();
+        expect(log, ['profile', 'settings']);
+
+        await tester.tap(find.text('Settings').last);
+        await tester.pump();
+        expect(log, ['profile', 'settings', 'settings']);
+        await frames(tester);
+      },
+    );
+
+    testWidgets('clicking runs items; disabled items do nothing', (
+      tester,
+    ) async {
       final log = <String>[];
-      await tester.pumpWidget(app(SizedBox(width: 420, child: RubberCommand(children: entries(log)))));
-      await tester.pump();
-      expect(find.text('Suggestions'), findsOneWidget);
-      expect(find.text('Profile'), findsOneWidget);
-
-      await tester.enterText(find.byType(EditableText), 'bil');
-      await frames(tester, 4);
-      expect(find.text('Billing'), findsOneWidget);
-      expect(find.text('Calendar'), findsNothing);
-      expect(find.text('Suggestions'), findsNothing, reason: 'empty groups disappear');
-
-      await tester.enterText(find.byType(EditableText), 'SMILE');
-      await frames(tester, 4);
-      expect(find.text('Search Emoji'), findsOneWidget, reason: 'keywords match, case-insensitively');
-
-      await tester.enterText(find.byType(EditableText), 'clndr');
-      await frames(tester, 4);
-      expect(find.text('Calendar'), findsOneWidget, reason: 'fuzzy match');
-
-      await tester.enterText(find.byType(EditableText), 'zzz');
-      await frames(tester, 4);
-      expect(find.text('No results found.'), findsOneWidget);
-    });
-
-    testWidgets('arrow keys move the highlight (skipping disabled items), Enter runs', (tester) async {
-      final log = <String>[];
-      await tester.pumpWidget(app(SizedBox(width: 420, child: RubberCommand(autofocus: true, children: entries(log)))));
-      await frames(tester);
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // Search Emoji
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // Profile (Calculator disabled)
-      await frames(tester);
-      final blob = blobRect(tester);
-      final profile = tester.getRect(find.text('Profile'));
-      expect(blob.top, lessThanOrEqualTo(profile.top));
-      expect(blob.bottom, greaterThanOrEqualTo(profile.bottom));
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pump();
-      expect(log, ['profile']);
-
-      // Typing re-highlights the best match.
-      await tester.enterText(find.byType(EditableText), 'set');
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pump();
-      expect(log, ['profile', 'settings']);
-
-      await tester.tap(find.text('Settings').last);
-      await tester.pump();
-      expect(log, ['profile', 'settings', 'settings']);
-      await frames(tester);
-    });
-
-    testWidgets('clicking runs items; disabled items do nothing', (tester) async {
-      final log = <String>[];
-      await tester.pumpWidget(app(SizedBox(width: 420, child: RubberCommand(children: entries(log)))));
+      await tester.pumpWidget(
+        app(SizedBox(width: 420, child: RubberCommand(children: entries(log)))),
+      );
       await tester.pump();
       await tester.tap(find.text('Calculator'));
       await tester.tap(find.text('Billing'));
@@ -480,43 +613,49 @@ void main() {
       expect(log, ['billing']);
     });
 
-    testWidgets('dialog opens, runs the picked command after closing, closes on Escape', (tester) async {
-      final log = <String>[];
-      await tester.pumpWidget(
-        app(
-          Builder(
-            builder: (context) => RubberButton(
-              onPressed: () => showRubberCommandDialog(context: context, children: entries(log)),
-              child: const Text('Open'),
+    testWidgets(
+      'dialog opens, runs the picked command after closing, closes on Escape',
+      (tester) async {
+        final log = <String>[];
+        await tester.pumpWidget(
+          app(
+            Builder(
+              builder: (context) => RubberButton(
+                onPressed: () => showRubberCommandDialog(
+                  context: context,
+                  children: entries(log),
+                ),
+                child: const Text('Open'),
+              ),
             ),
           ),
-        ),
-      );
-      await tester.tap(find.text('Open'));
-      await frames(tester);
-      expect(find.text('Suggestions'), findsOneWidget);
-      await tester.enterText(find.byType(EditableText), 'emoji');
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await frames(tester);
-      expect(log, ['emoji']);
-      expect(find.text('Suggestions'), findsNothing);
+        );
+        await tester.tap(find.text('Open'));
+        await frames(tester);
+        expect(find.text('Suggestions'), findsOneWidget);
+        await tester.enterText(find.byType(EditableText), 'emoji');
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await frames(tester);
+        expect(log, ['emoji']);
+        expect(find.text('Suggestions'), findsNothing);
 
-      await tester.tap(find.text('Open'));
-      await frames(tester);
-      expect(find.byType(RubberCommand), findsOneWidget);
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await frames(tester);
-      expect(find.byType(RubberCommand), findsNothing);
+        await tester.tap(find.text('Open'));
+        await frames(tester);
+        expect(find.byType(RubberCommand), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await frames(tester);
+        expect(find.byType(RubberCommand), findsNothing);
 
-      // Barrier tap closes it as well.
-      await tester.tap(find.text('Open'));
-      await frames(tester);
-      await tester.tapAt(const Offset(10, 590));
-      await frames(tester);
-      expect(find.byType(RubberCommand), findsNothing);
-      expect(log, ['emoji']);
-    });
+        // Barrier tap closes it as well.
+        await tester.tap(find.text('Open'));
+        await frames(tester);
+        await tester.tapAt(const Offset(10, 590));
+        await frames(tester);
+        expect(find.byType(RubberCommand), findsNothing);
+        expect(log, ['emoji']);
+      },
+    );
   });
 
   group('RubberCombobox', () {
@@ -528,7 +667,9 @@ void main() {
       RubberComboboxItem(value: 'astro', label: 'Astro'),
     ];
 
-    testWidgets('search + Enter picks, focus returns, picking again clears', (tester) async {
+    testWidgets('search + Enter picks, focus returns, picking again clears', (
+      tester,
+    ) async {
       String? value;
       await tester.pumpWidget(
         app(
@@ -546,7 +687,11 @@ void main() {
       await frames(tester);
       expect(find.text('Remix'), findsOneWidget);
       final editable = tester.widget<EditableText>(find.byType(EditableText));
-      expect(editable.focusNode.hasFocus, isTrue, reason: 'the search field is focused');
+      expect(
+        editable.focusNode.hasFocus,
+        isTrue,
+        reason: 'the search field is focused',
+      );
 
       await tester.enterText(find.byType(EditableText), 'svel');
       await tester.pump();
@@ -566,14 +711,21 @@ void main() {
       // Reopen with the keyboard: the picked item has a check; pick it again to clear.
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await frames(tester);
-      expect(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.check), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is RubberIcon && w.icon == RubberIcons.check,
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.text('SvelteKit').last);
       await frames(tester);
       expect(value, isNull);
       expect(find.text('Select framework...'), findsOneWidget);
     });
 
-    testWidgets('multiple mode toggles values, stays open and removes chips', (tester) async {
+    testWidgets('multiple mode toggles values, stays open and removes chips', (
+      tester,
+    ) async {
       var values = <String>['next'];
       await tester.pumpWidget(
         app(
@@ -594,7 +746,12 @@ void main() {
       await frames(tester);
       expect(values, ['next', 'remix']);
       expect(find.byType(EditableText), findsOneWidget, reason: 'still open');
-      expect(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.check), findsNWidgets(2));
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is RubberIcon && w.icon == RubberIcons.check,
+        ),
+        findsNWidgets(2),
+      );
       await tester.tap(find.text('Next.js').last);
       await frames(tester);
       expect(values, ['remix']);
@@ -610,13 +767,19 @@ void main() {
     });
 
     testWidgets('disabled combobox does not open', (tester) async {
-      await tester.pumpWidget(app(const RubberCombobox<String>(items: frameworks, placeholder: 'Pick')));
+      await tester.pumpWidget(
+        app(
+          const RubberCombobox<String>(items: frameworks, placeholder: 'Pick'),
+        ),
+      );
       await tester.tap(find.text('Pick'));
       await frames(tester);
       expect(find.byType(EditableText), findsNothing);
     });
 
-    testWidgets('side placement works in a panel next to the trigger', (tester) async {
+    testWidgets('side placement works in a panel next to the trigger', (
+      tester,
+    ) async {
       String? value;
       await tester.pumpWidget(
         app(
@@ -635,7 +798,10 @@ void main() {
       await tester.tap(find.text('+ Set status'));
       await frames(tester);
       final trigger = tester.getRect(find.byType(RubberCombobox<String>));
-      expect(tester.getRect(find.byType(RubberPanel)).left, greaterThanOrEqualTo(trigger.right));
+      expect(
+        tester.getRect(find.byType(RubberPanel)).left,
+        greaterThanOrEqualTo(trigger.right),
+      );
       await tester.tap(find.text('Astro'));
       await frames(tester);
       expect(value, 'astro');

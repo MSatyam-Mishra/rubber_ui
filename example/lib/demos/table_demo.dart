@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo tableDemo = Demo(
   name: 'Table',
   group: 'Display',
-  description: 'A responsive table on a rubber card with grooves between rows. One rubber blob follows the '
+  description:
+      'A responsive table on a rubber card with grooves between rows. One rubber blob follows the '
       'hovered row and oozes from row to row; selected rows are tinted.',
   builder: _build,
 );
@@ -50,14 +51,19 @@ class _TableDemoState extends State<_TableDemo> {
     RubberTableColumn(header: Text('Invoice'), width: 92),
     RubberTableColumn(header: Text('Status')),
     RubberTableColumn(header: Text('Method'), flex: 2),
-    RubberTableColumn(header: Text('Amount'), alignment: AlignmentDirectional.centerEnd),
+    RubberTableColumn(
+      header: Text('Amount'),
+      alignment: AlignmentDirectional.centerEnd,
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final total = _invoices.fold(0.0, (a, i) => a + i.amount);
-    final pickedTotal = _invoices.where((i) => _picked.contains(i.id)).fold(0.0, (a, i) => a + i.amount);
+    final pickedTotal = _invoices
+        .where((i) => _picked.contains(i.id))
+        .fold(0.0, (a, i) => a + i.amount);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -73,14 +79,22 @@ class _TableDemoState extends State<_TableDemo> {
               for (final inv in _invoices)
                 RubberTableRow(
                   cells: [
-                    Text(inv.id, style: const TextStyle(fontWeight: FontWeight.w600)),
+                    Text(
+                      inv.id,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
                     Text(inv.status),
                     Text(inv.method),
                     Text(_money(inv.amount)),
                   ],
                 ),
             ],
-            footer: [const Text('Total'), const SizedBox(), const SizedBox(), Text(_money(total))],
+            footer: [
+              const Text('Total'),
+              const SizedBox(),
+              const SizedBox(),
+              Text(_money(total)),
+            ],
           ),
         ),
         DemoSection(
@@ -99,9 +113,16 @@ class _TableDemoState extends State<_TableDemo> {
                     RubberTableRow(
                       selected: _picked.contains(inv.id),
                       semanticLabel: 'Invoice ${inv.id}',
-                      onTap: () => setState(() => _picked.contains(inv.id) ? _picked.remove(inv.id) : _picked.add(inv.id)),
+                      onTap: () => setState(
+                        () => _picked.contains(inv.id)
+                            ? _picked.remove(inv.id)
+                            : _picked.add(inv.id),
+                      ),
                       cells: [
-                        Text(inv.id, style: const TextStyle(fontWeight: FontWeight.w600)),
+                        Text(
+                          inv.id,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
                         _Status(inv.status),
                         Text(inv.method),
                         Text(_money(inv.amount)),
@@ -116,9 +137,11 @@ class _TableDemoState extends State<_TableDemo> {
                 ],
               ),
               const SizedBox(height: 10),
-              DemoCaption(_hovered == null
-                  ? 'Hover the first table to see onHoverChanged.'
-                  : 'Hovering ${_invoices[_hovered!].id} in the first table.'),
+              DemoCaption(
+                _hovered == null
+                    ? 'Hover the first table to see onHoverChanged.'
+                    : 'Hovering ${_invoices[_hovered!].id} in the first table.',
+              ),
             ],
           ),
         ),
@@ -130,13 +153,25 @@ class _TableDemoState extends State<_TableDemo> {
             color: theme.secondary,
             columns: const [
               RubberTableColumn(header: Text('Flavor')),
-              RubberTableColumn(header: Text('Squish'), alignment: AlignmentDirectional.center),
-              RubberTableColumn(header: Text('Price'), alignment: AlignmentDirectional.centerEnd),
+              RubberTableColumn(
+                header: Text('Squish'),
+                alignment: AlignmentDirectional.center,
+              ),
+              RubberTableColumn(
+                header: Text('Price'),
+                alignment: AlignmentDirectional.centerEnd,
+              ),
             ],
             rows: const [
-              RubberTableRow(cells: [Text('Bubblegum'), Text('High'), Text('\$4.00')]),
-              RubberTableRow(cells: [Text('Lime'), Text('Medium'), Text('\$3.50')]),
-              RubberTableRow(cells: [Text('Honey'), Text('Low'), Text('\$5.25')]),
+              RubberTableRow(
+                cells: [Text('Bubblegum'), Text('High'), Text('\$4.00')],
+              ),
+              RubberTableRow(
+                cells: [Text('Lime'), Text('Medium'), Text('\$3.50')],
+              ),
+              RubberTableRow(
+                cells: [Text('Honey'), Text('Low'), Text('\$5.25')],
+              ),
             ],
           ),
         ),
@@ -167,7 +202,13 @@ class _Status extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: LinearGradient(colors: color.colors),
-            boxShadow: [BoxShadow(color: color.deep.withValues(alpha: 0.35), blurRadius: 3, offset: const Offset(0, 1))],
+            boxShadow: [
+              BoxShadow(
+                color: color.deep.withValues(alpha: 0.35),
+                blurRadius: 3,
+                offset: const Offset(0, 1),
+              ),
+            ],
           ),
         ),
         const SizedBox(width: 8),

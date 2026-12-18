@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo badgeDemo = Demo(
   name: 'Badge',
   group: 'Display',
-  description: 'A small capsule of rubber that labels, counts or flags something. When its content changes it '
+  description:
+      'A small capsule of rubber that labels, counts or flags something. When its content changes it '
       'splats: it pops bigger, stretches tall, lands and wobbles.',
   builder: _build,
 );
@@ -37,11 +38,26 @@ class _BadgeDemoState extends State<_BadgeDemo> {
           child: DemoWrap(
             children: [
               RubberBadge(child: Text('Badge')),
-              RubberBadge(variant: RubberBadgeVariant.secondary, child: Text('Secondary')),
-              RubberBadge(variant: RubberBadgeVariant.outline, child: Text('Outline')),
-              RubberBadge(variant: RubberBadgeVariant.destructive, child: Text('Destructive')),
-              RubberBadge(variant: RubberBadgeVariant.success, child: Text('Success')),
-              RubberBadge(variant: RubberBadgeVariant.warning, child: Text('Warning')),
+              RubberBadge(
+                variant: RubberBadgeVariant.secondary,
+                child: Text('Secondary'),
+              ),
+              RubberBadge(
+                variant: RubberBadgeVariant.outline,
+                child: Text('Outline'),
+              ),
+              RubberBadge(
+                variant: RubberBadgeVariant.destructive,
+                child: Text('Destructive'),
+              ),
+              RubberBadge(
+                variant: RubberBadgeVariant.success,
+                child: Text('Success'),
+              ),
+              RubberBadge(
+                variant: RubberBadgeVariant.warning,
+                child: Text('Warning'),
+              ),
             ],
           ),
         ),
@@ -70,15 +86,26 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                 child: Text('Failed'),
               ),
               const RubberBadge(child: Text('8')),
-              const RubberBadge(variant: RubberBadgeVariant.destructive, child: Text('99+')),
-              const RubberBadge(variant: RubberBadgeVariant.outline, child: Text('20+')),
-              RubberBadge(color: RubberColor.ocean, texture: heartsTexture, child: const Text('Custom')),
+              const RubberBadge(
+                variant: RubberBadgeVariant.destructive,
+                child: Text('99+'),
+              ),
+              const RubberBadge(
+                variant: RubberBadgeVariant.outline,
+                child: Text('20+'),
+              ),
+              RubberBadge(
+                color: RubberColor.ocean,
+                texture: heartsTexture,
+                child: const Text('Custom'),
+              ),
             ],
           ),
         ),
         DemoSection(
           title: 'Counter',
-          description: 'The count splats when it goes up and jiggles when it goes down.',
+          description:
+              'The count splats when it goes up and jiggles when it goes down.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -88,7 +115,9 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                   Text('Inbox', style: type.large),
                   const SizedBox(width: 10),
                   RubberBadge(
-                    variant: _unread == 0 ? RubberBadgeVariant.secondary : RubberBadgeVariant.primary,
+                    variant: _unread == 0
+                        ? RubberBadgeVariant.secondary
+                        : RubberBadgeVariant.primary,
                     child: Text(_unread > 99 ? '99+' : '$_unread'),
                   ),
                   const SizedBox(width: 28),
@@ -129,13 +158,17 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                     size: RubberButtonSize.sm,
                     variant: RubberButtonVariant.secondary,
                     leading: const RubberIcon(RubberIcons.minus),
-                    onPressed: _unread == 0 ? null : () => setState(() => _unread--),
+                    onPressed: _unread == 0
+                        ? null
+                        : () => setState(() => _unread--),
                     child: const Text('Read one'),
                   ),
                   RubberButton(
                     size: RubberButtonSize.sm,
                     variant: RubberButtonVariant.ghost,
-                    onPressed: _unread == 0 ? null : () => setState(() => _unread = 0),
+                    onPressed: _unread == 0
+                        ? null
+                        : () => setState(() => _unread = 0),
                     child: const Text('Mark all read'),
                   ),
                 ],
@@ -154,7 +187,9 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                 children: [
                   RubberButton.icon(
                     icon: const RubberIcon(RubberIcons.bell),
-                    semanticLabel: _ping ? 'Notifications, new' : 'Notifications',
+                    semanticLabel: _ping
+                        ? 'Notifications, new'
+                        : 'Notifications',
                     onPressed: () => setState(() => _ping = false),
                   ),
                   if (_ping)
@@ -178,7 +213,11 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                   Positioned(
                     right: 0,
                     bottom: 0,
-                    child: RubberBadge.dot(variant: RubberBadgeVariant.success, size: 12, semanticLabel: 'Online'),
+                    child: RubberBadge.dot(
+                      variant: RubberBadgeVariant.success,
+                      size: 12,
+                      semanticLabel: 'Online',
+                    ),
                   ),
                 ],
               ),
@@ -189,7 +228,11 @@ class _BadgeDemoState extends State<_BadgeDemo> {
                   Positioned(
                     right: 0,
                     bottom: 0,
-                    child: RubberBadge.dot(variant: RubberBadgeVariant.warning, size: 12, semanticLabel: 'Away'),
+                    child: RubberBadge.dot(
+                      variant: RubberBadgeVariant.warning,
+                      size: 12,
+                      semanticLabel: 'Away',
+                    ),
                   ),
                 ],
               ),
@@ -202,12 +245,26 @@ class _BadgeDemoState extends State<_BadgeDemo> {
           child: DemoWrap(
             spacing: 10,
             children: [
-              for (final tag in const ['Glitter', 'Bubbles', 'Jelly', 'Marble', 'Matte'])
+              for (final tag in const [
+                'Glitter',
+                'Bubbles',
+                'Jelly',
+                'Marble',
+                'Matte',
+              ])
                 RubberBadge(
-                  variant: _tags.contains(tag) ? RubberBadgeVariant.primary : RubberBadgeVariant.outline,
-                  leading: _tags.contains(tag) ? const RubberIcon(RubberIcons.check) : null,
+                  variant: _tags.contains(tag)
+                      ? RubberBadgeVariant.primary
+                      : RubberBadgeVariant.outline,
+                  leading: _tags.contains(tag)
+                      ? const RubberIcon(RubberIcons.check)
+                      : null,
                   semanticLabel: '$tag filter',
-                  onPressed: () => setState(() => _tags.contains(tag) ? _tags.remove(tag) : _tags.add(tag)),
+                  onPressed: () => setState(
+                    () => _tags.contains(tag)
+                        ? _tags.remove(tag)
+                        : _tags.add(tag),
+                  ),
                   child: Text(tag),
                 ),
             ],

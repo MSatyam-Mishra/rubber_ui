@@ -137,15 +137,19 @@ class _RubberTableState extends State<RubberTable> {
             cols[i],
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Align(alignment: cols[i].alignment, child: i < cells.length ? cells[i] : const SizedBox.shrink()),
+              child: Align(
+                alignment: cols[i].alignment,
+                child: i < cells.length ? cells[i] : const SizedBox.shrink(),
+              ),
             ),
           ),
       ],
     );
   }
 
-  Widget _sized(RubberTableColumn col, Widget child) =>
-      col.width != null ? SizedBox(width: col.width, child: child) : Expanded(flex: col.flex, child: child);
+  Widget _sized(RubberTableColumn col, Widget child) => col.width != null
+      ? SizedBox(width: col.width, child: child)
+      : Expanded(flex: col.flex, child: child);
 
   @override
   Widget build(BuildContext context) {
@@ -153,14 +157,27 @@ class _RubberTableState extends State<RubberTable> {
     final color = theme.resolve(widget.color ?? theme.surface);
     final radius = theme.radius * 0.6;
     final vPad = widget.dense ? 7.0 : 11.0;
-    final shade = theme.glow ? const Color(0x99000000) : color.deep.withValues(alpha: 0.18);
-    final light = theme.glow ? color.rim.withValues(alpha: 0.1) : const Color(0xD9FFFFFF);
+    final shade = theme.glow
+        ? const Color(0x99000000)
+        : color.deep.withValues(alpha: 0.18);
+    final light = theme.glow
+        ? color.rim.withValues(alpha: 0.1)
+        : const Color(0xD9FFFFFF);
 
     final header = DefaultTextStyle.merge(
-      style: theme.textStyle.copyWith(fontSize: 13, fontWeight: FontWeight.w600, color: theme.mutedForeground),
+      style: theme.textStyle.copyWith(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: theme.mutedForeground,
+      ),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 4, vertical: widget.dense ? 8 : 10),
-        child: _cells([for (final c in widget.columns) c.header ?? const SizedBox.shrink()]),
+        padding: EdgeInsets.symmetric(
+          horizontal: 4,
+          vertical: widget.dense ? 8 : 10,
+        ),
+        child: _cells([
+          for (final c in widget.columns) c.header ?? const SizedBox.shrink(),
+        ]),
       ),
     );
 
@@ -183,26 +200,28 @@ class _RubberTableState extends State<RubberTable> {
         final tint = !row.selected && widget.striped && i.isOdd
             ? theme.foreground.withValues(alpha: theme.glow ? 0.04 : 0.03)
             : null;
-        children.add(RubberIndicatorTarget(
-          id: i,
-          child: _RowView(
-            row: row,
-            radius: radius,
-            tint: tint,
-            selectedColor: row.selected ? theme.primary : null,
-            dark: theme.glow,
-            padding: EdgeInsets.symmetric(horizontal: 4, vertical: vPad),
-            onHover: () => _hovered.value = i,
-            onFocus: (v) {
-              if (v) {
-                _hovered.value = i;
-              } else if (_hovered.value == i) {
-                _hovered.value = null;
-              }
-            },
-            child: _cells(row.cells),
+        children.add(
+          RubberIndicatorTarget(
+            id: i,
+            child: _RowView(
+              row: row,
+              radius: radius,
+              tint: tint,
+              selectedColor: row.selected ? theme.primary : null,
+              dark: theme.glow,
+              padding: EdgeInsets.symmetric(horizontal: 4, vertical: vPad),
+              onHover: () => _hovered.value = i,
+              onFocus: (v) {
+                if (v) {
+                  _hovered.value = i;
+                } else if (_hovered.value == i) {
+                  _hovered.value = null;
+                }
+              },
+              child: _cells(row.cells),
+            ),
           ),
-        ));
+        );
       }
       body = MouseRegion(
         onExit: (_) => _hovered.value = null,
@@ -218,7 +237,11 @@ class _RubberTableState extends State<RubberTable> {
             stiffness: 380,
             child: child!,
           ),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: children,
+          ),
         ),
       );
     }
@@ -235,8 +258,12 @@ class _RubberTableState extends State<RubberTable> {
           _Groove(shade: shade, light: light, strong: true),
           DecoratedBox(
             decoration: BoxDecoration(
-              color: theme.foreground.withValues(alpha: theme.glow ? 0.05 : 0.035),
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(radius)),
+              color: theme.foreground.withValues(
+                alpha: theme.glow ? 0.05 : 0.035,
+              ),
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(radius),
+              ),
             ),
             child: DefaultTextStyle.merge(
               style: const TextStyle(fontWeight: FontWeight.w700),
@@ -252,7 +279,10 @@ class _RubberTableState extends State<RubberTable> {
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
             child: Center(
               child: DefaultTextStyle.merge(
-                style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+                style: theme.typography.small.copyWith(
+                  color: theme.mutedForeground,
+                  fontWeight: FontWeight.w400,
+                ),
                 textAlign: TextAlign.center,
                 child: widget.caption!,
               ),
@@ -273,16 +303,21 @@ class _RubberTableState extends State<RubberTable> {
 
     final minWidth = widget.minWidth;
     if (minWidth == null) return table;
-    return LayoutBuilder(builder: (context, constraints) {
-      if (!constraints.maxWidth.isFinite || constraints.maxWidth >= minWidth) return table;
-      return SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: SizedBox(width: minWidth, child: table),
-        ),
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (!constraints.maxWidth.isFinite ||
+            constraints.maxWidth >= minWidth) {
+          return table;
+        }
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: SizedBox(width: minWidth, child: table),
+          ),
+        );
+      },
+    );
   }
 }
 
@@ -325,19 +360,30 @@ class _RowViewState extends State<_RowView> {
       decoration = BoxDecoration(
         borderRadius: BorderRadius.circular(widget.radius),
         gradient: LinearGradient(
-          colors: [for (final c in sel.colors) c.withValues(alpha: widget.dark ? 0.2 : 0.3)],
+          colors: [
+            for (final c in sel.colors)
+              c.withValues(alpha: widget.dark ? 0.2 : 0.3),
+          ],
         ),
       );
     } else if (widget.tint != null) {
-      decoration = BoxDecoration(borderRadius: BorderRadius.circular(widget.radius), color: widget.tint);
-    }
-    if (_focused) {
-      decoration = (decoration ?? BoxDecoration(borderRadius: BorderRadius.circular(widget.radius))).copyWith(
-        border: Border.all(color: theme.focusRing, width: 2),
+      decoration = BoxDecoration(
+        borderRadius: BorderRadius.circular(widget.radius),
+        color: widget.tint,
       );
     }
+    if (_focused) {
+      decoration =
+          (decoration ??
+                  BoxDecoration(
+                    borderRadius: BorderRadius.circular(widget.radius),
+                  ))
+              .copyWith(border: Border.all(color: theme.focusRing, width: 2));
+    }
     Widget row = Padding(padding: widget.padding, child: widget.child);
-    if (decoration != null) row = DecoratedBox(decoration: decoration, child: row);
+    if (decoration != null) {
+      row = DecoratedBox(decoration: decoration, child: row);
+    }
     final onTap = widget.row.onTap;
     return Semantics(
       container: true,
@@ -346,16 +392,20 @@ class _RowViewState extends State<_RowView> {
       label: widget.row.semanticLabel,
       child: FocusableActionDetector(
         enabled: onTap != null,
-        mouseCursor: onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
+        mouseCursor: onTap != null
+            ? SystemMouseCursors.click
+            : MouseCursor.defer,
         onShowFocusHighlight: (v) {
           setState(() => _focused = v);
           widget.onFocus(v);
         },
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            onTap?.call();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              onTap?.call();
+              return null;
+            },
+          ),
         },
         child: MouseRegion(
           onEnter: (_) => widget.onHover(),
@@ -372,7 +422,11 @@ class _RowViewState extends State<_RowView> {
 
 /// An embossed groove between rows.
 class _Groove extends StatelessWidget {
-  const _Groove({required this.shade, required this.light, this.strong = false});
+  const _Groove({
+    required this.shade,
+    required this.light,
+    this.strong = false,
+  });
 
   final Color shade;
   final Color light;
@@ -417,5 +471,6 @@ class _GroovePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GroovePainter old) => old.shade != shade || old.light != light || old.strong != strong;
+  bool shouldRepaint(_GroovePainter old) =>
+      old.shade != shade || old.light != light || old.strong != strong;
 }

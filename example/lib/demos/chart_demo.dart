@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo chartDemo = Demo(
   name: 'Chart',
   group: 'Display',
-  description: 'Bar, line, area and donut charts painted as glossy rubber. Bars grow in with an elastic '
+  description:
+      'Bar, line, area and donut charts painted as glossy rubber. Bars grow in with an elastic '
       'overshoot, hovered bars bulge and dots pop, and donut segments spring outward with a wobble.',
   builder: _build,
 );
@@ -15,7 +16,11 @@ const _months = ['January', 'February', 'March', 'April', 'May', 'June'];
 
 const _visitors = [
   RubberChartSeries(name: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-  RubberChartSeries(name: 'Mobile', values: [80, 200, 120, 190, 130, 140], color: RubberColor.bubblegum),
+  RubberChartSeries(
+    name: 'Mobile',
+    values: [80, 200, 120, 190, 130, 140],
+    color: RubberColor.bubblegum,
+  ),
 ];
 
 String _short(String month) => month.substring(0, 3);
@@ -31,7 +36,11 @@ Widget _build(BuildContext context) {
           title: 'Bar Chart - Multiple',
           subtitle: 'January - June 2024',
           footer: 'Trending up by 5.2% this month',
-          child: RubberBarChart(labels: _months, series: _visitors, labelFormatter: _short),
+          child: RubberBarChart(
+            labels: _months,
+            series: _visitors,
+            labelFormatter: _short,
+          ),
         ),
       ),
       DemoSection(
@@ -45,7 +54,9 @@ Widget _build(BuildContext context) {
             stacked: true,
             height: 220,
             labelFormatter: _short,
-            valueFormatter: (v) => v >= 1000 ? '${(v / 1000).toStringAsFixed(1)}k' : v.round().toString(),
+            valueFormatter: (v) => v >= 1000
+                ? '${(v / 1000).toStringAsFixed(1)}k'
+                : v.round().toString(),
           ),
         ),
       ),
@@ -55,7 +66,11 @@ Widget _build(BuildContext context) {
         child: _ChartCard(
           title: 'Line Chart - Multiple',
           subtitle: 'January - June 2024',
-          child: RubberLineChart(labels: _months, series: _visitors, labelFormatter: _short),
+          child: RubberLineChart(
+            labels: _months,
+            series: _visitors,
+            labelFormatter: _short,
+          ),
         ),
       ),
       const DemoSection(
@@ -67,8 +82,16 @@ Widget _build(BuildContext context) {
           child: RubberAreaChart(
             labels: _months,
             series: [
-              RubberChartSeries(name: 'Mobile', values: [80, 200, 120, 190, 130, 140], color: RubberColor.ocean),
-              RubberChartSeries(name: 'Desktop', values: [186, 305, 237, 73, 209, 214], color: RubberColor.grape),
+              RubberChartSeries(
+                name: 'Mobile',
+                values: [80, 200, 120, 190, 130, 140],
+                color: RubberColor.ocean,
+              ),
+              RubberChartSeries(
+                name: 'Desktop',
+                values: [186, 305, 237, 73, 209, 214],
+                color: RubberColor.grape,
+              ),
             ],
             stacked: true,
             labelFormatter: _short,
@@ -77,7 +100,8 @@ Widget _build(BuildContext context) {
       ),
       const DemoSection(
         title: 'Donut',
-        description: 'Hover a segment: it springs outward. The total sits in the hole.',
+        description:
+            'Hover a segment: it springs outward. The total sits in the hole.',
         child: _ChartCard(
           title: 'Pie Chart - Donut with Text',
           subtitle: 'January - June 2024',
@@ -101,7 +125,13 @@ Widget _build(BuildContext context) {
 
 /// A rubber card with a title, a subtitle, the chart and a footer line.
 class _ChartCard extends StatelessWidget {
-  const _ChartCard({required this.title, required this.subtitle, required this.child, this.footer, this.center = false});
+  const _ChartCard({
+    required this.title,
+    required this.subtitle,
+    required this.child,
+    this.footer,
+    this.center = false,
+  });
 
   final String title;
   final String subtitle;
@@ -123,7 +153,9 @@ class _ChartCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: center ? CrossAxisAlignment.center : CrossAxisAlignment.stretch,
+            crossAxisAlignment: center
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.stretch,
             children: [
               Text(title, style: type.large.copyWith(color: theme.foreground)),
               const SizedBox(height: 2),

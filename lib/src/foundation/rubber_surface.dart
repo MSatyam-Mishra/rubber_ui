@@ -22,7 +22,14 @@ enum RubberFinish {
 /// What [RubberTexture.paint] gets to work with. The canvas is already
 /// clipped to the rubber outline.
 class RubberTextureContext {
-  RubberTextureContext(this._sim, {required this.size, required this.color, required this.alive, required this.dark, required this.strength});
+  RubberTextureContext(
+    this._sim, {
+    required this.size,
+    required this.color,
+    required this.alive,
+    required this.dark,
+    required this.strength,
+  });
 
   final RubberSim _sim;
   final Size size;
@@ -52,7 +59,8 @@ class RubberTextureContext {
 
   /// Caches [build]'s result for this surface until its area changes a lot.
   /// Use it for random layouts so they stay put between frames.
-  T memo<T extends Object>(Object key, T Function() build) => _sim.memo<T>(key, build);
+  T memo<T extends Object>(Object key, T Function() build) =>
+      _sim.memo<T>(key, build);
 }
 
 /// A pattern painted inside the rubber (behind the content).
@@ -88,7 +96,9 @@ abstract class RubberTexture {
   ];
 
   /// Paint your own pattern.
-  factory RubberTexture.custom(void Function(Canvas canvas, RubberTextureContext context) painter) = _CustomTexture;
+  factory RubberTexture.custom(
+    void Function(Canvas canvas, RubberTextureContext context) painter,
+  ) = _CustomTexture;
 
   /// Paint several textures on top of each other, first one at the bottom.
   factory RubberTexture.layered(List<RubberTexture> layers) = _LayeredTexture;
@@ -104,7 +114,8 @@ class _CustomTexture extends RubberTexture {
   const _CustomTexture(this.painter);
   final void Function(Canvas canvas, RubberTextureContext context) painter;
   @override
-  void paint(Canvas canvas, RubberTextureContext context) => painter(canvas, context);
+  void paint(Canvas canvas, RubberTextureContext context) =>
+      painter(canvas, context);
 }
 
 class _LayeredTexture extends RubberTexture {
@@ -154,9 +165,15 @@ class RubberGlitterTexture extends RubberTexture {
       final c = counts[b];
       if (c == 0) continue;
       paint
-        ..color = ctx.color.glitter.withValues(alpha: levelAlpha[b ~/ 2] * ctx.strength)
+        ..color = ctx.color.glitter.withValues(
+          alpha: levelAlpha[b ~/ 2] * ctx.strength,
+        )
         ..strokeWidth = b.isOdd ? 2.0 : 1.2;
-      canvas.drawRawPoints(ui.PointMode.points, Float32List.sublistView(g.buffers[b], 0, c * 2), paint);
+      canvas.drawRawPoints(
+        ui.PointMode.points,
+        Float32List.sublistView(g.buffers[b], 0, c * 2),
+        paint,
+      );
     }
     if (!stars) return;
     final st = g.stars;
@@ -164,12 +181,18 @@ class RubberGlitterTexture extends RubberTexture {
     final starPaint = Paint();
     for (var i = 0; i < g.starCount; i++) {
       final o = i * 6;
-      final raw = ctx.alive ? 0.5 + 0.5 * math.sin(t * st[o + 4] + st[o + 3]) : 0.7;
+      final raw = ctx.alive
+          ? 0.5 + 0.5 * math.sin(t * st[o + 4] + st[o + 3])
+          : 0.7;
       final tw = raw * raw * raw;
       final r = st[o + 2] * (0.45 + 0.75 * tw);
       final a = (0.3 + 0.7 * tw) * ctx.strength;
       final c = Offset(st[o] * w + tilt.dx * 3, st[o + 1] * h + tilt.dy * 3);
-      final tint = Color.lerp(ctx.color.colors.first, ctx.color.colors.last, st[o + 5])!;
+      final tint = Color.lerp(
+        ctx.color.colors.first,
+        ctx.color.colors.last,
+        st[o + 5],
+      )!;
       glowPaint
         ..color = Color.lerp(tint, _white, 0.3)!.withValues(alpha: 0.55 * a)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.7);
@@ -262,7 +285,10 @@ class RubberBubblesTexture extends RubberTexture {
       final rad = b[o + 2];
       final span = h + rad * 4;
       final y = h + rad * 2 - ((b[o + 1] * span + t * b[o + 3]) % span);
-      final x = b[o] * w + math.sin(t * b[o + 4] + b[o + 1] * 9) * b[o + 5] + ctx.tilt.dx * 2;
+      final x =
+          b[o] * w +
+          math.sin(t * b[o + 4] + b[o + 1] * 9) * b[o + 5] +
+          ctx.tilt.dx * 2;
       final fade = ((y + rad) / (h * 0.3)).clamp(0.0, 1.0) * ctx.strength;
       if (fade <= 0) continue;
       final c = Offset(x, y);
@@ -271,12 +297,20 @@ class RubberBubblesTexture extends RubberTexture {
       // Darker lower-right edge so bubbles read on light rubber too.
       ring
         ..strokeWidth = math.max(0.9, rad * 0.2)
-        ..color = ctx.color.deep.withValues(alpha: (ctx.darkRubber ? 0.2 : 0.38) * fade);
+        ..color = ctx.color.deep.withValues(
+          alpha: (ctx.darkRubber ? 0.2 : 0.38) * fade,
+        );
       canvas.drawCircle(c + Offset(rad * 0.08, rad * 0.1), rad, ring);
-      ring.color = _white.withValues(alpha: (ctx.darkRubber ? 0.45 : 0.75) * fade);
+      ring.color = _white.withValues(
+        alpha: (ctx.darkRubber ? 0.45 : 0.75) * fade,
+      );
       canvas.drawCircle(c, rad, ring);
       shine.color = _white.withValues(alpha: 0.85 * fade);
-      canvas.drawCircle(c + Offset(-rad * 0.36, -rad * 0.36), rad * 0.26, shine);
+      canvas.drawCircle(
+        c + Offset(-rad * 0.36, -rad * 0.36),
+        rad * 0.26,
+        shine,
+      );
     }
   }
 }
@@ -321,7 +355,8 @@ class RubberSprinklesTexture extends RubberTexture {
       ..strokeWidth = 2.6 * scale;
     final px = ctx.tilt.dx * 2.5, py = ctx.tilt.dy * 2.5;
     for (var o = 0; o < s.length; o += 5) {
-      final a = s[o + 2] + (ctx.alive ? math.sin(ctx.time * 0.7 + o) * 0.12 : 0);
+      final a =
+          s[o + 2] + (ctx.alive ? math.sin(ctx.time * 0.7 + o) * 0.12 : 0);
       final half = s[o + 3] * scale / 2;
       final d = Offset(math.cos(a) * half, math.sin(a) * half);
       final c = Offset(s[o] * w + px, s[o + 1] * h + py);
@@ -335,7 +370,12 @@ class RubberSprinklesTexture extends RubberTexture {
 
 /// A drifting grid of soft dots.
 class RubberPolkaTexture extends RubberTexture {
-  const RubberPolkaTexture({this.spacing = 20, this.radius = 3.6, this.color, this.drift = true});
+  const RubberPolkaTexture({
+    this.spacing = 20,
+    this.radius = 3.6,
+    this.color,
+    this.drift = true,
+  });
   final double spacing;
   final double radius;
 
@@ -364,7 +404,9 @@ class RubberPolkaTexture extends RubberTexture {
       Paint()
         ..strokeCap = StrokeCap.round
         ..strokeWidth = radius * 2
-        ..color = (color ?? ctx.color.rim).withValues(alpha: (ctx.darkRubber ? 0.2 : 0.5) * ctx.strength),
+        ..color = (color ?? ctx.color.rim).withValues(
+          alpha: (ctx.darkRubber ? 0.2 : 0.5) * ctx.strength,
+        ),
     );
   }
 }
@@ -373,7 +415,13 @@ class RubberPolkaTexture extends RubberTexture {
 
 /// Diagonal candy stripes that slowly scroll, like a barber pole.
 class RubberStripesTexture extends RubberTexture {
-  const RubberStripesTexture({this.width = 9, this.gap = 13, this.angle = -0.6, this.color, this.drift = true});
+  const RubberStripesTexture({
+    this.width = 9,
+    this.gap = 13,
+    this.angle = -0.6,
+    this.color,
+    this.drift = true,
+  });
   final double width;
   final double gap;
 
@@ -388,11 +436,18 @@ class RubberStripesTexture extends RubberTexture {
     final diag = math.sqrt(w * w + h * h);
     final period = width + gap;
     final offset = drift ? (ctx.time * 8) % period : 0.0;
-    final p = Paint()..color = (color ?? ctx.color.rim).withValues(alpha: (ctx.darkRubber ? 0.14 : 0.34) * ctx.strength);
+    final p = Paint()
+      ..color = (color ?? ctx.color.rim).withValues(
+        alpha: (ctx.darkRubber ? 0.14 : 0.34) * ctx.strength,
+      );
     canvas.save();
     canvas.translate(w / 2 + ctx.tilt.dx * 2, h / 2 + ctx.tilt.dy * 2);
     canvas.rotate(angle);
-    for (var x = -diag / 2 - period + offset; x < diag / 2 + period; x += period) {
+    for (
+      var x = -diag / 2 - period + offset;
+      x < diag / 2 + period;
+      x += period
+    ) {
       canvas.drawRect(Rect.fromLTWH(x, -diag / 2, width, diag), p);
     }
     canvas.restore();
@@ -434,9 +489,13 @@ class RubberMarbleTexture extends RubberTexture {
       final path = Path();
       for (var x = -10.0; x <= w + 10; x += 5) {
         final u = x / w * math.pi * 2 * v[o + 2];
-        final y = v[o] * h +
+        final y =
+            v[o] * h +
             math.sin(u + v[o + 3] + t * v[o + 5]) * v[o + 1] * h +
-            math.sin(u * 2.3 + v[o + 3] * 1.7 - t * v[o + 5] * 0.6) * v[o + 1] * h * 0.35;
+            math.sin(u * 2.3 + v[o + 3] * 1.7 - t * v[o + 5] * 0.6) *
+                v[o + 1] *
+                h *
+                0.35;
         if (x == -10.0) {
           path.moveTo(x, y);
         } else {
@@ -445,7 +504,9 @@ class RubberMarbleTexture extends RubberTexture {
       }
       light
         ..strokeWidth = v[o + 4]
-        ..color = _white.withValues(alpha: (ctx.darkRubber ? 0.22 : 0.5) * ctx.strength);
+        ..color = _white.withValues(
+          alpha: (ctx.darkRubber ? 0.22 : 0.5) * ctx.strength,
+        );
       canvas.drawPath(path, light);
       canvas.drawPath(path.shift(Offset(0, v[o + 4] * 0.9 + 0.8)), dark);
     }
@@ -466,8 +527,18 @@ class RubberGrainTexture extends RubberTexture {
       final r = math.Random(ctx.seed + 51);
       final count = (w * h / 22 * density).round().clamp(30, 2600);
       return [
-        Float32List.fromList([for (var i = 0; i < count; i++) ...[r.nextDouble() * w, r.nextDouble() * h]]),
-        Float32List.fromList([for (var i = 0; i < count; i++) ...[r.nextDouble() * w, r.nextDouble() * h]]),
+        Float32List.fromList([
+          for (var i = 0; i < count; i++) ...[
+            r.nextDouble() * w,
+            r.nextDouble() * h,
+          ],
+        ]),
+        Float32List.fromList([
+          for (var i = 0; i < count; i++) ...[
+            r.nextDouble() * w,
+            r.nextDouble() * h,
+          ],
+        ]),
       ];
     });
     final p = Paint()

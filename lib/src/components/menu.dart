@@ -49,7 +49,9 @@ final Set<LogicalKeyboardKey> _modifierKeys = <LogicalKeyboardKey>{
 
 /// Whether a non-modifier key is held down right now, i.e. whether the
 /// current action (opening a menu) was triggered from the keyboard.
-bool _keyboardActive() => HardwareKeyboard.instance.logicalKeysPressed.any((k) => !_modifierKeys.contains(k));
+bool _keyboardActive() => HardwareKeyboard.instance.logicalKeysPressed.any(
+  (k) => !_modifierKeys.contains(k),
+);
 
 String? _plainText(Widget widget) {
   if (widget is Text) return widget.data ?? widget.textSpan?.toPlainText();
@@ -80,7 +82,8 @@ class _MenuRoot {
     final list = listNode;
     if (list == null || !list.hasFocus) return;
     final target = returnFocus;
-    final usable = target != null &&
+    final usable =
+        target != null &&
         target != list &&
         target.canRequestFocus &&
         (target.context?.mounted ?? false) &&
@@ -104,7 +107,8 @@ class _MenuRootScope extends InheritedWidget {
 
   final _MenuRoot root;
 
-  static _MenuRoot? maybeOf(BuildContext context) => context.getInheritedWidgetOfExactType<_MenuRootScope>()?.root;
+  static _MenuRoot? maybeOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<_MenuRootScope>()?.root;
 
   @override
   bool updateShouldNotify(_MenuRootScope oldWidget) => oldWidget.root != root;
@@ -188,7 +192,8 @@ class _RubberMenuAnchorState extends State<RubberMenuAnchor> {
   final _MenuRoot _root = _MenuRoot();
   MenuController? _internal;
 
-  MenuController get _controller => widget.controller ?? (_internal ??= MenuController());
+  MenuController get _controller =>
+      widget.controller ?? (_internal ??= MenuController());
 
   void _handleOpen() {
     _root
@@ -301,7 +306,9 @@ class _RubberMenuListState extends State<RubberMenuList> {
     _link?.trigger._childList = this;
     if (_link == null) _root?.listNode = _node;
     final keyboard = _link?.keyboard ?? _root?.openedByKeyboard ?? false;
-    if (widget.autofocus ?? (_link != null ? keyboard : _root != null)) _node.requestFocus();
+    if (widget.autofocus ?? (_link != null ? keyboard : _root != null)) {
+      _node.requestFocus();
+    }
     if (keyboard) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (mounted && _highlight == null) _step(1);
@@ -416,7 +423,9 @@ class _RubberMenuListState extends State<RubberMenuList> {
   void _childPanelEntered(_RubberSubmenuState trigger) {
     _graceTimer?.cancel();
     _graceTimer = null;
-    if (mounted && trigger.mounted && _highlight != trigger) setState(() => _highlight = trigger);
+    if (mounted && trigger.mounted && _highlight != trigger) {
+      setState(() => _highlight = trigger);
+    }
   }
 
   void _activate(_MenuEntryState entry, {required bool keyboard}) {
@@ -430,7 +439,9 @@ class _RubberMenuListState extends State<RubberMenuList> {
     final items = _ordered();
     if (items.isEmpty) return;
     final i = _highlight == null ? -1 : items.indexOf(_highlight!);
-    final next = i < 0 ? (delta > 0 ? 0 : items.length - 1) : (i + delta) % items.length;
+    final next = i < 0
+        ? (delta > 0 ? 0 : items.length - 1)
+        : (i + delta) % items.length;
     _moveTo(items[next]);
   }
 
@@ -444,7 +455,12 @@ class _RubberMenuListState extends State<RubberMenuList> {
     if (!_scroll.hasClients) return;
     final viewport = _viewportKey.currentContext?.findRenderObject();
     final box = entry.context.findRenderObject();
-    if (viewport is! RenderBox || box is! RenderBox || !viewport.hasSize || !box.hasSize) return;
+    if (viewport is! RenderBox ||
+        box is! RenderBox ||
+        !viewport.hasSize ||
+        !box.hasSize) {
+      return;
+    }
     final top = box.localToGlobal(Offset.zero, ancestor: viewport).dy;
     final bottom = top + box.size.height;
     final position = _scroll.position;
@@ -456,7 +472,9 @@ class _RubberMenuListState extends State<RubberMenuList> {
     } else {
       return;
     }
-    _scroll.jumpTo(target.clamp(position.minScrollExtent, position.maxScrollExtent));
+    _scroll.jumpTo(
+      target.clamp(position.minScrollExtent, position.maxScrollExtent),
+    );
   }
 
   /// Focus arrives from the parent list (ArrowRight / Enter on the trigger).
@@ -486,7 +504,9 @@ class _RubberMenuListState extends State<RubberMenuList> {
     _search += character.toLowerCase();
     var query = _search;
     // Pressing the same letter again cycles through the entries with it.
-    if (query.length > 1 && query.split('').every((c) => c == query[0])) query = query[0];
+    if (query.length > 1 && query.split('').every((c) => c == query[0])) {
+      query = query[0];
+    }
     final items = _ordered();
     if (items.isEmpty) return;
     final current = _highlight == null ? -1 : items.indexOf(_highlight!);
@@ -502,16 +522,20 @@ class _RubberMenuListState extends State<RubberMenuList> {
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
     final key = event.logicalKey;
     if (key == LogicalKeyboardKey.arrowDown) {
       _step(1);
     } else if (key == LogicalKeyboardKey.arrowUp) {
       _step(-1);
-    } else if (key == LogicalKeyboardKey.home || key == LogicalKeyboardKey.pageUp) {
+    } else if (key == LogicalKeyboardKey.home ||
+        key == LogicalKeyboardKey.pageUp) {
       final items = _ordered();
       if (items.isNotEmpty) _moveTo(items.first);
-    } else if (key == LogicalKeyboardKey.end || key == LogicalKeyboardKey.pageDown) {
+    } else if (key == LogicalKeyboardKey.end ||
+        key == LogicalKeyboardKey.pageDown) {
       final items = _ordered();
       if (items.isNotEmpty) _moveTo(items.last);
     } else if (key == LogicalKeyboardKey.arrowRight) {
@@ -527,7 +551,8 @@ class _RubberMenuListState extends State<RubberMenuList> {
       } else {
         _root?.onExit?.call(TraversalDirection.left);
       }
-    } else if (key == LogicalKeyboardKey.escape || key == LogicalKeyboardKey.tab) {
+    } else if (key == LogicalKeyboardKey.escape ||
+        key == LogicalKeyboardKey.tab) {
       if (_root == null) return KeyEventResult.ignored;
       _root!.close();
     } else if (key == LogicalKeyboardKey.enter ||
@@ -538,10 +563,15 @@ class _RubberMenuListState extends State<RubberMenuList> {
     } else {
       final ch = event.character;
       final hw = HardwareKeyboard.instance;
-      if (ch == null || ch.isEmpty || ch.codeUnitAt(0) < 0x20 || ch.codeUnitAt(0) == 0x7f) {
+      if (ch == null ||
+          ch.isEmpty ||
+          ch.codeUnitAt(0) < 0x20 ||
+          ch.codeUnitAt(0) == 0x7f) {
         return KeyEventResult.ignored;
       }
-      if (hw.isControlPressed || hw.isMetaPressed || hw.isAltPressed) return KeyEventResult.ignored;
+      if (hw.isControlPressed || hw.isMetaPressed || hw.isAltPressed) {
+        return KeyEventResult.ignored;
+      }
       _typeAhead(ch);
     }
     return KeyEventResult.handled;
@@ -552,8 +582,12 @@ class _RubberMenuListState extends State<RubberMenuList> {
     final theme = RubberTheme.of(context);
     final root = _root;
     final panelColor = widget.color ?? root?.color ?? theme.surface;
-    final baseHighlight = widget.highlightColor ?? root?.highlightColor ?? theme.secondary;
-    final style = widget.shortcutStyle ?? root?.shortcutStyle ?? RubberMenuShortcutStyle.text;
+    final baseHighlight =
+        widget.highlightColor ?? root?.highlightColor ?? theme.secondary;
+    final style =
+        widget.shortcutStyle ??
+        root?.shortcutStyle ??
+        RubberMenuShortcutStyle.text;
     final destructive = _highlight?.entryDestructive ?? false;
     final blobColor = destructive ? theme.destructive : baseHighlight;
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -565,7 +599,9 @@ class _RubberMenuListState extends State<RubberMenuList> {
     );
     content = TweenAnimationBuilder<double>(
       tween: Tween<double>(end: destructive ? 1 : 0),
-      duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 180),
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 180),
       builder: (context, t, child) => RubberIndicator(
         active: _highlight,
         color: RubberColor.lerp(baseHighlight, theme.destructive, t),
@@ -587,7 +623,8 @@ class _RubberMenuListState extends State<RubberMenuList> {
       child: content,
     );
     content = ScrollConfiguration(
-      behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false, overscroll: false),
+      behavior: ScrollConfiguration.of(context)
+          .copyWith(scrollbars: false, overscroll: false),
       child: SingleChildScrollView(
         key: _viewportKey,
         controller: _scroll,
@@ -601,10 +638,18 @@ class _RubberMenuListState extends State<RubberMenuList> {
         child: IntrinsicWidth(child: content),
       );
     }
-    Widget panel = RubberPanel(width: widget.width, padding: EdgeInsets.zero, color: panelColor, child: content);
+    Widget panel = RubberPanel(
+      width: widget.width,
+      padding: EdgeInsets.zero,
+      color: panelColor,
+      child: content,
+    );
     final link = _link;
     if (link != null) {
-      panel = MouseRegion(onEnter: (_) => link.parent._childPanelEntered(link.trigger), child: panel);
+      panel = MouseRegion(
+        onEnter: (_) => link.parent._childPanelEntered(link.trigger),
+        child: panel,
+      );
     }
     return Semantics(
       container: true,
@@ -629,7 +674,8 @@ class _MenuListScope extends InheritedWidget {
   final RubberColor highlightColor;
   final RubberMenuShortcutStyle shortcutStyle;
 
-  static _MenuListScope? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_MenuListScope>();
+  static _MenuListScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_MenuListScope>();
 
   @override
   bool updateShouldNotify(_MenuListScope oldWidget) =>
@@ -641,13 +687,19 @@ class _MenuListScope extends InheritedWidget {
 
 /// Connects a submenu's list to the list (and entry) it was opened from.
 class _SubmenuLink extends InheritedWidget {
-  const _SubmenuLink({required this.parent, required this.trigger, required this.keyboard, required super.child});
+  const _SubmenuLink({
+    required this.parent,
+    required this.trigger,
+    required this.keyboard,
+    required super.child,
+  });
 
   final _RubberMenuListState parent;
   final _RubberSubmenuState trigger;
   final bool keyboard;
 
-  static _SubmenuLink? maybeOf(BuildContext context) => context.getInheritedWidgetOfExactType<_SubmenuLink>();
+  static _SubmenuLink? maybeOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<_SubmenuLink>();
 
   @override
   bool updateShouldNotify(_SubmenuLink oldWidget) => false;
@@ -724,12 +776,18 @@ class _MenuItemFrame extends StatelessWidget {
     final list = scope?.list;
     final highlighted = scope != null && scope.highlight == entry;
     final base = DefaultTextStyle.of(context).style.color ?? theme.foreground;
-    final ink = destructive ? (theme.glow ? theme.destructive.colors.first : theme.destructive.deep) : base;
+    final ink = destructive
+        ? (theme.glow ? theme.destructive.colors.first : theme.destructive.deep)
+        : base;
     final color = highlighted ? scope.highlightColor.on : ink;
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     final tail = <Widget>[
-      if (shortcut != null) _MenuShortcut(shortcut!, style: scope?.shortcutStyle ?? RubberMenuShortcutStyle.text),
+      if (shortcut != null)
+        _MenuShortcut(
+          shortcut!,
+          style: scope?.shortcutStyle ?? RubberMenuShortcutStyle.text,
+        ),
       if (shortcut != null && trailing != null) const SizedBox(width: 8),
       ?trailing,
     ];
@@ -745,18 +803,34 @@ class _MenuItemFrame extends StatelessWidget {
     );
     row = TweenAnimationBuilder<Color?>(
       tween: ColorTween(end: color),
-      duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 140),
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 140),
       builder: (context, c, child) => DefaultTextStyle.merge(
-        style: TextStyle(color: c, fontSize: 14, fontWeight: FontWeight.w500, height: 1.35),
-        child: IconTheme.merge(data: IconThemeData(color: c, size: 16), child: child!),
+        style: TextStyle(
+          color: c,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          height: 1.35,
+        ),
+        child: IconTheme.merge(
+          data: IconThemeData(color: c, size: 16),
+          child: child!,
+        ),
       ),
       child: row,
     );
     row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 34),
-      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7), child: row),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+        child: row,
+      ),
     );
-    row = RubberIndicatorTarget(id: entry, child: Opacity(opacity: enabled ? 1 : 0.5, child: row));
+    row = RubberIndicatorTarget(
+      id: entry,
+      child: Opacity(opacity: enabled ? 1 : 0.5, child: row),
+    );
 
     void tap() {
       if (list != null) {
@@ -769,7 +843,9 @@ class _MenuItemFrame extends StatelessWidget {
     row = GestureDetector(
       behavior: HitTestBehavior.opaque,
       excludeFromSemantics: true,
-      onTapDown: enabled && list != null ? (d) => list._pointerDown(entry, d.localPosition) : null,
+      onTapDown: enabled && list != null
+          ? (d) => list._pointerDown(entry, d.localPosition)
+          : null,
       onTap: enabled ? tap : null,
       child: row,
     );
@@ -850,7 +926,8 @@ class RubberMenuItem extends StatefulWidget {
   State<RubberMenuItem> createState() => _RubberMenuItemState();
 }
 
-class _RubberMenuItemState extends State<RubberMenuItem> with _MenuEntryState<RubberMenuItem> {
+class _RubberMenuItemState extends State<RubberMenuItem>
+    with _MenuEntryState<RubberMenuItem> {
   @override
   bool get entryEnabled => widget.enabled;
 
@@ -914,7 +991,8 @@ class RubberMenuCheckboxItem extends StatefulWidget {
   State<RubberMenuCheckboxItem> createState() => _RubberMenuCheckboxItemState();
 }
 
-class _RubberMenuCheckboxItemState extends State<RubberMenuCheckboxItem> with _MenuEntryState<RubberMenuCheckboxItem> {
+class _RubberMenuCheckboxItemState extends State<RubberMenuCheckboxItem>
+    with _MenuEntryState<RubberMenuCheckboxItem> {
   @override
   bool get entryEnabled => widget.enabled && widget.onChanged != null;
 
@@ -945,7 +1023,12 @@ class _RubberMenuCheckboxItemState extends State<RubberMenuCheckboxItem> with _M
 
 /// A set of [RubberMenuRadioItem]s of which one is selected.
 class RubberMenuRadioGroup<T> extends StatelessWidget {
-  const RubberMenuRadioGroup({super.key, required this.value, required this.onChanged, required this.children});
+  const RubberMenuRadioGroup({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    required this.children,
+  });
 
   final T? value;
 
@@ -961,20 +1044,29 @@ class RubberMenuRadioGroup<T> extends StatelessWidget {
       child: Semantics(
         container: true,
         explicitChildNodes: true,
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
       ),
     );
   }
 }
 
 class _MenuRadioScope<T> extends InheritedWidget {
-  const _MenuRadioScope({required this.value, required this.onChanged, required super.child});
+  const _MenuRadioScope({
+    required this.value,
+    required this.onChanged,
+    required super.child,
+  });
 
   final T? value;
   final ValueChanged<T>? onChanged;
 
   @override
-  bool updateShouldNotify(_MenuRadioScope<T> oldWidget) => oldWidget.value != value || oldWidget.onChanged != onChanged;
+  bool updateShouldNotify(_MenuRadioScope<T> oldWidget) =>
+      oldWidget.value != value || oldWidget.onChanged != onChanged;
 }
 
 /// One choice of a [RubberMenuRadioGroup]: a rubber dot pops in when selected.
@@ -1000,14 +1092,18 @@ class RubberMenuRadioItem<T> extends StatefulWidget {
   State<RubberMenuRadioItem<T>> createState() => _RubberMenuRadioItemState<T>();
 }
 
-class _RubberMenuRadioItemState<T> extends State<RubberMenuRadioItem<T>> with _MenuEntryState<RubberMenuRadioItem<T>> {
+class _RubberMenuRadioItemState<T> extends State<RubberMenuRadioItem<T>>
+    with _MenuEntryState<RubberMenuRadioItem<T>> {
   _MenuRadioScope<T>? _group;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _group = context.dependOnInheritedWidgetOfExactType<_MenuRadioScope<T>>();
-    assert(_group != null, 'RubberMenuRadioItem<$T> must be inside a RubberMenuRadioGroup<$T>.');
+    assert(
+      _group != null,
+      'RubberMenuRadioItem<$T> must be inside a RubberMenuRadioGroup<$T>.',
+    );
   }
 
   bool get _selected => _group?.value == widget.value;
@@ -1055,7 +1151,11 @@ class RubberMenuLabel extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.fromLTRB(inset ? 36 : 10, 7, 10, 5),
         child: DefaultTextStyle.merge(
-          style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, height: 1.3),
+          style: const TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w700,
+            height: 1.3,
+          ),
           child: child,
         ),
       ),
@@ -1074,7 +1174,11 @@ class RubberMenuGroup extends StatelessWidget {
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
     );
   }
 }
@@ -1088,8 +1192,12 @@ class RubberMenuSeparator extends StatefulWidget {
   State<RubberMenuSeparator> createState() => _RubberMenuSeparatorState();
 }
 
-class _RubberMenuSeparatorState extends State<RubberMenuSeparator> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+class _RubberMenuSeparatorState extends State<RubberMenuSeparator>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
   double _at = 0.5;
   double _direction = 1;
 
@@ -1124,8 +1232,12 @@ class _RubberMenuSeparatorState extends State<RubberMenuSeparator> with SingleTi
             anim: _c,
             at: _at,
             direction: _direction,
-            shade: theme.glow ? const Color(0xB3000000) : panel.deep.withValues(alpha: 0.28),
-            light: theme.glow ? panel.rim.withValues(alpha: 0.14) : const Color(0xE6FFFFFF),
+            shade: theme.glow
+                ? const Color(0xB3000000)
+                : panel.deep.withValues(alpha: 0.28),
+            light: theme.glow
+                ? panel.rim.withValues(alpha: 0.14)
+                : const Color(0xE6FFFFFF),
           ),
           child: const SizedBox(height: 8),
         ),
@@ -1155,7 +1267,9 @@ class _GroovePainter extends CustomPainter {
     if (length <= 0) return;
     final mid = size.height / 2;
     final t = anim.value;
-    final amp = anim.isAnimating ? 2.6 * direction * math.exp(-4.5 * t) * math.cos(t * 30) * (1 - t) : 0.0;
+    final amp = anim.isAnimating
+        ? 2.6 * direction * math.exp(-4.5 * t) * math.cos(t * 30) * (1 - t)
+        : 0.0;
     final x0 = at * length;
     final sigma = math.min(60.0, length * 0.3);
 
@@ -1177,17 +1291,26 @@ class _GroovePainter extends CustomPainter {
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
-    canvas.drawPath(line(-0.4), paint
-      ..strokeWidth = 1.5
-      ..color = shade);
-    canvas.drawPath(line(1.2), paint
-      ..strokeWidth = 1.0
-      ..color = light);
+    canvas.drawPath(
+      line(-0.4),
+      paint
+        ..strokeWidth = 1.5
+        ..color = shade,
+    );
+    canvas.drawPath(
+      line(1.2),
+      paint
+        ..strokeWidth = 1.0
+        ..color = light,
+    );
   }
 
   @override
   bool shouldRepaint(_GroovePainter old) =>
-      old.shade != shade || old.light != light || old.at != at || old.direction != direction;
+      old.shade != shade ||
+      old.light != light ||
+      old.at != at ||
+      old.direction != direction;
 }
 
 /// An entry that opens a nested menu to its side.
@@ -1225,7 +1348,8 @@ class RubberSubmenu extends StatefulWidget {
   State<RubberSubmenu> createState() => _RubberSubmenuState();
 }
 
-class _RubberSubmenuState extends State<RubberSubmenu> with _MenuEntryState<RubberSubmenu> {
+class _RubberSubmenuState extends State<RubberSubmenu>
+    with _MenuEntryState<RubberSubmenu> {
   final MenuController _controller = MenuController();
   Timer? _openTimer;
   bool _keyboardOpen = false;
@@ -1240,7 +1364,8 @@ class _RubberSubmenuState extends State<RubberSubmenu> with _MenuEntryState<Rubb
   String? get entryText => widget.textValue ?? _plainText(widget.label);
 
   @override
-  void entryActivate({required bool keyboard}) => openSubmenu(keyboard: keyboard);
+  void entryActivate({required bool keyboard}) =>
+      openSubmenu(keyboard: keyboard);
 
   void openSubmenu({required bool keyboard}) {
     cancelScheduledOpen();
@@ -1294,7 +1419,14 @@ class _RubberSubmenuState extends State<RubberSubmenu> with _MenuEntryState<Rubb
           shortcutStyle: list?.widget.shortcutStyle,
           children: widget.children,
         );
-        if (list != null) menu = _SubmenuLink(parent: list, trigger: this, keyboard: _keyboardOpen, child: menu);
+        if (list != null) {
+          menu = _SubmenuLink(
+            parent: list,
+            trigger: this,
+            keyboard: _keyboardOpen,
+            child: menu,
+          );
+        }
         // Line the first entry up with the trigger.
         return Transform.translate(offset: const Offset(0, -5), child: menu);
       },
@@ -1323,9 +1455,12 @@ class _SettlePing extends StatefulWidget {
   State<_SettlePing> createState() => _SettlePingState();
 }
 
-class _SettlePingState extends State<_SettlePing> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 650))
-    ..forward();
+class _SettlePingState extends State<_SettlePing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 650),
+  )..forward();
 
   @override
   void dispose() {
@@ -1350,7 +1485,10 @@ class _PingPainter extends CustomPainter {
 /// Splits `⇧⌘P` into `⇧`, `⌘`, `P` and `Ctrl+Shift+K` into its parts.
 List<String> _splitKeys(String shortcut) {
   if (shortcut.length > 1 && shortcut.contains('+')) {
-    return [for (final p in shortcut.split('+')) if (p.trim().isNotEmpty) p.trim()];
+    return [
+      for (final p in shortcut.split('+'))
+        if (p.trim().isNotEmpty) p.trim(),
+    ];
   }
   const symbols = {0x2318, 0x21E7, 0x2325, 0x2303, 0x238B, 0x232B, 0x21B5};
   final keys = <String>[];
@@ -1380,7 +1518,10 @@ class _MenuShortcut extends StatelessWidget {
   Widget build(BuildContext context) {
     if (style == RubberMenuShortcutStyle.keycaps) {
       return ExcludeSemantics(
-        child: RubberKbdGroup(keys: [for (final k in _splitKeys(text)) RubberKbd(k)], separator: null),
+        child: RubberKbdGroup(
+          keys: [for (final k in _splitKeys(text)) RubberKbd(k)],
+          separator: null,
+        ),
       );
     }
     final color = DefaultTextStyle.of(context).style.color;
@@ -1407,7 +1548,8 @@ class _MenuCheck extends StatefulWidget {
   State<_MenuCheck> createState() => _MenuCheckState();
 }
 
-class _MenuCheckState extends State<_MenuCheck> with SingleTickerProviderStateMixin {
+class _MenuCheckState extends State<_MenuCheck>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 520),
@@ -1452,7 +1594,8 @@ class _MenuCheckState extends State<_MenuCheck> with SingleTickerProviderStateMi
 }
 
 class _CheckPainter extends CustomPainter {
-  _CheckPainter({required this.anim, required this.color, required this.dash}) : super(repaint: anim);
+  _CheckPainter({required this.anim, required this.color, required this.dash})
+    : super(repaint: anim);
 
   final AnimationController anim;
   final Color color;
@@ -1463,7 +1606,9 @@ class _CheckPainter extends CustomPainter {
     final v = anim.value;
     if (v <= 0.001) return;
     final reversing = anim.status == AnimationStatus.reverse;
-    final scale = reversing ? 0.5 + 0.5 * v : 1 - math.exp(-6 * v) * math.cos(11 * v) * (1 - v) * 0.8;
+    final scale = reversing
+        ? 0.5 + 0.5 * v
+        : 1 - math.exp(-6 * v) * math.cos(11 * v) * (1 - v) * 0.8;
     final progress = reversing ? 1.0 : ((v - 0.1) / 0.45).clamp(0.0, 1.0);
     final w = size.width;
     canvas.save();
@@ -1472,14 +1617,16 @@ class _CheckPainter extends CustomPainter {
     canvas.translate(-w / 2, -w / 2);
     final path = dash
         ? (Path()
-          ..moveTo(w * 0.25, w * 0.5)
-          ..lineTo(w * 0.75, w * 0.5))
+            ..moveTo(w * 0.25, w * 0.5)
+            ..lineTo(w * 0.75, w * 0.5))
         : (Path()
-          ..moveTo(w * 0.2, w * 0.53)
-          ..lineTo(w * 0.42, w * 0.74)
-          ..lineTo(w * 0.82, w * 0.28));
+            ..moveTo(w * 0.2, w * 0.53)
+            ..lineTo(w * 0.42, w * 0.74)
+            ..lineTo(w * 0.82, w * 0.28));
     final drawn = Path();
-    var remaining = path.computeMetrics().fold<double>(0, (a, m) => a + m.length) * progress;
+    var remaining =
+        path.computeMetrics().fold<double>(0, (a, m) => a + m.length) *
+        progress;
     for (final m in path.computeMetrics()) {
       final len = math.min(remaining, m.length);
       drawn.addPath(m.extractPath(0, len), Offset.zero);
@@ -1499,7 +1646,8 @@ class _CheckPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CheckPainter old) => old.color != color || old.dash != dash || old.anim != anim;
+  bool shouldRepaint(_CheckPainter old) =>
+      old.color != color || old.dash != dash || old.anim != anim;
 }
 
 /// Dot of a [RubberMenuRadioItem]: a glossy bead that pops in when selected.
@@ -1512,7 +1660,8 @@ class _MenuRadioDot extends StatefulWidget {
   State<_MenuRadioDot> createState() => _MenuRadioDotState();
 }
 
-class _MenuRadioDotState extends State<_MenuRadioDot> with SingleTickerProviderStateMixin {
+class _MenuRadioDotState extends State<_MenuRadioDot>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -1543,7 +1692,10 @@ class _MenuRadioDotState extends State<_MenuRadioDot> with SingleTickerProviderS
   Widget build(BuildContext context) {
     final color = IconTheme.of(context).color ?? const Color(0xFF000000);
     return RepaintBoundary(
-      child: CustomPaint(size: const Size.square(16), painter: _DotPainter(anim: _c, color: color)),
+      child: CustomPaint(
+        size: const Size.square(16),
+        painter: _DotPainter(anim: _c, color: color),
+      ),
     );
   }
 }
@@ -1564,12 +1716,21 @@ class _DotPainter extends CustomPainter {
     final r = 4.2 * scale;
     // Squash a little while it lands, like a drop of rubber.
     final squash = reversing ? 0.0 : math.exp(-5 * v) * math.sin(14 * v) * 0.25;
-    final rect = Rect.fromCenter(center: c, width: 2 * r * (1 + squash), height: 2 * r * (1 - squash));
-    canvas.drawOval(rect, Paint()..color = color.withValues(alpha: color.a * (reversing ? v : 1)));
+    final rect = Rect.fromCenter(
+      center: c,
+      width: 2 * r * (1 + squash),
+      height: 2 * r * (1 - squash),
+    );
+    canvas.drawOval(
+      rect,
+      Paint()..color = color.withValues(alpha: color.a * (reversing ? v : 1)),
+    );
     canvas.drawCircle(
       c + Offset(-r * 0.32, -r * 0.36),
       r * 0.32,
-      Paint()..color = const Color(0x66FFFFFF).withValues(alpha: 0.4 * (reversing ? v : 1)),
+      Paint()
+        ..color = const Color(0x66FFFFFF)
+            .withValues(alpha: 0.4 * (reversing ? v : 1)),
     );
   }
 

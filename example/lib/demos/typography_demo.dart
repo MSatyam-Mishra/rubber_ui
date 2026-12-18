@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo typographyDemo = Demo(
   name: 'Typography',
   group: 'Display',
-  description: 'Styles for headings, paragraphs, quotes, lists and inline code. Holographic headings shimmer with '
+  description:
+      'Styles for headings, paragraphs, quotes, lists and inline code. Holographic headings shimmer with '
       'the primary gradient; quote bars, code wells and list beads are little pieces of rubber.',
   builder: _build,
 );
@@ -28,7 +29,10 @@ class _Article extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
-    final bold = TextStyle(fontWeight: FontWeight.w700, color: theme.foreground);
+    final bold = TextStyle(
+      fontWeight: FontWeight.w700,
+      color: theme.foreground,
+    );
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 680),
       child: Column(
@@ -47,11 +51,14 @@ class _Article extends StatelessWidget {
             TextSpan(
               children: [
                 const TextSpan(
-                  text: 'Queen Elastica, a practical ruler, gathered her advisors and proposed a solution: every '
+                  text:
+                      'Queen Elastica, a practical ruler, gathered her advisors and proposed a solution: every '
                       'citizen would donate one ',
                 ),
                 TextSpan(text: 'squeaky toy', style: bold),
-                const TextSpan(text: ' a week to the royal melting pot. She even wrote the decree herself, in a file called '),
+                const TextSpan(
+                  text: ' a week to the royal melting pot. She even wrote the decree herself, in a file called ',
+                ),
                 RubberInlineCode.span('decree.dart'),
                 const TextSpan(text: ', and pinned it to the palace door.'),
               ],
@@ -65,7 +72,9 @@ class _Article extends StatelessWidget {
           const SizedBox(height: 30),
           const RubberHeading('The Squeak Tax', level: 3),
           const SizedBox(height: 12),
-          const RubberParagraph('The donation was collected in tiers, depending on how loudly a toy squeaked:'),
+          const RubberParagraph(
+            'The donation was collected in tiers, depending on how loudly a toy squeaked:',
+          ),
           const SizedBox(height: 12),
           const RubberList(
             items: [
@@ -82,7 +91,9 @@ class _Article extends StatelessWidget {
           const SizedBox(height: 30),
           const RubberHeading('The Recipe', level: 3),
           const SizedBox(height: 12),
-          const RubberParagraph('The royal chemist, who had been waiting for this moment all her life, wrote it down:'),
+          const RubberParagraph(
+            'The royal chemist, who had been waiting for this moment all her life, wrote it down:',
+          ),
           const SizedBox(height: 12),
           RubberList(
             ordered: true,
@@ -145,20 +156,36 @@ class _TextStyles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget row(String name, Widget sample) => Padding(
-          padding: const EdgeInsets.only(bottom: 14),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(width: 104, child: Padding(padding: const EdgeInsets.only(top: 3), child: DemoCaption(name))),
-              Expanded(child: sample),
-            ],
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 104,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: DemoCaption(name),
+            ),
           ),
-        );
+          Expanded(child: sample),
+        ],
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        row('Lead', const RubberLead('A modal dialog that interrupts the user with important content.')),
-        row('Paragraph', const RubberParagraph('The king, seeing how much happier his subjects were, repealed the tax.')),
+        row(
+          'Lead',
+          const RubberLead(
+            'A modal dialog that interrupts the user with important content.',
+          ),
+        ),
+        row(
+          'Paragraph',
+          const RubberParagraph(
+            'The king, seeing how much happier his subjects were, repealed the tax.',
+          ),
+        ),
         row('Large', const RubberLarge('Are you absolutely sure?')),
         row('Small', const RubberSmall('Email address')),
         row('Muted', const RubberMuted('Enter your email address.')),

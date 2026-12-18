@@ -52,13 +52,22 @@ class _LabelDemoState extends State<_LabelDemo> {
             title: 'With a checkbox',
             child: Row(
               children: [
-                RubberCheckbox(value: _terms, onChanged: (v) => setState(() => _terms = v ?? false)),
+                RubberCheckbox(
+                  value: _terms,
+                  onChanged: (v) => setState(() => _terms = v ?? false),
+                ),
                 const SizedBox(width: 10),
-                RubberLabel('Accept terms and conditions', onTap: () => setState(() => _terms = !_terms)),
+                RubberLabel(
+                  'Accept terms and conditions',
+                  onTap: () => setState(() => _terms = !_terms),
+                ),
               ],
             ),
           ),
-          const DemoSection(title: 'Disabled', child: RubberLabel('Not available', disabled: true)),
+          const DemoSection(
+            title: 'Disabled',
+            child: RubberLabel('Not available', disabled: true),
+          ),
         ],
       ),
     );

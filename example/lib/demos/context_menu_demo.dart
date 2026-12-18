@@ -8,7 +8,8 @@ import '../gallery.dart';
 const Demo contextMenuDemo = Demo(
   name: 'Context Menu',
   group: 'Navigation',
-  description: 'Displays a menu at the pointer, triggered by a right click or a long press. The area dents where '
+  description:
+      'Displays a menu at the pointer, triggered by a right click or a long press. The area dents where '
       'you clicked, the rubber panel pops out right under the pointer and a goo blob follows the highlighted item.',
   builder: _build,
 );
@@ -33,15 +34,19 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
 
   void _pick(String what) => setState(() => _last = 'Selected: $what');
 
-  RubberMenuItem _item(String label, {String? shortcut, bool enabled = true, bool destructive = false}) =>
-      RubberMenuItem(
-        inset: true,
-        shortcut: shortcut,
-        enabled: enabled,
-        destructive: destructive,
-        onSelected: () => _pick(label),
-        child: Text(label),
-      );
+  RubberMenuItem _item(
+    String label, {
+    String? shortcut,
+    bool enabled = true,
+    bool destructive = false,
+  }) => RubberMenuItem(
+    inset: true,
+    shortcut: shortcut,
+    enabled: enabled,
+    destructive: destructive,
+    onSelected: () => _pick(label),
+    child: Text(label),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +56,8 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
       children: [
         DemoSection(
           title: 'Browser menu',
-          description: 'Shortcuts as rubber keycaps, a submenu, checkbox items and a radio group. Right click '
+          description:
+              'Shortcuts as rubber keycaps, a submenu, checkbox items and a radio group. Right click '
               'somewhere else in the area and the menu pops again at the new spot.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,13 +77,30 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
                       label: const Text('More Tools'),
                       width: 210,
                       children: [
-                        RubberMenuItem(shortcut: '⇧⌘S', onSelected: () => _pick('Save Page'), child: const Text('Save Page...')),
-                        RubberMenuItem(onSelected: () => _pick('Create Shortcut'), child: const Text('Create Shortcut...')),
-                        RubberMenuItem(onSelected: () => _pick('Name Window'), child: const Text('Name Window...')),
+                        RubberMenuItem(
+                          shortcut: '⇧⌘S',
+                          onSelected: () => _pick('Save Page'),
+                          child: const Text('Save Page...'),
+                        ),
+                        RubberMenuItem(
+                          onSelected: () => _pick('Create Shortcut'),
+                          child: const Text('Create Shortcut...'),
+                        ),
+                        RubberMenuItem(
+                          onSelected: () => _pick('Name Window'),
+                          child: const Text('Name Window...'),
+                        ),
                         const RubberMenuSeparator(),
-                        RubberMenuItem(onSelected: () => _pick('Developer Tools'), child: const Text('Developer Tools')),
+                        RubberMenuItem(
+                          onSelected: () => _pick('Developer Tools'),
+                          child: const Text('Developer Tools'),
+                        ),
                         const RubberMenuSeparator(),
-                        RubberMenuItem(destructive: true, onSelected: () => _pick('Delete'), child: const Text('Delete')),
+                        RubberMenuItem(
+                          destructive: true,
+                          onSelected: () => _pick('Delete'),
+                          child: const Text('Delete'),
+                        ),
                       ],
                     ),
                     const RubberMenuSeparator(),
@@ -98,8 +121,14 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
                       value: _person,
                       onChanged: (v) => setState(() => _person = v),
                       children: const [
-                        RubberMenuRadioItem(value: 'pedro', child: Text('Pedro Duarte')),
-                        RubberMenuRadioItem(value: 'colm', child: Text('Colm Tuite')),
+                        RubberMenuRadioItem(
+                          value: 'pedro',
+                          child: Text('Pedro Duarte'),
+                        ),
+                        RubberMenuRadioItem(
+                          value: 'colm',
+                          child: Text('Colm Tuite'),
+                        ),
                       ],
                     ),
                   ],
@@ -119,11 +148,22 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              RubberIcon(RubberIcons.moreHorizontal, color: theme.mutedForeground),
+                              RubberIcon(
+                                RubberIcons.moreHorizontal,
+                                color: theme.mutedForeground,
+                              ),
                               const SizedBox(height: 6),
-                              Text('Right click here', style: theme.typography.large),
+                              Text(
+                                'Right click here',
+                                style: theme.typography.large,
+                              ),
                               const SizedBox(height: 2),
-                              Text('or long-press on a touch screen', style: theme.typography.muted.copyWith(fontSize: 13)),
+                              Text(
+                                'or long-press on a touch screen',
+                                style: theme.typography.muted.copyWith(
+                                  fontSize: 13,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -133,8 +173,10 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
                 ),
               ),
               const SizedBox(height: 12),
-              DemoCaption('$_last  Bookmarks: ${_bookmarks ? 'shown' : 'hidden'}, full URLs: '
-                  '${_fullUrls ? 'on' : 'off'}, person: ${_person == 'pedro' ? 'Pedro Duarte' : 'Colm Tuite'}.'),
+              DemoCaption(
+                '$_last  Bookmarks: ${_bookmarks ? 'shown' : 'hidden'}, full URLs: '
+                '${_fullUrls ? 'on' : 'off'}, person: ${_person == 'pedro' ? 'Pedro Duarte' : 'Colm Tuite'}.',
+              ),
             ],
           ),
         ),
@@ -169,15 +211,33 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
     return RubberContextMenu(
       onOpen: (position) => controller.poke(position, 0.8),
       children: [
-        RubberMenuItem(leading: const RubberIcon(RubberIcons.eye), onSelected: () => act('Opened'), child: const Text('Open')),
-        RubberMenuItem(leading: const RubberIcon(RubberIcons.pencil), onSelected: () => act('Renamed'), child: const Text('Rename')),
-        RubberMenuItem(leading: const RubberIcon(RubberIcons.copy), onSelected: () => act('Duplicated'), child: const Text('Duplicate')),
+        RubberMenuItem(
+          leading: const RubberIcon(RubberIcons.eye),
+          onSelected: () => act('Opened'),
+          child: const Text('Open'),
+        ),
+        RubberMenuItem(
+          leading: const RubberIcon(RubberIcons.pencil),
+          onSelected: () => act('Renamed'),
+          child: const Text('Rename'),
+        ),
+        RubberMenuItem(
+          leading: const RubberIcon(RubberIcons.copy),
+          onSelected: () => act('Duplicated'),
+          child: const Text('Duplicate'),
+        ),
         RubberSubmenu(
           leading: const RubberIcon(RubberIcons.share),
           label: const Text('Share'),
           children: [
-            RubberMenuItem(onSelected: () => act('Mailed'), child: const Text('Email')),
-            RubberMenuItem(onSelected: () => act('Copied a link to'), child: const Text('Copy link')),
+            RubberMenuItem(
+              onSelected: () => act('Mailed'),
+              child: const Text('Email'),
+            ),
+            RubberMenuItem(
+              onSelected: () => act('Copied a link to'),
+              child: const Text('Copy link'),
+            ),
           ],
         ),
         const RubberMenuSeparator(),
@@ -200,7 +260,12 @@ class _ContextMenuDemoState extends State<_ContextMenuDemo> {
             children: [
               RubberIcon(icon, size: 28),
               const SizedBox(height: 8),
-              Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
             ],
           ),
         ),
@@ -218,7 +283,10 @@ class _DashedBorder extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rrect = RRect.fromRectAndRadius((Offset.zero & size).deflate(1), Radius.circular(radius));
+    final rrect = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(1),
+      Radius.circular(radius),
+    );
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5
@@ -227,11 +295,15 @@ class _DashedBorder extends CustomPainter {
     for (final metric in (Path()..addRRect(rrect)).computeMetrics()) {
       const dash = 7.0, gap = 6.0;
       for (var d = 0.0; d < metric.length; d += dash + gap) {
-        canvas.drawPath(metric.extractPath(d, math.min(d + dash, metric.length)), paint);
+        canvas.drawPath(
+          metric.extractPath(d, math.min(d + dash, metric.length)),
+          paint,
+        );
       }
     }
   }
 
   @override
-  bool shouldRepaint(_DashedBorder old) => old.color != color || old.radius != radius;
+  bool shouldRepaint(_DashedBorder old) =>
+      old.color != color || old.radius != radius;
 }

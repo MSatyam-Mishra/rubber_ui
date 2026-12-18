@@ -14,9 +14,12 @@ import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
 import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
 Widget app(Widget child) => RubberApp(
-      theme: RubberThemeData.light(alive: false),
-      home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
-    );
+  theme: RubberThemeData.light(alive: false),
+  home: Align(
+    alignment: Alignment.topLeft,
+    child: Padding(padding: const EdgeInsets.all(40), child: child),
+  ),
+);
 
 Future<void> frames(WidgetTester t, [int n = 20]) async {
   for (var i = 0; i < n; i++) {
@@ -28,32 +31,44 @@ final DateTime today = DateTime(2026, 12, 18);
 
 void main() {
   group('RubberCalendar', () {
-    testWidgets('single mode selects a day and moves the blob there', (tester) async {
+    testWidgets('single mode selects a day and moves the blob there', (
+      tester,
+    ) async {
       DateTime? picked;
-      await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => RubberCalendar(
-          today: today,
-          selected: picked,
-          onSelected: (d) => setState(() => picked = d),
+      await tester.pumpWidget(
+        app(
+          StatefulBuilder(
+            builder: (context, setState) => RubberCalendar(
+              today: today,
+              selected: picked,
+              onSelected: (d) => setState(() => picked = d),
+            ),
+          ),
         ),
-      )));
+      );
       await frames(tester);
       expect(find.text('December 2026'), findsOneWidget);
       await tester.tap(find.text('10').first);
       await frames(tester);
       expect(picked, DateTime(2026, 12, 10));
-      final indicator = tester.widget<RubberIndicator>(find.byType(RubberIndicator));
+      final indicator = tester.widget<RubberIndicator>(
+        find.byType(RubberIndicator),
+      );
       expect(indicator.active, DateTime(2026, 12, 10));
     });
 
     testWidgets('navigates months with buttons and keyboard', (tester) async {
       DateTime? month;
-      await tester.pumpWidget(app(RubberCalendar(
-        today: today,
-        onSelected: (_) {},
-        onMonthChanged: (m) => month = m,
-        autofocus: true,
-      )));
+      await tester.pumpWidget(
+        app(
+          RubberCalendar(
+            today: today,
+            onSelected: (_) {},
+            onMonthChanged: (m) => month = m,
+            autofocus: true,
+          ),
+        ),
+      );
       await frames(tester);
       await tester.tap(find.bySemanticsLabel('Next month'));
       await frames(tester);
@@ -71,11 +86,15 @@ void main() {
 
     testWidgets('keyboard arrows move focus and Enter selects', (tester) async {
       DateTime? picked;
-      await tester.pumpWidget(app(RubberCalendar(
-        today: today,
-        autofocus: true,
-        onSelected: (d) => picked = d,
-      )));
+      await tester.pumpWidget(
+        app(
+          RubberCalendar(
+            today: today,
+            autofocus: true,
+            onSelected: (d) => picked = d,
+          ),
+        ),
+      );
       await frames(tester);
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
@@ -93,13 +112,18 @@ void main() {
 
     testWidgets('disabled days, min and max cannot be picked', (tester) async {
       final picked = <DateTime>[];
-      await tester.pumpWidget(app(RubberCalendar(
-        today: today,
-        minDate: DateTime(2026, 12, 5),
-        maxDate: DateTime(2026, 12, 28),
-        isDayDisabled: (d) => d.weekday == DateTime.saturday || d.weekday == DateTime.sunday,
-        onSelected: picked.add,
-      )));
+      await tester.pumpWidget(
+        app(
+          RubberCalendar(
+            today: today,
+            minDate: DateTime(2026, 12, 5),
+            maxDate: DateTime(2026, 12, 28),
+            isDayDisabled: (d) =>
+                d.weekday == DateTime.saturday || d.weekday == DateTime.sunday,
+            onSelected: picked.add,
+          ),
+        ),
+      );
       await frames(tester);
       await tester.tap(find.text('3').first); // before min
       await tester.tap(find.text('19').first); // saturday
@@ -116,14 +140,18 @@ void main() {
 
     testWidgets('multiple mode toggles days', (tester) async {
       Set<DateTime> days = {};
-      await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => RubberCalendar(
-          mode: RubberCalendarMode.multiple,
-          today: today,
-          selectedDays: days,
-          onSelectedDaysChanged: (d) => setState(() => days = d),
+      await tester.pumpWidget(
+        app(
+          StatefulBuilder(
+            builder: (context, setState) => RubberCalendar(
+              mode: RubberCalendarMode.multiple,
+              today: today,
+              selectedDays: days,
+              onSelectedDaysChanged: (d) => setState(() => days = d),
+            ),
+          ),
         ),
-      )));
+      );
       await frames(tester);
       await tester.tap(find.text('8').first);
       await tester.pump(const Duration(milliseconds: 50));
@@ -131,24 +159,34 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
       await tester.tap(find.text('12').first);
       await frames(tester);
-      expect(days, {DateTime(2026, 12, 8), DateTime(2026, 12, 9), DateTime(2026, 12, 12)});
+      expect(days, {
+        DateTime(2026, 12, 8),
+        DateTime(2026, 12, 9),
+        DateTime(2026, 12, 12),
+      });
       await tester.tap(find.text('9').first);
       await frames(tester);
       expect(days, {DateTime(2026, 12, 8), DateTime(2026, 12, 12)});
     });
 
-    testWidgets('range mode picks start then end across two months', (tester) async {
+    testWidgets('range mode picks start then end across two months', (
+      tester,
+    ) async {
       RubberCalendarRange? range;
-      await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => RubberCalendar(
-          mode: RubberCalendarMode.range,
-          numberOfMonths: 2,
-          today: today,
-          showOutsideDays: false,
-          selectedRange: range,
-          onRangeChanged: (r) => setState(() => range = r),
+      await tester.pumpWidget(
+        app(
+          StatefulBuilder(
+            builder: (context, setState) => RubberCalendar(
+              mode: RubberCalendarMode.range,
+              numberOfMonths: 2,
+              today: today,
+              showOutsideDays: false,
+              selectedRange: range,
+              onRangeChanged: (r) => setState(() => range = r),
+            ),
+          ),
         ),
-      )));
+      );
       await frames(tester);
       expect(find.text('December 2026'), findsOneWidget);
       expect(find.text('January 2027'), findsOneWidget);
@@ -164,7 +202,13 @@ void main() {
       await frames(tester, 5);
       await tester.tap(find.text('4').last);
       await frames(tester);
-      expect(range, RubberCalendarRange(start: DateTime(2026, 12, 28), end: DateTime(2027, 1, 4)));
+      expect(
+        range,
+        RubberCalendarRange(
+          start: DateTime(2026, 12, 28),
+          end: DateTime(2027, 1, 4),
+        ),
+      );
       expect(range!.lengthInDays, 8);
       expect(range!.contains(DateTime(2027, 1, 1, 15)), isTrue);
       // A third tap starts over.
@@ -173,8 +217,12 @@ void main() {
       expect(range, RubberCalendarRange(start: DateTime(2026, 12, 10)));
     });
 
-    testWidgets('read-only without a callback and Sunday weeks', (tester) async {
-      await tester.pumpWidget(app(RubberCalendar(today: today, weekStartsOn: DateTime.sunday)));
+    testWidgets('read-only without a callback and Sunday weeks', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        app(RubberCalendar(today: today, weekStartsOn: DateTime.sunday)),
+      );
       await frames(tester);
       expect(find.text('Su'), findsOneWidget);
       final first = tester.getTopLeft(find.text('Su'));
@@ -182,11 +230,16 @@ void main() {
       expect(first.dx, lessThan(second.dx));
       await tester.tap(find.text('10').first);
       await frames(tester);
-      expect(tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active, isNull);
+      expect(
+        tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active,
+        isNull,
+      );
     });
 
     testWidgets('year picker jumps to another year', (tester) async {
-      await tester.pumpWidget(app(RubberCalendar(today: today, yearPicker: true, onSelected: (_) {})));
+      await tester.pumpWidget(
+        app(RubberCalendar(today: today, yearPicker: true, onSelected: (_) {})),
+      );
       await frames(tester);
       await tester.tap(find.text('December 2026'));
       await frames(tester);
@@ -202,13 +255,17 @@ void main() {
   group('RubberDatePicker', () {
     testWidgets('opens a calendar, picks a day and closes', (tester) async {
       DateTime? value;
-      await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => RubberDatePicker(
-          today: today,
-          value: value,
-          onChanged: (d) => setState(() => value = d),
+      await tester.pumpWidget(
+        app(
+          StatefulBuilder(
+            builder: (context, setState) => RubberDatePicker(
+              today: today,
+              value: value,
+              onChanged: (d) => setState(() => value = d),
+            ),
+          ),
         ),
-      )));
+      );
       expect(find.text('Pick a date'), findsOneWidget);
       await tester.tap(find.text('Pick a date'));
       await frames(tester);
@@ -222,14 +279,18 @@ void main() {
 
     testWidgets('presets pick a date', (tester) async {
       DateTime? value;
-      await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => RubberDatePicker(
-          today: today,
-          value: value,
-          presets: RubberDatePickerPreset.defaults,
-          onChanged: (d) => setState(() => value = d),
+      await tester.pumpWidget(
+        app(
+          StatefulBuilder(
+            builder: (context, setState) => RubberDatePicker(
+              today: today,
+              value: value,
+              presets: RubberDatePickerPreset.defaults,
+              onChanged: (d) => setState(() => value = d),
+            ),
+          ),
         ),
-      )));
+      );
       await tester.tap(find.text('Pick a date'));
       await frames(tester);
       await tester.tap(find.text('In a week'));
@@ -239,21 +300,29 @@ void main() {
     });
 
     testWidgets('disabled picker does not open', (tester) async {
-      await tester.pumpWidget(app(const RubberDatePicker(value: null, onChanged: null)));
+      await tester.pumpWidget(
+        app(const RubberDatePicker(value: null, onChanged: null)),
+      );
       await tester.tap(find.text('Pick a date'));
       await frames(tester);
       expect(find.byType(RubberCalendar), findsNothing);
     });
 
-    testWidgets('range picker closes once both ends are picked', (tester) async {
+    testWidgets('range picker closes once both ends are picked', (
+      tester,
+    ) async {
       RubberCalendarRange? value;
-      await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => RubberDateRangePicker(
-          today: today,
-          value: value,
-          onChanged: (r) => setState(() => value = r),
+      await tester.pumpWidget(
+        app(
+          StatefulBuilder(
+            builder: (context, setState) => RubberDateRangePicker(
+              today: today,
+              value: value,
+              onChanged: (r) => setState(() => value = r),
+            ),
+          ),
         ),
-      )));
+      );
       await tester.tap(find.text('Pick a date range'));
       await frames(tester);
       expect(find.text('January 2027'), findsOneWidget);
@@ -262,23 +331,39 @@ void main() {
       expect(find.byType(RubberCalendar), findsOneWidget);
       await tester.tap(find.text('23').first);
       await frames(tester, 30);
-      expect(value, RubberCalendarRange(start: DateTime(2026, 12, 21), end: DateTime(2026, 12, 23)));
+      expect(
+        value,
+        RubberCalendarRange(
+          start: DateTime(2026, 12, 21),
+          end: DateTime(2026, 12, 23),
+        ),
+      );
       expect(find.byType(RubberCalendar), findsNothing);
       expect(find.text('Dec 21, 2026 - Dec 23, 2026'), findsOneWidget);
     });
   });
 
   group('RubberCarousel', () {
-    List<Widget> slides(int n) => [for (var i = 1; i <= n; i++) Center(child: Text('Slide $i'))];
+    List<Widget> slides(int n) => [
+      for (var i = 1; i <= n; i++) Center(child: Text('Slide $i')),
+    ];
 
     testWidgets('arrows, dots and callbacks change the slide', (tester) async {
       final pages = <int>[];
       final controller = RubberCarouselController();
       addTearDown(controller.dispose);
-      await tester.pumpWidget(app(SizedBox(
-        width: 400,
-        child: RubberCarousel(items: slides(5), controller: controller, onPageChanged: pages.add),
-      )));
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 400,
+            child: RubberCarousel(
+              items: slides(5),
+              controller: controller,
+              onPageChanged: pages.add,
+            ),
+          ),
+        ),
+      );
       await frames(tester);
       expect(find.text('Slide 1'), findsOneWidget);
       expect(controller.pageCount, 5);
@@ -304,10 +389,14 @@ void main() {
     testWidgets('keyboard arrows step through slides', (tester) async {
       final controller = RubberCarouselController();
       addTearDown(controller.dispose);
-      await tester.pumpWidget(app(SizedBox(
-        width: 400,
-        child: RubberCarousel(items: slides(3), controller: controller),
-      )));
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 400,
+            child: RubberCarousel(items: slides(3), controller: controller),
+          ),
+        ),
+      );
       await frames(tester);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
@@ -323,15 +412,27 @@ void main() {
       expect(controller.page, 0);
     });
 
-    testWidgets('dragging past the edge stretches and springs back', (tester) async {
+    testWidgets('dragging past the edge stretches and springs back', (
+      tester,
+    ) async {
       final controller = RubberCarouselController();
       addTearDown(controller.dispose);
-      await tester.pumpWidget(app(SizedBox(
-        width: 400,
-        child: RubberCarousel(items: slides(3), controller: controller, showArrows: false),
-      )));
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 400,
+            child: RubberCarousel(
+              items: slides(3),
+              controller: controller,
+              showArrows: false,
+            ),
+          ),
+        ),
+      );
       await frames(tester);
-      final gesture = await tester.startGesture(tester.getCenter(find.text('Slide 1')));
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text('Slide 1')),
+      );
       for (var i = 0; i < 8; i++) {
         await gesture.moveBy(const Offset(20, 0));
         await tester.pump(const Duration(milliseconds: 16));
@@ -351,10 +452,19 @@ void main() {
     testWidgets('loops around both ends', (tester) async {
       final looping = RubberCarouselController();
       addTearDown(looping.dispose);
-      await tester.pumpWidget(app(SizedBox(
-        width: 500,
-        child: RubberCarousel(items: slides(3), controller: looping, loop: true, height: 120),
-      )));
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 500,
+            child: RubberCarousel(
+              items: slides(3),
+              controller: looping,
+              loop: true,
+              height: 120,
+            ),
+          ),
+        ),
+      );
       await frames(tester);
       looping.previous();
       await frames(tester);
@@ -371,10 +481,19 @@ void main() {
     testWidgets('shows several slides per view and autoplays', (tester) async {
       final multi = RubberCarouselController();
       addTearDown(multi.dispose);
-      await tester.pumpWidget(app(SizedBox(
-        width: 600,
-        child: RubberCarousel(items: slides(5), controller: multi, viewportFraction: 1 / 3, autoplay: const Duration(seconds: 2)),
-      )));
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 600,
+            child: RubberCarousel(
+              items: slides(5),
+              controller: multi,
+              viewportFraction: 1 / 3,
+              autoplay: const Duration(seconds: 2),
+            ),
+          ),
+        ),
+      );
       await tester.pump();
       expect(multi.pageCount, 3);
       expect(find.text('Slide 1'), findsOneWidget);
@@ -395,16 +514,29 @@ void main() {
     testWidgets('vertical carousel uses up and down buttons', (tester) async {
       final controller = RubberCarouselController();
       addTearDown(controller.dispose);
-      await tester.pumpWidget(app(SizedBox(
-        width: 300,
-        child: RubberCarousel(items: slides(3), axis: Axis.vertical, height: 200, controller: controller),
-      )));
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 300,
+            child: RubberCarousel(
+              items: slides(3),
+              axis: Axis.vertical,
+              height: 200,
+              controller: controller,
+            ),
+          ),
+        ),
+      );
       await frames(tester);
       await tester.tap(find.bySemanticsLabel('Next slide'));
       await frames(tester);
       expect(controller.page, 1);
-      expect(tester.getCenter(find.bySemanticsLabel('Next slide')).dy,
-          greaterThan(tester.getCenter(find.bySemanticsLabel('Previous slide')).dy));
+      expect(
+        tester.getCenter(find.bySemanticsLabel('Next slide')).dy,
+        greaterThan(
+          tester.getCenter(find.bySemanticsLabel('Previous slide')).dy,
+        ),
+      );
     });
   });
 
@@ -424,18 +556,31 @@ void main() {
       return mouse;
     }
 
-    testWidgets('bar chart grows in, shows axes and a tooltip on hover', (tester) async {
-      await tester.pumpWidget(app(SizedBox(
-        width: 500,
-        child: RubberBarChart(labels: months, series: series, labelFormatter: (l) => l.substring(0, 3)),
-      )));
+    testWidgets('bar chart grows in, shows axes and a tooltip on hover', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 500,
+            child: RubberBarChart(
+              labels: months,
+              series: series,
+              labelFormatter: (l) => l.substring(0, 3),
+            ),
+          ),
+        ),
+      );
       await frames(tester, 30);
       expect(find.text('Jan'), findsOneWidget);
       expect(find.text('Desktop'), findsOneWidget); // legend
       expect(find.text('300'), findsOneWidget); // y axis
       final chart = tester.getTopLeft(find.byType(RubberBarChart));
       // Second category ("February") of a 6 category plot from x=46 to x=492.
-      final mouse = await hoverAt(tester, chart + Offset(46 + (446 / 6) * 1.5, 150));
+      final mouse = await hoverAt(
+        tester,
+        chart + Offset(46 + (446 / 6) * 1.5, 150),
+      );
       expect(find.text('February'), findsOneWidget);
       expect(find.text('305'), findsOneWidget);
       expect(find.text('200'), findsWidgets);
@@ -444,24 +589,41 @@ void main() {
       expect(find.text('February'), findsNothing);
     });
 
-    testWidgets('stacked bars, line and area charts render and hover', (tester) async {
-      await tester.pumpWidget(app(SizedBox(
-        width: 500,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const RubberBarChart(labels: months, series: series, stacked: true, height: 160, showLegend: false),
-            const RubberLineChart(labels: months, series: series, height: 160, showLegend: false),
-            RubberAreaChart(
-              labels: months,
-              series: series,
-              stacked: true,
-              height: 160,
-              valueFormatter: (v) => '${v.round()} visits',
+    testWidgets('stacked bars, line and area charts render and hover', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 500,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const RubberBarChart(
+                  labels: months,
+                  series: series,
+                  stacked: true,
+                  height: 160,
+                  showLegend: false,
+                ),
+                const RubberLineChart(
+                  labels: months,
+                  series: series,
+                  height: 160,
+                  showLegend: false,
+                ),
+                RubberAreaChart(
+                  labels: months,
+                  series: series,
+                  stacked: true,
+                  height: 160,
+                  valueFormatter: (v) => '${v.round()} visits',
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-      )));
+      );
       await frames(tester, 30);
       expect(find.byType(RubberAreaChart), findsOneWidget);
       // Stacked bars scale to the stack total (305 + 200 = 505 -> 600).
@@ -474,17 +636,21 @@ void main() {
     });
 
     testWidgets('donut shows the total and a hovered slice', (tester) async {
-      await tester.pumpWidget(app(const RubberPieChart(
-        size: 240,
-        centerLabel: 'Visitors',
-        slices: [
-          RubberChartSlice(label: 'Chrome', value: 275),
-          RubberChartSlice(label: 'Safari', value: 200),
-          RubberChartSlice(label: 'Firefox', value: 187),
-          RubberChartSlice(label: 'Edge', value: 173),
-          RubberChartSlice(label: 'Other', value: 90),
-        ],
-      )));
+      await tester.pumpWidget(
+        app(
+          const RubberPieChart(
+            size: 240,
+            centerLabel: 'Visitors',
+            slices: [
+              RubberChartSlice(label: 'Chrome', value: 275),
+              RubberChartSlice(label: 'Safari', value: 200),
+              RubberChartSlice(label: 'Firefox', value: 187),
+              RubberChartSlice(label: 'Edge', value: 173),
+              RubberChartSlice(label: 'Other', value: 90),
+            ],
+          ),
+        ),
+      );
       await frames(tester, 30);
       expect(find.text('925'), findsOneWidget);
       expect(find.text('Visitors'), findsOneWidget);
@@ -498,57 +664,84 @@ void main() {
   });
 
   group('RubberTable', () {
-    testWidgets('renders header, rows, footer and caption; taps and hovers rows', (tester) async {
-      final tapped = <int>[];
-      await tester.pumpWidget(app(SizedBox(
-        width: 500,
-        child: RubberTable(
-          caption: const Text('A list of your recent invoices.'),
-          columns: const [
-            RubberTableColumn(header: Text('Invoice'), width: 100),
-            RubberTableColumn(header: Text('Status')),
-            RubberTableColumn(header: Text('Amount'), alignment: AlignmentDirectional.centerEnd),
-          ],
-          rows: [
-            for (var i = 0; i < 3; i++)
-              RubberTableRow(
-                selected: i == 1,
-                onTap: () => tapped.add(i),
-                cells: [Text('INV00${i + 1}'), const Text('Paid'), Text('\$${(i + 1) * 100}.00')],
+    testWidgets(
+      'renders header, rows, footer and caption; taps and hovers rows',
+      (tester) async {
+        final tapped = <int>[];
+        await tester.pumpWidget(
+          app(
+            SizedBox(
+              width: 500,
+              child: RubberTable(
+                caption: const Text('A list of your recent invoices.'),
+                columns: const [
+                  RubberTableColumn(header: Text('Invoice'), width: 100),
+                  RubberTableColumn(header: Text('Status')),
+                  RubberTableColumn(
+                    header: Text('Amount'),
+                    alignment: AlignmentDirectional.centerEnd,
+                  ),
+                ],
+                rows: [
+                  for (var i = 0; i < 3; i++)
+                    RubberTableRow(
+                      selected: i == 1,
+                      onTap: () => tapped.add(i),
+                      cells: [
+                        Text('INV00${i + 1}'),
+                        const Text('Paid'),
+                        Text('\$${(i + 1) * 100}.00'),
+                      ],
+                    ),
+                ],
+                footer: const [Text('Total'), SizedBox(), Text('\$600.00')],
               ),
-          ],
-          footer: const [Text('Total'), SizedBox(), Text('\$600.00')],
-        ),
-      )));
-      await frames(tester);
-      expect(find.text('Invoice'), findsOneWidget);
-      expect(find.text('INV002'), findsOneWidget);
-      expect(find.text('\$600.00'), findsOneWidget);
-      expect(find.text('A list of your recent invoices.'), findsOneWidget);
-      // Amounts are right aligned.
-      expect(tester.getTopRight(find.text('\$100.00')).dx, closeTo(tester.getTopRight(find.text('\$600.00')).dx, 1));
-      await tester.tap(find.text('INV003'));
-      expect(tapped, [2]);
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      addTearDown(mouse.removePointer);
-      await mouse.moveTo(tester.getCenter(find.text('INV002')));
-      await frames(tester, 5);
-      expect(tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active, 1);
-      await mouse.moveTo(Offset.zero);
-      await frames(tester, 5);
-      expect(tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active, isNull);
-    });
+            ),
+          ),
+        );
+        await frames(tester);
+        expect(find.text('Invoice'), findsOneWidget);
+        expect(find.text('INV002'), findsOneWidget);
+        expect(find.text('\$600.00'), findsOneWidget);
+        expect(find.text('A list of your recent invoices.'), findsOneWidget);
+        // Amounts are right aligned.
+        expect(
+          tester.getTopRight(find.text('\$100.00')).dx,
+          closeTo(tester.getTopRight(find.text('\$600.00')).dx, 1),
+        );
+        await tester.tap(find.text('INV003'));
+        expect(tapped, [2]);
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        await mouse.addPointer(location: Offset.zero);
+        addTearDown(mouse.removePointer);
+        await mouse.moveTo(tester.getCenter(find.text('INV002')));
+        await frames(tester, 5);
+        expect(
+          tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active,
+          1,
+        );
+        await mouse.moveTo(Offset.zero);
+        await frames(tester, 5);
+        expect(
+          tester.widget<RubberIndicator>(find.byType(RubberIndicator)).active,
+          isNull,
+        );
+      },
+    );
 
     testWidgets('shows the empty message', (tester) async {
-      await tester.pumpWidget(app(const SizedBox(
-        width: 400,
-        child: RubberTable(
-          columns: [RubberTableColumn(header: Text('Name'))],
-          rows: [],
-          empty: Text('Nothing here'),
+      await tester.pumpWidget(
+        app(
+          const SizedBox(
+            width: 400,
+            child: RubberTable(
+              columns: [RubberTableColumn(header: Text('Name'))],
+              rows: [],
+              empty: Text('Nothing here'),
+            ),
+          ),
         ),
-      )));
+      );
       await frames(tester);
       expect(find.text('Nothing here'), findsOneWidget);
     });
@@ -557,46 +750,77 @@ void main() {
   group('RubberDataTable', () {
     final payments = [
       for (var i = 0; i < 12; i++)
-        (id: 'p$i', email: 'user$i@example.com', amount: 100.0 + (i * 37) % 250, status: i.isEven ? 'success' : 'failed'),
+        (
+          id: 'p$i',
+          email: 'user$i@example.com',
+          amount: 100.0 + (i * 37) % 250,
+          status: i.isEven ? 'success' : 'failed',
+        ),
     ];
     final copied = <String>[];
-    List<RubberDataTableColumn<({String id, String email, double amount, String status})>> columns() => [
-          RubberDataTableColumn(id: 'status', label: 'Status', cell: (c, r) => Text(r.status)),
-          RubberDataTableColumn(
-            id: 'email',
-            label: 'Email',
-            flex: 2,
-            sortValue: (r) => r.email,
-            cell: (c, r) => Text(r.email),
-          ),
-          RubberDataTableColumn(
-            id: 'amount',
-            label: 'Amount',
-            alignment: AlignmentDirectional.centerEnd,
-            sortValue: (r) => r.amount,
-            cell: (c, r) => Text('\$${r.amount.toStringAsFixed(2)}'),
-          ),
-        ];
+    List<
+      RubberDataTableColumn<
+        ({String id, String email, double amount, String status})
+      >
+    >
+    columns() => [
+      RubberDataTableColumn(
+        id: 'status',
+        label: 'Status',
+        cell: (c, r) => Text(r.status),
+      ),
+      RubberDataTableColumn(
+        id: 'email',
+        label: 'Email',
+        flex: 2,
+        sortValue: (r) => r.email,
+        cell: (c, r) => Text(r.email),
+      ),
+      RubberDataTableColumn(
+        id: 'amount',
+        label: 'Amount',
+        alignment: AlignmentDirectional.centerEnd,
+        sortValue: (r) => r.amount,
+        cell: (c, r) => Text('\$${r.amount.toStringAsFixed(2)}'),
+      ),
+    ];
 
-    Future<void> pump(WidgetTester tester, {ValueChanged<List<Object>>? onSelection}) async {
+    Future<void> pump(
+      WidgetTester tester, {
+      ValueChanged<List<Object>>? onSelection,
+    }) async {
       await tester.binding.setSurfaceSize(const Size(900, 1000));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-      await tester.pumpWidget(app(SizedBox(
-        width: 700,
-        child: RubberDataTable<({String id, String email, double amount, String status})>(
-          data: payments,
-          columns: columns(),
-          rowId: (r) => r.id,
-          pageSize: 5,
-          filterText: (r) => r.email,
-          filterPlaceholder: 'Filter emails...',
-          onSelectionChanged: onSelection,
-          actions: [
-            RubberDataTableAction(label: 'Copy payment ID', onSelected: (r) => copied.add(r.id)),
-            RubberDataTableAction(label: 'View customer', separatorBefore: true, onSelected: (_) {}),
-          ],
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 700,
+            child:
+                RubberDataTable<
+                  ({String id, String email, double amount, String status})
+                >(
+                  data: payments,
+                  columns: columns(),
+                  rowId: (r) => r.id,
+                  pageSize: 5,
+                  filterText: (r) => r.email,
+                  filterPlaceholder: 'Filter emails...',
+                  onSelectionChanged: onSelection,
+                  actions: [
+                    RubberDataTableAction(
+                      label: 'Copy payment ID',
+                      onSelected: (r) => copied.add(r.id),
+                    ),
+                    RubberDataTableAction(
+                      label: 'View customer',
+                      separatorBefore: true,
+                      onSelected: (_) {},
+                    ),
+                  ],
+                ),
+          ),
         ),
-      )));
+      );
       await frames(tester);
     }
 
@@ -628,7 +852,12 @@ void main() {
       await frames(tester);
       expect(find.text('4 of 12 row(s) selected.'), findsOneWidget);
       final header = tester.widget<RubberCheckbox>(
-        find.ancestor(of: find.bySemanticsLabel('Select all'), matching: find.byType(RubberCheckbox)).first,
+        find
+            .ancestor(
+              of: find.bySemanticsLabel('Select all'),
+              matching: find.byType(RubberCheckbox),
+            )
+            .first,
       );
       expect(header.value, isNull);
     });
@@ -648,7 +877,10 @@ void main() {
       await tester.tap(find.text('Amount'));
       await frames(tester);
       double firstAmount() {
-        final texts = tester.widgetList<Text>(find.textContaining('\$')).map((t) => t.data!).toList();
+        final texts = tester
+            .widgetList<Text>(find.textContaining('\$'))
+            .map((t) => t.data!)
+            .toList();
         return double.parse(texts.first.substring(1));
       }
 
@@ -665,7 +897,12 @@ void main() {
       await tester.tap(find.text('Columns'));
       await frames(tester);
       expect(find.text('Email'), findsNWidgets(2));
-      await tester.tap(find.descendant(of: find.byType(RubberCheckbox), matching: find.text('Status')));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(RubberCheckbox),
+          matching: find.text('Status'),
+        ),
+      );
       await frames(tester);
       expect(find.text('success'), findsNothing);
       await tester.tapAt(Offset.zero);

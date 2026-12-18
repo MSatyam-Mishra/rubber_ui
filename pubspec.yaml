@@ -1,7 +1,10 @@
 name: rubber_ui
 description: "Squishy, wobbly, holographic-rubber UI components for Flutter. No Material, no Cupertino: every surface is a soft body with real spring physics."
-version: 0.0.1
-homepage:
+version: 0.1.0
+homepage: https://rubberui.space
+repository: https://github.com/MSatyam-Mishra/rubber_ui
+issue_tracker: https://github.com/MSatyam-Mishra/rubber_ui/issues
+documentation: https://rubberui.space
 
 environment:
   sdk: ^3.14.0

@@ -94,7 +94,9 @@ class _RubberCardState extends State<RubberCard> {
     final color = widget.color ?? theme.surface;
 
     Widget? header;
-    if (widget.title != null || widget.description != null || widget.action != null) {
+    if (widget.title != null ||
+        widget.description != null ||
+        widget.action != null) {
       header = Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -105,20 +107,33 @@ class _RubberCardState extends State<RubberCard> {
               children: [
                 if (widget.title != null)
                   DefaultTextStyle.merge(
-                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.25, letterSpacing: -0.2),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      height: 1.25,
+                      letterSpacing: -0.2,
+                    ),
                     child: Semantics(header: true, child: widget.title!),
                   ),
-                if (widget.title != null && widget.description != null) const SizedBox(height: 5),
+                if (widget.title != null && widget.description != null)
+                  const SizedBox(height: 5),
                 if (widget.description != null)
                   DefaultTextStyle.merge(
                     // Muted, but derived from the rubber so it reads on any color.
-                    style: TextStyle(fontSize: 14, height: 1.45, color: color.on.withValues(alpha: 0.68)),
+                    style: TextStyle(
+                      fontSize: 14,
+                      height: 1.45,
+                      color: color.on.withValues(alpha: 0.68),
+                    ),
                     child: widget.description!,
                   ),
               ],
             ),
           ),
-          if (widget.action != null) ...[const SizedBox(width: 12), widget.action!],
+          if (widget.action != null) ...[
+            const SizedBox(width: 12),
+            widget.action!,
+          ],
         ],
       );
     }
@@ -157,7 +172,13 @@ class _RubberCardState extends State<RubberCard> {
       child: body,
     );
 
-    if (!_enabled) return Semantics(container: true, label: widget.semanticLabel, child: card);
+    if (!_enabled) {
+      return Semantics(
+        container: true,
+        label: widget.semanticLabel,
+        child: card,
+      );
+    }
 
     return Semantics(
       button: true,
@@ -167,10 +188,12 @@ class _RubberCardState extends State<RubberCard> {
         mouseCursor: SystemMouseCursors.click,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate();
+              return null;
+            },
+          ),
         },
         child: MouseRegion(
           onEnter: (_) => setState(() => _hovered = true),

@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo inputDemo = Demo(
   name: 'Input',
   group: 'Forms',
-  description: 'A text field pressed into the rubber like a well. It jiggles when focused and dimples under the '
+  description:
+      'A text field pressed into the rubber like a well. It jiggles when focused and dimples under the '
       'caret as you type. Built on EditableText: selection, undo, IME and autofill all work.',
   builder: _build,
 );
@@ -32,13 +33,19 @@ class _InputDemoState extends State<_InputDemo> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const DemoSection(title: 'Default', child: RubberInput(placeholder: 'Email')),
+          const DemoSection(
+            title: 'Default',
+            child: RubberInput(placeholder: 'Email'),
+          ),
           DemoSection(
             title: 'With icons',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const RubberInput(placeholder: 'Search components...', leading: RubberIcon(RubberIcons.search)),
+                const RubberInput(
+                  placeholder: 'Search components...',
+                  leading: RubberIcon(RubberIcons.search),
+                ),
                 const SizedBox(height: 12),
                 RubberInput(
                   placeholder: 'Password',
@@ -48,7 +55,10 @@ class _InputDemoState extends State<_InputDemo> {
                     onTap: () => setState(() => _obscure = !_obscure),
                     child: MouseRegion(
                       cursor: SystemMouseCursors.click,
-                      child: RubberIcon(_obscure ? RubberIcons.eye : RubberIcons.eyeOff, semanticLabel: 'Show password'),
+                      child: RubberIcon(
+                        _obscure ? RubberIcons.eye : RubberIcons.eyeOff,
+                        semanticLabel: 'Show password',
+                      ),
                     ),
                   ),
                 ),
@@ -67,17 +77,28 @@ class _InputDemoState extends State<_InputDemo> {
                   onChanged: (v) => setState(() => _email = v),
                 ),
                 const SizedBox(height: 8),
-                DemoCaption(invalid ? 'Please enter a valid email address.' : 'Looks good so far.'),
+                DemoCaption(
+                  invalid
+                      ? 'Please enter a valid email address.'
+                      : 'Looks good so far.',
+                ),
               ],
             ),
           ),
           const DemoSection(
             title: 'Disabled',
-            child: RubberInput(placeholder: 'You cannot type here', enabled: false),
+            child: RubberInput(
+              placeholder: 'You cannot type here',
+              enabled: false,
+            ),
           ),
           const DemoSection(
             title: 'Multi-line',
-            child: RubberInput(placeholder: 'Tell us about your rubber...', maxLines: 5, minLines: 3),
+            child: RubberInput(
+              placeholder: 'Tell us about your rubber...',
+              maxLines: 5,
+              minLines: 3,
+            ),
           ),
         ],
       ),

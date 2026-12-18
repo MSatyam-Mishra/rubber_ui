@@ -28,8 +28,16 @@ class RubberKbd extends StatelessWidget {
         constraints: const BoxConstraints(minWidth: 10),
         child: DefaultTextStyle.merge(
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, height: 1.4, letterSpacing: 0.2),
-          child: IconTheme.merge(data: const IconThemeData(size: 13), child: text != null ? Text(text!) : child!),
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            height: 1.4,
+            letterSpacing: 0.2,
+          ),
+          child: IconTheme.merge(
+            data: const IconThemeData(size: 13),
+            child: text != null ? Text(text!) : child!,
+          ),
         ),
       ),
     );
@@ -42,7 +50,7 @@ class RubberKbdGroup extends StatelessWidget {
 
   /// Builds a group from a list of key names.
   RubberKbdGroup.keys(List<String> names, {super.key, this.separator = '+'})
-      : keys = [for (final n in names) RubberKbd(n)];
+    : keys = [for (final n in names) RubberKbd(n)];
 
   final List<Widget> keys;
 
@@ -60,7 +68,12 @@ class RubberKbdGroup extends StatelessWidget {
               ? const SizedBox(width: 4)
               : Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(separator!, style: theme.typography.small.copyWith(color: theme.mutedForeground)),
+                  child: Text(
+                    separator!,
+                    style: theme.typography.small.copyWith(
+                      color: theme.mutedForeground,
+                    ),
+                  ),
                 ),
         );
       }

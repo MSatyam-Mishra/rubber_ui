@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo itemDemo = Demo(
   name: 'Item',
   group: 'Display',
-  description: 'A flexible row with media, a title, a description and actions. Pressable items fade their rubber '
+  description:
+      'A flexible row with media, a title, a description and actions. Pressable items fade their rubber '
       'in on hover and squash when pressed; in a group, one rubber highlight slides like goo between rows.',
   builder: _build,
 );
@@ -54,7 +55,9 @@ class _ItemDemoState extends State<_ItemDemo> {
                   RubberItem(
                     variant: variant,
                     title: Text(name),
-                    description: const Text('A simple item with a title and a description.'),
+                    description: const Text(
+                      'A simple item with a title and a description.',
+                    ),
                     trailing: RubberButton(
                       size: RubberButtonSize.sm,
                       variant: RubberButtonVariant.outline,
@@ -77,9 +80,13 @@ class _ItemDemoState extends State<_ItemDemo> {
               description: const Text('Last seen 5 months ago'),
               trailing: RubberButton(
                 size: RubberButtonSize.sm,
-                variant: _following ? RubberButtonVariant.secondary : RubberButtonVariant.primary,
+                variant: _following
+                    ? RubberButtonVariant.secondary
+                    : RubberButtonVariant.primary,
                 pill: true,
-                leading: RubberIcon(_following ? RubberIcons.check : RubberIcons.plus),
+                leading: RubberIcon(
+                  _following ? RubberIcons.check : RubberIcons.plus,
+                ),
                 onPressed: () => setState(() => _following = !_following),
                 child: Text(_following ? 'Following' : 'Follow'),
               ),
@@ -103,11 +110,16 @@ class _ItemDemoState extends State<_ItemDemo> {
                 RubberItem(
                   icon: const RubberIcon(RubberIcons.creditCard),
                   title: const Text('Billing'),
-                  description: const Text('Manage payment methods and invoices.'),
+                  description: const Text(
+                    'Manage payment methods and invoices.',
+                  ),
                   trailing: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      RubberBadge(variant: RubberBadgeVariant.warning, child: Text('Due')),
+                      RubberBadge(
+                        variant: RubberBadgeVariant.warning,
+                        child: Text('Due'),
+                      ),
                       SizedBox(width: 10),
                       RubberIcon(RubberIcons.chevronRight),
                     ],
@@ -119,7 +131,8 @@ class _ItemDemoState extends State<_ItemDemo> {
           ),
           DemoSection(
             title: 'Group',
-            description: 'One container and one sliding highlight for the whole list.',
+            description:
+                'One container and one sliding highlight for the whole list.',
             child: RubberItemGroup(
               children: [
                 for (final (name, email) in _people)
@@ -129,7 +142,10 @@ class _ItemDemoState extends State<_ItemDemo> {
                     description: Text(email),
                     onPressed: () => _say('Opened: $name'),
                     trailing: _invited.contains(name)
-                        ? const RubberBadge(variant: RubberBadgeVariant.success, child: Text('Invited'))
+                        ? const RubberBadge(
+                            variant: RubberBadgeVariant.success,
+                            child: Text('Invited'),
+                          )
                         : RubberButton.icon(
                             icon: const RubberIcon(RubberIcons.plus),
                             semanticLabel: 'Invite $name',

@@ -92,7 +92,15 @@ class RubberWobble {
       other.idle == idle;
 
   @override
-  int get hashCode => Object.hash(stiffness, damping, tension, squashStiffness, squashDamping, stretch, idle);
+  int get hashCode => Object.hash(
+    stiffness,
+    damping,
+    tension,
+    squashStiffness,
+    squashDamping,
+    stretch,
+    idle,
+  );
 }
 
 /// The soft-body simulation for one surface.
@@ -101,9 +109,7 @@ class RubberWobble {
 /// a ring of springs), the whole-body squash spring, the hover "tilt" used by
 /// the holographic sheen, and a cache for texture layouts. Painters listen to it.
 class RubberSim extends ChangeNotifier {
-  RubberSim({int seed = 0})
-      : _seed = seed,
-        _random = math.Random(seed);
+  RubberSim({int seed = 0}) : _seed = seed, _random = math.Random(seed);
 
   final int _seed;
   final math.Random _random;
@@ -179,7 +185,8 @@ class RubberSim extends ChangeNotifier {
 
   /// Caches a value (e.g. a texture's random layout) until the surface's
   /// area changes by more than 30%.
-  T memo<T extends Object>(Object key, T Function() build) => _memo.putIfAbsent(key, build) as T;
+  T memo<T extends Object>(Object key, T Function() build) =>
+      _memo.putIfAbsent(key, build) as T;
 
   bool get isPressed => _pressed;
 
@@ -196,7 +203,10 @@ class RubberSim extends ChangeNotifier {
   Offset sampleNormal(int j) => Offset(_snx[j], _sny[j]);
 
   double get _maxIn => math.min(_size.shortestSide * 0.22, 14.0);
-  double get _maxOut => math.max(_maxIn, math.min(_size.shortestSide * 0.5, 44.0) * wobble.stretch * squishiness);
+  double get _maxOut => math.max(
+    _maxIn,
+    math.min(_size.shortestSide * 0.5, 44.0) * wobble.stretch * squishiness,
+  );
 
   // ------------------------------------------------------------- layout
 
@@ -208,7 +218,10 @@ class RubberSim extends ChangeNotifier {
     final old = _size;
     _size = size;
     _radius = r;
-    _perimeter = 2 * math.max(0.0, size.width - 2 * r) + 2 * math.max(0.0, size.height - 2 * r) + 2 * math.pi * r;
+    _perimeter =
+        2 * math.max(0.0, size.width - 2 * r) +
+        2 * math.max(0.0, size.height - 2 * r) +
+        2 * math.pi * r;
 
     final desired = (_perimeter / 14).round().clamp(14, 80);
     if (_n == 0) {
@@ -298,28 +311,40 @@ class RubberSim extends ChangeNotifier {
     final q = math.pi * r / 2;
     s %= _perimeter;
     if (s < ew) {
-      o[0] = r + s; o[1] = 0; o[2] = 0; o[3] = -1;
+      o[0] = r + s;
+      o[1] = 0;
+      o[2] = 0;
+      o[3] = -1;
       return;
     }
     s -= ew;
     if (s < q) return _arc(w - r, r, -math.pi / 2 + s / r, o);
     s -= q;
     if (s < eh) {
-      o[0] = w; o[1] = r + s; o[2] = 1; o[3] = 0;
+      o[0] = w;
+      o[1] = r + s;
+      o[2] = 1;
+      o[3] = 0;
       return;
     }
     s -= eh;
     if (s < q) return _arc(w - r, h - r, s / r, o);
     s -= q;
     if (s < ew) {
-      o[0] = w - r - s; o[1] = h; o[2] = 0; o[3] = 1;
+      o[0] = w - r - s;
+      o[1] = h;
+      o[2] = 0;
+      o[3] = 1;
       return;
     }
     s -= ew;
     if (s < q) return _arc(r, h - r, math.pi / 2 + s / r, o);
     s -= q;
     if (s < eh) {
-      o[0] = 0; o[1] = h - r - s; o[2] = -1; o[3] = 0;
+      o[0] = 0;
+      o[1] = h - r - s;
+      o[2] = -1;
+      o[3] = 0;
       return;
     }
     s -= eh;
@@ -340,7 +365,10 @@ class RubberSim extends ChangeNotifier {
     final f = u * n;
     final i = f.floor();
     final t = f - i;
-    final p0 = _d[(i - 1) % n], p1 = _d[i % n], p2 = _d[(i + 1) % n], p3 = _d[(i + 2) % n];
+    final p0 = _d[(i - 1) % n],
+        p1 = _d[i % n],
+        p2 = _d[(i + 1) % n],
+        p3 = _d[(i + 2) % n];
     return 0.5 *
         (2 * p1 +
             (-p0 + p2) * t +
@@ -354,17 +382,21 @@ class RubberSim extends ChangeNotifier {
     if (cached != null) return cached;
     final p = Path();
     if (_m == 0 || _n == 0) {
-      p.addRRect(RRect.fromRectAndRadius(Offset.zero & _size, Radius.circular(_radius)));
+      p.addRRect(
+        RRect.fromRectAndRadius(Offset.zero & _size, Radius.circular(_radius)),
+      );
       return _path = p;
     }
     // Idle wobble: two slow travelling waves around the outline.
-    final amb = ambient * (_size.shortestSide / 60).clamp(0.6, 1.6) * squishiness;
+    final amb =
+        ambient * (_size.shortestSide / 60).clamp(0.6, 1.6) * squishiness;
     final ph = (_seed % 997) / 997 * math.pi * 2;
     for (var j = 0; j < _m; j++) {
       final u = j / _m;
       var d = _dispAt(u);
       if (amb > 0) {
-        d += amb *
+        d +=
+            amb *
             (0.6 * math.sin(math.pi * 4 * u + _time * 1.9 + ph) +
                 0.4 * math.sin(math.pi * 6 * u - _time * 1.3 + ph * 2));
       }
@@ -403,7 +435,8 @@ class RubberSim extends ChangeNotifier {
     _pressed = true;
     _snapped = false;
     _pointer = position;
-    _squashTarget = math.min(_size.height * 0.08, 5.5) * squishiness * wobble.stretch;
+    _squashTarget =
+        math.min(_size.height * 0.08, 5.5) * squishiness * wobble.stretch;
     poke(position, 0.5);
   }
 
@@ -441,9 +474,13 @@ class RubberSim extends ChangeNotifier {
     final ph2 = _random.nextDouble() * math.pi * 2;
     for (var i = 0; i < _n; i++) {
       final u = i / _n;
-      _v[i] += a * (0.65 * math.sin(math.pi * 4 * u + ph1) + 0.35 * math.sin(math.pi * 6 * u + ph2));
+      _v[i] +=
+          a *
+          (0.65 * math.sin(math.pi * 4 * u + ph1) +
+              0.35 * math.sin(math.pi * 6 * u + ph2));
     }
-    _squashV += _squashAmplitude * 0.6 * strength * math.sqrt(wobble.squashStiffness);
+    _squashV +=
+        _squashAmplitude * 0.6 * strength * math.sqrt(wobble.squashStiffness);
     onWake?.call();
   }
 
@@ -473,7 +510,8 @@ class RubberSim extends ChangeNotifier {
     onWake?.call();
   }
 
-  double get _squashAmplitude => (_size.height * 0.06).clamp(1.5, 9.0) * squishiness;
+  double get _squashAmplitude =>
+      (_size.height * 0.06).clamp(1.5, 9.0) * squishiness;
 
   // ------------------------------------------------------------ stepping
 
@@ -493,8 +531,12 @@ class RubberSim extends ChangeNotifier {
     if (pointer != null) {
       // The grab point is where the pointer meets the body, so the edge
       // nearest the pointer follows it fully and its neighbours less.
-      anchor = Offset(pointer.dx.clamp(0.0, _size.width), pointer.dy.clamp(0.0, _size.height));
-      final ps = (shortest * 0.35).clamp(14.0, 50.0) + _outsideDistance(pointer) * 0.3;
+      anchor = Offset(
+        pointer.dx.clamp(0.0, _size.width),
+        pointer.dy.clamp(0.0, _size.height),
+      );
+      final ps =
+          (shortest * 0.35).clamp(14.0, 50.0) + _outsideDistance(pointer) * 0.3;
       pInv = 1 / (2 * ps * ps);
       maxPull = math.min(shortest * 0.5, 44.0) * squishiness * wobble.stretch;
     }
@@ -507,8 +549,11 @@ class RubberSim extends ChangeNotifier {
       if (pointer != null) {
         final ax = anchor.dx - _bx[i], ay = anchor.dy - _by[i];
         final w = math.exp(-(ax * ax + ay * ay) * pInv);
-        final proj = (pointer.dx - _bx[i]) * _nx[i] + (pointer.dy - _by[i]) * _ny[i];
-        t += proj > 0 ? math.min(proj * 0.85, maxPull) * w : -2.5 * squishiness * w;
+        final proj =
+            (pointer.dx - _bx[i]) * _nx[i] + (pointer.dy - _by[i]) * _ny[i];
+        t += proj > 0
+            ? math.min(proj * 0.85, maxPull) * w
+            : -2.5 * squishiness * w;
       }
       _target[i] = t;
     }
@@ -532,7 +577,8 @@ class RubberSim extends ChangeNotifier {
 
     for (var s = 0; s < steps; s++) {
       for (var i = 0; i < n; i++) {
-        final lap = _d[i == 0 ? n - 1 : i - 1] + _d[i == n - 1 ? 0 : i + 1] - 2 * _d[i];
+        final lap =
+            _d[i == 0 ? n - 1 : i - 1] + _d[i == n - 1 ? 0 : i + 1] - 2 * _d[i];
         _acc[i] = k * (_target[i] - _d[i]) + tension * lap - c * _v[i];
       }
       for (var i = 0; i < n; i++) {
@@ -573,7 +619,8 @@ class RubberSim extends ChangeNotifier {
       final e = (_d[i] - _target[i]).abs();
       if (e > maxErr) maxErr = e;
     }
-    final settled = maxV < 0.05 &&
+    final settled =
+        maxV < 0.05 &&
         maxErr < 0.03 &&
         _squashV.abs() < 0.05 &&
         (_squash - _squashTarget).abs() < 0.02 &&

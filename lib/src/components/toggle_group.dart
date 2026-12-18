@@ -28,7 +28,10 @@ class RubberToggleGroupItem<T> {
     this.label,
     this.enabled = true,
     this.semanticLabel,
-  }) : assert(icon != null || label != null, 'An item needs an icon or a label.');
+  }) : assert(
+         icon != null || label != null,
+         'An item needs an icon or a label.',
+       );
 
   final T value;
   final Widget? icon;
@@ -85,11 +88,30 @@ class RubberToggleGroup<T> extends StatefulWidget {
   State<RubberToggleGroup<T>> createState() => _RubberToggleGroupState<T>();
 }
 
-({double height, double padding, double icon, double font, double gap}) _groupMetrics(RubberToggleSize size) {
+({double height, double padding, double icon, double font, double gap})
+_groupMetrics(RubberToggleSize size) {
   return switch (size) {
-    RubberToggleSize.sm => (height: 28.0, padding: 9.0, icon: 15.0, font: 13.0, gap: 6.0),
-    RubberToggleSize.md => (height: 32.0, padding: 11.0, icon: 16.0, font: 13.5, gap: 7.0),
-    RubberToggleSize.lg => (height: 38.0, padding: 14.0, icon: 18.0, font: 14.5, gap: 8.0),
+    RubberToggleSize.sm => (
+      height: 28.0,
+      padding: 9.0,
+      icon: 15.0,
+      font: 13.0,
+      gap: 6.0,
+    ),
+    RubberToggleSize.md => (
+      height: 32.0,
+      padding: 11.0,
+      icon: 16.0,
+      font: 13.5,
+      gap: 7.0,
+    ),
+    RubberToggleSize.lg => (
+      height: 38.0,
+      padding: 14.0,
+      icon: 18.0,
+      font: 14.5,
+      gap: 8.0,
+    ),
   };
 }
 
@@ -102,14 +124,27 @@ class _ToggleGroupMoveIntent extends Intent {
 }
 
 class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
-  static const Map<ShortcutActivator, Intent> _shortcuts = <ShortcutActivator, Intent>{
-    SingleActivator(LogicalKeyboardKey.arrowRight): _ToggleGroupMoveIntent(_Move.next),
-    SingleActivator(LogicalKeyboardKey.arrowDown): _ToggleGroupMoveIntent(_Move.next),
-    SingleActivator(LogicalKeyboardKey.arrowLeft): _ToggleGroupMoveIntent(_Move.previous),
-    SingleActivator(LogicalKeyboardKey.arrowUp): _ToggleGroupMoveIntent(_Move.previous),
-    SingleActivator(LogicalKeyboardKey.home): _ToggleGroupMoveIntent(_Move.first),
-    SingleActivator(LogicalKeyboardKey.end): _ToggleGroupMoveIntent(_Move.last),
-  };
+  static const Map<ShortcutActivator, Intent> _shortcuts =
+      <ShortcutActivator, Intent>{
+        SingleActivator(LogicalKeyboardKey.arrowRight): _ToggleGroupMoveIntent(
+          _Move.next,
+        ),
+        SingleActivator(LogicalKeyboardKey.arrowDown): _ToggleGroupMoveIntent(
+          _Move.next,
+        ),
+        SingleActivator(LogicalKeyboardKey.arrowLeft): _ToggleGroupMoveIntent(
+          _Move.previous,
+        ),
+        SingleActivator(LogicalKeyboardKey.arrowUp): _ToggleGroupMoveIntent(
+          _Move.previous,
+        ),
+        SingleActivator(LogicalKeyboardKey.home): _ToggleGroupMoveIntent(
+          _Move.first,
+        ),
+        SingleActivator(LogicalKeyboardKey.end): _ToggleGroupMoveIntent(
+          _Move.last,
+        ),
+      };
 
   final RubberController _blob = RubberController();
   final RubberController _bar = RubberController();
@@ -138,7 +173,9 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
     super.didUpdateWidget(oldWidget);
     _syncNodes();
     if (_single) {
-      final before = oldWidget.items.indexWhere((it) => oldWidget.value.contains(it.value));
+      final before = oldWidget.items.indexWhere(
+        (it) => oldWidget.value.contains(it.value),
+      );
       final now = _selectedIndex ?? -1;
       if (before != now && now >= 0) _blob.jiggle(0.55);
     }
@@ -154,7 +191,9 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
 
   void _syncNodes() {
     while (_nodes.length < widget.items.length) {
-      _nodes.add(FocusNode(debugLabel: 'RubberToggleGroup item ${_nodes.length}'));
+      _nodes.add(
+        FocusNode(debugLabel: 'RubberToggleGroup item ${_nodes.length}'),
+      );
     }
     while (_nodes.length > widget.items.length) {
       _nodes.removeLast().dispose();
@@ -166,8 +205,12 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
   /// else the first enabled one. The arrow keys reach the others.
   void _applyRoving() {
     var stop = _roving;
-    if (stop == null || stop >= widget.items.length || !widget.items[stop].enabled) {
-      stop = widget.items.indexWhere((it) => it.enabled && widget.value.contains(it.value));
+    if (stop == null ||
+        stop >= widget.items.length ||
+        !widget.items[stop].enabled) {
+      stop = widget.items.indexWhere(
+        (it) => it.enabled && widget.value.contains(it.value),
+      );
       if (stop < 0) stop = widget.items.indexWhere((it) => it.enabled);
     }
     for (var i = 0; i < _nodes.length; i++) {
@@ -200,7 +243,10 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
 
   void _move(int from, _Move move) {
     final n = widget.items.length;
-    final enabled = [for (var i = 0; i < n; i++) if (widget.items[i].enabled) i];
+    final enabled = [
+      for (var i = 0; i < n; i++)
+        if (widget.items[i].enabled) i,
+    ];
     if (enabled.isEmpty) return;
     int target;
     switch (move) {
@@ -209,14 +255,22 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
       case _Move.last:
         target = enabled.last;
       case _Move.next:
-        target = enabled.firstWhere((i) => i > from, orElse: () => enabled.first);
+        target = enabled.firstWhere(
+          (i) => i > from,
+          orElse: () => enabled.first,
+        );
       case _Move.previous:
         target = enabled.lastWhere((i) => i < from, orElse: () => enabled.last);
     }
     _nodes[target].requestFocus();
   }
 
-  Widget _buildItem(RubberThemeData theme, int i, RubberColor barColor, RubberColor fillColor) {
+  Widget _buildItem(
+    RubberThemeData theme,
+    int i,
+    RubberColor barColor,
+    RubberColor fillColor,
+  ) {
     final m = _groupMetrics(widget.size);
     final item = widget.items[i];
     final on = widget.value.contains(item.value);
@@ -225,11 +279,20 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
     final radius = theme.radius * 0.55;
 
     Widget content;
-    final icon = item.icon == null ? null : IconTheme.merge(data: IconThemeData(size: m.icon), child: item.icon!);
+    final icon = item.icon == null
+        ? null
+        : IconTheme.merge(
+            data: IconThemeData(size: m.icon),
+            child: item.icon!,
+          );
     if (icon != null && item.label != null) {
       content = Row(
         mainAxisSize: MainAxisSize.min,
-        children: [icon, SizedBox(width: m.gap), Flexible(child: item.label!)],
+        children: [
+          icon,
+          SizedBox(width: m.gap),
+          Flexible(child: item.label!),
+        ],
       );
     } else {
       content = icon ?? item.label!;
@@ -238,7 +301,10 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
     content = Padding(
       padding: EdgeInsets.symmetric(horizontal: hPad),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minWidth: math.max(0, m.height - 2 * hPad), minHeight: m.height),
+        constraints: BoxConstraints(
+          minWidth: math.max(0, m.height - 2 * hPad),
+          minHeight: m.height,
+        ),
         child: Center(widthFactor: 1, heightFactor: 1, child: content),
       ),
     );
@@ -246,8 +312,16 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
       tween: ColorTween(end: on ? fillColor.on : barColor.on),
       duration: const Duration(milliseconds: 180),
       builder: (context, color, child) => DefaultTextStyle.merge(
-        style: TextStyle(color: color, fontSize: m.font, fontWeight: FontWeight.w600, height: 1.2),
-        child: IconTheme.merge(data: IconThemeData(color: color), child: child!),
+        style: TextStyle(
+          color: color,
+          fontSize: m.font,
+          fontWeight: FontWeight.w600,
+          height: 1.2,
+        ),
+        child: IconTheme.merge(
+          data: IconThemeData(color: color),
+          child: child!,
+        ),
       ),
       child: content,
     );
@@ -259,7 +333,9 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
       duration: const Duration(milliseconds: 140),
       builder: (context, h, child) => DecoratedBox(
         decoration: BoxDecoration(
-          color: (theme.glow ? barColor.rim : barColor.deep).withValues(alpha: (theme.glow ? 0.12 : 0.08) * h),
+          color: (theme.glow ? barColor.rim : barColor.deep).withValues(
+            alpha: (theme.glow ? 0.12 : 0.08) * h,
+          ),
           borderRadius: BorderRadius.circular(radius),
         ),
         child: child,
@@ -267,7 +343,14 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
       child: content,
     );
 
-    if (!_single) content = _PopFill(on: on, color: fillColor, radius: radius, child: content);
+    if (!_single) {
+      content = _PopFill(
+        on: on,
+        color: fillColor,
+        radius: radius,
+        child: content,
+      );
+    }
 
     if (_focusVisible == i) {
       content = DecoratedBox(
@@ -291,7 +374,9 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
       child: FocusableActionDetector(
         enabled: enabled,
         focusNode: _nodes[i],
-        mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+        mouseCursor: enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.forbidden,
         onShowFocusHighlight: (v) => setState(() {
           if (v) {
             _focusVisible = i;
@@ -314,14 +399,18 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
         },
         shortcuts: _shortcuts,
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate(i);
-            return null;
-          }),
-          _ToggleGroupMoveIntent: CallbackAction<_ToggleGroupMoveIntent>(onInvoke: (intent) {
-            _move(i, intent.move);
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate(i);
+              return null;
+            },
+          ),
+          _ToggleGroupMoveIntent: CallbackAction<_ToggleGroupMoveIntent>(
+            onInvoke: (intent) {
+              _move(i, intent.move);
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -377,7 +466,9 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
           borderRadius: radius + 3,
           elevation: outline ? 0.45 : 0.7,
           surfaceOpacity: outline ? 0.6 : 1,
-          ringColor: outline ? theme.mutedForeground.withValues(alpha: theme.glow ? 0.3 : 0.18) : null,
+          ringColor: outline
+              ? theme.mutedForeground.withValues(alpha: theme.glow ? 0.3 : 0.18)
+              : null,
           ringWidth: outline ? 1 : 0,
           interactive: _enabled,
           squishiness: 0.45,
@@ -390,7 +481,12 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
 
 /// Rubber that pops in behind an item that turns on (multiple mode).
 class _PopFill extends StatefulWidget {
-  const _PopFill({required this.on, required this.color, required this.radius, required this.child});
+  const _PopFill({
+    required this.on,
+    required this.color,
+    required this.radius,
+    required this.child,
+  });
 
   final bool on;
   final RubberColor color;
@@ -401,13 +497,15 @@ class _PopFill extends StatefulWidget {
   State<_PopFill> createState() => _PopFillState();
 }
 
-class _PopFillState extends State<_PopFill> with SingleTickerProviderStateMixin {
+class _PopFillState extends State<_PopFill>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 540),
     reverseDuration: const Duration(milliseconds: 170),
     value: widget.on ? 1 : 0,
   );
+
   /// Whether the rubber was switched on by the user (so it splats in);
   /// items that start out on just sit there.
   bool _popped = false;
@@ -443,7 +541,9 @@ class _PopFillState extends State<_PopFill> with SingleTickerProviderStateMixin 
                 final v = _c.value;
                 if (v <= 0.001) return const SizedBox.shrink();
                 final reversing = _c.status == AnimationStatus.reverse;
-                final scale = reversing ? 0.55 + 0.45 * v : 1 - math.exp(-6 * v) * math.cos(11 * v) * (1 - v) * 0.8;
+                final scale = reversing
+                    ? 0.55 + 0.45 * v
+                    : 1 - math.exp(-6 * v) * math.cos(11 * v) * (1 - v) * 0.8;
                 return Opacity(
                   opacity: reversing ? v : (v * 4).clamp(0.0, 1.0),
                   child: Transform.scale(
@@ -453,7 +553,9 @@ class _PopFillState extends State<_PopFill> with SingleTickerProviderStateMixin 
                       borderRadius: widget.radius,
                       interactive: false,
                       elevation: 0.8,
-                      entrance: _popped ? RubberEntrance.splat : RubberEntrance.none,
+                      entrance: _popped
+                          ? RubberEntrance.splat
+                          : RubberEntrance.none,
                     ),
                   ),
                 );

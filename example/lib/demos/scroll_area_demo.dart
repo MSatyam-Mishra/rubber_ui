@@ -8,7 +8,8 @@ import '../gallery.dart';
 const Demo scrollAreaDemo = Demo(
   name: 'Scroll Area',
   group: 'Navigation',
-  description: 'Augments native scroll with rubber scrollbars: a raised thumb in an inset well that stretches '
+  description:
+      'Augments native scroll with rubber scrollbars: a raised thumb in an inset well that stretches '
       'when you scroll fast, squashes into the ends when you pull past them, and can be dragged.',
   builder: _build,
 );
@@ -24,12 +25,36 @@ class _Artwork {
 }
 
 const List<_Artwork> _artworks = [
-  _Artwork('Jelly Sunset', 'Mira Okafor', [Color(0xFFFFB199), Color(0xFFFF7FA6), Color(0xFF8C7CFF)], 3),
-  _Artwork('Lagoon Drift', 'Tomas Lindqvist', [Color(0xFF7EE6C4), Color(0xFF86A8FF), Color(0xFF2A5FB0)], 8),
-  _Artwork('Honey Static', 'Ana Ferreira', [Color(0xFFFFF1A8), Color(0xFFFFB48F), Color(0xFFB8761E)], 13),
-  _Artwork('Nebula Gum', 'Kenji Watanabe', [Color(0xFFF4BDF3), Color(0xFFA58BFF), Color(0xFF1F2B5C)], 21),
-  _Artwork('Mint Echo', 'Lena Novak', [Color(0xFFE4F79C), Color(0xFF7EE6C4), Color(0xFF2F8A5A)], 34),
-  _Artwork('Night Bloom', 'Sami Haddad', [Color(0xFFC3B1FF), Color(0xFF5B2FB0), Color(0xFF0D0B18)], 55),
+  _Artwork('Jelly Sunset', 'Mira Okafor', [
+    Color(0xFFFFB199),
+    Color(0xFFFF7FA6),
+    Color(0xFF8C7CFF),
+  ], 3),
+  _Artwork('Lagoon Drift', 'Tomas Lindqvist', [
+    Color(0xFF7EE6C4),
+    Color(0xFF86A8FF),
+    Color(0xFF2A5FB0),
+  ], 8),
+  _Artwork('Honey Static', 'Ana Ferreira', [
+    Color(0xFFFFF1A8),
+    Color(0xFFFFB48F),
+    Color(0xFFB8761E),
+  ], 13),
+  _Artwork('Nebula Gum', 'Kenji Watanabe', [
+    Color(0xFFF4BDF3),
+    Color(0xFFA58BFF),
+    Color(0xFF1F2B5C),
+  ], 21),
+  _Artwork('Mint Echo', 'Lena Novak', [
+    Color(0xFFE4F79C),
+    Color(0xFF7EE6C4),
+    Color(0xFF2F8A5A),
+  ], 34),
+  _Artwork('Night Bloom', 'Sami Haddad', [
+    Color(0xFFC3B1FF),
+    Color(0xFF5B2FB0),
+    Color(0xFF0D0B18),
+  ], 55),
 ];
 
 class _ScrollAreaDemo extends StatelessWidget {
@@ -58,9 +83,13 @@ class _ScrollAreaDemo extends StatelessWidget {
               for (var i = 0; i < tags.length; i++) ...[
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text(tags[i], style: type.body.copyWith(fontSize: 13.5)),
+                  child: Text(
+                    tags[i],
+                    style: type.body.copyWith(fontSize: 13.5),
+                  ),
                 ),
-                if (i < tags.length - 1) const RubberSeparator(interactive: false),
+                if (i < tags.length - 1)
+                  const RubberSeparator(interactive: false),
               ],
             ],
           ),
@@ -149,14 +178,25 @@ class _ArtworkTile extends StatelessWidget {
           RepaintBoundary(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(theme.radius * 0.8),
-              child: CustomPaint(size: const Size(150, 200), painter: _ArtPainter(artwork)),
+              child: CustomPaint(
+                size: const Size(150, 200),
+                painter: _ArtPainter(artwork),
+              ),
             ),
           ),
           const SizedBox(height: 8),
-          Text(artwork.title, style: type.small.copyWith(fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(
+            artwork.title,
+            style: type.small.copyWith(fontWeight: FontWeight.w600),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           Text(
             'by ${artwork.artist}',
-            style: type.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+            style: type.small.copyWith(
+              color: theme.mutedForeground,
+              fontWeight: FontWeight.w400,
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -186,7 +226,10 @@ class _ArtPainter extends CustomPainter {
     );
     final r = math.Random(art.seed);
     for (var i = 0; i < 6; i++) {
-      final c = Offset(r.nextDouble() * size.width, r.nextDouble() * size.height);
+      final c = Offset(
+        r.nextDouble() * size.width,
+        r.nextDouble() * size.height,
+      );
       final radius = 18 + r.nextDouble() * 46;
       final color = art.colors[r.nextInt(art.colors.length)];
       final blob = Rect.fromCircle(center: c, radius: radius);
@@ -195,7 +238,11 @@ class _ArtPainter extends CustomPainter {
         Paint()
           ..shader = RadialGradient(
             center: const Alignment(-0.35, -0.4),
-            colors: [Color.lerp(color, const Color(0xFFFFFFFF), 0.55)!, color, color.withValues(alpha: 0.0)],
+            colors: [
+              Color.lerp(color, const Color(0xFFFFFFFF), 0.55)!,
+              color,
+              color.withValues(alpha: 0.0),
+            ],
             stops: const [0, 0.55, 1],
           ).createShader(blob),
       );
@@ -221,7 +268,16 @@ class _InboxRow extends StatelessWidget {
 
   final int index;
 
-  static const _senders = ['Mira', 'Tomas', 'Ana', 'Kenji', 'Lena', 'Sami', 'Iris', 'Noah'];
+  static const _senders = [
+    'Mira',
+    'Tomas',
+    'Ana',
+    'Kenji',
+    'Lena',
+    'Sami',
+    'Iris',
+    'Noah',
+  ];
   static const _subjects = [
     'Re: wobble presets',
     'Glitter density review',
@@ -245,7 +301,13 @@ class _InboxRow extends StatelessWidget {
           height: 30,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-          child: Text(sender[0], style: type.small.copyWith(fontWeight: FontWeight.w700, color: const Color(0xFF1B1640))),
+          child: Text(
+            sender[0],
+            style: type.small.copyWith(
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF1B1640),
+            ),
+          ),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -253,17 +315,30 @@ class _InboxRow extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(sender, style: type.small.copyWith(fontWeight: FontWeight.w600), maxLines: 1),
+              Text(
+                sender,
+                style: type.small.copyWith(fontWeight: FontWeight.w600),
+                maxLines: 1,
+              ),
               Text(
                 subject.endsWith('#') ? '$subject${1000 + index}' : subject,
-                style: type.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+                style: type.small.copyWith(
+                  color: theme.mutedForeground,
+                  fontWeight: FontWeight.w400,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
         ),
-        Text('#${index + 1}', style: type.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400)),
+        Text(
+          '#${index + 1}',
+          style: type.small.copyWith(
+            color: theme.mutedForeground,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
       ],
     );
   }

@@ -241,15 +241,23 @@ class _RubberDataTableState<T> extends State<RubberDataTable<T>> {
     final filtered = _filtered();
     final pageCount = math.max(1, (filtered.length / widget.pageSize).ceil());
     final page = _page.clamp(0, pageCount - 1);
-    final pageRows = filtered.sublist(page * widget.pageSize, math.min(filtered.length, (page + 1) * widget.pageSize));
+    final pageRows = filtered.sublist(
+      page * widget.pageSize,
+      math.min(filtered.length, (page + 1) * widget.pageSize),
+    );
     final visible = [
       for (final c in widget.columns)
         if (!_hidden.contains(c.id)) c,
     ];
-    final selectedOnPage = pageRows.where((r) => _selected.contains(_id(r))).length;
-    final bool? headerValue =
-        pageRows.isEmpty || selectedOnPage == 0 ? false : (selectedOnPage == pageRows.length ? true : null);
-    final selectedCount = filtered.where((r) => _selected.contains(_id(r))).length;
+    final selectedOnPage = pageRows
+        .where((r) => _selected.contains(_id(r)))
+        .length;
+    final bool? headerValue = pageRows.isEmpty || selectedOnPage == 0
+        ? false
+        : (selectedOnPage == pageRows.length ? true : null);
+    final selectedCount = filtered
+        .where((r) => _selected.contains(_id(r)))
+        .length;
     final actions = widget.actions;
 
     final columns = <RubberTableColumn>[
@@ -260,7 +268,9 @@ class _RubberDataTableState<T> extends State<RubberDataTable<T>> {
             value: headerValue,
             tristate: true,
             semanticLabel: 'Select all',
-            onChanged: pageRows.isEmpty ? null : (_) => _togglePage(pageRows, headerValue != true),
+            onChanged: pageRows.isEmpty
+                ? null
+                : (_) => _togglePage(pageRows, headerValue != true),
           ),
         ),
       for (final c in visible)
@@ -277,7 +287,11 @@ class _RubberDataTableState<T> extends State<RubberDataTable<T>> {
                   onPressed: () => _sort(c.id),
                 ),
         ),
-      if (actions != null && actions.isNotEmpty) const RubberTableColumn(width: 56, alignment: AlignmentDirectional.centerEnd),
+      if (actions != null && actions.isNotEmpty)
+        const RubberTableColumn(
+          width: 56,
+          alignment: AlignmentDirectional.centerEnd,
+        ),
     ];
 
     final rows = [
@@ -293,7 +307,11 @@ class _RubberDataTableState<T> extends State<RubberDataTable<T>> {
               ),
             for (final c in visible) c.cell(context, r),
             if (actions != null && actions.isNotEmpty)
-              _RowActions<T>(row: r, actions: actions, title: widget.actionsLabel),
+              _RowActions<T>(
+                row: r,
+                actions: actions,
+                title: widget.actionsLabel,
+              ),
           ],
         ),
     ];
@@ -362,7 +380,10 @@ class _RubberDataTableState<T> extends State<RubberDataTable<T>> {
         Expanded(
           child: Text(
             status,
-            style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+            style: theme.typography.small.copyWith(
+              color: theme.mutedForeground,
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ),
         const SizedBox(width: 12),
@@ -376,7 +397,9 @@ class _RubberDataTableState<T> extends State<RubberDataTable<T>> {
         RubberButton(
           variant: RubberButtonVariant.outline,
           size: RubberButtonSize.sm,
-          onPressed: page < pageCount - 1 ? () => setState(() => _page = page + 1) : null,
+          onPressed: page < pageCount - 1
+              ? () => setState(() => _page = page + 1)
+              : null,
           child: const Text('Next'),
         ),
       ],
@@ -404,7 +427,12 @@ class _RubberDataTableState<T> extends State<RubberDataTable<T>> {
 
 /// A ghost header button: label plus a chevron that flips on a spring.
 class _SortHeader extends StatelessWidget {
-  const _SortHeader({required this.label, required this.direction, required this.alignment, required this.onPressed});
+  const _SortHeader({
+    required this.label,
+    required this.direction,
+    required this.alignment,
+    required this.onPressed,
+  });
 
   final String label;
 
@@ -427,7 +455,10 @@ class _SortHeader extends StatelessWidget {
       child: Text(label),
     );
     // Line the label up with the cells below despite the button padding.
-    return Transform.translate(offset: Offset(end ? 12 : -12, 0), child: button);
+    return Transform.translate(
+      offset: Offset(end ? 12 : -12, 0),
+      child: button,
+    );
   }
 }
 
@@ -440,8 +471,13 @@ class _SortChevron extends StatefulWidget {
   State<_SortChevron> createState() => _SortChevronState();
 }
 
-class _SortChevronState extends State<_SortChevron> with SingleTickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 320, damping: 14);
+class _SortChevronState extends State<_SortChevron>
+    with SingleTickerProviderStateMixin {
+  static const _spring = SpringDescription(
+    mass: 1,
+    stiffness: 320,
+    damping: 14,
+  );
 
   late final AnimationController _turn = AnimationController.unbounded(
     vsync: this,
@@ -456,7 +492,15 @@ class _SortChevronState extends State<_SortChevron> with SingleTickerProviderSta
       if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
         _turn.value = target;
       } else {
-        _turn.animateWith(SpringSimulation(_spring, _turn.value, target, _turn.velocity, snapToEnd: true));
+        _turn.animateWith(
+          SpringSimulation(
+            _spring,
+            _turn.value,
+            target,
+            _turn.velocity,
+            snapToEnd: true,
+          ),
+        );
       }
     }
   }
@@ -471,17 +515,23 @@ class _SortChevronState extends State<_SortChevron> with SingleTickerProviderSta
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     if (widget.direction == 0) {
-      return RubberIcon(RubberIcons.chevronsUpDown, size: 14, color: theme.mutedForeground);
+      return RubberIcon(
+        RubberIcons.chevronsUpDown,
+        size: 14,
+        color: theme.mutedForeground,
+      );
     }
     return TweenAnimationBuilder<double>(
       key: const ValueKey('sorted'),
       tween: Tween(begin: 0.3, end: 1),
       duration: const Duration(milliseconds: 520),
       curve: Curves.elasticOut,
-      builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
+      builder: (context, scale, child) =>
+          Transform.scale(scale: scale, child: child),
       child: AnimatedBuilder(
         animation: _turn,
-        builder: (context, child) => Transform.rotate(angle: _turn.value * math.pi, child: child),
+        builder: (context, child) =>
+            Transform.rotate(angle: _turn.value * math.pi, child: child),
         child: const RubberIcon(RubberIcons.chevronUp, size: 14),
       ),
     );
@@ -490,7 +540,11 @@ class _SortChevronState extends State<_SortChevron> with SingleTickerProviderSta
 
 /// The "..." button of a row and its rubber actions menu.
 class _RowActions<T> extends StatelessWidget {
-  const _RowActions({required this.row, required this.actions, required this.title});
+  const _RowActions({
+    required this.row,
+    required this.actions,
+    required this.title,
+  });
 
   final T row;
   final List<RubberDataTableAction<T>> actions;
@@ -535,7 +589,11 @@ class _RowActions<T> extends StatelessWidget {
 }
 
 class _ActionMenu<T> extends StatefulWidget {
-  const _ActionMenu({required this.title, required this.actions, required this.onPick});
+  const _ActionMenu({
+    required this.title,
+    required this.actions,
+    required this.onPick,
+  });
 
   final String title;
   final List<RubberDataTableAction<T>> actions;
@@ -557,61 +615,86 @@ class _ActionMenuState<T> extends State<_ActionMenu<T>> {
     for (var i = 0; i < widget.actions.length; i++) {
       final a = widget.actions[i];
       if (a.separatorBefore && i > 0) {
-        children.add(Container(
-          height: 2,
-          margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                theme.glow ? const Color(0x99000000) : theme.surface.deep.withValues(alpha: 0.2),
-                theme.glow ? theme.surface.rim.withValues(alpha: 0.12) : const Color(0xE6FFFFFF),
-              ],
+        children.add(
+          Container(
+            height: 2,
+            margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  theme.glow
+                      ? const Color(0x99000000)
+                      : theme.surface.deep.withValues(alpha: 0.2),
+                  theme.glow
+                      ? theme.surface.rim.withValues(alpha: 0.12)
+                      : const Color(0xE6FFFFFF),
+                ],
+              ),
             ),
           ),
-        ));
+        );
       }
       final color = a.destructive
-          ? (theme.glow ? theme.destructive.colors.first : theme.destructive.deep)
+          ? (theme.glow
+                ? theme.destructive.colors.first
+                : theme.destructive.deep)
           : (active == i ? theme.secondary.on : theme.foreground);
-      children.add(RubberIndicatorTarget(
-        id: i,
-        child: Semantics(
-          button: true,
-          label: a.label,
-          excludeSemantics: true,
-          child: FocusableActionDetector(
-            mouseCursor: SystemMouseCursors.click,
-            onShowFocusHighlight: (v) => setState(() => _focused = v ? i : (_focused == i ? null : _focused)),
-            actions: <Type, Action<Intent>>{
-              ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-                widget.onPick(a);
-                return null;
-              }),
-            },
-            child: MouseRegion(
-              onEnter: (_) => setState(() => _hovered = i),
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => widget.onPick(a),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                  child: Row(
-                    children: [
-                      if (a.icon != null) ...[
-                        RubberIcon(a.icon!, size: 15, color: color),
-                        const SizedBox(width: 9),
+      children.add(
+        RubberIndicatorTarget(
+          id: i,
+          child: Semantics(
+            button: true,
+            label: a.label,
+            excludeSemantics: true,
+            child: FocusableActionDetector(
+              mouseCursor: SystemMouseCursors.click,
+              onShowFocusHighlight: (v) => setState(
+                () => _focused = v ? i : (_focused == i ? null : _focused),
+              ),
+              actions: <Type, Action<Intent>>{
+                ActivateIntent: CallbackAction<ActivateIntent>(
+                  onInvoke: (_) {
+                    widget.onPick(a);
+                    return null;
+                  },
+                ),
+              },
+              child: MouseRegion(
+                onEnter: (_) => setState(() => _hovered = i),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => widget.onPick(a),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                    child: Row(
+                      children: [
+                        if (a.icon != null) ...[
+                          RubberIcon(a.icon!, size: 15, color: color),
+                          const SizedBox(width: 9),
+                        ],
+                        Expanded(
+                          child: Text(
+                            a.label,
+                            style: theme.textStyle.copyWith(
+                              fontSize: 13.5,
+                              color: color,
+                            ),
+                          ),
+                        ),
                       ],
-                      Expanded(child: Text(a.label, style: theme.textStyle.copyWith(fontSize: 13.5, color: color))),
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
           ),
         ),
-      ));
+      );
     }
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -621,7 +704,10 @@ class _ActionMenuState<T> extends State<_ActionMenu<T>> {
           padding: const EdgeInsets.fromLTRB(10, 6, 10, 4),
           child: Text(
             widget.title,
-            style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w600),
+            style: theme.typography.small.copyWith(
+              color: theme.mutedForeground,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
         RubberIndicator(
@@ -632,7 +718,11 @@ class _ActionMenuState<T> extends State<_ActionMenu<T>> {
           borderRadius: 10,
           child: MouseRegion(
             onExit: (_) => setState(() => _hovered = null),
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
           ),
         ),
       ],

@@ -76,10 +76,17 @@ class RubberInputOtp extends StatefulWidget {
   State<RubberInputOtp> createState() => _RubberInputOtpState();
 }
 
-class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStateMixin {
+class _RubberInputOtpState extends State<RubberInputOtp>
+    with TickerProviderStateMixin {
   final GlobalKey<EditableTextState> _editable = GlobalKey<EditableTextState>();
-  late final AnimationController _blink = AnimationController(vsync: this, duration: const Duration(milliseconds: 1050));
-  late final AnimationController _shake = AnimationController(vsync: this, duration: const Duration(milliseconds: 560));
+  late final AnimationController _blink = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1050),
+  );
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 560),
+  );
   TextEditingController? _ownController;
   FocusNode? _ownFocus;
   bool _focused = false;
@@ -90,10 +97,14 @@ class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStat
   /// the first new one, so the slots can fill in a quick ripple.
   int? _burstFrom;
 
-  TextEditingController get _controller => widget.controller ?? (_ownController ??= TextEditingController());
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberInputOtp'));
+  TextEditingController get _controller =>
+      widget.controller ?? (_ownController ??= TextEditingController());
+  FocusNode get _focus =>
+      widget.focusNode ??
+      (_ownFocus ??= FocusNode(debugLabel: 'RubberInputOtp'));
 
-  RegExp get _allowed => widget.alphanumeric ? RegExp(r'[A-Za-z0-9]') : RegExp(r'[0-9]');
+  RegExp get _allowed =>
+      widget.alphanumeric ? RegExp(r'[A-Za-z0-9]') : RegExp(r'[0-9]');
 
   @override
   void initState() {
@@ -117,7 +128,9 @@ class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStat
       _controller.addListener(_textChanged);
       _last = _controller.text;
     }
-    if (widget.invalid && !oldWidget.invalid && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
+    if (widget.invalid &&
+        !oldWidget.invalid &&
+        !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
       _shake.forward(from: 0);
     }
   }
@@ -161,7 +174,9 @@ class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStat
     if (text == _last) return;
     final before = _last.characters.toList(), now = text.characters.toList();
     var common = 0;
-    while (common < before.length && common < now.length && before[common] == now[common]) {
+    while (common < before.length &&
+        common < now.length &&
+        before[common] == now[common]) {
       common++;
     }
     _burstFrom = now.length - common > 1 ? common : null;
@@ -208,18 +223,22 @@ class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStat
       final slots = <Widget>[];
       for (var k = 0; k < groups[g] && index < widget.length; k++, index++) {
         if (k > 0) slots.add(SizedBox(width: widget.gap));
-        slots.add(_OtpSlot(
-          key: ValueKey<int>(index),
-          char: index < chars.length ? chars[index] : null,
-          active: index == active,
-          caret: index == active && chars.length < widget.length,
-          blink: _blink,
-          obscure: widget.obscureText,
-          invalid: widget.invalid,
-          hovered: _hovered && widget.enabled,
-          size: widget.slotSize,
-          delay: _burstFrom != null && index >= _burstFrom! ? Duration(milliseconds: 45 * (index - _burstFrom!)) : Duration.zero,
-        ));
+        slots.add(
+          _OtpSlot(
+            key: ValueKey<int>(index),
+            char: index < chars.length ? chars[index] : null,
+            active: index == active,
+            caret: index == active && chars.length < widget.length,
+            blink: _blink,
+            obscure: widget.obscureText,
+            invalid: widget.invalid,
+            hovered: _hovered && widget.enabled,
+            size: widget.slotSize,
+            delay: _burstFrom != null && index >= _burstFrom!
+                ? Duration(milliseconds: 45 * (index - _burstFrom!))
+                : Duration.zero,
+          ),
+        );
       }
       row.add(Row(mainAxisSize: MainAxisSize.min, children: slots));
     }
@@ -228,7 +247,9 @@ class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStat
       animation: _shake,
       builder: (context, child) {
         final v = _shake.value;
-        final dx = _shake.isAnimating ? 9 * math.sin(v * math.pi * 8) * math.pow(1 - v, 1.5) : 0.0;
+        final dx = _shake.isAnimating
+            ? 9 * math.sin(v * math.pi * 8) * math.pow(1 - v, 1.5)
+            : 0.0;
         return Transform.translate(offset: Offset(dx, 0), child: child);
       },
       child: Row(mainAxisSize: MainAxisSize.min, children: row),
@@ -242,13 +263,21 @@ class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStat
       autofocus: widget.autofocus,
       obscureText: widget.obscureText,
       showCursor: false,
-      style: theme.textStyle.copyWith(color: const Color(0x00000000), fontSize: 16, height: 1.2),
+      style: theme.textStyle.copyWith(
+        color: const Color(0x00000000),
+        fontSize: 16,
+        height: 1.2,
+      ),
       cursorColor: const Color(0x00000000),
       backgroundCursorColor: const Color(0x00000000),
       selectionColor: const Color(0x00000000),
       maxLines: 1,
-      keyboardType: widget.alphanumeric ? TextInputType.visiblePassword : TextInputType.number,
-      textCapitalization: widget.alphanumeric ? TextCapitalization.characters : TextCapitalization.none,
+      keyboardType: widget.alphanumeric
+          ? TextInputType.visiblePassword
+          : TextInputType.number,
+      textCapitalization: widget.alphanumeric
+          ? TextCapitalization.characters
+          : TextCapitalization.none,
       autocorrect: false,
       enableSuggestions: false,
       autofillHints: const [AutofillHints.oneTimeCode],
@@ -259,12 +288,15 @@ class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStat
     );
 
     return Semantics(
-      label: widget.semanticLabel ?? 'One-time code, ${widget.length} characters',
+      label:
+          widget.semanticLabel ?? 'One-time code, ${widget.length} characters',
       enabled: widget.enabled,
       child: ExcludeFocus(
         excluding: !widget.enabled,
         child: MouseRegion(
-          cursor: widget.enabled ? SystemMouseCursors.text : SystemMouseCursors.forbidden,
+          cursor: widget.enabled
+              ? SystemMouseCursors.text
+              : SystemMouseCursors.forbidden,
           onEnter: (_) => setState(() => _hovered = true),
           onExit: (_) => setState(() => _hovered = false),
           child: GestureDetector(
@@ -275,7 +307,9 @@ class _RubberInputOtpState extends State<RubberInputOtp> with TickerProviderStat
               duration: const Duration(milliseconds: 150),
               child: Stack(
                 children: [
-                  Positioned.fill(child: IgnorePointer(child: ClipRect(child: field))),
+                  Positioned.fill(
+                    child: IgnorePointer(child: ClipRect(child: field)),
+                  ),
                   ExcludeSemantics(child: slots),
                 ],
               ),
@@ -303,18 +337,26 @@ class _OtpFormatter extends TextInputFormatter {
   final int length;
   final RegExp allowed;
 
-  String _filter(String s) => s.characters.where((c) => allowed.hasMatch(c)).join();
+  String _filter(String s) =>
+      s.characters.where((c) => allowed.hasMatch(c)).join();
 
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     final old = oldValue.text, now = newValue.text;
     // What was inserted: strip the common prefix and suffix.
     var start = 0;
-    while (start < old.length && start < now.length && old[start] == now[start]) {
+    while (start < old.length &&
+        start < now.length &&
+        old[start] == now[start]) {
       start++;
     }
     var endOld = old.length, endNow = now.length;
-    while (endOld > start && endNow > start && old[endOld - 1] == now[endNow - 1]) {
+    while (endOld > start &&
+        endNow > start &&
+        old[endOld - 1] == now[endNow - 1]) {
       endOld--;
       endNow--;
     }
@@ -326,7 +368,10 @@ class _OtpFormatter extends TextInputFormatter {
     } else {
       text = _filter(now).characters.take(length).join();
     }
-    return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
 }
 
@@ -388,7 +433,8 @@ class _OtpSlot extends StatefulWidget {
   State<_OtpSlot> createState() => _OtpSlotState();
 }
 
-class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin {
+class _OtpSlotState extends State<_OtpSlot>
+    with SingleTickerProviderStateMixin {
   static const int _popMs = 520;
 
   late final AnimationController _pop = AnimationController(
@@ -403,7 +449,8 @@ class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin 
   bool _pendingHit = false;
 
   /// Local progress of the drop (0..1) once the wait is over.
-  double get _drop => _wait >= 1 ? 1 : ((_pop.value - _wait) / (1 - _wait)).clamp(0.0, 1.0);
+  double get _drop =>
+      _wait >= 1 ? 1 : ((_pop.value - _wait) / (1 - _wait)).clamp(0.0, 1.0);
 
   void _landed() {
     if (_pendingHit && _pop.value >= _wait) {
@@ -455,13 +502,24 @@ class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin 
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   center: const Alignment(-0.35, -0.4),
-                  colors: [Color.lerp(theme.foreground, const Color(0xFFFFFFFF), 0.35)!, theme.foreground],
+                  colors: [
+                    Color.lerp(
+                      theme.foreground,
+                      const Color(0xFFFFFFFF),
+                      0.35,
+                    )!,
+                    theme.foreground,
+                  ],
                 ),
               ),
             )
           : Text(
               widget.char!,
-              style: theme.textStyle.copyWith(fontSize: s.height * 0.42, fontWeight: FontWeight.w700, height: 1),
+              style: theme.textStyle.copyWith(
+                fontSize: s.height * 0.42,
+                fontWeight: FontWeight.w700,
+                height: 1,
+              ),
             );
       inside = AnimatedBuilder(
         animation: _pop,
@@ -488,7 +546,10 @@ class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin 
         child: Container(
           width: 2,
           height: s.height * 0.42,
-          decoration: BoxDecoration(color: ink, borderRadius: BorderRadius.circular(1)),
+          decoration: BoxDecoration(
+            color: ink,
+            borderRadius: BorderRadius.circular(1),
+          ),
         ),
       );
     }
@@ -510,7 +571,9 @@ class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin 
               focused: widget.active,
               ringColor: widget.invalid
                   ? theme.destructive.colors.first
-                  : (widget.hovered && !widget.active ? theme.focusRing.withValues(alpha: 0.25) : null),
+                  : (widget.hovered && !widget.active
+                        ? theme.focusRing.withValues(alpha: 0.25)
+                        : null),
               ringWidth: widget.invalid ? 1.6 : 1,
             ),
           ),
@@ -522,7 +585,8 @@ class _OtpSlotState extends State<_OtpSlot> with SingleTickerProviderStateMixin 
 }
 
 /// Mostly visible, with a short fade out and back in.
-class _BlinkAnimation extends Animation<double> with AnimationWithParentMixin<double> {
+class _BlinkAnimation extends Animation<double>
+    with AnimationWithParentMixin<double> {
   _BlinkAnimation(this.parent);
 
   @override

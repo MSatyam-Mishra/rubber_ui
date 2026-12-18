@@ -38,23 +38,19 @@ class InstallationPage extends StatelessWidget {
         const DocHeading(
           id: 'add-the-package',
           title: '1. Add the package',
-          intro: 'Add rubber_ui to the dependencies in your pubspec.yaml. From a local checkout:',
+          intro: 'Add rubber_ui to the dependencies in your pubspec.yaml:',
         ),
         const CodeBlock(
-          'dependencies:\n  flutter:\n    sdk: flutter\n  rubber_ui:\n    path: ../rubber_ui',
-          language: 'yaml',
-          title: 'pubspec.yaml',
-        ),
-        const Gap(12),
-        const Prose('Or straight from your git repository:'),
-        const CodeBlock(
-          'dependencies:\n  rubber_ui:\n    git:\n      url: https://github.com/<you>/rubber_ui.git\n      ref: main',
+          'dependencies:\n  flutter:\n    sdk: flutter\n  rubber_ui: ^0.1.0',
           language: 'yaml',
           title: 'pubspec.yaml',
         ),
         const Gap(12),
         const Prose('Then fetch it:'),
         const CodeBlock('flutter pub get', language: 'shell', title: 'Terminal'),
+        const Gap(12),
+        const Prose('Or do both in one step:'),
+        const CodeBlock('flutter pub add rubber_ui', language: 'shell', title: 'Terminal'),
         const DocHeading(
           id: 'import',
           title: '2. Import it',

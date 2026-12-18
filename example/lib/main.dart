@@ -77,8 +77,11 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
       return;
     }
     // URL options (web), handy for screenshots: #/button?light&scheme=cobalt&solid
-    final query = Uri.tryParse(startRoute())?.queryParameters ?? const <String, String>{};
-    final scheme = RubberScheme.values.where((s) => s.name == query['scheme']).firstOrNull;
+    final query =
+        Uri.tryParse(startRoute())?.queryParameters ?? const <String, String>{};
+    final scheme = RubberScheme.values
+        .where((s) => s.name == query['scheme'])
+        .firstOrNull;
     _settings = _settings.copyWith(
       dark: query.containsKey('light') ? false : null,
       gradient: query.containsKey('solid') ? false : null,
@@ -111,8 +114,10 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
       home: ShowcaseControls(
         scheme: s.scheme,
         gradient: s.gradient,
-        onScheme: (v) => setState(() => _settings = _settings.copyWith(scheme: v)),
-        onGradient: (v) => setState(() => _settings = _settings.copyWith(gradient: v)),
+        onScheme: (v) =>
+            setState(() => _settings = _settings.copyWith(scheme: v)),
+        onGradient: (v) =>
+            setState(() => _settings = _settings.copyWith(gradient: v)),
         child: GalleryShell(
           settings: s,
           onChanged: (next) => setState(() => _settings = next),
@@ -125,7 +130,12 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
 
 /// Sidebar of components + the selected demo page.
 class GalleryShell extends StatefulWidget {
-  const GalleryShell({super.key, required this.settings, required this.onChanged, this.initialDemo});
+  const GalleryShell({
+    super.key,
+    required this.settings,
+    required this.onChanged,
+    this.initialDemo,
+  });
 
   final ShowcaseSettings settings;
   final ValueChanged<ShowcaseSettings> onChanged;
@@ -142,7 +152,11 @@ class _GalleryShellState extends State<GalleryShell> {
   @override
   void initState() {
     super.initState();
-    final slug = widget.initialDemo ?? Uri.tryParse(startRoute())?.pathSegments.where((s) => s.isNotEmpty).firstOrNull;
+    final slug =
+        widget.initialDemo ??
+        Uri.tryParse(startRoute())?.pathSegments
+            .where((s) => s.isNotEmpty)
+            .firstOrNull;
     _index = slug == null ? 0 : allDemos.indexWhere((d) => d.slug == slug);
     if (_index < 0) _index = 0;
   }
@@ -209,7 +223,11 @@ class _Nav extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(14, children.isEmpty ? 0 : 18, 0, 6),
             child: Text(
               group.toUpperCase(),
-              style: type.small.copyWith(color: theme.mutedForeground, letterSpacing: 1.1, fontSize: 11),
+              style: type.small.copyWith(
+                color: theme.mutedForeground,
+                letterSpacing: 1.1,
+                fontSize: 11,
+              ),
             ),
           ),
         );
@@ -217,7 +235,11 @@ class _Nav extends StatelessWidget {
       children.add(
         RubberIndicatorTarget(
           id: i,
-          child: _NavItem(label: d.name, selected: i == selected, onTap: () => onSelect(i)),
+          child: _NavItem(
+            label: d.name,
+            selected: i == selected,
+            onTap: () => onSelect(i),
+          ),
         ),
       );
     }
@@ -237,12 +259,19 @@ class _Nav extends StatelessWidget {
                     child: RubberBody(
                       circle: true,
                       color: theme.primary,
-                      child: const Center(child: RubberIcon(RubberIcons.sparkles, size: 18)),
+                      child: const Center(
+                        child: RubberIcon(RubberIcons.sparkles, size: 18),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Flexible(
-                    child: Text('Rubber UI', style: type.h4, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    child: Text(
+                      'Rubber UI',
+                      style: type.h4,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ],
               ),
@@ -253,7 +282,10 @@ class _Nav extends StatelessWidget {
               color: theme.primary,
               texture: RubberTexture.none,
               elevation: 0.6,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: children,
+              ),
             ),
           ],
         ),
@@ -263,7 +295,11 @@ class _Nav extends StatelessWidget {
 }
 
 class _NavItem extends StatefulWidget {
-  const _NavItem({required this.label, required this.selected, required this.onTap});
+  const _NavItem({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
 
   final String label;
   final bool selected;
@@ -281,7 +317,9 @@ class _NavItemState extends State<_NavItem> {
     final theme = RubberTheme.of(context);
     final color = widget.selected
         ? theme.primary.on
-        : (_hover ? theme.foreground : theme.foreground.withValues(alpha: 0.72));
+        : (_hover
+              ? theme.foreground
+              : theme.foreground.withValues(alpha: 0.72));
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hover = true),
@@ -386,15 +424,22 @@ class _SettingsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final s = settings;
-    Widget pill(String label, bool selected, VoidCallback onPressed, {RubberIcons? icon, Widget? leading}) =>
-        RubberButton(
-          size: RubberButtonSize.sm,
-          pill: true,
-          variant: selected ? RubberButtonVariant.primary : RubberButtonVariant.ghost,
-          leading: leading ?? (icon == null ? null : RubberIcon(icon)),
-          onPressed: onPressed,
-          child: Text(label),
-        );
+    Widget pill(
+      String label,
+      bool selected,
+      VoidCallback onPressed, {
+      RubberIcons? icon,
+      Widget? leading,
+    }) => RubberButton(
+      size: RubberButtonSize.sm,
+      pill: true,
+      variant: selected
+          ? RubberButtonVariant.primary
+          : RubberButtonVariant.ghost,
+      leading: leading ?? (icon == null ? null : RubberIcon(icon)),
+      onPressed: onPressed,
+      child: Text(label),
+    );
     Widget row(String name, List<Widget> pills) => Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Row(
@@ -404,7 +449,12 @@ class _SettingsBar extends StatelessWidget {
             width: 64,
             child: Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text(name, style: theme.typography.small.copyWith(color: theme.mutedForeground)),
+              child: Text(
+                name,
+                style: theme.typography.small.copyWith(
+                  color: theme.mutedForeground,
+                ),
+              ),
             ),
           ),
           Expanded(child: Wrap(spacing: 6, runSpacing: 6, children: pills)),
@@ -415,18 +465,36 @@ class _SettingsBar extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         row('Theme', [
-          pill('Dark', s.dark, () => onChanged(s.copyWith(dark: true)), icon: RubberIcons.moon),
-          pill('Light', !s.dark, () => onChanged(s.copyWith(dark: false)), icon: RubberIcons.sun),
+          pill(
+            'Dark',
+            s.dark,
+            () => onChanged(s.copyWith(dark: true)),
+            icon: RubberIcons.moon,
+          ),
+          pill(
+            'Light',
+            !s.dark,
+            () => onChanged(s.copyWith(dark: false)),
+            icon: RubberIcons.sun,
+          ),
           const SizedBox(width: 18),
           for (final (name, preset) in const [
             ('Firm', RubberWobble.firm),
             ('Rubber', RubberWobble.rubber),
             ('Jelly', RubberWobble.jelly),
           ])
-            pill(name, s.wobble == preset, () => onChanged(s.copyWith(wobble: preset))),
+            pill(
+              name,
+              s.wobble == preset,
+              () => onChanged(s.copyWith(wobble: preset)),
+            ),
           const SizedBox(width: 18),
           for (final f in RubberFinish.values)
-            pill(finishName(f), s.finish == f, () => onChanged(s.copyWith(finish: f))),
+            pill(
+              finishName(f),
+              s.finish == f,
+              () => onChanged(s.copyWith(finish: f)),
+            ),
         ]),
         row('Color', [
           for (final scheme in RubberScheme.values)
@@ -435,16 +503,28 @@ class _SettingsBar extends StatelessWidget {
               s.scheme == scheme,
               () => onChanged(s.copyWith(scheme: scheme)),
               leading: ColorSwatchDot(
-                color: RubberThemeData.light(scheme: scheme, gradient: s.gradient).primary,
+                color: RubberThemeData.light(
+                  scheme: scheme,
+                  gradient: s.gradient,
+                ).primary,
               ),
             ),
         ]),
         row('Fill', [
-          pill('Gradient', s.gradient, () => onChanged(s.copyWith(gradient: true))),
-          pill('Solid', !s.gradient, () => onChanged(s.copyWith(gradient: false))),
+          pill(
+            'Gradient',
+            s.gradient,
+            () => onChanged(s.copyWith(gradient: true)),
+          ),
+          pill(
+            'Solid',
+            !s.gradient,
+            () => onChanged(s.copyWith(gradient: false)),
+          ),
         ]),
         row('Texture', [
-          for (final (name, t) in textureChoices) pill(name, s.texture == t, () => onChanged(s.copyWith(texture: t))),
+          for (final (name, t) in textureChoices)
+            pill(name, s.texture == t, () => onChanged(s.copyWith(texture: t))),
         ]),
       ],
     );

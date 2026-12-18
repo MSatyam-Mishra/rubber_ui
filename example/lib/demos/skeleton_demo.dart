@@ -8,7 +8,8 @@ import '../gallery.dart';
 const Demo skeletonDemo = Demo(
   name: 'Skeleton',
   group: 'Display',
-  description: 'A placeholder shown while content loads: rubber wells pressed into the page that breathe gently '
+  description:
+      'A placeholder shown while content loads: rubber wells pressed into the page that breathe gently '
       'while one glossy band of light sweeps across every skeleton on screen.',
   builder: _build,
 );
@@ -59,7 +60,10 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
                     children: [
                       RubberSkeleton(height: 15),
                       SizedBox(height: 10),
-                      FractionallySizedBox(widthFactor: 0.75, child: RubberSkeleton(height: 15)),
+                      FractionallySizedBox(
+                        widthFactor: 0.75,
+                        child: RubberSkeleton(height: 15),
+                      ),
                     ],
                   ),
                 ),
@@ -83,7 +87,11 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
                     SizedBox(height: 16),
                     RubberSkeleton(height: 16),
                     SizedBox(height: 10),
-                    FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.6, child: RubberSkeleton(height: 16)),
+                    FractionallySizedBox(
+                      alignment: Alignment.centerLeft,
+                      widthFactor: 0.6,
+                      child: RubberSkeleton(height: 16),
+                    ),
                     SizedBox(height: 18),
                     Row(
                       children: [
@@ -114,9 +122,15 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            FractionallySizedBox(widthFactor: 0.45 + 0.1 * (i % 3), child: const RubberSkeleton(height: 13)),
+                            FractionallySizedBox(
+                              widthFactor: 0.45 + 0.1 * (i % 3),
+                              child: const RubberSkeleton(height: 13),
+                            ),
                             const SizedBox(height: 8),
-                            FractionallySizedBox(widthFactor: 0.8 - 0.08 * (i % 2), child: const RubberSkeleton(height: 11)),
+                            FractionallySizedBox(
+                              widthFactor: 0.8 - 0.08 * (i % 2),
+                              child: const RubberSkeleton(height: 11),
+                            ),
                           ],
                         ),
                       ),
@@ -156,7 +170,9 @@ class _SkeletonDemoState extends State<_SkeletonDemo> {
                 constraints: const BoxConstraints(maxWidth: 420),
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 220),
-                  child: _loading ? const _ProfileSkeleton(key: ValueKey('skeleton')) : const _Profile(key: ValueKey('profile')),
+                  child: _loading
+                      ? const _ProfileSkeleton(key: ValueKey('skeleton'))
+                      : const _Profile(key: ValueKey('profile')),
                 ),
               ),
             ],
@@ -188,9 +204,15 @@ class _ProfileSkeleton extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      FractionallySizedBox(widthFactor: 0.55, child: RubberSkeleton(height: 15)),
+                      FractionallySizedBox(
+                        widthFactor: 0.55,
+                        child: RubberSkeleton(height: 15),
+                      ),
                       SizedBox(height: 8),
-                      FractionallySizedBox(widthFactor: 0.35, child: RubberSkeleton(height: 12)),
+                      FractionallySizedBox(
+                        widthFactor: 0.35,
+                        child: RubberSkeleton(height: 12),
+                      ),
                     ],
                   ),
                 ),
@@ -201,7 +223,11 @@ class _ProfileSkeleton extends StatelessWidget {
             SizedBox(height: 8),
             RubberSkeleton(height: 13),
             SizedBox(height: 8),
-            FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.7, child: RubberSkeleton(height: 13)),
+            FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: 0.7,
+              child: RubberSkeleton(height: 13),
+            ),
           ],
         ),
       ),
@@ -231,11 +257,17 @@ class _Profile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Ada Lovelace', style: theme.typography.large),
-                    Text('@ada \u00b7 Analyst', style: theme.typography.muted.copyWith(fontSize: 13)),
+                    Text(
+                      '@ada \u00b7 Analyst',
+                      style: theme.typography.muted.copyWith(fontSize: 13),
+                    ),
                   ],
                 ),
               ),
-              const RubberBadge(variant: RubberBadgeVariant.success, child: Text('Online')),
+              const RubberBadge(
+                variant: RubberBadgeVariant.success,
+                child: Text('Online'),
+              ),
             ],
           ),
           const SizedBox(height: 16),

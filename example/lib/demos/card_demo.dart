@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo cardDemo = Demo(
   name: 'Card',
   group: 'Display',
-  description: 'A slab of surface rubber with a header, content and footer. Cards stay calm so forms inside them '
+  description:
+      'A slab of surface rubber with a header, content and footer. Cards stay calm so forms inside them '
       'are easy to use; pressable cards lift on hover, squash when pressed and wobble back.',
   builder: _build,
 );
@@ -34,10 +35,16 @@ class _CardDemoState extends State<_CardDemo> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const DemoSection(title: 'Login', child: Align(alignment: Alignment.centerLeft, child: _LoginCard())),
+        const DemoSection(
+          title: 'Login',
+          child: Align(alignment: Alignment.centerLeft, child: _LoginCard()),
+        ),
         DemoSection(
           title: 'Notifications',
-          child: Align(alignment: Alignment.centerLeft, child: _notificationsCard(context)),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: _notificationsCard(context),
+          ),
         ),
         DemoSection(
           title: 'Pricing',
@@ -51,14 +58,22 @@ class _CardDemoState extends State<_CardDemo> {
                 name: 'Starter',
                 price: r'$0',
                 blurb: 'For tinkering with a single rubber duck.',
-                features: const ['1 project', 'Community support', 'Glitter texture'],
+                features: const [
+                  '1 project',
+                  'Community support',
+                  'Glitter texture',
+                ],
               ),
               _planCard(
                 context,
                 name: 'Pro',
                 price: r'$19',
                 blurb: 'Everything you need to ship squishy apps.',
-                features: const ['Unlimited projects', 'Every texture and finish', 'Priority wobble support'],
+                features: const [
+                  'Unlimited projects',
+                  'Every texture and finish',
+                  'Priority wobble support',
+                ],
                 popular: true,
               ),
             ],
@@ -75,8 +90,17 @@ class _CardDemoState extends State<_CardDemo> {
       width: 380,
       child: RubberCard(
         title: const Text('Notifications'),
-        description: Text(n == 0 ? 'You are all caught up.' : 'You have $n unread message${n == 1 ? '' : 's'}.'),
-        action: RubberBadge(variant: n == 0 ? RubberBadgeVariant.secondary : RubberBadgeVariant.destructive, child: Text('$n')),
+        description: Text(
+          n == 0
+              ? 'You are all caught up.'
+              : 'You have $n unread message${n == 1 ? '' : 's'}.',
+        ),
+        action: RubberBadge(
+          variant: n == 0
+              ? RubberBadgeVariant.secondary
+              : RubberBadgeVariant.destructive,
+          child: Text('$n'),
+        ),
         footer: RubberButton(
           expand: true,
           leading: const RubberIcon(RubberIcons.check),
@@ -100,10 +124,16 @@ class _CardDemoState extends State<_CardDemo> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Push notifications', style: TextStyle(fontWeight: FontWeight.w600)),
+                        const Text(
+                          'Push notifications',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
                         Text(
                           'Send notifications to device.',
-                          style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+                          style: theme.typography.small.copyWith(
+                            color: theme.mutedForeground,
+                            fontWeight: FontWeight.w400,
+                          ),
                         ),
                       ],
                     ),
@@ -126,15 +156,30 @@ class _CardDemoState extends State<_CardDemo> {
                   children: [
                     const Padding(
                       padding: EdgeInsets.only(top: 5, right: 14),
-                      child: RubberBadge.dot(color: RubberColor.ocean, size: 10, ringColor: Color(0x00000000)),
+                      child: RubberBadge.dot(
+                        color: RubberColor.ocean,
+                        size: 10,
+                        ringColor: Color(0x00000000),
+                      ),
                     ),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(title, style: const TextStyle(fontWeight: FontWeight.w600, height: 1.3)),
+                          Text(
+                            title,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              height: 1.3,
+                            ),
+                          ),
                           const SizedBox(height: 2),
-                          Text(time, style: theme.typography.small.copyWith(color: theme.mutedForeground)),
+                          Text(
+                            time,
+                            style: theme.typography.small.copyWith(
+                              color: theme.mutedForeground,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -165,13 +210,24 @@ class _CardDemoState extends State<_CardDemo> {
         color: selected ? theme.primary : null,
         title: Text(name),
         description: Text(blurb),
-        action: popular ? const RubberBadge(variant: RubberBadgeVariant.warning, child: Text('Popular')) : null,
+        action: popular
+            ? const RubberBadge(
+                variant: RubberBadgeVariant.warning,
+                child: Text('Popular'),
+              )
+            : null,
         footer: Row(
           children: [
-            RubberIcon(selected ? RubberIcons.circleCheck : RubberIcons.circle, size: 18),
+            RubberIcon(
+              selected ? RubberIcons.circleCheck : RubberIcons.circle,
+              size: 18,
+            ),
             const SizedBox(width: 8),
             Flexible(
-              child: Text(selected ? 'Current plan' : 'Choose $name', style: const TextStyle(fontWeight: FontWeight.w600)),
+              child: Text(
+                selected ? 'Current plan' : 'Choose $name',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
             ),
           ],
         ),
@@ -181,8 +237,18 @@ class _CardDemoState extends State<_CardDemo> {
             Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(text: price, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -1)),
-                  const TextSpan(text: ' / month', style: TextStyle(fontSize: 14)),
+                  TextSpan(
+                    text: price,
+                    style: const TextStyle(
+                      fontSize: 34,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -1,
+                    ),
+                  ),
+                  const TextSpan(
+                    text: ' / month',
+                    style: TextStyle(fontSize: 14),
+                  ),
                 ],
               ),
             ),
@@ -214,7 +280,9 @@ class _LoginCard extends StatelessWidget {
       width: 380,
       child: RubberCard(
         title: const Text('Login to your account'),
-        description: const Text('Enter your email below to login to your account.'),
+        description: const Text(
+          'Enter your email below to login to your account.',
+        ),
         action: RubberButton(
           variant: RubberButtonVariant.link,
           size: RubberButtonSize.sm,
@@ -224,7 +292,11 @@ class _LoginCard extends StatelessWidget {
         footer: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            RubberButton(expand: true, onPressed: () {}, child: const Text('Login')),
+            RubberButton(
+              expand: true,
+              onPressed: () {},
+              child: const Text('Login'),
+            ),
             const SizedBox(height: 10),
             RubberButton(
               expand: true,
@@ -240,7 +312,10 @@ class _LoginCard extends StatelessWidget {
           children: [
             RubberLabel('Email'),
             SizedBox(height: 8),
-            RubberInput(placeholder: 'm@example.com', keyboardType: TextInputType.emailAddress),
+            RubberInput(
+              placeholder: 'm@example.com',
+              keyboardType: TextInputType.emailAddress,
+            ),
             SizedBox(height: 16),
             Row(
               children: [

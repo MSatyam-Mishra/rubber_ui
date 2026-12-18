@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo sheetDemo = Demo(
   name: 'Sheet',
   group: 'Overlays',
-  description: 'A panel that springs in from any edge of the screen, overshoots and wobbles, its leading edge '
+  description:
+      'A panel that springs in from any edge of the screen, overshoots and wobbles, its leading edge '
       'bulging as it lands. Drag it back to dismiss; pulling the other way only stretches the rubber.',
   builder: _build,
 );
@@ -21,8 +22,12 @@ class _SheetDemo extends StatefulWidget {
 }
 
 class _SheetDemoState extends State<_SheetDemo> {
-  final TextEditingController _name = TextEditingController(text: 'Pedro Duarte');
-  final TextEditingController _username = TextEditingController(text: '@peduarte');
+  final TextEditingController _name = TextEditingController(
+    text: 'Pedro Duarte',
+  );
+  final TextEditingController _username = TextEditingController(
+    text: '@peduarte',
+  );
   String _profileResult = 'Nothing saved yet.';
   String _page = 'Home';
 
@@ -39,10 +44,15 @@ class _SheetDemoState extends State<_SheetDemo> {
       context: context,
       builder: (context) => RubberSheet(
         title: const Text('Edit profile'),
-        description: const Text("Make changes to your profile here. Click save when you're done."),
+        description: const Text(
+          "Make changes to your profile here. Click save when you're done.",
+        ),
         actions: [
           const RubberDialogClose(child: Text('Cancel')),
-          RubberButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Save changes')),
+          RubberButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Save changes'),
+          ),
         ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -80,10 +90,17 @@ class _SheetDemoState extends State<_SheetDemo> {
         final vertical = side == RubberSide.top || side == RubberSide.bottom;
         return RubberSheet(
           title: Text('From the ${side.name}'),
-          description: Text(vertical
-              ? 'Drag it ${side == RubberSide.top ? 'up' : 'down'} to dismiss. Pulling the other way stretches it.'
-              : 'Drag it ${side == RubberSide.left ? 'left' : 'right'} to dismiss. Pulling the other way stretches it.'),
-          actions: const [RubberDialogClose(variant: RubberButtonVariant.primary, child: Text('Done'))],
+          description: Text(
+            vertical
+                ? 'Drag it ${side == RubberSide.top ? 'up' : 'down'} to dismiss. Pulling the other way stretches it.'
+                : 'Drag it ${side == RubberSide.left ? 'left' : 'right'} to dismiss. Pulling the other way stretches it.',
+          ),
+          actions: const [
+            RubberDialogClose(
+              variant: RubberButtonVariant.primary,
+              child: Text('Done'),
+            ),
+          ],
           child: Text(
             'Sheets complement the main content of the screen. A quick flick throws it away; a slow drag past '
             'the middle does too. Anything less springs back with a wobble.',
@@ -109,11 +126,16 @@ class _SheetDemoState extends State<_SheetDemo> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: RubberButton(
-                  variant: label == _page ? RubberButtonVariant.secondary : RubberButtonVariant.ghost,
+                  variant: label == _page
+                      ? RubberButtonVariant.secondary
+                      : RubberButtonVariant.ghost,
                   expand: true,
                   leading: RubberIcon(icon),
                   onPressed: () => Navigator.of(context).pop(label),
-                  child: Align(alignment: Alignment.centerLeft, child: Text(label)),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(label),
+                  ),
                 ),
               ),
           ],
@@ -131,11 +153,16 @@ class _SheetDemoState extends State<_SheetDemo> {
       children: [
         DemoSection(
           title: 'Edit profile',
-          description: 'A form in a right sheet with its footer pinned to the bottom.',
+          description:
+              'A form in a right sheet with its footer pinned to the bottom.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              RubberButton(variant: RubberButtonVariant.outline, onPressed: _editProfile, child: const Text('Open')),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
+                onPressed: _editProfile,
+                child: const Text('Open'),
+              ),
               const SizedBox(height: 10),
               DemoCaption(_profileResult),
             ],
@@ -146,7 +173,12 @@ class _SheetDemoState extends State<_SheetDemo> {
           description: 'Use side to choose the edge. Escape and the backdrop close every one of them.',
           child: DemoWrap(
             children: [
-              for (final side in const [RubberSide.top, RubberSide.right, RubberSide.bottom, RubberSide.left])
+              for (final side in const [
+                RubberSide.top,
+                RubberSide.right,
+                RubberSide.bottom,
+                RubberSide.left,
+              ])
                 RubberButton(
                   variant: RubberButtonVariant.secondary,
                   onPressed: () => _openSide(side),

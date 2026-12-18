@@ -44,19 +44,34 @@ class RubberInputGroupAddon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
-    final pad = padding ??
+    final pad =
+        padding ??
         switch (align) {
           RubberInputGroupAlign.inlineStart => const EdgeInsets.only(left: 6),
           RubberInputGroupAlign.inlineEnd => const EdgeInsets.only(right: 2),
-          RubberInputGroupAlign.blockStart => const EdgeInsets.fromLTRB(10, 6, 10, 0),
-          RubberInputGroupAlign.blockEnd => const EdgeInsets.fromLTRB(4, 2, 4, 2),
+          RubberInputGroupAlign.blockStart => const EdgeInsets.fromLTRB(
+            10,
+            6,
+            10,
+            0,
+          ),
+          RubberInputGroupAlign.blockEnd => const EdgeInsets.fromLTRB(
+            4,
+            2,
+            4,
+            2,
+          ),
         };
     return Padding(
       padding: pad,
       child: IconTheme.merge(
         data: IconThemeData(size: 16, color: theme.mutedForeground),
         child: DefaultTextStyle.merge(
-          style: TextStyle(color: theme.mutedForeground, fontSize: 13.5, height: 1.3),
+          style: TextStyle(
+            color: theme.mutedForeground,
+            fontSize: 13.5,
+            height: 1.3,
+          ),
           child: child,
         ),
       ),
@@ -69,7 +84,8 @@ class RubberInputGroupText extends StatelessWidget {
   const RubberInputGroupText(this.text, {super.key}) : child = null;
 
   /// Text with arbitrary content (e.g. an icon and a word).
-  const RubberInputGroupText.rich({super.key, required Widget this.child}) : text = null;
+  const RubberInputGroupText.rich({super.key, required Widget this.child})
+    : text = null;
 
   final String? text;
   final Widget? child;
@@ -124,8 +140,8 @@ class RubberInputGroupButton extends StatefulWidget {
     this.size = RubberInputGroupButtonSize.iconXs,
     this.pill = false,
     this.color,
-  })  : child = icon,
-        leading = null;
+  }) : child = icon,
+       leading = null;
 
   final Widget child;
 
@@ -165,36 +181,57 @@ class _RubberInputGroupButtonState extends State<RubberInputGroupButton> {
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final iconOnly =
-        widget.size == RubberInputGroupButtonSize.iconXs || widget.size == RubberInputGroupButtonSize.iconSm;
-    final small = widget.size == RubberInputGroupButtonSize.xs || widget.size == RubberInputGroupButtonSize.iconXs;
+        widget.size == RubberInputGroupButtonSize.iconXs ||
+        widget.size == RubberInputGroupButtonSize.iconSm;
+    final small =
+        widget.size == RubberInputGroupButtonSize.xs ||
+        widget.size == RubberInputGroupButtonSize.iconXs;
     final height = small ? 26.0 : 30.0;
     final iconSize = small ? 15.0 : 16.0;
     final font = small ? 12.5 : 13.0;
     final variant = widget.variant;
-    final color = widget.color ??
+    final color =
+        widget.color ??
         switch (variant) {
-          RubberButtonVariant.primary || RubberButtonVariant.link => theme.primary,
-          RubberButtonVariant.secondary || RubberButtonVariant.ghost => theme.secondary,
+          RubberButtonVariant.primary ||
+          RubberButtonVariant.link => theme.primary,
+          RubberButtonVariant.secondary ||
+          RubberButtonVariant.ghost => theme.secondary,
           RubberButtonVariant.outline => theme.surface,
           RubberButtonVariant.destructive => theme.destructive,
         };
-    final ghost = variant == RubberButtonVariant.ghost || variant == RubberButtonVariant.link;
+    final ghost =
+        variant == RubberButtonVariant.ghost ||
+        variant == RubberButtonVariant.link;
     final outline = variant == RubberButtonVariant.outline;
     final quiet = ghost || outline || variant == RubberButtonVariant.secondary;
     final rest = ghost ? 0.0 : (outline ? 0.55 : 1.0);
     final target = _hovered && _enabled && (ghost || outline) ? 1.0 : rest;
 
     Widget label = DefaultTextStyle.merge(
-      style: TextStyle(fontSize: font, fontWeight: FontWeight.w600, height: 1.2),
-      child: IconTheme.merge(data: IconThemeData(size: iconSize), child: widget.child),
+      style: TextStyle(
+        fontSize: font,
+        fontWeight: FontWeight.w600,
+        height: 1.2,
+      ),
+      child: IconTheme.merge(
+        data: IconThemeData(size: iconSize),
+        child: widget.child,
+      ),
     );
     if (iconOnly) {
-      label = SizedBox.square(dimension: iconSize, child: Center(child: label));
+      label = SizedBox.square(
+        dimension: iconSize,
+        child: Center(child: label),
+      );
     } else if (widget.leading != null) {
       label = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconTheme.merge(data: IconThemeData(size: iconSize), child: widget.leading!),
+          IconTheme.merge(
+            data: IconThemeData(size: iconSize),
+            child: widget.leading!,
+          ),
           const SizedBox(width: 5),
           Flexible(child: label),
         ],
@@ -202,7 +239,10 @@ class _RubberInputGroupButtonState extends State<RubberInputGroupButton> {
     }
     final padding = iconOnly
         ? EdgeInsets.all((height - iconSize) / 2)
-        : EdgeInsets.symmetric(horizontal: small ? 8 : 10, vertical: (height - 16) / 2);
+        : EdgeInsets.symmetric(
+            horizontal: small ? 8 : 10,
+            vertical: (height - 16) / 2,
+          );
 
     final visual = TweenAnimationBuilder<double>(
       tween: Tween(end: target),
@@ -221,7 +261,9 @@ class _RubberInputGroupButtonState extends State<RubberInputGroupButton> {
         child: child,
       ),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: math.max(0, height - padding.vertical)),
+        constraints: BoxConstraints(
+          minHeight: math.max(0, height - padding.vertical),
+        ),
         child: Center(widthFactor: 1, heightFactor: 1, child: label),
       ),
     );
@@ -232,14 +274,18 @@ class _RubberInputGroupButtonState extends State<RubberInputGroupButton> {
       label: widget.semanticLabel,
       child: FocusableActionDetector(
         enabled: _enabled,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.forbidden,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) => setState(() => _hovered = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _press();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _press();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -345,9 +391,11 @@ class RubberInputGroup extends StatefulWidget {
   State<RubberInputGroup> createState() => _RubberInputGroupState();
 }
 
-class _RubberInputGroupState extends State<RubberInputGroup> implements TextSelectionGestureDetectorBuilderDelegate {
+class _RubberInputGroupState extends State<RubberInputGroup>
+    implements TextSelectionGestureDetectorBuilderDelegate {
   @override
-  final GlobalKey<EditableTextState> editableTextKey = GlobalKey<EditableTextState>();
+  final GlobalKey<EditableTextState> editableTextKey =
+      GlobalKey<EditableTextState>();
   final GlobalKey _bodyKey = GlobalKey();
   final RubberController _body = RubberController();
   late final _GroupGestureBuilder _gestures = _GroupGestureBuilder(this);
@@ -358,8 +406,11 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
   bool _hovered = false;
   String _lastText = '';
 
-  TextEditingController get _controller => widget.controller ?? (_ownController ??= TextEditingController());
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberInputGroup'));
+  TextEditingController get _controller =>
+      widget.controller ?? (_ownController ??= TextEditingController());
+  FocusNode get _focus =>
+      widget.focusNode ??
+      (_ownFocus ??= FocusNode(debugLabel: 'RubberInputGroup'));
 
   @override
   bool get forcePressEnabled => false;
@@ -420,8 +471,16 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
     final editable = editableTextKey.currentState?.renderEditable;
     final body = _bodyKey.currentContext?.findRenderObject();
     final sel = _controller.selection;
-    if (editable == null || body is! RenderBox || !sel.isValid || !editable.attached || !body.attached) return;
-    final caret = editable.getLocalRectForCaret(TextPosition(offset: sel.extentOffset));
+    if (editable == null ||
+        body is! RenderBox ||
+        !sel.isValid ||
+        !editable.attached ||
+        !body.attached) {
+      return;
+    }
+    final caret = editable.getLocalRectForCaret(
+      TextPosition(offset: sel.extentOffset),
+    );
     final local = body.globalToLocal(editable.localToGlobal(caret.center));
     _body.poke(Offset(local.dx, body.size.height), strength);
   }
@@ -437,7 +496,9 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
     final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.surface;
     final multiline = widget.maxLines != 1;
-    final textStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.4, color: theme.foreground).merge(widget.style);
+    final textStyle = theme.textStyle
+        .copyWith(fontSize: 14, height: 1.4, color: theme.foreground)
+        .merge(widget.style);
 
     Widget field = EditableText(
       key: editableTextKey,
@@ -453,14 +514,19 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
       cursorRadius: const Radius.circular(2),
       cursorOpacityAnimates: true,
       backgroundCursorColor: theme.mutedForeground,
-      selectionColor: theme.focusRing.withValues(alpha: theme.glow ? 0.45 : 0.3),
+      selectionColor: theme.focusRing.withValues(
+        alpha: theme.glow ? 0.45 : 0.3,
+      ),
       maxLines: widget.obscureText ? 1 : widget.maxLines,
       minLines: widget.obscureText ? null : widget.minLines,
-      keyboardType: widget.keyboardType ?? (multiline ? TextInputType.multiline : TextInputType.text),
+      keyboardType:
+          widget.keyboardType ??
+          (multiline ? TextInputType.multiline : TextInputType.text),
       textInputAction: widget.textInputAction,
       textCapitalization: widget.textCapitalization,
       inputFormatters: [
-        if (widget.maxLength != null) LengthLimitingTextInputFormatter(widget.maxLength),
+        if (widget.maxLength != null)
+          LengthLimitingTextInputFormatter(widget.maxLength),
         ...?widget.inputFormatters,
       ],
       autofillHints: widget.autofillHints,
@@ -484,7 +550,9 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
                   maxLines: multiline ? null : 1,
                   overflow: multiline ? null : TextOverflow.ellipsis,
                   textAlign: widget.textAlign,
-                  style: textStyle.copyWith(color: theme.mutedForeground.withValues(alpha: 0.85)),
+                  style: textStyle.copyWith(
+                    color: theme.mutedForeground.withValues(alpha: 0.85),
+                  ),
                 ),
               ),
             ),
@@ -493,10 +561,22 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
       );
     }
 
-    final starts = [for (final a in widget.addons) if (a.align == RubberInputGroupAlign.inlineStart) a];
-    final ends = [for (final a in widget.addons) if (a.align == RubberInputGroupAlign.inlineEnd) a];
-    final tops = [for (final a in widget.addons) if (a.align == RubberInputGroupAlign.blockStart) a];
-    final bottoms = [for (final a in widget.addons) if (a.align == RubberInputGroupAlign.blockEnd) a];
+    final starts = [
+      for (final a in widget.addons)
+        if (a.align == RubberInputGroupAlign.inlineStart) a,
+    ];
+    final ends = [
+      for (final a in widget.addons)
+        if (a.align == RubberInputGroupAlign.inlineEnd) a,
+    ];
+    final tops = [
+      for (final a in widget.addons)
+        if (a.align == RubberInputGroupAlign.blockStart) a,
+    ];
+    final bottoms = [
+      for (final a in widget.addons)
+        if (a.align == RubberInputGroupAlign.blockEnd) a,
+    ];
 
     field = _gestures.buildGestureDetector(
       behavior: HitTestBehavior.translucent,
@@ -512,7 +592,9 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
     );
 
     Widget content = Row(
-      crossAxisAlignment: multiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      crossAxisAlignment: multiline
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.center,
       children: [
         ...starts,
         Expanded(child: field),
@@ -539,7 +621,9 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
       focused: _focused,
       ringColor: widget.invalid
           ? theme.destructive.colors.first
-          : (_hovered && !_focused ? theme.focusRing.withValues(alpha: 0.25) : null),
+          : (_hovered && !_focused
+                ? theme.focusRing.withValues(alpha: 0.25)
+                : null),
       ringWidth: widget.invalid ? 1.6 : 1,
       padding: const EdgeInsets.all(4),
       child: IconTheme.merge(
@@ -548,13 +632,19 @@ class _RubberInputGroupState extends State<RubberInputGroup> implements TextSele
       ),
     );
 
-    body = GestureDetector(behavior: HitTestBehavior.opaque, onTap: _focusField, child: body);
+    body = GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _focusField,
+      child: body,
+    );
 
     return Semantics(
       label: widget.semanticLabel,
       enabled: widget.enabled,
       child: MouseRegion(
-        cursor: widget.enabled ? SystemMouseCursors.text : SystemMouseCursors.forbidden,
+        cursor: widget.enabled
+            ? SystemMouseCursors.text
+            : SystemMouseCursors.forbidden,
         onEnter: (_) => setState(() => _hovered = true),
         onExit: (_) => setState(() => _hovered = false),
         child: AnimatedOpacity(

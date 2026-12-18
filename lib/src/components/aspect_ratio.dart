@@ -37,6 +37,7 @@ class RubberAspectRatio extends StatefulWidget {
   /// Spring to a new ratio instead of jumping.
   final bool morph;
   final bool interactive;
+
   /// Pattern inside the frame (only visible where the child is transparent).
   final RubberTexture texture;
   final RubberFinish? finish;
@@ -46,10 +47,18 @@ class RubberAspectRatio extends StatefulWidget {
   State<RubberAspectRatio> createState() => _RubberAspectRatioState();
 }
 
-class _RubberAspectRatioState extends State<RubberAspectRatio> with SingleTickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 170, damping: 11);
+class _RubberAspectRatioState extends State<RubberAspectRatio>
+    with SingleTickerProviderStateMixin {
+  static const _spring = SpringDescription(
+    mass: 1,
+    stiffness: 170,
+    damping: 11,
+  );
 
-  late final AnimationController _ratio = AnimationController.unbounded(vsync: this, value: widget.ratio);
+  late final AnimationController _ratio = AnimationController.unbounded(
+    vsync: this,
+    value: widget.ratio,
+  );
   final RubberController _rubber = RubberController();
 
   @override
@@ -57,7 +66,15 @@ class _RubberAspectRatioState extends State<RubberAspectRatio> with SingleTicker
     super.didUpdateWidget(oldWidget);
     if (oldWidget.ratio != widget.ratio) {
       if (widget.morph) {
-        _ratio.animateWith(SpringSimulation(_spring, _ratio.value, widget.ratio, _ratio.velocity, snapToEnd: true));
+        _ratio.animateWith(
+          SpringSimulation(
+            _spring,
+            _ratio.value,
+            widget.ratio,
+            _ratio.velocity,
+            snapToEnd: true,
+          ),
+        );
         _rubber.jiggle(0.75);
       } else {
         _ratio.value = widget.ratio;
@@ -75,7 +92,8 @@ class _RubberAspectRatioState extends State<RubberAspectRatio> with SingleTicker
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _ratio,
-      builder: (context, child) => AspectRatio(aspectRatio: math.max(0.05, _ratio.value), child: child),
+      builder: (context, child) =>
+          AspectRatio(aspectRatio: math.max(0.05, _ratio.value), child: child),
       child: RubberBody(
         controller: _rubber,
         color: widget.color,

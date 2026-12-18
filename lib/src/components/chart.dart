@@ -13,7 +13,11 @@ import '../foundation/rubber_theme.dart';
 /// [RubberAreaChart] (one value per category label).
 @immutable
 class RubberChartSeries {
-  const RubberChartSeries({required this.name, required this.values, this.color});
+  const RubberChartSeries({
+    required this.name,
+    required this.values,
+    this.color,
+  });
 
   final String name;
   final List<double> values;
@@ -25,7 +29,11 @@ class RubberChartSeries {
 /// One piece of a [RubberPieChart].
 @immutable
 class RubberChartSlice {
-  const RubberChartSlice({required this.label, required this.value, this.color});
+  const RubberChartSlice({
+    required this.label,
+    required this.value,
+    this.color,
+  });
 
   final String label;
   final double value;
@@ -85,23 +93,23 @@ class RubberBarChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _CartesianChart(
-        kind: _ChartKind.bar,
-        labels: labels,
-        series: series,
-        stacked: stacked,
-        height: height,
-        maxBarWidth: maxBarWidth,
-        showGrid: showGrid,
-        showYAxis: showYAxis,
-        showLegend: showLegend,
-        showTooltip: showTooltip,
-        valueFormatter: valueFormatter,
-        labelFormatter: labelFormatter,
-        animate: animate,
-        semanticLabel: semanticLabel,
-        curved: false,
-        showDots: false,
-      );
+    kind: _ChartKind.bar,
+    labels: labels,
+    series: series,
+    stacked: stacked,
+    height: height,
+    maxBarWidth: maxBarWidth,
+    showGrid: showGrid,
+    showYAxis: showYAxis,
+    showLegend: showLegend,
+    showTooltip: showTooltip,
+    valueFormatter: valueFormatter,
+    labelFormatter: labelFormatter,
+    animate: animate,
+    semanticLabel: semanticLabel,
+    curved: false,
+    showDots: false,
+  );
 }
 
 /// Glossy rubber lines with rubber dots that pop when their category is
@@ -144,23 +152,23 @@ class RubberLineChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _CartesianChart(
-        kind: _ChartKind.line,
-        labels: labels,
-        series: series,
-        stacked: false,
-        height: height,
-        maxBarWidth: 0,
-        showGrid: showGrid,
-        showYAxis: showYAxis,
-        showLegend: showLegend,
-        showTooltip: showTooltip,
-        valueFormatter: valueFormatter,
-        labelFormatter: labelFormatter,
-        animate: animate,
-        semanticLabel: semanticLabel,
-        curved: curved,
-        showDots: showDots,
-      );
+    kind: _ChartKind.line,
+    labels: labels,
+    series: series,
+    stacked: false,
+    height: height,
+    maxBarWidth: 0,
+    showGrid: showGrid,
+    showYAxis: showYAxis,
+    showLegend: showLegend,
+    showTooltip: showTooltip,
+    valueFormatter: valueFormatter,
+    labelFormatter: labelFormatter,
+    animate: animate,
+    semanticLabel: semanticLabel,
+    curved: curved,
+    showDots: showDots,
+  );
 }
 
 /// Like [RubberLineChart] with a holographic gradient fill under each line.
@@ -201,23 +209,23 @@ class RubberAreaChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _CartesianChart(
-        kind: _ChartKind.area,
-        labels: labels,
-        series: series,
-        stacked: stacked,
-        height: height,
-        maxBarWidth: 0,
-        showGrid: showGrid,
-        showYAxis: showYAxis,
-        showLegend: showLegend,
-        showTooltip: showTooltip,
-        valueFormatter: valueFormatter,
-        labelFormatter: labelFormatter,
-        animate: animate,
-        semanticLabel: semanticLabel,
-        curved: curved,
-        showDots: showDots,
-      );
+    kind: _ChartKind.area,
+    labels: labels,
+    series: series,
+    stacked: stacked,
+    height: height,
+    maxBarWidth: 0,
+    showGrid: showGrid,
+    showYAxis: showYAxis,
+    showLegend: showLegend,
+    showTooltip: showTooltip,
+    valueFormatter: valueFormatter,
+    labelFormatter: labelFormatter,
+    animate: animate,
+    semanticLabel: semanticLabel,
+    curved: curved,
+    showDots: showDots,
+  );
 }
 
 /// A pie or donut of rubber segments. Hovering a segment springs it outward
@@ -284,7 +292,9 @@ String _formatNumber(double v) {
   return '${v < 0 ? '-' : ''}$b';
 }
 
-double _elastic(double t) => t >= 1 ? 1 : (t <= 0 ? 0 : 1 - math.exp(-5 * t) * math.cos(10 * t) * (1 - t));
+double _elastic(double t) => t >= 1
+    ? 1
+    : (t <= 0 ? 0 : 1 - math.exp(-5 * t) * math.cos(10 * t) * (1 - t));
 
 /// Round axis maximum and step for [max] split in about [count] steps.
 ({double top, double step}) _niceScale(double max, int count) {
@@ -292,18 +302,22 @@ double _elastic(double t) => t >= 1 ? 1 : (t <= 0 ? 0 : 1 - math.exp(-5 * t) * m
   final raw = max / count;
   final mag = math.pow(10, (math.log(raw) / math.ln10).floor()).toDouble();
   final f = raw / mag;
-  final nice = f <= 1 ? 1.0 : (f <= 2 ? 2.0 : (f <= 2.5 ? 2.5 : (f <= 5 ? 5.0 : 10.0)));
+  final nice = f <= 1
+      ? 1.0
+      : (f <= 2 ? 2.0 : (f <= 2.5 ? 2.5 : (f <= 5 ? 5.0 : 10.0)));
   final step = nice * mag;
   return (top: (max / step).ceil() * step, step: step);
 }
 
-List<double> _stops(int n) => [for (var i = 0; i < n; i++) n == 1 ? 0.0 : i / (n - 1)];
+List<double> _stops(int n) => [
+  for (var i = 0; i < n; i++) n == 1 ? 0.0 : i / (n - 1),
+];
 
 double _shineOf(RubberFinish f) => switch (f) {
-      RubberFinish.glossy => 1.0,
-      RubberFinish.satin => 0.45,
-      RubberFinish.matte => 0.0,
-    };
+  RubberFinish.glossy => 1.0,
+  RubberFinish.satin => 0.45,
+  RubberFinish.matte => 0.0,
+};
 
 /// Springs (one per category / slice) that bulge towards 1 when hovered.
 class _HoverSprings extends ChangeNotifier {
@@ -407,16 +421,33 @@ class _ChartTooltip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (title != null) Text(title!, style: base.copyWith(fontWeight: FontWeight.w700, color: theme.foreground)),
+            if (title != null)
+              Text(
+                title!,
+                style: base.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: theme.foreground,
+                ),
+              ),
             for (final r in rows)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CustomPaint(size: const Size.square(10), painter: _SwatchPainter(r.$2, theme.glow, _shineOf(theme.finish))),
+                    CustomPaint(
+                      size: const Size.square(10),
+                      painter: _SwatchPainter(
+                        r.$2,
+                        theme.glow,
+                        _shineOf(theme.finish),
+                      ),
+                    ),
                     const SizedBox(width: 6),
-                    Text(r.$1, style: base.copyWith(color: theme.mutedForeground)),
+                    Text(
+                      r.$1,
+                      style: base.copyWith(color: theme.mutedForeground),
+                    ),
                     const SizedBox(width: 14),
                     Text(
                       r.$3,
@@ -443,32 +474,39 @@ class _TooltipLayout extends SingleChildLayoutDelegate {
   final Offset anchor;
 
   @override
-  BoxConstraints getConstraintsForChild(BoxConstraints constraints) => constraints.loosen();
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      constraints.loosen();
 
   @override
   Offset getPositionForChild(Size size, Size childSize) {
     var x = anchor.dx + 14;
-    if (x + childSize.width > size.width - 2) x = anchor.dx - 14 - childSize.width;
+    if (x + childSize.width > size.width - 2) {
+      x = anchor.dx - 14 - childSize.width;
+    }
     x = x.clamp(2.0, math.max(2.0, size.width - childSize.width - 2));
-    final y = (anchor.dy - childSize.height / 2).clamp(0.0, math.max(0.0, size.height - childSize.height)).toDouble();
+    final y = (anchor.dy - childSize.height / 2)
+        .clamp(0.0, math.max(0.0, size.height - childSize.height))
+        .toDouble();
     return Offset(x, y);
   }
 
   @override
-  bool shouldRelayout(_TooltipLayout oldDelegate) => oldDelegate.anchor != anchor;
+  bool shouldRelayout(_TooltipLayout oldDelegate) =>
+      oldDelegate.anchor != anchor;
 }
 
 Widget _floatingTooltip(Offset anchor, Widget tooltip) => Positioned.fill(
-      child: IgnorePointer(
-        child: TweenAnimationBuilder<Offset>(
-          tween: Tween<Offset>(end: anchor),
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOutBack,
-          builder: (context, a, child) => CustomSingleChildLayout(delegate: _TooltipLayout(a), child: child),
-          child: tooltip,
-        ),
-      ),
-    );
+  child: IgnorePointer(
+    child: TweenAnimationBuilder<Offset>(
+      tween: Tween<Offset>(end: anchor),
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOutBack,
+      builder: (context, a, child) =>
+          CustomSingleChildLayout(delegate: _TooltipLayout(a), child: child),
+      child: tooltip,
+    ),
+  ),
+);
 
 /// Rubber swatches and names.
 class _ChartLegend extends StatelessWidget {
@@ -488,9 +526,21 @@ class _ChartLegend extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CustomPaint(size: const Size.square(12), painter: _SwatchPainter(e.$2, theme.glow, _shineOf(theme.finish))),
+              CustomPaint(
+                size: const Size.square(12),
+                painter: _SwatchPainter(
+                  e.$2,
+                  theme.glow,
+                  _shineOf(theme.finish),
+                ),
+              ),
               const SizedBox(width: 7),
-              Text(e.$1, style: theme.typography.small.copyWith(color: theme.mutedForeground)),
+              Text(
+                e.$1,
+                style: theme.typography.small.copyWith(
+                  color: theme.mutedForeground,
+                ),
+              ),
             ],
           ),
       ],
@@ -509,7 +559,10 @@ class _SwatchPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     _paintRubber(
       canvas,
-      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.shortestSide * 0.3)),
+      RRect.fromRectAndRadius(
+        Offset.zero & size,
+        Radius.circular(size.shortestSide * 0.3),
+      ),
       color,
       dark: dark,
       shine: shine,
@@ -518,7 +571,8 @@ class _SwatchPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SwatchPainter old) => old.color != color || old.dark != dark || old.shine != shine;
+  bool shouldRepaint(_SwatchPainter old) =>
+      old.color != color || old.dark != dark || old.shine != shine;
 }
 
 /// Paints a small piece of glossy rubber (dot, swatch) cheaply.
@@ -541,7 +595,9 @@ void _paintRubber(
       canvas.drawRRect(
         rr,
         Paint()
-          ..color = color.colors.first.withValues(alpha: 0.3 * a * math.min(1.0, elevation))
+          ..color = color.colors.first.withValues(
+            alpha: 0.3 * a * math.min(1.0, elevation),
+          )
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, 4 + 2 * elevation),
       );
     }
@@ -552,17 +608,33 @@ void _paintRubber(
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, 1.5 + 1.5 * elevation),
     );
   }
-  final colors = [for (final c in color.colors) c.withValues(alpha: c.a * color.opacity * a)];
-  canvas.drawRRect(rr, Paint()..shader = ui.Gradient.linear(rect.topLeft, rect.bottomRight, colors, _stops(colors.length)));
+  final colors = [
+    for (final c in color.colors) c.withValues(alpha: c.a * color.opacity * a),
+  ];
+  canvas.drawRRect(
+    rr,
+    Paint()
+      ..shader = ui.Gradient.linear(
+        rect.topLeft,
+        rect.bottomRight,
+        colors,
+        _stops(colors.length),
+      ),
+  );
   canvas.save();
   canvas.clipRRect(rr);
   canvas.drawRect(
     rect,
     Paint()
-      ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [
-        const Color(0x00000000),
-        color.deep.withValues(alpha: (dark ? 0.32 : 0.2) * a),
-      ], const [0.45, 1.0]),
+      ..shader = ui.Gradient.linear(
+        rect.topCenter,
+        rect.bottomCenter,
+        [
+          const Color(0x00000000),
+          color.deep.withValues(alpha: (dark ? 0.32 : 0.2) * a),
+        ],
+        const [0.45, 1.0],
+      ),
   );
   canvas.restore();
   final lip = (side * 0.09).clamp(1.0, 4.0);
@@ -571,7 +643,9 @@ void _paintRubber(
     Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = lip
-      ..color = color.rim.withValues(alpha: (dark ? 0.16 : 0.3) * a * (0.4 + 0.6 * shine)),
+      ..color = color.rim.withValues(
+        alpha: (dark ? 0.16 : 0.3) * a * (0.4 + 0.6 * shine),
+      ),
   );
   if (shine > 0) {
     canvas.drawRRect(
@@ -583,7 +657,10 @@ void _paintRubber(
         ..shader = ui.Gradient.radial(
           rect.topLeft + Offset(rect.width * 0.2, rect.height * 0.2),
           math.max(side * 0.8, 6),
-          [white.withValues(alpha: (dark ? 0.6 : 0.9) * a * shine), white.withValues(alpha: 0)],
+          [
+            white.withValues(alpha: (dark ? 0.6 : 0.9) * a * shine),
+            white.withValues(alpha: 0),
+          ],
         ),
     );
     canvas.drawCircle(
@@ -602,7 +679,14 @@ void _paintRubber(
 }
 
 /// Draws a subtle groove (shade + light line) across [from] -> [to].
-void _groove(Canvas canvas, Offset from, Offset to, Color shade, Color light, {double strength = 1}) {
+void _groove(
+  Canvas canvas,
+  Offset from,
+  Offset to,
+  Color shade,
+  Color light, {
+  double strength = 1,
+}) {
   final horizontal = (to.dy - from.dy).abs() < (to.dx - from.dx).abs();
   final shift = horizontal ? const Offset(0, 1.1) : const Offset(1.1, 0);
   canvas.drawLine(
@@ -693,18 +777,28 @@ class _Geometry {
   double y(double v) => plot.bottom - (v / top).clamp(-0.2, 1.6) * plot.height;
 
   int? indexAt(Offset p) {
-    if (n == 0 || p.dx < plot.left - 8 || p.dx > plot.right + 8 || p.dy < plot.top - 12 || p.dy > plot.bottom + 28) {
+    if (n == 0 ||
+        p.dx < plot.left - 8 ||
+        p.dx > plot.right + 8 ||
+        p.dy < plot.top - 12 ||
+        p.dy > plot.bottom + 28) {
       return null;
     }
-    if (kind == _ChartKind.bar) return ((p.dx - plot.left) / band).floor().clamp(0, n - 1);
+    if (kind == _ChartKind.bar) {
+      return ((p.dx - plot.left) / band).floor().clamp(0, n - 1);
+    }
     if (n == 1) return 0;
     final stepX = (plot.width - 2 * lineInset) / (n - 1);
     return ((p.dx - plot.left - lineInset) / stepX).round().clamp(0, n - 1);
   }
 }
 
-class _CartesianChartState extends State<_CartesianChart> with TickerProviderStateMixin {
-  late final AnimationController _grow = AnimationController(vsync: this, duration: const Duration(milliseconds: 1300));
+class _CartesianChartState extends State<_CartesianChart>
+    with TickerProviderStateMixin {
+  late final AnimationController _grow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1300),
+  );
   late final _HoverSprings _hover = _HoverSprings(this);
   int? _hovered;
   bool _started = false;
@@ -741,7 +835,10 @@ class _CartesianChartState extends State<_CartesianChart> with TickerProviderSta
   }
 
   bool _sameData(_CartesianChart old) {
-    if (old.labels.length != widget.labels.length || old.series.length != widget.series.length) return false;
+    if (old.labels.length != widget.labels.length ||
+        old.series.length != widget.series.length) {
+      return false;
+    }
     for (var i = 0; i < widget.labels.length; i++) {
       if (old.labels[i] != widget.labels[i]) return false;
     }
@@ -771,7 +868,12 @@ class _CartesianChartState extends State<_CartesianChart> with TickerProviderSta
   RubberColor _colorOf(int s) {
     final theme = RubberTheme.of(context);
     // The first series wears the theme's own rubber; the rest cycle the palette.
-    return theme.resolve(widget.series[s].color ?? (s == 0 ? theme.primary : RubberColor.palette[s % RubberColor.palette.length]));
+    return theme.resolve(
+      widget.series[s].color ??
+          (s == 0
+              ? theme.primary
+              : RubberColor.palette[s % RubberColor.palette.length]),
+    );
   }
 
   double _value(int s, int i) {
@@ -798,10 +900,17 @@ class _CartesianChartState extends State<_CartesianChart> with TickerProviderSta
       _ChartKind.line => 'Line chart',
       _ChartKind.area => 'Area chart',
     };
-    final b = StringBuffer('$kind of ${widget.series.map((s) => s.name).join(', ')}. ');
+    final b = StringBuffer(
+      '$kind of ${widget.series.map((s) => s.name).join(', ')}. ',
+    );
     for (var i = 0; i < _n; i++) {
       b.write('${widget.labels[i]}: ');
-      b.write([for (var s = 0; s < widget.series.length; s++) '${widget.series[s].name} ${_fmt(_value(s, i))}'].join(', '));
+      b.write(
+        [
+          for (var s = 0; s < widget.series.length; s++)
+            '${widget.series[s].name} ${_fmt(_value(s, i))}',
+        ].join(', '),
+      );
       b.write(i == _n - 1 ? '.' : '; ');
     }
     return b.toString();
@@ -810,121 +919,165 @@ class _CartesianChartState extends State<_CartesianChart> with TickerProviderSta
   @override
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
-    final muted = theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w500, fontSize: 11.5);
-    final chart = LayoutBuilder(builder: (context, constraints) {
-      final w = constraints.maxWidth.isFinite ? constraints.maxWidth : 480.0;
-      final h = widget.height;
-      var maxV = 0.0;
-      for (var i = 0; i < _n; i++) {
-        maxV = math.max(maxV, _peak(i));
-      }
-      final scale = _niceScale(maxV, 4);
-      final left = widget.showYAxis ? 46.0 : 6.0;
-      final geo = _Geometry(
-        kind: widget.kind,
-        plot: Rect.fromLTRB(left, 10, w - 8, h - 26),
-        n: _n,
-        top: scale.top,
-        step: scale.step,
-      );
-      _hover.resize(_n);
+    final muted = theme.typography.small.copyWith(
+      color: theme.mutedForeground,
+      fontWeight: FontWeight.w500,
+      fontSize: 11.5,
+    );
+    final chart = LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth.isFinite ? constraints.maxWidth : 480.0;
+        final h = widget.height;
+        var maxV = 0.0;
+        for (var i = 0; i < _n; i++) {
+          maxV = math.max(maxV, _peak(i));
+        }
+        final scale = _niceScale(maxV, 4);
+        final left = widget.showYAxis ? 46.0 : 6.0;
+        final geo = _Geometry(
+          kind: widget.kind,
+          plot: Rect.fromLTRB(left, 10, w - 8, h - 26),
+          n: _n,
+          top: scale.top,
+          step: scale.step,
+        );
+        _hover.resize(_n);
 
-      final children = <Widget>[
-        Positioned.fill(
-          child: RepaintBoundary(
-            child: CustomPaint(
-              painter: _CartesianPainter(
-                geo: geo,
-                grow: _grow,
-                hover: _hover,
-                kind: widget.kind,
-                values: [
-                  for (var s = 0; s < widget.series.length; s++) [for (var i = 0; i < _n; i++) _value(s, i)],
-                ],
-                colors: [for (var s = 0; s < widget.series.length; s++) _colorOf(s)],
-                stacked: widget.stacked,
-                maxBarWidth: widget.maxBarWidth,
-                showGrid: widget.showGrid,
-                curved: widget.curved,
-                showDots: widget.showDots,
-                dark: theme.glow,
-                shine: _shineOf(theme.finish),
-                glitter: theme.texture != RubberTexture.none,
-                shade: theme.glow ? const Color(0x99000000) : theme.surface.deep.withValues(alpha: 0.16),
-                light: theme.glow ? theme.surface.rim.withValues(alpha: 0.1) : const Color(0xCCFFFFFF),
-                slot: theme.glow ? const Color(0x14FFFFFF) : theme.surface.deep.withValues(alpha: 0.06),
-                background: theme.background,
+        final children = <Widget>[
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _CartesianPainter(
+                  geo: geo,
+                  grow: _grow,
+                  hover: _hover,
+                  kind: widget.kind,
+                  values: [
+                    for (var s = 0; s < widget.series.length; s++)
+                      [for (var i = 0; i < _n; i++) _value(s, i)],
+                  ],
+                  colors: [
+                    for (var s = 0; s < widget.series.length; s++) _colorOf(s),
+                  ],
+                  stacked: widget.stacked,
+                  maxBarWidth: widget.maxBarWidth,
+                  showGrid: widget.showGrid,
+                  curved: widget.curved,
+                  showDots: widget.showDots,
+                  dark: theme.glow,
+                  shine: _shineOf(theme.finish),
+                  glitter: theme.texture != RubberTexture.none,
+                  shade: theme.glow
+                      ? const Color(0x99000000)
+                      : theme.surface.deep.withValues(alpha: 0.16),
+                  light: theme.glow
+                      ? theme.surface.rim.withValues(alpha: 0.1)
+                      : const Color(0xCCFFFFFF),
+                  slot: theme.glow
+                      ? const Color(0x14FFFFFF)
+                      : theme.surface.deep.withValues(alpha: 0.06),
+                  background: theme.background,
+                ),
               ),
             ),
           ),
-        ),
-      ];
+        ];
 
-      if (widget.showYAxis) {
-        for (var v = 0.0; v <= scale.top + scale.step * 0.01; v += scale.step) {
-          final y = geo.y(v);
-          children.add(Positioned(
-            left: 0,
-            width: left - 10,
-            top: y - 8,
-            height: 16,
-            child: Text(_fmt(v), textAlign: TextAlign.right, maxLines: 1, style: muted),
-          ));
+        if (widget.showYAxis) {
+          for (
+            var v = 0.0;
+            v <= scale.top + scale.step * 0.01;
+            v += scale.step
+          ) {
+            final y = geo.y(v);
+            children.add(
+              Positioned(
+                left: 0,
+                width: left - 10,
+                top: y - 8,
+                height: 16,
+                child: Text(
+                  _fmt(v),
+                  textAlign: TextAlign.right,
+                  maxLines: 1,
+                  style: muted,
+                ),
+              ),
+            );
+          }
         }
-      }
 
-      final labelSpace = widget.kind == _ChartKind.bar
-          ? geo.band
-          : (_n <= 1 ? geo.plot.width : (geo.plot.width - 2 * _Geometry.lineInset) / (_n - 1));
-      final every = math.max(1, (34 / math.max(1, labelSpace)).ceil());
-      for (var i = 0; i < _n; i += every) {
-        final x = geo.x(i);
-        final span = labelSpace * every;
-        children.add(Positioned(
-          left: x - span / 2,
-          width: span,
-          top: geo.plot.bottom + 7,
-          height: 18,
-          child: Text(
-            widget.labelFormatter?.call(widget.labels[i]) ?? widget.labels[i],
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.clip,
-            softWrap: false,
-            style: muted,
-          ),
-        ));
-      }
+        final labelSpace = widget.kind == _ChartKind.bar
+            ? geo.band
+            : (_n <= 1
+                  ? geo.plot.width
+                  : (geo.plot.width - 2 * _Geometry.lineInset) / (_n - 1));
+        final every = math.max(1, (34 / math.max(1, labelSpace)).ceil());
+        for (var i = 0; i < _n; i += every) {
+          final x = geo.x(i);
+          final span = labelSpace * every;
+          children.add(
+            Positioned(
+              left: x - span / 2,
+              width: span,
+              top: geo.plot.bottom + 7,
+              height: 18,
+              child: Text(
+                widget.labelFormatter?.call(widget.labels[i]) ??
+                    widget.labels[i],
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.clip,
+                softWrap: false,
+                style: muted,
+              ),
+            ),
+          );
+        }
 
-      final hovered = _hovered;
-      if (widget.showTooltip && hovered != null && hovered < _n && widget.series.isNotEmpty) {
-        final top = geo.y(_peak(hovered));
-        children.add(_floatingTooltip(
-          Offset(geo.x(hovered) + (widget.kind == _ChartKind.bar ? geo.band * 0.3 : 4), math.max(geo.plot.top + 20, top)),
-          _ChartTooltip(
-            title: widget.labels[hovered],
-            rows: [
-              for (var s = 0; s < widget.series.length; s++)
-                (widget.series[s].name, _colorOf(s), _fmt(_value(s, hovered))),
-            ],
-          ),
-        ));
-      }
+        final hovered = _hovered;
+        if (widget.showTooltip &&
+            hovered != null &&
+            hovered < _n &&
+            widget.series.isNotEmpty) {
+          final top = geo.y(_peak(hovered));
+          children.add(
+            _floatingTooltip(
+              Offset(
+                geo.x(hovered) +
+                    (widget.kind == _ChartKind.bar ? geo.band * 0.3 : 4),
+                math.max(geo.plot.top + 20, top),
+              ),
+              _ChartTooltip(
+                title: widget.labels[hovered],
+                rows: [
+                  for (var s = 0; s < widget.series.length; s++)
+                    (
+                      widget.series[s].name,
+                      _colorOf(s),
+                      _fmt(_value(s, hovered)),
+                    ),
+                ],
+              ),
+            ),
+          );
+        }
 
-      return MouseRegion(
-        onHover: (e) => _setHover(geo.indexAt(e.localPosition)),
-        onExit: (_) => _setHover(null),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapDown: (d) => _setHover(geo.indexAt(d.localPosition)),
-          child: SizedBox(
-            width: w,
-            height: h,
-            child: Stack(clipBehavior: Clip.none, children: children),
+        return MouseRegion(
+          onHover: (e) => _setHover(geo.indexAt(e.localPosition)),
+          onExit: (_) => _setHover(null),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapDown: (d) => _setHover(geo.indexAt(d.localPosition)),
+            child: SizedBox(
+              width: w,
+              height: h,
+              child: Stack(clipBehavior: Clip.none, children: children),
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
 
     return Semantics(
       container: true,
@@ -937,9 +1090,12 @@ class _CartesianChartState extends State<_CartesianChart> with TickerProviderSta
             chart,
             if (widget.showLegend && widget.series.isNotEmpty) ...[
               const SizedBox(height: 12),
-              _ChartLegend(entries: [
-                for (var s = 0; s < widget.series.length; s++) (widget.series[s].name, _colorOf(s)),
-              ]),
+              _ChartLegend(
+                entries: [
+                  for (var s = 0; s < widget.series.length; s++)
+                    (widget.series[s].name, _colorOf(s)),
+                ],
+              ),
             ],
           ],
         ),
@@ -1002,10 +1158,24 @@ class _CartesianPainter extends CustomPainter {
     if (showGrid) {
       for (var v = geo.step; v <= geo.top + geo.step * 0.01; v += geo.step) {
         final y = geo.y(v);
-        _groove(canvas, Offset(plot.left, y), Offset(plot.right, y), shade, light, strength: 0.75);
+        _groove(
+          canvas,
+          Offset(plot.left, y),
+          Offset(plot.right, y),
+          shade,
+          light,
+          strength: 0.75,
+        );
       }
     }
-    _groove(canvas, Offset(plot.left, plot.bottom), Offset(plot.right, plot.bottom), shade, light, strength: 1.2);
+    _groove(
+      canvas,
+      Offset(plot.left, plot.bottom),
+      Offset(plot.right, plot.bottom),
+      shade,
+      light,
+      strength: 1.2,
+    );
     if (_n == 0 || values.isEmpty) return;
     switch (kind) {
       case _ChartKind.bar:
@@ -1027,10 +1197,18 @@ class _CartesianPainter extends CustomPainter {
       if (h > 0.01) {
         final slotW = band * 0.92;
         final r = RRect.fromRectAndRadius(
-          Rect.fromLTWH(geo.x(i) - slotW / 2, plot.top - 4, slotW, plot.height + 4),
+          Rect.fromLTWH(
+            geo.x(i) - slotW / 2,
+            plot.top - 4,
+            slotW,
+            plot.height + 4,
+          ),
           const Radius.circular(10),
         );
-        canvas.drawRRect(r, Paint()..color = slot.withValues(alpha: slot.a * h.clamp(0.0, 1.0)));
+        canvas.drawRRect(
+          r,
+          Paint()..color = slot.withValues(alpha: slot.a * h.clamp(0.0, 1.0)),
+        );
       }
     }
     for (var i = 0; i < _n; i++) {
@@ -1047,15 +1225,26 @@ class _CartesianPainter extends CustomPainter {
         for (var s = 0; s < m; s++) {
           final v = math.max(0.0, values[s][i]);
           if (v <= 0) continue;
-          final y0 = geo.y(base * e), y1 = geo.y((base + v) * e * (1 + 0.035 * h));
+          final y0 = geo.y(base * e),
+              y1 = geo.y((base + v) * e * (1 + 0.035 * h));
           base += v;
           final rect = Rect.fromLTRB(cx - bw / 2, y1, cx + bw / 2, y0);
-          _paintBar(canvas, rect, colors[s], i * 31 + s * 7, roundTop: s == topIndex, roundBottom: s == 0);
+          _paintBar(
+            canvas,
+            rect,
+            colors[s],
+            i * 31 + s * 7,
+            roundTop: s == topIndex,
+            roundBottom: s == 0,
+          );
         }
       } else {
         const gap = 4.0;
         final groupW = band * 0.74;
-        final bw0 = math.max(2.0, math.min(maxBarWidth, (groupW - gap * (m - 1)) / m));
+        final bw0 = math.max(
+          2.0,
+          math.min(maxBarWidth, (groupW - gap * (m - 1)) / m),
+        );
         final total = bw0 * m + gap * (m - 1);
         for (var s = 0; s < m; s++) {
           final v = values[s][i];
@@ -1063,8 +1252,20 @@ class _CartesianPainter extends CustomPainter {
           final bcx = cx - total / 2 + bw0 * (s + 0.5) + gap * s;
           final bw = bw0 * (1 + 0.16 * h);
           final y1 = geo.y(v * e * (1 + 0.035 * h));
-          final rect = Rect.fromLTRB(bcx - bw / 2, math.min(y1, plot.bottom), bcx + bw / 2, math.max(y1, plot.bottom));
-          _paintBar(canvas, rect, colors[s], i * 31 + s * 7, roundTop: true, roundBottom: true);
+          final rect = Rect.fromLTRB(
+            bcx - bw / 2,
+            math.min(y1, plot.bottom),
+            bcx + bw / 2,
+            math.max(y1, plot.bottom),
+          );
+          _paintBar(
+            canvas,
+            rect,
+            colors[s],
+            i * 31 + s * 7,
+            roundTop: true,
+            roundBottom: true,
+          );
         }
       }
     }
@@ -1072,7 +1273,14 @@ class _CartesianPainter extends CustomPainter {
 
   /// A glossy rubber column: shadow, holographic body, cylinder shading,
   /// lip, a vertical highlight streak, a glint and a sprinkle of glitter.
-  void _paintBar(Canvas canvas, Rect rect, RubberColor color, int seed, {required bool roundTop, required bool roundBottom}) {
+  void _paintBar(
+    Canvas canvas,
+    Rect rect,
+    RubberColor color,
+    int seed, {
+    required bool roundTop,
+    required bool roundBottom,
+  }) {
     if (rect.height < 0.5 || rect.width < 1) return;
     const white = Color(0xFFFFFFFF);
     final w = rect.width;
@@ -1099,7 +1307,9 @@ class _CartesianPainter extends CustomPainter {
         ..color = color.deep.withValues(alpha: dark ? 0.45 : 0.22)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
     );
-    final cs = [for (final c in color.colors) c.withValues(alpha: c.a * color.opacity)];
+    final cs = [
+      for (final c in color.colors) c.withValues(alpha: c.a * color.opacity),
+    ];
     canvas.drawRRect(
       rr,
       Paint()
@@ -1117,27 +1327,42 @@ class _CartesianPainter extends CustomPainter {
     canvas.drawRect(
       rect,
       Paint()
-        ..shader = ui.Gradient.linear(rect.centerLeft, rect.centerRight, [
-          color.rim.withValues(alpha: dark ? 0.16 : 0.3),
-          color.rim.withValues(alpha: 0),
-          color.deep.withValues(alpha: dark ? 0.3 : 0.2),
-        ], const [0.0, 0.45, 1.0]),
+        ..shader = ui.Gradient.linear(
+          rect.centerLeft,
+          rect.centerRight,
+          [
+            color.rim.withValues(alpha: dark ? 0.16 : 0.3),
+            color.rim.withValues(alpha: 0),
+            color.deep.withValues(alpha: dark ? 0.3 : 0.2),
+          ],
+          const [0.0, 0.45, 1.0],
+        ),
     );
     canvas.drawRect(
       rect,
       Paint()
-        ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [
-          const Color(0x00000000),
-          color.deep.withValues(alpha: dark ? 0.25 : 0.14),
-        ], const [0.5, 1.0]),
+        ..shader = ui.Gradient.linear(
+          rect.topCenter,
+          rect.bottomCenter,
+          [
+            const Color(0x00000000),
+            color.deep.withValues(alpha: dark ? 0.25 : 0.14),
+          ],
+          const [0.5, 1.0],
+        ),
     );
     if (glitter && rect.height > 8) {
       final rnd = math.Random(seed);
       final count = (rect.width * rect.height / 260).clamp(0, 26).round();
       final p = Paint();
       for (var k = 0; k < count; k++) {
-        final o = Offset(rect.left + rnd.nextDouble() * w, rect.top + rnd.nextDouble() * rect.height);
-        p.color = (rnd.nextBool() ? color.glitter : color.rim).withValues(alpha: 0.35 + 0.5 * rnd.nextDouble());
+        final o = Offset(
+          rect.left + rnd.nextDouble() * w,
+          rect.top + rnd.nextDouble() * rect.height,
+        );
+        p.color = (rnd.nextBool() ? color.glitter : color.rim).withValues(
+          alpha: 0.35 + 0.5 * rnd.nextDouble(),
+        );
         canvas.drawCircle(o, 0.5 + rnd.nextDouble() * 0.8, p);
       }
     }
@@ -1148,7 +1373,9 @@ class _CartesianPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = lip
-        ..color = color.rim.withValues(alpha: (dark ? 0.16 : 0.28) * (0.4 + 0.6 * shine)),
+        ..color = color.rim.withValues(
+          alpha: (dark ? 0.16 : 0.28) * (0.4 + 0.6 * shine),
+        ),
     );
     if (shine > 0 && rect.height > 10) {
       final sx = rect.left + math.max(lip + 1.5, w * 0.2);
@@ -1161,7 +1388,10 @@ class _CartesianPainter extends CustomPainter {
           Paint()
             ..strokeCap = StrokeCap.round
             ..strokeWidth = (w * 0.11).clamp(1.4, 4.0)
-            ..maskFilter = MaskFilter.blur(BlurStyle.normal, shine < 0.9 ? 2 : 0.8)
+            ..maskFilter = MaskFilter.blur(
+              BlurStyle.normal,
+              shine < 0.9 ? 2 : 0.8,
+            )
             ..shader = ui.Gradient.linear(Offset(sx, top), Offset(sx, bottom), [
               white.withValues(alpha: (dark ? 0.6 : 0.85) * shine),
               white.withValues(alpha: 0),
@@ -1170,7 +1400,10 @@ class _CartesianPainter extends CustomPainter {
       }
       if (roundTop) {
         canvas.drawCircle(
-          Offset(rect.left + w * 0.38, rect.top + math.min(r * 0.55, rect.height / 2)),
+          Offset(
+            rect.left + w * 0.38,
+            rect.top + math.min(r * 0.55, rect.height / 2),
+          ),
           (w * 0.07).clamp(1.0, 2.6),
           Paint()..color = white.withValues(alpha: 0.9 * shine),
         );
@@ -1199,7 +1432,10 @@ class _CartesianPainter extends CustomPainter {
     }
     // Monotone cubic interpolation (Fritsch-Carlson): smooth, no overshoot.
     final n = p.length;
-    final d = [for (var i = 0; i < n - 1; i++) (p[i + 1].dy - p[i].dy) / math.max(1e-6, p[i + 1].dx - p[i].dx)];
+    final d = [
+      for (var i = 0; i < n - 1; i++)
+        (p[i + 1].dy - p[i].dy) / math.max(1e-6, p[i + 1].dx - p[i].dx),
+    ];
     final t = List<double>.filled(n, 0);
     t[0] = d[0];
     t[n - 1] = d[n - 2];
@@ -1222,7 +1458,14 @@ class _CartesianPainter extends CustomPainter {
     }
     for (var i = 0; i < n - 1; i++) {
       final dx = (p[i + 1].dx - p[i].dx) / 3;
-      path.cubicTo(p[i].dx + dx, p[i].dy + t[i] * dx, p[i + 1].dx - dx, p[i + 1].dy - t[i + 1] * dx, p[i + 1].dx, p[i + 1].dy);
+      path.cubicTo(
+        p[i].dx + dx,
+        p[i].dy + t[i] * dx,
+        p[i + 1].dx - dx,
+        p[i + 1].dy - t[i + 1] * dx,
+        p[i + 1].dx,
+        p[i + 1].dy,
+      );
     }
     return path;
   }
@@ -1250,7 +1493,14 @@ class _CartesianPainter extends CustomPainter {
       final h = hover[i];
       if (h > 0.01) {
         final x = geo.x(i);
-        _groove(canvas, Offset(x, plot.top), Offset(x, plot.bottom), shade, light, strength: h.clamp(0.0, 1.0) * 1.3);
+        _groove(
+          canvas,
+          Offset(x, plot.top),
+          Offset(x, plot.bottom),
+          shade,
+          light,
+          strength: h.clamp(0.0, 1.0) * 1.3,
+        );
       }
     }
 
@@ -1273,7 +1523,12 @@ class _CartesianPainter extends CustomPainter {
     }
 
     for (var s = 0; s < m; s++) {
-      _paintGlossyLine(canvas, _path(pts[s]), colors[s], kind == _ChartKind.area ? 3.2 : 4.2);
+      _paintGlossyLine(
+        canvas,
+        _path(pts[s]),
+        colors[s],
+        kind == _ChartKind.area ? 3.2 : 4.2,
+      );
     }
 
     for (var s = 0; s < m; s++) {
@@ -1284,10 +1539,17 @@ class _CartesianPainter extends CustomPainter {
         final r = 4.6 * scale;
         if (r < 0.6) continue;
         final c = pts[s][i];
-        canvas.drawCircle(c, r + 1.6, Paint()..color = background.withValues(alpha: 0.9));
+        canvas.drawCircle(
+          c,
+          r + 1.6,
+          Paint()..color = background.withValues(alpha: 0.9),
+        );
         _paintRubber(
           canvas,
-          RRect.fromRectAndRadius(Rect.fromCircle(center: c, radius: r), Radius.circular(r)),
+          RRect.fromRectAndRadius(
+            Rect.fromCircle(center: c, radius: r),
+            Radius.circular(r),
+          ),
           colors[s],
           dark: dark,
           shine: shine,
@@ -1297,7 +1559,12 @@ class _CartesianPainter extends CustomPainter {
     }
   }
 
-  void _paintGlossyLine(Canvas canvas, Path path, RubberColor color, double width) {
+  void _paintGlossyLine(
+    Canvas canvas,
+    Path path,
+    RubberColor color,
+    double width,
+  ) {
     final plot = geo.plot;
     Paint stroke(double w) => Paint()
       ..style = PaintingStyle.stroke
@@ -1318,7 +1585,11 @@ class _CartesianPainter extends CustomPainter {
         ..color = color.deep.withValues(alpha: dark ? 0.5 : 0.22)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
     );
-    canvas.drawPath(path, stroke(width + 1.6)..color = color.deep.withValues(alpha: dark ? 0.5 : 0.3));
+    canvas.drawPath(
+      path,
+      stroke(width + 1.6)
+        ..color = color.deep.withValues(alpha: dark ? 0.5 : 0.3),
+    );
     final cs = [for (final c in color.colors) c.withValues(alpha: 1)];
     canvas.drawPath(
       path,
@@ -1335,7 +1606,8 @@ class _CartesianPainter extends CustomPainter {
       canvas.drawPath(
         path.shift(Offset(0, -width * 0.22)),
         stroke(math.max(1.0, width * 0.32))
-          ..color = const Color(0xFFFFFFFF).withValues(alpha: (dark ? 0.5 : 0.8) * shine)
+          ..color = const Color(0xFFFFFFFF)
+              .withValues(alpha: (dark ? 0.5 : 0.8) * shine)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.5),
       );
     }
@@ -1345,13 +1617,16 @@ class _CartesianPainter extends CustomPainter {
     final plot = geo.plot;
     final bounds = plot.inflate(20);
     canvas.saveLayer(bounds, Paint());
-    final cs = [for (final c in color.colors) c.withValues(alpha: dark ? 0.5 : 0.62)];
+    final cs = [
+      for (final c in color.colors) c.withValues(alpha: dark ? 0.5 : 0.62),
+    ];
     canvas.drawPath(
       fill,
       Paint()
         ..shader = ui.Gradient.linear(
           plot.topLeft,
-          plot.topLeft + Offset(math.max(140, plot.width * 0.55), plot.height * 0.4),
+          plot.topLeft +
+              Offset(math.max(140, plot.width * 0.55), plot.height * 0.4),
           cs,
           _stops(cs.length),
           TileMode.mirror,
@@ -1391,8 +1666,12 @@ class _CartesianPainter extends CustomPainter {
 
 // ================================================================== pie
 
-class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStateMixin {
-  late final AnimationController _grow = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+class _RubberPieChartState extends State<RubberPieChart>
+    with TickerProviderStateMixin {
+  late final AnimationController _grow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
   late final _HoverSprings _hover = _HoverSprings(this);
   int? _hovered;
   Offset _pointer = Offset.zero;
@@ -1427,7 +1706,9 @@ class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStat
       } else {
         _grow.value = 1;
       }
-      if (_hovered != null && _hovered! >= widget.slices.length) _setHover(null, _pointer);
+      if (_hovered != null && _hovered! >= widget.slices.length) {
+        _setHover(null, _pointer);
+      }
     }
   }
 
@@ -1440,15 +1721,23 @@ class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStat
 
   RubberColor _colorOf(int i) {
     final theme = RubberTheme.of(context);
-    return theme.resolve(widget.slices[i].color ?? (i == 0 ? theme.primary : RubberColor.palette[i % RubberColor.palette.length]));
+    return theme.resolve(
+      widget.slices[i].color ??
+          (i == 0
+              ? theme.primary
+              : RubberColor.palette[i % RubberColor.palette.length]),
+    );
   }
 
   String _fmt(double v) => widget.valueFormatter?.call(v) ?? _formatNumber(v);
 
-  double get _total => widget.slices.fold(0.0, (a, s) => a + math.max(0, s.value));
+  double get _total =>
+      widget.slices.fold(0.0, (a, s) => a + math.max(0, s.value));
 
   void _setHover(int? i, Offset pointer) {
-    if (i == _hovered && (i == null || (pointer - _pointer).distance < 6)) return;
+    if (i == _hovered && (i == null || (pointer - _pointer).distance < 6)) {
+      return;
+    }
     setState(() {
       _hovered = i;
       _pointer = pointer;
@@ -1463,7 +1752,10 @@ class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStat
     final outer = widget.size / 2 - 14;
     final d = p - c;
     final r = d.distance;
-    if (r > outer + 12 || (widget.donut && r < outer * widget.innerRadius * 0.92)) return null;
+    if (r > outer + 12 ||
+        (widget.donut && r < outer * widget.innerRadius * 0.92)) {
+      return null;
+    }
     var a = math.atan2(d.dy, d.dx) + math.pi / 2;
     if (a < 0) a += 2 * math.pi;
     var acc = 0.0;
@@ -1488,10 +1780,18 @@ class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStat
         children: [
           Text(
             _fmt(total),
-            style: theme.typography.h3.copyWith(fontSize: (s * 0.12).clamp(16.0, 30.0), height: 1.1),
+            style: theme.typography.h3.copyWith(
+              fontSize: (s * 0.12).clamp(16.0, 30.0),
+              height: 1.1,
+            ),
           ),
           if (widget.centerLabel != null)
-            Text(widget.centerLabel!, style: theme.typography.small.copyWith(color: theme.mutedForeground)),
+            Text(
+              widget.centerLabel!,
+              style: theme.typography.small.copyWith(
+                color: theme.mutedForeground,
+              ),
+            ),
         ],
       );
     }
@@ -1514,8 +1814,13 @@ class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStat
                     painter: _PiePainter(
                       grow: _grow,
                       hover: _hover,
-                      values: [for (final sl in widget.slices) math.max(0.0, sl.value)],
-                      colors: [for (var i = 0; i < widget.slices.length; i++) _colorOf(i)],
+                      values: [
+                        for (final sl in widget.slices) math.max(0.0, sl.value),
+                      ],
+                      colors: [
+                        for (var i = 0; i < widget.slices.length; i++)
+                          _colorOf(i),
+                      ],
                       donut: widget.donut,
                       innerRadius: widget.innerRadius,
                       dark: theme.glow,
@@ -1529,17 +1834,27 @@ class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStat
                   child: IgnorePointer(
                     child: Center(
                       child: SizedBox(
-                        width: widget.donut ? s * widget.innerRadius * 0.85 : s * 0.5,
+                        width: widget.donut
+                            ? s * widget.innerRadius * 0.85
+                            : s * 0.5,
                         child: FittedBox(fit: BoxFit.scaleDown, child: center),
                       ),
                     ),
                   ),
                 ),
-              if (widget.showTooltip && hovered != null && hovered < widget.slices.length)
+              if (widget.showTooltip &&
+                  hovered != null &&
+                  hovered < widget.slices.length)
                 _floatingTooltip(
                   _pointer,
                   _ChartTooltip(
-                    rows: [(widget.slices[hovered].label, _colorOf(hovered), _fmt(widget.slices[hovered].value))],
+                    rows: [
+                      (
+                        widget.slices[hovered].label,
+                        _colorOf(hovered),
+                        _fmt(widget.slices[hovered].value),
+                      ),
+                    ],
                   ),
                 ),
             ],
@@ -1548,9 +1863,8 @@ class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStat
       ),
     );
 
-    final summary = 'Pie chart. ${[
-      for (final sl in widget.slices) '${sl.label} ${_fmt(sl.value)}',
-    ].join(', ')}. Total ${_fmt(total)}.';
+    final summary =
+        'Pie chart. ${[for (final sl in widget.slices) '${sl.label} ${_fmt(sl.value)}'].join(', ')}. Total ${_fmt(total)}.';
 
     return Semantics(
       container: true,
@@ -1564,9 +1878,12 @@ class _RubberPieChartState extends State<RubberPieChart> with TickerProviderStat
               const SizedBox(height: 14),
               SizedBox(
                 width: math.max(s, 260),
-                child: _ChartLegend(entries: [
-                  for (var i = 0; i < widget.slices.length; i++) (widget.slices[i].label, _colorOf(i)),
-                ]),
+                child: _ChartLegend(
+                  entries: [
+                    for (var i = 0; i < widget.slices.length; i++)
+                      (widget.slices[i].label, _colorOf(i)),
+                  ],
+                ),
               ),
             ],
           ],
@@ -1616,7 +1933,8 @@ class _PiePainter extends CustomPainter {
     final total = values.fold(0.0, (a, v) => a + v);
     if (total <= 0) return;
     final g = grow.value;
-    final sweepScale = 1 - math.pow(1 - (g / 0.8).clamp(0.0, 1.0), 3).toDouble();
+    final sweepScale =
+        1 - math.pow(1 - (g / 0.8).clamp(0.0, 1.0), 3).toDouble();
     final pop = 0.55 + 0.45 * _elastic(g);
     final c = size.center(Offset.zero);
     final outer = size.shortestSide / 2 - 14;
@@ -1666,9 +1984,16 @@ class _PiePainter extends CustomPainter {
       final cc = centers[i];
       final r1 = radii[i];
       final bounds = Rect.fromCircle(center: cc, radius: r1);
-      final cs = [for (final k in color.colors) k.withValues(alpha: k.a * color.opacity)];
+      final cs = [
+        for (final k in color.colors) k.withValues(alpha: k.a * color.opacity),
+      ];
       final body = Paint()
-        ..shader = ui.Gradient.linear(bounds.topLeft, bounds.bottomRight, cs, _stops(cs.length));
+        ..shader = ui.Gradient.linear(
+          bounds.topLeft,
+          bounds.bottomRight,
+          cs,
+          _stops(cs.length),
+        );
       canvas.drawPath(path, body);
       // Soft rounded corners: stroke the outline with the same rubber.
       canvas.drawPath(
@@ -1686,18 +2011,29 @@ class _PiePainter extends CustomPainter {
         cc,
         r1 + 2,
         Paint()
-          ..shader = ui.Gradient.radial(cc, r1 + 2, [
-            color.deep.withValues(alpha: dark ? 0.35 : 0.22),
-            color.deep.withValues(alpha: 0),
-            color.rim.withValues(alpha: dark ? 0.1 : 0.22),
-          ], [donut ? innerRadius * 0.95 : 0.0, donut ? (innerRadius + 1) / 2 : 0.5, 1.0]),
+          ..shader = ui.Gradient.radial(
+            cc,
+            r1 + 2,
+            [
+              color.deep.withValues(alpha: dark ? 0.35 : 0.22),
+              color.deep.withValues(alpha: 0),
+              color.rim.withValues(alpha: dark ? 0.1 : 0.22),
+            ],
+            [
+              donut ? innerRadius * 0.95 : 0.0,
+              donut ? (innerRadius + 1) / 2 : 0.5,
+              1.0,
+            ],
+          ),
       );
       canvas.drawPath(
         path,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 4
-          ..color = color.rim.withValues(alpha: (dark ? 0.14 : 0.3) * (0.4 + 0.6 * shine)),
+          ..color = color.rim.withValues(
+            alpha: (dark ? 0.14 : 0.3) * (0.4 + 0.6 * shine),
+          ),
       );
       if (shine > 0) {
         // Highlight along the outer rim, strongest towards the top-left.
@@ -1707,11 +2043,18 @@ class _PiePainter extends CustomPainter {
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2.4
-            ..maskFilter = MaskFilter.blur(BlurStyle.normal, shine < 0.9 ? 2 : 0.8)
-            ..shader = ui.Gradient.radial(cc + Offset(-r1 * 0.7, -r1 * 0.7), r1 * 1.3, [
-              white.withValues(alpha: (dark ? 0.55 : 0.9) * shine),
-              white.withValues(alpha: 0),
-            ]),
+            ..maskFilter = MaskFilter.blur(
+              BlurStyle.normal,
+              shine < 0.9 ? 2 : 0.8,
+            )
+            ..shader = ui.Gradient.radial(
+              cc + Offset(-r1 * 0.7, -r1 * 0.7),
+              r1 * 1.3,
+              [
+                white.withValues(alpha: (dark ? 0.55 : 0.9) * shine),
+                white.withValues(alpha: 0),
+              ],
+            ),
         );
       }
       canvas.restore();

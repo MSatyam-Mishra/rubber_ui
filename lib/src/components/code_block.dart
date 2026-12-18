@@ -32,7 +32,14 @@ enum RubberCodeLanguage {
 /// `RubberInlineCode`). On the web, bundle a font and pass it as `style`.
 const TextStyle _monoStyle = TextStyle(
   fontFamily: 'Consolas',
-  fontFamilyFallback: ['Cascadia Mono', 'Menlo', 'SF Mono', 'Roboto Mono', 'Courier New', 'monospace'],
+  fontFamilyFallback: [
+    'Cascadia Mono',
+    'Menlo',
+    'SF Mono',
+    'Roboto Mono',
+    'Courier New',
+    'monospace',
+  ],
   fontSize: 13,
   height: 1.6,
 );
@@ -67,21 +74,31 @@ class RubberCodePalette {
     // one-hue gradient takes a neighbouring hue instead.
     HSLColor? far;
     for (final s in stops.where((s) => s.saturation >= 0.18)) {
-      if (far == null || _hueDistance(s.hue, keywordHue) > _hueDistance(far.hue, keywordHue)) far = s;
+      if (far == null ||
+          _hueDistance(s.hue, keywordHue) > _hueDistance(far.hue, keywordHue)) {
+        far = s;
+      }
     }
-    final typeHue = far != null && _hueDistance(far.hue, keywordHue) >= 35 ? far.hue : (keywordHue + 300) % 360;
+    final typeHue = far != null && _hueDistance(far.hue, keywordHue) >= 35
+        ? far.hue
+        : (keywordHue + 300) % 360;
     // Strings and numbers keep their own hues, away from the scheme's.
     double awayFrom(List<double> candidates, List<double> taken) {
       double best = candidates.first, bestGap = -1;
       for (final c in candidates) {
-        final gap = taken.map((t) => _hueDistance(c, t)).reduce((a, b) => a < b ? a : b);
+        final gap = taken
+            .map((t) => _hueDistance(c, t))
+            .reduce((a, b) => a < b ? a : b);
         if (gap > bestGap) (best, bestGap) = (c, gap);
       }
       return best;
     }
 
     final stringHue = awayFrom([150, 45, 185], [keywordHue, typeHue]);
-    final numberHue = awayFrom([28, 330, 95, 200], [keywordHue, typeHue, stringHue]);
+    final numberHue = awayFrom(
+      [28, 330, 95, 200],
+      [keywordHue, typeHue, stringHue],
+    );
     Color voice(double hue, double saturation) => _readable(
       HSLColor.fromAHSL(1, hue % 360, saturation, dark ? 0.76 : 0.4).toColor(),
       page,
@@ -95,20 +112,37 @@ class RubberCodePalette {
       number: voice(numberHue, 0.75),
       comment: _readable(theme.mutedForeground, page, 4),
       annotation: voice(keywordHue - 40, 0.7),
-      punctuation: _readable(theme.foreground.withValues(alpha: 1), page, 4.5).withValues(alpha: 0.72),
+      punctuation: _readable(
+        theme.foreground.withValues(alpha: 1),
+        page,
+        4.5,
+      ).withValues(alpha: 0.72),
     );
   }
 
-  final Color plain, keyword, type, string, number, comment, annotation, punctuation;
+  final Color plain,
+      keyword,
+      type,
+      string,
+      number,
+      comment,
+      annotation,
+      punctuation;
 
   /// [code] split into colored spans.
-  List<TextSpan> highlight(String code, RubberCodeLanguage language) => switch (language) {
-    RubberCodeLanguage.dart => _dart(code),
-    RubberCodeLanguage.yaml => _yaml(code),
-    RubberCodeLanguage.json => _json(code),
-    RubberCodeLanguage.shell => _shell(code),
-    RubberCodeLanguage.plain => [TextSpan(text: code, style: TextStyle(color: plain))],
-  };
+  List<TextSpan> highlight(String code, RubberCodeLanguage language) =>
+      switch (language) {
+        RubberCodeLanguage.dart => _dart(code),
+        RubberCodeLanguage.yaml => _yaml(code),
+        RubberCodeLanguage.json => _json(code),
+        RubberCodeLanguage.shell => _shell(code),
+        RubberCodeLanguage.plain => [
+          TextSpan(
+            text: code,
+            style: TextStyle(color: plain),
+          ),
+        ],
+      };
 
   List<TextSpan> _dart(String code) {
     final out = _Runs();
@@ -137,7 +171,12 @@ class RubberCodePalette {
         out.add(m![0]!, styles.number);
       } else if ((m = _word.matchAsPrefix(code, i)) != null) {
         final w = m![0]!;
-        out.add(w, _dartKeywords.contains(w) ? styles.keyword : (_typeName.hasMatch(w) ? styles.type : styles.plain));
+        out.add(
+          w,
+          _dartKeywords.contains(w)
+              ? styles.keyword
+              : (_typeName.hasMatch(w) ? styles.type : styles.plain),
+        );
       } else {
         out.add(code[i], styles.punctuation);
         i++;
@@ -192,7 +231,9 @@ class RubberCodePalette {
       } else {
         out.add(body, TextStyle(color: plain));
       }
-      if (note.isNotEmpty) out.add(note, TextStyle(color: comment, fontStyle: FontStyle.italic));
+      if (note.isNotEmpty) {
+        out.add(note, TextStyle(color: comment, fontStyle: FontStyle.italic));
+      }
       if (n < lines.length - 1) out.add('\n', TextStyle(color: plain));
     }
     return out.spans;
@@ -214,7 +255,9 @@ class RubberCodePalette {
               ? plain
               : command
               ? keyword
-              : (p.startsWith('-') ? annotation : (RegExp(r'''^["']''').hasMatch(p) ? string : plain));
+              : (p.startsWith('-')
+                    ? annotation
+                    : (RegExp(r'''^["']''').hasMatch(p) ? string : plain));
           if (p.isNotEmpty && command) command = false;
           if (p == '&&' || p == '|' || p == ';') command = true;
           out.add(k == 0 ? p : ' $p', TextStyle(color: color));
@@ -238,7 +281,16 @@ class RubberCodePalette {
       other.punctuation == punctuation;
 
   @override
-  int get hashCode => Object.hash(plain, keyword, type, string, number, comment, annotation, punctuation);
+  int get hashCode => Object.hash(
+    plain,
+    keyword,
+    type,
+    string,
+    number,
+    comment,
+    annotation,
+    punctuation,
+  );
 }
 
 /// A block of highlighted code, set in a sunken piece of rubber that wears
@@ -348,7 +400,8 @@ class _RubberCodeBlockState extends State<RubberCodeBlock> {
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final rubber = theme.resolve(widget.color ?? theme.surface);
-    final palette = widget.palette ?? RubberCodePalette.of(theme, background: rubber.base);
+    final palette =
+        widget.palette ?? RubberCodePalette.of(theme, background: rubber.base);
     final style = _monoStyle.copyWith(color: palette.plain).merge(widget.style);
     final lineHeight = style.fontSize! * (style.height ?? 1.6);
     final strut = StrutStyle.fromTextStyle(style, forceStrutHeight: true);
@@ -363,7 +416,10 @@ class _RubberCodeBlockState extends State<RubberCodeBlock> {
     final copyButton = Padding(
       padding: const EdgeInsets.all(6),
       child: RubberButton.icon(
-        icon: RubberIcon(_copied ? RubberIcons.check : RubberIcons.copy, size: 16),
+        icon: RubberIcon(
+          _copied ? RubberIcons.check : RubberIcons.copy,
+          size: 16,
+        ),
         variant: RubberButtonVariant.ghost,
         semanticLabel: _copied ? 'Copied' : 'Copy code',
         tooltip: _copied ? 'Copied!' : 'Copy code',
@@ -375,7 +431,12 @@ class _RubberCodeBlockState extends State<RubberCodeBlock> {
       scrollDirection: Axis.horizontal,
       thickness: 8,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(widget.lineNumbers ? 14 : 20, _padTop, sideCopy ? 6 : 20, _padBottom),
+        padding: EdgeInsets.fromLTRB(
+          widget.lineNumbers ? 14 : 20,
+          _padTop,
+          sideCopy ? 6 : 20,
+          _padBottom,
+        ),
         child: Text.rich(
           TextSpan(children: palette.highlight(code, widget.language)),
           style: style,
@@ -391,12 +452,16 @@ class _RubberCodeBlockState extends State<RubberCodeBlock> {
           Container(
             padding: const EdgeInsets.fromLTRB(14, _padTop, 12, _padBottom),
             decoration: BoxDecoration(
-              border: Border(right: BorderSide(color: palette.plain.withValues(alpha: 0.1))),
+              border: Border(
+                right: BorderSide(color: palette.plain.withValues(alpha: 0.1)),
+              ),
             ),
             child: Text(
               [for (var n = 1; n <= lines; n++) '$n'].join('\n'),
               textAlign: TextAlign.right,
-              style: style.copyWith(color: palette.comment.withValues(alpha: 0.8)),
+              style: style.copyWith(
+                color: palette.comment.withValues(alpha: 0.8),
+              ),
               strutStyle: strut,
             ),
           ),
@@ -420,7 +485,11 @@ class _RubberCodeBlockState extends State<RubberCodeBlock> {
       body = ClipRect(
         child: SizedBox(
           height: _padTop + foldAt * lineHeight + 4,
-          child: OverflowBox(alignment: Alignment.topLeft, maxHeight: double.infinity, child: body),
+          child: OverflowBox(
+            alignment: Alignment.topLeft,
+            maxHeight: double.infinity,
+            child: body,
+          ),
         ),
       );
     }
@@ -445,7 +514,9 @@ class _RubberCodeBlockState extends State<RubberCodeBlock> {
                 child: Row(
                   children: [
                     RubberIcon(
-                      widget.language == RubberCodeLanguage.shell ? RubberIcons.terminal : RubberIcons.file,
+                      widget.language == RubberCodeLanguage.shell
+                          ? RubberIcons.terminal
+                          : RubberIcons.file,
                       size: 14,
                       color: palette.comment,
                     ),
@@ -455,21 +526,34 @@ class _RubberCodeBlockState extends State<RubberCodeBlock> {
                         widget.title!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: style.copyWith(fontSize: (style.fontSize ?? 13) - 1, color: palette.comment, height: 1.2),
+                        style: style.copyWith(
+                          fontSize: (style.fontSize ?? 13) - 1,
+                          color: palette.comment,
+                          height: 1.2,
+                        ),
                       ),
                     ),
                     if (widget.language != RubberCodeLanguage.plain) ...[
                       const SizedBox(width: 8),
                       RubberBadge(
                         variant: RubberBadgeVariant.primary,
-                        child: Text(widget.language.label, style: const TextStyle(fontSize: 11)),
+                        child: Text(
+                          widget.language.label,
+                          style: const TextStyle(fontSize: 11),
+                        ),
                       ),
                     ],
-                    if (widget.copyable) copyButton else const SizedBox(width: 12, height: 44),
+                    if (widget.copyable)
+                      copyButton
+                    else
+                      const SizedBox(width: 12, height: 44),
                   ],
                 ),
               ),
-              Container(height: 1, color: palette.plain.withValues(alpha: 0.08)),
+              Container(
+                height: 1,
+                color: palette.plain.withValues(alpha: 0.08),
+              ),
             ],
             body,
             if (foldable)
@@ -480,9 +564,15 @@ class _RubberCodeBlockState extends State<RubberCodeBlock> {
                     size: RubberButtonSize.sm,
                     variant: RubberButtonVariant.secondary,
                     pill: true,
-                    trailing: RubberIcon(_expanded ? RubberIcons.chevronUp : RubberIcons.chevronDown),
+                    trailing: RubberIcon(
+                      _expanded
+                          ? RubberIcons.chevronUp
+                          : RubberIcons.chevronDown,
+                    ),
                     onPressed: () => setState(() => _expanded = !_expanded),
-                    child: Text(_expanded ? 'Show less' : 'Show all $lines lines'),
+                    child: Text(
+                      _expanded ? 'Show less' : 'Show all $lines lines',
+                    ),
                   ),
                 ),
               ),
@@ -524,9 +614,13 @@ class _LineHighlightPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_LineHighlightPainter old) =>
-      old.lineHeight != lineHeight || old.color != color || old.dark != dark || !_sameSet(old.lines, lines);
+      old.lineHeight != lineHeight ||
+      old.color != color ||
+      old.dark != dark ||
+      !_sameSet(old.lines, lines);
 
-  static bool _sameSet(Set<int> a, Set<int> b) => a.length == b.length && a.containsAll(b);
+  static bool _sameSet(Set<int> a, Set<int> b) =>
+      a.length == b.length && a.containsAll(b);
 }
 
 /// Accumulates runs of text that share a style; whitespace joins the run
@@ -543,9 +637,13 @@ class _Runs {
     }
   }
 
-  void space(String text, TextStyle fallback) => _runs.isEmpty ? add(text, fallback) : _runs.last.$1.write(text);
+  void space(String text, TextStyle fallback) =>
+      _runs.isEmpty ? add(text, fallback) : _runs.last.$1.write(text);
 
-  List<TextSpan> get spans => [for (final (text, style) in _runs) TextSpan(text: text.toString(), style: style)];
+  List<TextSpan> get spans => [
+    for (final (text, style) in _runs)
+      TextSpan(text: text.toString(), style: style),
+  ];
 }
 
 double _hueDistance(double a, double b) {
@@ -558,7 +656,8 @@ double _hueDistance(double a, double b) {
 Color _readable(Color ink, Color page, double ratio) {
   double contrast(Color a, Color b) {
     final la = a.computeLuminance(), lb = b.computeLuminance();
-    return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+    return (la > lb ? la + 0.05 : lb + 0.05) /
+        (la > lb ? lb + 0.05 : la + 0.05);
   }
 
   final lighten = page.computeLuminance() < 0.18;
@@ -572,22 +671,89 @@ Color _readable(Color ink, Color page, double ratio) {
 }
 
 const Set<String> _dartKeywords = {
-  'abstract', 'as', 'assert', 'async', 'await', 'base', 'break', 'case', 'catch', 'class', 'const',
-  'continue', 'covariant', 'default', 'deferred', 'do', 'dynamic', 'else', 'enum', 'export', 'extends',
-  'extension', 'external', 'factory', 'false', 'final', 'finally', 'for', 'Function', 'get', 'hide', 'if',
-  'implements', 'import', 'in', 'interface', 'is', 'late', 'library', 'mixin', 'new', 'null', 'on',
-  'operator', 'part', 'required', 'rethrow', 'return', 'sealed', 'set', 'show', 'static', 'super', 'switch',
-  'sync', 'this', 'throw', 'true', 'try', 'typedef', 'var', 'void', 'when', 'while', 'with', 'yield',
+  'abstract',
+  'as',
+  'assert',
+  'async',
+  'await',
+  'base',
+  'break',
+  'case',
+  'catch',
+  'class',
+  'const',
+  'continue',
+  'covariant',
+  'default',
+  'deferred',
+  'do',
+  'dynamic',
+  'else',
+  'enum',
+  'export',
+  'extends',
+  'extension',
+  'external',
+  'factory',
+  'false',
+  'final',
+  'finally',
+  'for',
+  'Function',
+  'get',
+  'hide',
+  'if',
+  'implements',
+  'import',
+  'in',
+  'interface',
+  'is',
+  'late',
+  'library',
+  'mixin',
+  'new',
+  'null',
+  'on',
+  'operator',
+  'part',
+  'required',
+  'rethrow',
+  'return',
+  'sealed',
+  'set',
+  'show',
+  'static',
+  'super',
+  'switch',
+  'sync',
+  'this',
+  'throw',
+  'true',
+  'try',
+  'typedef',
+  'var',
+  'void',
+  'when',
+  'while',
+  'with',
+  'yield',
 };
 
 final RegExp _comment = RegExp(r'//[^\n]*|/\*[\s\S]*?\*/');
 final RegExp _string = RegExp(
-  [r"r?'''[\s\S]*?'''", r'r?"""[\s\S]*?"""', r"r?'(?:[^'\\\n]|\\.)*'", r'r?"(?:[^"\\\n]|\\.)*"'].join('|'),
+  [
+    r"r?'''[\s\S]*?'''",
+    r'r?"""[\s\S]*?"""',
+    r"r?'(?:[^'\\\n]|\\.)*'",
+    r'r?"(?:[^"\\\n]|\\.)*"',
+  ].join('|'),
 );
 final RegExp _jsonString = RegExp(r'"(?:[^"\\\n]|\\.)*"');
 final RegExp _jsonLiteral = RegExp(r'true|false|null');
 final RegExp _colon = RegExp(r'\s*:');
-final RegExp _number = RegExp(r'0x[0-9a-fA-F]+|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?');
+final RegExp _number = RegExp(
+  r'0x[0-9a-fA-F]+|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?',
+);
 final RegExp _word = RegExp(r'[A-Za-z_$][A-Za-z0-9_$]*');
 final RegExp _annotation = RegExp(r'@[A-Za-z_]\w*');
 final RegExp _space = RegExp(r'\s+');

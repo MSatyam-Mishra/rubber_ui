@@ -54,8 +54,8 @@ class RubberBadge extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
     this.semanticLabel,
-  })  : size = 10,
-        _dot = false;
+  }) : size = 10,
+       _dot = false;
 
   /// A small rubber dot for "something new" markers, e.g. on a bell icon.
   ///
@@ -70,13 +70,13 @@ class RubberBadge extends StatefulWidget {
     this.color,
     this.ringColor,
     this.semanticLabel,
-  })  : child = null,
-        leading = null,
-        onPressed = null,
-        texture = null,
-        focusNode = null,
-        autofocus = false,
-        _dot = true;
+  }) : child = null,
+       leading = null,
+       onPressed = null,
+       texture = null,
+       focusNode = null,
+       autofocus = false,
+       _dot = true;
 
   /// Content (usually a short [Text]). Null only for [RubberBadge.dot].
   final Widget? child;
@@ -112,15 +112,20 @@ class RubberBadge extends StatefulWidget {
   State<RubberBadge> createState() => _RubberBadgeState();
 }
 
-class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStateMixin {
-  late final AnimationController _pop = AnimationController(vsync: this, duration: const Duration(milliseconds: 720));
+class _RubberBadgeState extends State<RubberBadge>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pop = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 720),
+  );
   final RubberController _body = RubberController();
   bool _focused = false;
   bool _started = false;
   bool _appearing = false;
   double _amp = 0;
 
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
   void didChangeDependencies() {
@@ -138,7 +143,9 @@ class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStat
   void didUpdateWidget(RubberBadge oldWidget) {
     super.didUpdateWidget(oldWidget);
     final before = _signature(oldWidget), after = _signature(widget);
-    if (before != after && (before != null || after != null)) _bounce(before, after);
+    if (before != after && (before != null || after != null)) {
+      _bounce(before, after);
+    }
   }
 
   static Object? _signature(RubberBadge w) {
@@ -185,7 +192,8 @@ class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final variant = widget.variant;
-    final color = widget.color ??
+    final color =
+        widget.color ??
         switch (variant) {
           RubberBadgeVariant.primary => theme.primary,
           RubberBadgeVariant.secondary => theme.secondary,
@@ -194,7 +202,9 @@ class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStat
           RubberBadgeVariant.success => theme.success,
           RubberBadgeVariant.warning => theme.warning,
         };
-    final quiet = variant == RubberBadgeVariant.secondary || variant == RubberBadgeVariant.outline;
+    final quiet =
+        variant == RubberBadgeVariant.secondary ||
+        variant == RubberBadgeVariant.outline;
     final outline = variant == RubberBadgeVariant.outline;
     final enabled = widget.onPressed != null;
 
@@ -216,7 +226,12 @@ class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStat
       );
     } else {
       Widget label = DefaultTextStyle.merge(
-        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, height: 1.2, letterSpacing: 0.1),
+        style: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          height: 1.2,
+          letterSpacing: 0.1,
+        ),
         maxLines: 1,
         softWrap: false,
         overflow: TextOverflow.ellipsis,
@@ -226,7 +241,10 @@ class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStat
         label = Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            IconTheme.merge(data: const IconThemeData(size: 12.5), child: widget.leading!),
+            IconTheme.merge(
+              data: const IconThemeData(size: 12.5),
+              child: widget.leading!,
+            ),
             const SizedBox(width: 4),
             Flexible(child: label),
           ],
@@ -242,7 +260,9 @@ class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStat
         squishiness: 1.1,
         focused: _focused,
         // A dark well on a dark page needs a faint rim to read as an outline.
-        ringColor: widget.ringColor ?? (outline && theme.glow ? color.rim.withValues(alpha: 0.2) : null),
+        ringColor:
+            widget.ringColor ??
+            (outline && theme.glow ? color.rim.withValues(alpha: 0.2) : null),
         ringWidth: widget.ringColor != null ? 2 : 1,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         child: ConstrainedBox(
@@ -264,7 +284,11 @@ class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStat
     );
 
     if (!enabled) {
-      return Semantics(container: true, label: widget.semanticLabel, child: badge);
+      return Semantics(
+        container: true,
+        label: widget.semanticLabel,
+        child: badge,
+      );
     }
     return Semantics(
       button: true,
@@ -275,10 +299,12 @@ class _RubberBadgeState extends State<RubberBadge> with SingleTickerProviderStat
         mouseCursor: SystemMouseCursors.click,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,

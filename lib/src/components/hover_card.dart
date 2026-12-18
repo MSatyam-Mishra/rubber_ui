@@ -82,7 +82,8 @@ class _RubberHoverCardState extends State<RubberHoverCard> {
   bool _focused = false;
   bool _closing = false;
 
-  MenuController get _menu => widget.controller ?? (_ownController ??= MenuController());
+  MenuController get _menu =>
+      widget.controller ?? (_ownController ??= MenuController());
 
   bool get _wanted => _overTrigger || _overCard || _focused;
 
@@ -136,7 +137,11 @@ class _RubberHoverCardState extends State<RubberHoverCard> {
     if (focused == _focused) return;
     _focused = focused;
     if (focused) {
-      if (!_overTrigger && FocusManager.instance.highlightMode == FocusHighlightMode.traditional) _scheduleOpen();
+      if (!_overTrigger &&
+          FocusManager.instance.highlightMode ==
+              FocusHighlightMode.traditional) {
+        _scheduleOpen();
+      }
     } else if (!_overTrigger && !_overCard) {
       _scheduleClose();
     }
@@ -174,7 +179,12 @@ class _RubberHoverCardState extends State<RubberHoverCard> {
         child: Semantics(
           container: true,
           explicitChildNodes: true,
-          child: RubberPanel(width: widget.width, color: widget.color, padding: widget.padding, child: widget.content),
+          child: RubberPanel(
+            width: widget.width,
+            color: widget.color,
+            padding: widget.padding,
+            child: widget.content,
+          ),
         ),
       ),
       child: Focus(

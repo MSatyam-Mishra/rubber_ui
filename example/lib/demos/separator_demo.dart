@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo separatorDemo = Demo(
   name: 'Separator',
   group: 'Display',
-  description: 'Visually or semantically separates content. A groove pressed into the page that behaves like a '
+  description:
+      'Visually or semantically separates content. A groove pressed into the page that behaves like a '
       'taut cord: sweep the pointer across it and it wobbles.',
   builder: _build,
 );
@@ -46,7 +47,10 @@ Widget _build(BuildContext context) {
       ),
       const DemoSection(
         title: 'With a label',
-        child: SizedBox(width: 380, child: RubberSeparator(label: Text('OR CONTINUE WITH'))),
+        child: SizedBox(
+          width: 380,
+          child: RubberSeparator(label: Text('OR CONTINUE WITH')),
+        ),
       ),
     ],
   );

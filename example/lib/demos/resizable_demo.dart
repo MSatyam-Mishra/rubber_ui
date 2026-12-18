@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo resizableDemo = Demo(
   name: 'Resizable',
   group: 'Navigation',
-  description: 'Resizable panel groups and layouts with keyboard support. Drag past a panel\'s limit and it '
+  description:
+      'Resizable panel groups and layouts with keyboard support. Drag past a panel\'s limit and it '
       'resists like a rubber band, then springs back with a wobble; the grip pill stretches while you drag.',
   builder: _build,
 );
@@ -30,14 +31,14 @@ class _ResizableDemoState extends State<_ResizableDemo> {
     final theme = RubberTheme.of(context);
 
     Widget frame(double height, Widget group) => SizedBox(
-          height: height,
-          child: RubberBody(
-            color: theme.surface,
-            squishiness: 0.2,
-            padding: const EdgeInsets.all(6),
-            child: group,
-          ),
-        );
+      height: height,
+      child: RubberBody(
+        color: theme.surface,
+        squishiness: 0.2,
+        padding: const EdgeInsets.all(6),
+        child: group,
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -75,7 +76,10 @@ class _ResizableDemoState extends State<_ResizableDemo> {
                           RubberResizablePanel(
                             defaultSize: 0.75,
                             minSize: 0.25,
-                            child: _Tile(label: 'Three', color: RubberColor.ocean),
+                            child: _Tile(
+                              label: 'Three',
+                              color: RubberColor.ocean,
+                            ),
                           ),
                         ],
                       ),
@@ -134,18 +138,26 @@ class _ResizableDemoState extends State<_ResizableDemo> {
                           defaultSize: 0.25,
                           minSize: 0.15,
                           maxSize: 0.5,
-                          child: _Tile(label: 'Sidebar', color: RubberColor.bubblegum),
+                          child: _Tile(
+                            label: 'Sidebar',
+                            color: RubberColor.bubblegum,
+                          ),
                         ),
                         const RubberResizableHandle(withHandle: true),
                         RubberResizablePanel(
                           defaultSize: 0.75,
-                          child: _Tile(label: 'Content', color: theme.secondary),
+                          child: _Tile(
+                            label: 'Content',
+                            color: theme.secondary,
+                          ),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 12),
-                  DemoCaption('Sidebar ${_pct(_sizes.first)}, content ${_pct(_sizes.last)}'),
+                  DemoCaption(
+                    'Sidebar ${_pct(_sizes.first)}, content ${_pct(_sizes.last)}',
+                  ),
                 ],
               ),
             ),

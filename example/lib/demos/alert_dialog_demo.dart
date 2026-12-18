@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo alertDialogDemo = Demo(
   name: 'Alert Dialog',
   group: 'Overlays',
-  description: 'A modal dialog that interrupts the user with important content and expects a response. It drops in, '
+  description:
+      'A modal dialog that interrupts the user with important content and expects a response. It drops in, '
       'lands with a rubber bounce and pops away on close. Escape also closes it.',
   builder: _build,
 );
@@ -38,7 +39,12 @@ class _DialogDemoState extends State<_DialogDemo> {
         ],
       ),
     );
-    if (mounted) setState(() => _result = 'Account dialog: ${ok == true ? 'continued' : 'cancelled'}.');
+    if (mounted) {
+      setState(
+        () => _result =
+            'Account dialog: ${ok == true ? 'continued' : 'cancelled'}.',
+      );
+    }
   }
 
   Future<void> _delete() async {
@@ -49,15 +55,24 @@ class _DialogDemoState extends State<_DialogDemo> {
         return RubberAlertDialog(
           icon: RubberIcon(RubberIcons.trash, color: theme.destructive.deep),
           title: const Text('Delete "Rubber Duck" project?'),
-          description: const Text('All 59 squishy components and their springs will be gone for good.'),
+          description: const Text(
+            'All 59 squishy components and their springs will be gone for good.',
+          ),
           actions: const [
             RubberAlertDialogCancel(child: Text('Keep it')),
-            RubberAlertDialogAction(destructive: true, child: Text('Delete project')),
+            RubberAlertDialogAction(
+              destructive: true,
+              child: Text('Delete project'),
+            ),
           ],
         );
       },
     );
-    if (mounted) setState(() => _result = 'Delete dialog: ${ok == true ? 'deleted' : 'kept'}.');
+    if (mounted) {
+      setState(
+        () => _result = 'Delete dialog: ${ok == true ? 'deleted' : 'kept'}.',
+      );
+    }
   }
 
   @override
@@ -69,7 +84,10 @@ class _DialogDemoState extends State<_DialogDemo> {
         children: [
           DemoWrap(
             children: [
-              RubberButton(onPressed: _confirm, child: const Text('Show Dialog')),
+              RubberButton(
+                onPressed: _confirm,
+                child: const Text('Show Dialog'),
+              ),
               RubberButton(
                 variant: RubberButtonVariant.destructive,
                 leading: const RubberIcon(RubberIcons.trash),

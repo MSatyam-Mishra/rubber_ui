@@ -55,7 +55,10 @@ class RubberForm extends StatefulWidget {
   /// The closest [RubberFormState] above [context].
   static RubberFormState of(BuildContext context) {
     final state = maybeOf(context);
-    assert(state != null, 'RubberForm.of() called with a context that does not contain a RubberForm.');
+    assert(
+      state != null,
+      'RubberForm.of() called with a context that does not contain a RubberForm.',
+    );
     return state!;
   }
 
@@ -113,16 +116,22 @@ class RubberFormState extends State<RubberForm> {
 }
 
 class _RubberFormScope extends InheritedWidget {
-  const _RubberFormScope({required this.state, required this.shakes, required super.child});
+  const _RubberFormScope({
+    required this.state,
+    required this.shakes,
+    required super.child,
+  });
 
   final RubberFormState state;
   final int shakes;
 
   static int shakesOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_RubberFormScope>()?.shakes ?? 0;
+      context.dependOnInheritedWidgetOfExactType<_RubberFormScope>()?.shakes ??
+      0;
 
   @override
-  bool updateShouldNotify(_RubberFormScope oldWidget) => oldWidget.shakes != shakes || oldWidget.state != state;
+  bool updateShouldNotify(_RubberFormScope oldWidget) =>
+      oldWidget.shakes != shakes || oldWidget.state != state;
 }
 
 /// A [FormField] rendered as a [RubberField]: [builder] returns the control
@@ -160,19 +169,21 @@ class RubberFormField<T> extends FormField<T> {
     super.restorationId,
     super.onReset,
   }) : super(
-          builder: (field) => RubberField(
-            label: label,
-            description: description,
-            error: field.errorText,
-            orientation: orientation,
-            trailingControl: trailingControl,
-            required: required,
-            disabled: !field.widget.enabled,
-            onLabelTap: onLabelTap == null || !field.widget.enabled ? null : () => onLabelTap(field),
-            shakeToken: _RubberFormScope.shakesOf(field.context),
-            child: builder(field),
-          ),
-        );
+         builder: (field) => RubberField(
+           label: label,
+           description: description,
+           error: field.errorText,
+           orientation: orientation,
+           trailingControl: trailingControl,
+           required: required,
+           disabled: !field.widget.enabled,
+           onLabelTap: onLabelTap == null || !field.widget.enabled
+               ? null
+               : () => onLabelTap(field),
+           shakeToken: _RubberFormScope.shakesOf(field.context),
+           child: builder(field),
+         ),
+       );
 }
 
 /// A [RubberInput] that takes part in a [Form]: validator, autovalidate
@@ -213,47 +224,50 @@ class RubberTextFormField extends FormField<String> {
     super.forceErrorText,
     super.restorationId,
     super.onReset,
-  })  : assert(controller == null || initialValue == null, 'Give either a controller or an initialValue.'),
-        super(
-          initialValue: controller?.text ?? initialValue ?? '',
-          builder: (field) {
-            final state = field as _RubberTextFormFieldState;
-            return RubberField(
-              label: label,
-              description: description,
-              error: field.errorText,
-              required: required,
-              disabled: !field.widget.enabled,
-              focusNode: state._focus,
-              shakeToken: _RubberFormScope.shakesOf(field.context),
-              child: RubberInput(
-                controller: state._controller,
-                focusNode: state._focus,
-                placeholder: placeholder,
-                leading: leading,
-                trailing: trailing,
-                obscureText: obscureText,
-                readOnly: readOnly,
-                autofocus: autofocus,
-                enabled: field.widget.enabled,
-                maxLines: maxLines,
-                minLines: minLines,
-                maxLength: maxLength,
-                keyboardType: keyboardType,
-                textInputAction: textInputAction,
-                textCapitalization: textCapitalization,
-                inputFormatters: inputFormatters,
-                autofillHints: autofillHints,
-                onChanged: onChanged,
-                onSubmitted: onSubmitted,
-                onEditingComplete: onEditingComplete,
-                invalid: field.hasError,
-                color: color,
-                semanticLabel: semanticLabel,
-              ),
-            );
-          },
-        );
+  }) : assert(
+         controller == null || initialValue == null,
+         'Give either a controller or an initialValue.',
+       ),
+       super(
+         initialValue: controller?.text ?? initialValue ?? '',
+         builder: (field) {
+           final state = field as _RubberTextFormFieldState;
+           return RubberField(
+             label: label,
+             description: description,
+             error: field.errorText,
+             required: required,
+             disabled: !field.widget.enabled,
+             focusNode: state._focus,
+             shakeToken: _RubberFormScope.shakesOf(field.context),
+             child: RubberInput(
+               controller: state._controller,
+               focusNode: state._focus,
+               placeholder: placeholder,
+               leading: leading,
+               trailing: trailing,
+               obscureText: obscureText,
+               readOnly: readOnly,
+               autofocus: autofocus,
+               enabled: field.widget.enabled,
+               maxLines: maxLines,
+               minLines: minLines,
+               maxLength: maxLength,
+               keyboardType: keyboardType,
+               textInputAction: textInputAction,
+               textCapitalization: textCapitalization,
+               inputFormatters: inputFormatters,
+               autofillHints: autofillHints,
+               onChanged: onChanged,
+               onSubmitted: onSubmitted,
+               onEditingComplete: onEditingComplete,
+               invalid: field.hasError,
+               color: color,
+               semanticLabel: semanticLabel,
+             ),
+           );
+         },
+       );
 
   /// Controls the text. One is created (from `initialValue`) when omitted.
   final TextEditingController? controller;
@@ -273,12 +287,16 @@ class _RubberTextFormFieldState extends FormFieldState<String> {
   RubberTextFormField get _field => widget as RubberTextFormField;
 
   TextEditingController get _controller => _field.controller ?? _ownController!;
-  FocusNode get _focus => _field.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberTextFormField'));
+  FocusNode get _focus =>
+      _field.focusNode ??
+      (_ownFocus ??= FocusNode(debugLabel: 'RubberTextFormField'));
 
   @override
   void initState() {
     super.initState();
-    if (_field.controller == null) _ownController = TextEditingController(text: widget.initialValue);
+    if (_field.controller == null) {
+      _ownController = TextEditingController(text: widget.initialValue);
+    }
     _controller.addListener(_controllerChanged);
   }
 
@@ -286,9 +304,13 @@ class _RubberTextFormFieldState extends FormFieldState<String> {
   void didUpdateWidget(RubberTextFormField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (_field.controller != oldWidget.controller) {
-      (oldWidget.controller ?? _ownController)?.removeListener(_controllerChanged);
+      (oldWidget.controller ?? _ownController)?.removeListener(
+        _controllerChanged,
+      );
       if (_field.controller == null) {
-        _ownController = TextEditingController.fromValue(oldWidget.controller?.value);
+        _ownController = TextEditingController.fromValue(
+          oldWidget.controller?.value,
+        );
       } else {
         _ownController?.dispose();
         _ownController = null;

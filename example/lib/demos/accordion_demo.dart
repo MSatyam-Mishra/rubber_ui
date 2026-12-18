@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo accordionDemo = Demo(
   name: 'Accordion',
   group: 'Display',
-  description: 'A stack of headings that each reveal a section of content. Panels spring open with an overshoot; '
+  description:
+      'A stack of headings that each reveal a section of content. Panels spring open with an overshoot; '
       'the bottom edge trails the growth and wobbles into place.',
   builder: _build,
 );
@@ -57,12 +58,16 @@ Widget _build(BuildContext context) {
             RubberAccordionItem(
               value: 'shipping',
               title: Text('Shipping'),
-              content: Text('Rubber ships flat and springs back to shape on arrival.'),
+              content: Text(
+                'Rubber ships flat and springs back to shape on arrival.',
+              ),
             ),
             RubberAccordionItem(
               value: 'returns',
               title: Text('Returns'),
-              content: Text('Return anything within 30 days, as long as it still bounces.'),
+              content: Text(
+                'Return anything within 30 days, as long as it still bounces.',
+              ),
             ),
           ],
         ),

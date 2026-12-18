@@ -1,6 +1,11 @@
 # rubber_ui
 
-Squishy, wobbly, **holographic rubber** components for Flutter.
+**A Flutter UI library for games and apps.** Every button, card, menu and dialog is a soft body of glossy rubber: it squashes when you press it, stretches when you pull it, and wobbles back into shape.
+
+- **For games:** main menus, pause and settings screens, shops, level select, pop-ups and toasts with the bounce and personality a game needs, without drawing every button yourself.
+- **For apps:** 61 components, from forms and date pickers to data tables, charts and navigation, with light and dark themes, color schemes, keyboard focus and screen-reader labels.
+
+**[Documentation and live demos: rubberui.space](https://rubberui.space)**: every component to poke at, with its code and API reference, and a theme customizer.
 
 - **No Material, no Cupertino.** Built on `package:flutter/widgets.dart` only.
 - **Rubber look:** iridescent or two-tone gradient, a swappable texture inside (glitter, bubbles, sprinkles, polka, stripes, marble, grain, none, or your own), and a finish (glossy, satin or matte). Colored shadow in the light theme, neon glow in the dark theme.
@@ -92,10 +97,15 @@ Menus (dropdown, context menu, menubar) share `RubberMenuItem`, `RubberMenuCheck
 
 ## Quick start
 
+```sh
+flutter pub add rubber_ui
+```
+
+or add it to `pubspec.yaml` yourself:
+
 ```yaml
 dependencies:
-  rubber_ui:
-    path: ../rubber_ui
+  rubber_ui: ^0.1.0
 ```
 
 ```dart
@@ -207,7 +217,7 @@ Wrap anything in a `RubberBody` to make it rubber. Use a `RubberController` to t
 
 ## Example
 
-The example is a gallery with a page per component, plus switches for theme, wobble, texture and finish that re-skin every page.
+The example is a gallery with a page per component, plus switches for theme, wobble, texture and finish that re-skin every page. The same demos run live on [rubberui.space](https://rubberui.space).
 
 ```sh
 cd example
@@ -225,4 +235,4 @@ cd documentation
 flutter run -d chrome
 ```
 
-See [documentation/README.md](documentation/README.md) for building, serving and regenerating the code snippets and API data.
+See [documentation/README.md](https://github.com/MSatyam-Mishra/rubber_ui/blob/main/documentation/README.md) for building, serving and regenerating the code snippets and API data.

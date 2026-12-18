@@ -38,7 +38,8 @@ class RubberAlert extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
-    final c = color ??
+    final c =
+        color ??
         switch (variant) {
           RubberAlertVariant.neutral => theme.surface,
           RubberAlertVariant.info => theme.info,
@@ -76,13 +77,22 @@ class RubberAlert extends StatelessWidget {
                 children: [
                   if (title != null)
                     DefaultTextStyle.merge(
-                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, height: 1.3),
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        height: 1.3,
+                      ),
                       child: title!,
                     ),
-                  if (title != null && description != null) const SizedBox(height: 4),
+                  if (title != null && description != null)
+                    const SizedBox(height: 4),
                   if (description != null)
                     DefaultTextStyle.merge(
-                      style: TextStyle(fontSize: 14, height: 1.45, color: c.on.withValues(alpha: 0.8)),
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.45,
+                        color: c.on.withValues(alpha: 0.8),
+                      ),
                       child: description!,
                     ),
                 ],

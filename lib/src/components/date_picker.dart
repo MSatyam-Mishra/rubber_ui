@@ -26,7 +26,9 @@ class RubberDatePickerPreset {
   final DateTime Function(DateTime today)? resolve;
 
   /// The date this preset picks, given today's date.
-  DateTime dateFor(DateTime today) => resolve?.call(today) ?? DateTime(today.year, today.month, today.day + days);
+  DateTime dateFor(DateTime today) =>
+      resolve?.call(today) ??
+      DateTime(today.year, today.month, today.day + days);
 
   /// Today, Tomorrow, In 3 days, In a week.
   static const List<RubberDatePickerPreset> defaults = [
@@ -41,7 +43,12 @@ class RubberDatePickerPreset {
 /// today + [from] to today + [to], or whatever [resolve] returns.
 @immutable
 class RubberDateRangePickerPreset {
-  const RubberDateRangePickerPreset(this.label, {this.from = 0, this.to = 0, this.resolve});
+  const RubberDateRangePickerPreset(
+    this.label, {
+    this.from = 0,
+    this.to = 0,
+    this.resolve,
+  });
 
   final String label;
   final int from;
@@ -143,7 +150,10 @@ class _RubberDatePickerState extends State<RubberDatePicker> {
     super.dispose();
   }
 
-  void _pick(DateTime date, {Duration delay = const Duration(milliseconds: 220)}) {
+  void _pick(
+    DateTime date, {
+    Duration delay = const Duration(milliseconds: 220),
+  }) {
     widget.onChanged?.call(date);
     _closeTimer?.cancel();
     _closeTimer = Timer(delay, () {
@@ -157,7 +167,9 @@ class _RubberDatePickerState extends State<RubberDatePicker> {
     final presets = widget.presets;
     return _PickerFrame(
       controller: _menu,
-      text: value == null ? null : (widget.format?.call(value) ?? RubberCalendar.formatDate(value)),
+      text: value == null
+          ? null
+          : (widget.format?.call(value) ?? RubberCalendar.formatDate(value)),
       placeholder: widget.placeholder,
       width: widget.width,
       enabled: widget.onChanged != null,
@@ -166,7 +178,10 @@ class _RubberDatePickerState extends State<RubberDatePicker> {
       side: widget.side,
       align: widget.align,
       presets: presets == null ? null : [for (final p in presets) p.label],
-      onPreset: (i) => _pick(presets![i].dateFor(_today), delay: const Duration(milliseconds: 380)),
+      onPreset: (i) => _pick(
+        presets![i].dateFor(_today),
+        delay: const Duration(milliseconds: 380),
+      ),
       calendar: (context) => RubberCalendar(
         surface: false,
         autofocus: true,
@@ -255,7 +270,10 @@ class _RubberDateRangePickerState extends State<RubberDateRangePicker> {
     super.dispose();
   }
 
-  void _pick(RubberCalendarRange range, {Duration delay = const Duration(milliseconds: 420)}) {
+  void _pick(
+    RubberCalendarRange range, {
+    Duration delay = const Duration(milliseconds: 420),
+  }) {
     widget.onChanged?.call(range);
     _closeTimer?.cancel();
     if (!range.isComplete) return;
@@ -270,7 +288,10 @@ class _RubberDateRangePickerState extends State<RubberDateRangePicker> {
     final presets = widget.presets;
     return _PickerFrame(
       controller: _menu,
-      text: value == null ? null : (widget.format?.call(value) ?? RubberDateRangePicker.formatRange(value)),
+      text: value == null
+          ? null
+          : (widget.format?.call(value) ??
+                RubberDateRangePicker.formatRange(value)),
       placeholder: widget.placeholder,
       width: widget.width,
       enabled: widget.onChanged != null,
@@ -279,7 +300,10 @@ class _RubberDateRangePickerState extends State<RubberDateRangePicker> {
       side: widget.side,
       align: widget.align,
       presets: presets == null ? null : [for (final p in presets) p.label],
-      onPreset: (i) => _pick(presets![i].rangeFor(_today), delay: const Duration(milliseconds: 520)),
+      onPreset: (i) => _pick(
+        presets![i].rangeFor(_today),
+        delay: const Duration(milliseconds: 520),
+      ),
       calendar: (context) => RubberCalendar(
         mode: RubberCalendarMode.range,
         surface: false,
@@ -364,10 +388,16 @@ class _PickerFrame extends StatelessWidget {
                       height: 280,
                       margin: const EdgeInsets.symmetric(horizontal: 8),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: [
-                          theme.glow ? const Color(0x99000000) : theme.surface.deep.withValues(alpha: 0.22),
-                          theme.glow ? theme.surface.rim.withValues(alpha: 0.12) : const Color(0xE6FFFFFF),
-                        ]),
+                        gradient: LinearGradient(
+                          colors: [
+                            theme.glow
+                                ? const Color(0x99000000)
+                                : theme.surface.deep.withValues(alpha: 0.22),
+                            theme.glow
+                                ? theme.surface.rim.withValues(alpha: 0.12)
+                                : const Color(0xE6FFFFFF),
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -435,9 +465,16 @@ class _DateTriggerState extends State<_DateTrigger> {
     final row = Row(
       mainAxisSize: widget.width == null ? MainAxisSize.min : MainAxisSize.max,
       children: [
-        RubberIcon(RubberIcons.calendar, size: 16, color: empty ? theme.mutedForeground : theme.foreground),
+        RubberIcon(
+          RubberIcons.calendar,
+          size: 16,
+          color: empty ? theme.mutedForeground : theme.foreground,
+        ),
         const SizedBox(width: 10),
-        if (widget.width == null) Flexible(child: label) else Expanded(child: label),
+        if (widget.width == null)
+          Flexible(child: label)
+        else
+          Expanded(child: label),
       ],
     );
     Widget body = TweenAnimationBuilder<double>(
@@ -467,14 +504,18 @@ class _DateTriggerState extends State<_DateTrigger> {
       excludeSemantics: true,
       child: FocusableActionDetector(
         enabled: _enabled,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.forbidden,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) => setState(() => _hovered = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _press();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _press();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -515,7 +556,10 @@ class _PresetListState extends State<_PresetList> {
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
             child: Text(
               'Presets',
-              style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w600),
+              style: theme.typography.small.copyWith(
+                color: theme.mutedForeground,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
           RubberIndicator(
@@ -535,11 +579,16 @@ class _PresetListState extends State<_PresetList> {
                       id: i,
                       child: _PresetItem(
                         label: widget.labels[i],
-                        color: _focused == i || (_focused == null && _hovered == i)
+                        color:
+                            _focused == i || (_focused == null && _hovered == i)
                             ? theme.secondary.on
                             : theme.foreground,
                         onHover: () => setState(() => _hovered = i),
-                        onFocus: (v) => setState(() => _focused = v ? i : (_focused == i ? null : _focused)),
+                        onFocus: (v) => setState(
+                          () => _focused = v
+                              ? i
+                              : (_focused == i ? null : _focused),
+                        ),
                         onTap: () => widget.onPick(i),
                       ),
                     ),
@@ -579,10 +628,12 @@ class _PresetItem extends StatelessWidget {
         mouseCursor: SystemMouseCursors.click,
         onShowFocusHighlight: onFocus,
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            onTap();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              onTap();
+              return null;
+            },
+          ),
         },
         child: MouseRegion(
           onEnter: (_) => onHover(),
@@ -591,7 +642,10 @@ class _PresetItem extends StatelessWidget {
             onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              child: Text(label, style: theme.textStyle.copyWith(fontSize: 13.5, color: color)),
+              child: Text(
+                label,
+                style: theme.textStyle.copyWith(fontSize: 13.5, color: color),
+              ),
             ),
           ),
         ),

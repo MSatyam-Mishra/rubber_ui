@@ -48,7 +48,8 @@ class RubberDropdownMenu extends StatelessWidget {
   });
 
   /// Builds the trigger; call `controller.toggle()` from it.
-  final Widget Function(BuildContext context, MenuController controller) builder;
+  final Widget Function(BuildContext context, MenuController controller)
+  builder;
 
   /// Menu entries ([RubberMenuItem], [RubberMenuCheckboxItem],
   /// [RubberMenuRadioGroup], [RubberSubmenu], [RubberMenuLabel],
@@ -90,7 +91,10 @@ class RubberDropdownMenu extends StatelessWidget {
       onOpen: onOpen,
       onClose: onClose,
       semanticLabel: semanticLabel,
-      builder: (context, controller, _) => _DropdownTrigger(controller: controller, child: builder(context, controller)),
+      builder: (context, controller, _) => _DropdownTrigger(
+        controller: controller,
+        child: builder(context, controller),
+      ),
       children: children,
     );
   }
@@ -109,7 +113,9 @@ class _DropdownTrigger extends StatelessWidget {
       canRequestFocus: false,
       skipTraversal: true,
       onKeyEvent: (node, event) {
-        if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.arrowDown && !controller.isOpen) {
+        if (event is KeyDownEvent &&
+            event.logicalKey == LogicalKeyboardKey.arrowDown &&
+            !controller.isOpen) {
           controller.open();
           return KeyEventResult.handled;
         }

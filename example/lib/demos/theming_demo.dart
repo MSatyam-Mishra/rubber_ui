@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo themingDemo = Demo(
   name: 'Theming',
   group: 'Getting started',
-  description: 'Every component takes its own rubber color, and a theme recolors the whole kit at once. '
+  description:
+      'Every component takes its own rubber color, and a theme recolors the whole kit at once. '
       'Pick one of eight color schemes or seed your own, in light or dark, with gradients or flat solid colors.',
   builder: _build,
 );
@@ -33,7 +34,9 @@ class _ThemingDemoState extends State<_ThemingDemo> {
     final gradient = controls?.gradient ?? true;
 
     // A theme like the gallery's, for a preview card.
-    RubberThemeData preview(RubberThemeData Function(Brightness brightness) make) {
+    RubberThemeData preview(
+      RubberThemeData Function(Brightness brightness) make,
+    ) {
       return make(page.brightness).copyWith(
         wobble: page.wobble,
         texture: page.texture,
@@ -43,26 +46,34 @@ class _ThemingDemoState extends State<_ThemingDemo> {
     }
 
     RubberThemeData schemed(RubberScheme s, bool g) => preview(
-          (b) => b == Brightness.dark
-              ? RubberThemeData.dark(scheme: s, gradient: g)
-              : RubberThemeData.light(scheme: s, gradient: g),
-        );
+      (b) => b == Brightness.dark
+          ? RubberThemeData.dark(scheme: s, gradient: g)
+          : RubberThemeData.light(scheme: s, gradient: g),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         DemoSection(
           title: 'Color any component',
-          description: 'Pass a RubberColor: a preset, a two-tone gradient, a full set grown from one seed color, '
+          description:
+              'Pass a RubberColor: a preset, a two-tone gradient, a full set grown from one seed color, '
               'or one flat solid color.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DemoWrap(
                 children: [
-                  RubberButton(color: RubberColor.lime, onPressed: () {}, child: const Text('Preset')),
                   RubberButton(
-                    color: RubberColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF)),
+                    color: RubberColor.lime,
+                    onPressed: () {},
+                    child: const Text('Preset'),
+                  ),
+                  RubberButton(
+                    color: RubberColor.twoTone(
+                      const Color(0xFFFFB199),
+                      const Color(0xFF9CC9FF),
+                    ),
                     onPressed: () {},
                     child: const Text('Two-tone'),
                   ),
@@ -87,14 +98,27 @@ class _ThemingDemoState extends State<_ThemingDemo> {
               DemoWrap(
                 spacing: 18,
                 children: [
-                  RubberSwitch(value: _on, color: RubberColor.ocean, onChanged: (v) => setState(() => _on = v)),
+                  RubberSwitch(
+                    value: _on,
+                    color: RubberColor.ocean,
+                    onChanged: (v) => setState(() => _on = v),
+                  ),
                   RubberCheckbox(
                     value: _checked,
                     color: RubberColor.honey,
                     onChanged: (v) => setState(() => _checked = v ?? false),
                   ),
-                  const RubberBadge(color: RubberColor.bubblegum, child: Text('Badge')),
-                  const SizedBox(width: 150, child: RubberProgress(value: 0.62, color: RubberColor.cherry)),
+                  const RubberBadge(
+                    color: RubberColor.bubblegum,
+                    child: Text('Badge'),
+                  ),
+                  const SizedBox(
+                    width: 150,
+                    child: RubberProgress(
+                      value: 0.62,
+                      color: RubberColor.cherry,
+                    ),
+                  ),
                   SizedBox(
                     width: 170,
                     child: RubberSlider(
@@ -118,7 +142,8 @@ class _ThemingDemoState extends State<_ThemingDemo> {
         ),
         DemoSection(
           title: 'Color themes',
-          description: 'A RubberScheme tints everything: the page, surfaces, quiet controls, text and the focus ring. '
+          description:
+              'A RubberScheme tints everything: the page, surfaces, quiet controls, text and the focus ring. '
               'Each works in light and dark. Use one here to recolor the whole gallery.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,7 +157,9 @@ class _ThemingDemoState extends State<_ThemingDemo> {
                       theme: schemed(s, gradient),
                       title: s.label,
                       inUse: s == scheme,
-                      onUse: controls == null ? null : () => controls.onScheme(s),
+                      onUse: controls == null
+                          ? null
+                          : () => controls.onScheme(s),
                     ),
                 ],
               ),
@@ -150,7 +177,8 @@ class _ThemingDemoState extends State<_ThemingDemo> {
         ),
         DemoSection(
           title: 'Gradient or solid',
-          description: 'gradient: false turns every rubber into one flat color, including colors you give a single '
+          description:
+              'gradient: false turns every rubber into one flat color, including colors you give a single '
               'component. The gloss, rim, texture and wobble all stay.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,21 +190,28 @@ class _ThemingDemoState extends State<_ThemingDemo> {
                   for (final g in [true, false])
                     _ThemeCard(
                       theme: schemed(scheme, g),
-                      title: g ? '${scheme.label}, gradient' : '${scheme.label}, solid',
+                      title: g
+                          ? '${scheme.label}, gradient'
+                          : '${scheme.label}, solid',
                       inUse: g == gradient,
-                      onUse: controls == null ? null : () => controls.onGradient(g),
+                      onUse: controls == null
+                          ? null
+                          : () => controls.onGradient(g),
                       wide: true,
                     ),
                 ],
               ),
               const SizedBox(height: 16),
-              const _Code("RubberThemeData.dark(scheme: RubberScheme.ember, gradient: false)"),
+              const _Code(
+                "RubberThemeData.dark(scheme: RubberScheme.ember, gradient: false)",
+              ),
             ],
           ),
         ),
         DemoSection(
           title: 'Your own colors',
-          description: 'RubberThemeData.fromSeed grows a whole theme from one brand color; an accent steers where the '
+          description:
+              'RubberThemeData.fromSeed grows a whole theme from one brand color; an accent steers where the '
               'gradient goes. A greyish seed gives a greyish theme.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -193,7 +228,12 @@ class _ThemingDemoState extends State<_ThemingDemo> {
                   ])
                     _ThemeCard(
                       theme: preview(
-                        (b) => RubberThemeData.fromSeed(seed, accent: accent, brightness: b, gradient: gradient),
+                        (b) => RubberThemeData.fromSeed(
+                          seed,
+                          accent: accent,
+                          brightness: b,
+                          gradient: gradient,
+                        ),
                       ),
                       title: name,
                     ),
@@ -219,7 +259,13 @@ class _ThemingDemoState extends State<_ThemingDemo> {
 /// A small slice of an app drawn with [theme]: its page, a rubber card, a
 /// button, a switch and a progress bar.
 class _ThemeCard extends StatefulWidget {
-  const _ThemeCard({required this.theme, required this.title, this.inUse = false, this.onUse, this.wide = false});
+  const _ThemeCard({
+    required this.theme,
+    required this.title,
+    this.inUse = false,
+    this.onUse,
+    this.wide = false,
+  });
 
   final RubberThemeData theme;
   final String title;
@@ -238,7 +284,9 @@ class _ThemeCardState extends State<_ThemeCard> {
   Widget build(BuildContext context) {
     final t = widget.theme;
     final type = t.typography;
-    final border = widget.inUse ? t.focusRing : t.foreground.withValues(alpha: 0.1);
+    final border = widget.inUse
+        ? t.focusRing
+        : t.foreground.withValues(alpha: 0.1);
     return RubberTheme(
       data: t,
       child: DefaultTextStyle(
@@ -266,7 +314,12 @@ class _ThemeCardState extends State<_ThemeCard> {
                       style: type.large.copyWith(fontSize: 14.5),
                     ),
                   ),
-                  if (widget.inUse) RubberIcon(RubberIcons.circleCheck, size: 17, color: t.focusRing),
+                  if (widget.inUse)
+                    RubberIcon(
+                      RubberIcons.circleCheck,
+                      size: 17,
+                      color: t.focusRing,
+                    ),
                 ],
               ),
               const SizedBox(height: 10),
@@ -277,22 +330,41 @@ class _ThemeCardState extends State<_ThemeCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Rubber card', style: TextStyle(fontWeight: FontWeight.w700, color: t.surface.on)),
-                    Text('Muted text on the page', style: type.small.copyWith(color: t.mutedForeground)),
+                    Text(
+                      'Rubber card',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: t.surface.on,
+                      ),
+                    ),
+                    Text(
+                      'Muted text on the page',
+                      style: type.small.copyWith(color: t.mutedForeground),
+                    ),
                     const SizedBox(height: 10),
                     Row(
                       children: [
                         if (widget.onUse == null)
-                          RubberButton(size: RubberButtonSize.sm, onPressed: () {}, child: const Text('Button'))
+                          RubberButton(
+                            size: RubberButtonSize.sm,
+                            onPressed: () {},
+                            child: const Text('Button'),
+                          )
                         else
                           RubberButton(
                             size: RubberButtonSize.sm,
-                            variant: widget.inUse ? RubberButtonVariant.secondary : RubberButtonVariant.primary,
+                            variant: widget.inUse
+                                ? RubberButtonVariant.secondary
+                                : RubberButtonVariant.primary,
                             onPressed: widget.inUse ? null : widget.onUse,
                             child: Text(widget.inUse ? 'In use' : 'Use'),
                           ),
                         const Spacer(),
-                        RubberSwitch(value: _on, size: RubberSwitchSize.sm, onChanged: (v) => setState(() => _on = v)),
+                        RubberSwitch(
+                          value: _on,
+                          size: RubberSwitchSize.sm,
+                          onChanged: (v) => setState(() => _on = v),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 12),

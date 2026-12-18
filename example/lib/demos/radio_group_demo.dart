@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo radioGroupDemo = Demo(
   name: 'Radio Group',
   group: 'Forms',
-  description: 'A set of options where only one can be chosen. The selected dot is a single rubber ball that '
+  description:
+      'A set of options where only one can be chosen. The selected dot is a single rubber ball that '
       'travels from well to well like goo, stretching on the way and wobbling into place. Use the arrow keys too.',
   builder: _build,
 );
@@ -37,9 +38,21 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
   String? _density;
 
   static const _plans = {
-    'starter': _Plan('Starter', 'For side projects. 1 workspace, community support.', r'$0'),
-    'pro': _Plan('Pro', 'For growing teams. Unlimited workspaces and priority support.', r'$12'),
-    'team': _Plan('Team', 'For organisations. SSO, audit log and a dedicated rubber wrangler.', r'$29'),
+    'starter': _Plan(
+      'Starter',
+      'For side projects. 1 workspace, community support.',
+      r'$0',
+    ),
+    'pro': _Plan(
+      'Pro',
+      'For growing teams. Unlimited workspaces and priority support.',
+      r'$12',
+    ),
+    'team': _Plan(
+      'Team',
+      'For organisations. SSO, audit log and a dedicated rubber wrangler.',
+      r'$29',
+    ),
   };
 
   @override
@@ -59,13 +72,21 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
                 value: _notify,
                 onChanged: (v) => setState(() => _notify = v),
                 items: const [
-                  RubberRadioGroupItem(value: _Notify.all, label: Text('All new messages')),
+                  RubberRadioGroupItem(
+                    value: _Notify.all,
+                    label: Text('All new messages'),
+                  ),
                   RubberRadioGroupItem(
                     value: _Notify.mentions,
                     label: Text('Direct messages and mentions'),
-                    description: Text('Only when someone talks to you directly.'),
+                    description: Text(
+                      'Only when someone talks to you directly.',
+                    ),
                   ),
-                  RubberRadioGroupItem(value: _Notify.none, label: Text('Nothing')),
+                  RubberRadioGroupItem(
+                    value: _Notify.none,
+                    label: Text('Nothing'),
+                  ),
                 ],
               ),
               const SizedBox(height: 14),
@@ -75,7 +96,8 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
         ),
         DemoSection(
           title: 'Plan cards',
-          description: 'Each option is a rubber card that lights up when chosen.',
+          description:
+              'Each option is a rubber card that lights up when chosen.',
           child: Align(
             alignment: Alignment.centerLeft,
             child: ConstrainedBox(
@@ -87,7 +109,11 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 onChanged: (v) => setState(() => _plan = v),
                 items: [
-                  for (final key in _plans.keys) RubberRadioGroupItem(value: key, semanticLabel: _plans[key]!.name),
+                  for (final key in _plans.keys)
+                    RubberRadioGroupItem(
+                      value: key,
+                      semanticLabel: _plans[key]!.name,
+                    ),
                 ],
                 itemBuilder: (context, item, selected, radio) {
                   final plan = _plans[item.value]!;
@@ -98,8 +124,11 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
                       color: RubberColor.lerp(
                         theme.surface,
                         theme.brightness == Brightness.dark
-                            ? RubberColor.lerp(theme.secondary, theme.primary, 0.22)
-                                .copyWith(on: theme.secondary.on)
+                            ? RubberColor.lerp(
+                                theme.secondary,
+                                theme.primary,
+                                0.22,
+                              ).copyWith(on: theme.secondary.on)
                             : theme.secondary,
                         t,
                       ),
@@ -112,13 +141,22 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(padding: const EdgeInsets.only(top: 1), child: radio),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 1),
+                          child: radio,
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(plan.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                              Text(
+                                plan.name,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                               const SizedBox(height: 3),
                               Text(
                                 plan.blurb,
@@ -134,11 +172,18 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
                         Text.rich(
                           TextSpan(
                             text: plan.price,
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
                             children: [
                               TextSpan(
                                 text: '/mo',
-                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: theme.mutedForeground),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: theme.mutedForeground,
+                                ),
                               ),
                             ],
                           ),
@@ -163,7 +208,11 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
               RubberRadioGroupItem(value: 's', label: Text('Small')),
               RubberRadioGroupItem(value: 'm', label: Text('Medium')),
               RubberRadioGroupItem(value: 'l', label: Text('Large')),
-              RubberRadioGroupItem(value: 'xl', label: Text('Extra large'), enabled: false),
+              RubberRadioGroupItem(
+                value: 'xl',
+                label: Text('Extra large'),
+                enabled: false,
+              ),
             ],
           ),
         ),
@@ -182,12 +231,20 @@ class _RadioGroupDemoState extends State<_RadioGroupDemo> {
                     invalid: _density == null,
                     onChanged: (v) => setState(() => _density = v),
                     items: const [
-                      RubberRadioGroupItem(value: 'compact', label: Text('Compact')),
-                      RubberRadioGroupItem(value: 'comfy', label: Text('Comfortable')),
+                      RubberRadioGroupItem(
+                        value: 'compact',
+                        label: Text('Compact'),
+                      ),
+                      RubberRadioGroupItem(
+                        value: 'comfy',
+                        label: Text('Comfortable'),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 10),
-                  DemoCaption(_density == null ? 'Please pick a density.' : 'Thanks!'),
+                  DemoCaption(
+                    _density == null ? 'Please pick a density.' : 'Thanks!',
+                  ),
                 ],
               ),
               const RubberRadioGroup<String>(

@@ -65,10 +65,10 @@ class RubberPainter extends CustomPainter {
 
   /// How strong reflections are for this finish (glossy 1, satin ~0.45, matte 0).
   double get _shine => switch (finish) {
-        RubberFinish.glossy => 1.0,
-        RubberFinish.satin => 0.45,
-        RubberFinish.matte => 0.0,
-      };
+    RubberFinish.glossy => 1.0,
+    RubberFinish.satin => 0.45,
+    RubberFinish.matte => 0.0,
+  };
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -76,7 +76,10 @@ class RubberPainter extends CustomPainter {
     if (surfaceOpacity <= 0.002) return;
     final fade = surfaceOpacity < 0.998;
     if (fade) {
-      canvas.saveLayer((Offset.zero & size).inflate(48), Paint()..color = Color.fromRGBO(0, 0, 0, surfaceOpacity));
+      canvas.saveLayer(
+        (Offset.zero & size).inflate(48),
+        Paint()..color = Color.fromRGBO(0, 0, 0, surfaceOpacity),
+      );
     }
     final path = sim.outline;
     final lip = (size.shortestSide * 0.075).clamp(2.5, 8.0);
@@ -99,13 +102,29 @@ class RubberPainter extends CustomPainter {
     final h = size.height;
     _paintRings(canvas, path);
     // On dark pages the floor is lifted slightly so the recess reads against the page.
-    canvas.drawPath(path, Paint()..color = glow ? color.rim.withValues(alpha: 0.07) : color.deep.withValues(alpha: 0.075));
-    canvas.drawPath(path, Paint()..shader = _holoShader(size, glow ? 0.3 : 0.2));
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = glow
+            ? color.rim.withValues(alpha: 0.07)
+            : color.deep.withValues(alpha: 0.075),
+    );
+    canvas.drawPath(
+      path,
+      Paint()..shader = _holoShader(size, glow ? 0.3 : 0.2),
+    );
     canvas.save();
     canvas.clipPath(path);
     texture.paint(
       canvas,
-      RubberTextureContext(sim, size: size, color: color, alive: alive, dark: glow, strength: 0.5),
+      RubberTextureContext(
+        sim,
+        size: size,
+        color: color,
+        alive: alive,
+        dark: glow,
+        strength: 0.5,
+      ),
     );
     final bounds = (Offset.zero & size).inflate(30);
     Path hole(Offset shift) => Path()
@@ -130,11 +149,16 @@ class RubberPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.3
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [
-          color.deep.withValues(alpha: glow ? 0.4 : 0.14),
-          color.deep.withValues(alpha: 0),
-          (glow ? color.rim : _white).withValues(alpha: glow ? 0.34 : 0.95),
-        ], [0.0, 0.45, 1.0]),
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, h),
+          [
+            color.deep.withValues(alpha: glow ? 0.4 : 0.14),
+            color.deep.withValues(alpha: 0),
+            (glow ? color.rim : _white).withValues(alpha: glow ? 0.34 : 0.95),
+          ],
+          [0.0, 0.45, 1.0],
+        ),
     );
   }
 
@@ -174,14 +198,20 @@ class RubberPainter extends CustomPainter {
         canvas.drawPath(
           path,
           Paint()
-            ..color = color.colors.first.withValues(alpha: (finish == RubberFinish.matte ? 0.16 : 0.28) * math.min(1.0, e))
+            ..color = color.colors.first.withValues(
+              alpha:
+                  (finish == RubberFinish.matte ? 0.16 : 0.28) *
+                  math.min(1.0, e),
+            )
             ..maskFilter = MaskFilter.blur(BlurStyle.normal, 10 + 6 * e),
         );
       }
       canvas.drawPath(
         path.shift(Offset(0, 2 + 3 * e)),
         Paint()
-          ..color = color.deep.withValues(alpha: (glow ? 0.5 : 0.26) * math.min(1.0, e))
+          ..color = color.deep.withValues(
+            alpha: (glow ? 0.5 : 0.26) * math.min(1.0, e),
+          )
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, 4 + 4 * e),
       );
     }
@@ -208,10 +238,12 @@ class RubberPainter extends CustomPainter {
     canvas.drawRect(
       bounds,
       Paint()
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [
-          _clear,
-          color.deep.withValues(alpha: glow ? 0.28 : 0.16),
-        ], [0.4, 1.0]),
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, h),
+          [_clear, color.deep.withValues(alpha: glow ? 0.28 : 0.16)],
+          [0.4, 1.0],
+        ),
     );
     // Soft inner light, as if light scatters inside the rubber.
     final inner = switch (finish) {
@@ -236,7 +268,13 @@ class RubberPainter extends CustomPainter {
   // --------------------------------------------------------------- finish
 
   /// Texture, lip, inset groove, bevel shading, highlights and edge.
-  void _paintFinish(Canvas canvas, Size size, Path path, double lip, {required bool tint}) {
+  void _paintFinish(
+    Canvas canvas,
+    Size size,
+    Path path,
+    double lip, {
+    required bool tint,
+  }) {
     final w = size.width, h = size.height;
     final shine = _shine;
     canvas.save();
@@ -246,7 +284,14 @@ class RubberPainter extends CustomPainter {
 
     texture.paint(
       canvas,
-      RubberTextureContext(sim, size: size, color: color, alive: alive, dark: glow, strength: tint ? 0.75 : 1.0),
+      RubberTextureContext(
+        sim,
+        size: size,
+        color: color,
+        alive: alive,
+        dark: glow,
+        strength: tint ? 0.75 : 1.0,
+      ),
     );
 
     if (finish == RubberFinish.matte) {
@@ -266,15 +311,22 @@ class RubberPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = lip * 2
-          ..color = color.rim.withValues(alpha: (glow ? 0.16 : 0.26) * (0.4 + 0.6 * shine)),
+          ..color = color.rim.withValues(
+            alpha: (glow ? 0.16 : 0.26) * (0.4 + 0.6 * shine),
+          ),
       );
       canvas.drawPath(
         path,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = lip * 1.1
-          ..color = color.rim.withValues(alpha: (glow ? 0.18 : 0.3) * (0.4 + 0.6 * shine))
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, lip * (finish == RubberFinish.satin ? 0.8 : 0.35)),
+          ..color = color.rim.withValues(
+            alpha: (glow ? 0.18 : 0.3) * (0.4 + 0.6 * shine),
+          )
+          ..maskFilter = MaskFilter.blur(
+            BlurStyle.normal,
+            lip * (finish == RubberFinish.satin ? 0.8 : 0.35),
+          ),
       );
 
       // Inset groove: the inner edge of the lip, embossed.
@@ -293,15 +345,21 @@ class RubberPainter extends CustomPainter {
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.4
-            ..color = color.deep.withValues(alpha: (glow ? 0.45 : 0.22) * (0.5 + 0.5 * shine)),
+            ..color = color.deep.withValues(
+              alpha: (glow ? 0.45 : 0.22) * (0.5 + 0.5 * shine),
+            ),
         );
         canvas.drawPath(
           inset,
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = finish == RubberFinish.satin ? 1.6 : 1.2
-            ..color = color.rim.withValues(alpha: (glow ? 0.45 : 0.8) * (0.3 + 0.7 * shine))
-            ..maskFilter = finish == RubberFinish.satin ? const MaskFilter.blur(BlurStyle.normal, 0.8) : null,
+            ..color = color.rim.withValues(
+              alpha: (glow ? 0.45 : 0.8) * (0.3 + 0.7 * shine),
+            )
+            ..maskFilter = finish == RubberFinish.satin
+                ? const MaskFilter.blur(BlurStyle.normal, 0.8)
+                : null,
         );
       }
     }
@@ -312,8 +370,13 @@ class RubberPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = finish == RubberFinish.matte ? 7 : 5
-        ..color = color.deep.withValues(alpha: glow ? 0.35 : (finish == RubberFinish.matte ? 0.26 : 0.2))
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, finish == RubberFinish.matte ? 4 : 3),
+        ..color = color.deep.withValues(
+          alpha: glow ? 0.35 : (finish == RubberFinish.matte ? 0.26 : 0.2),
+        )
+        ..maskFilter = MaskFilter.blur(
+          BlurStyle.normal,
+          finish == RubberFinish.matte ? 4 : 3,
+        ),
     );
 
     if (shine > 0) _paintStreaks(canvas, size, lip, shine);
@@ -334,11 +397,16 @@ class RubberPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.6
-          ..shader = ui.Gradient.linear(Offset.zero, Offset(w, h), [
-            _white.withValues(alpha: (glow ? 0.75 : 0.95) * shine),
-            color.rim.withValues(alpha: 0.65 * shine),
-            color.rim.withValues(alpha: (glow ? 0.25 : 0.4) * shine),
-          ], [0.0, 0.5, 1.0]),
+          ..shader = ui.Gradient.linear(
+            Offset.zero,
+            Offset(w, h),
+            [
+              _white.withValues(alpha: (glow ? 0.75 : 0.95) * shine),
+              color.rim.withValues(alpha: 0.65 * shine),
+              color.rim.withValues(alpha: (glow ? 0.25 : 0.4) * shine),
+            ],
+            [0.0, 0.5, 1.0],
+          ),
       );
     }
   }
@@ -347,14 +415,25 @@ class RubberPainter extends CustomPainter {
     final w = size.width, h = size.height;
     final t = alive ? sim.time : 0.0;
     final tilt = sim.tilt;
-    final angle = 0.72 + tilt.dx * 0.35 + (alive ? math.sin(t * 0.35) * 0.1 : 0);
+    final angle =
+        0.72 + tilt.dx * 0.35 + (alive ? math.sin(t * 0.35) * 0.1 : 0);
     final dir = Offset(math.cos(angle), math.sin(angle));
     final span = (w + h) * 0.3 + 12;
     final shift = (alive ? t * 0.05 : 0) + tilt.dy * 0.18 + tilt.dx * 0.1;
     final center = Offset(w / 2, h / 2) + dir * (span * 2 * shift);
-    final colors = [for (final c in color.colors) c.withValues(alpha: c.a * alpha)];
-    final stops = [for (var i = 0; i < colors.length; i++) i / (colors.length - 1)];
-    return ui.Gradient.linear(center - dir * span, center + dir * span, colors, stops, TileMode.mirror);
+    final colors = [
+      for (final c in color.colors) c.withValues(alpha: c.a * alpha),
+    ];
+    final stops = [
+      for (var i = 0; i < colors.length; i++) i / (colors.length - 1),
+    ];
+    return ui.Gradient.linear(
+      center - dir * span,
+      center + dir * span,
+      colors,
+      stops,
+      TileMode.mirror,
+    );
   }
 
   /// Long white reflections that hug the left and top edges (they follow
@@ -367,7 +446,10 @@ class RubberPainter extends CustomPainter {
     final widthScale = satin ? 2.4 : 1.0;
     final blur = satin ? 3.0 : 0.9;
 
-    final left = _edgeRun(inset, (x, y, nx, ny) => nx < -0.55 && y > h * 0.16 && y < h * 0.74);
+    final left = _edgeRun(
+      inset,
+      (x, y, nx, ny) => nx < -0.55 && y > h * 0.16 && y < h * 0.74,
+    );
     if (left != null) {
       canvas.drawPath(
         left.path,
@@ -377,16 +459,24 @@ class RubberPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round
           ..strokeWidth = (lip * 0.6).clamp(1.4, 4.0) * widthScale
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur)
-          ..shader = ui.Gradient.linear(Offset(0, left.minY), Offset(0, left.maxY), [
-            _white.withValues(alpha: 0),
-            _white.withValues(alpha: (glow ? 0.6 : 0.85) * shine),
-            _white.withValues(alpha: (glow ? 0.5 : 0.75) * shine),
-            _white.withValues(alpha: 0),
-          ], [0.0, 0.25, 0.65, 1.0]),
+          ..shader = ui.Gradient.linear(
+            Offset(0, left.minY),
+            Offset(0, left.maxY),
+            [
+              _white.withValues(alpha: 0),
+              _white.withValues(alpha: (glow ? 0.6 : 0.85) * shine),
+              _white.withValues(alpha: (glow ? 0.5 : 0.75) * shine),
+              _white.withValues(alpha: 0),
+            ],
+            [0.0, 0.25, 0.65, 1.0],
+          ),
       );
     }
 
-    final top = _edgeRun(inset, (x, y, nx, ny) => ny < -0.6 && x > w * 0.1 && x < leftEnd);
+    final top = _edgeRun(
+      inset,
+      (x, y, nx, ny) => ny < -0.6 && x > w * 0.1 && x < leftEnd,
+    );
     if (top != null) {
       canvas.drawPath(
         top.path,
@@ -396,16 +486,24 @@ class RubberPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round
           ..strokeWidth = (lip * 0.45).clamp(1.2, 3.2) * widthScale
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur * 0.9)
-          ..shader = ui.Gradient.linear(Offset(top.minX, 0), Offset(top.maxX, 0), [
-            _white.withValues(alpha: 0),
-            _white.withValues(alpha: (glow ? 0.5 : 0.7) * shine),
-            _white.withValues(alpha: 0),
-          ], [0.0, 0.3, 1.0]),
+          ..shader = ui.Gradient.linear(
+            Offset(top.minX, 0),
+            Offset(top.maxX, 0),
+            [
+              _white.withValues(alpha: 0),
+              _white.withValues(alpha: (glow ? 0.5 : 0.7) * shine),
+              _white.withValues(alpha: 0),
+            ],
+            [0.0, 0.3, 1.0],
+          ),
       );
     }
   }
 
-  _Run? _edgeRun(double inset, bool Function(double x, double y, double nx, double ny) include) {
+  _Run? _edgeRun(
+    double inset,
+    bool Function(double x, double y, double nx, double ny) include,
+  ) {
     final m = sim.sampleCount;
     if (m == 0) return null;
     var bestStart = -1, bestLen = 0, start = -1;
@@ -427,7 +525,10 @@ class RubberPainter extends CustomPainter {
     }
     if (bestLen < 3) return null;
     final path = Path();
-    var minX = double.infinity, maxX = -double.infinity, minY = double.infinity, maxY = -double.infinity;
+    var minX = double.infinity,
+        maxX = -double.infinity,
+        minY = double.infinity,
+        maxY = -double.infinity;
     for (var k = 0; k < bestLen; k++) {
       final j = bestStart + k;
       final p = sim.samplePoint(j);
@@ -487,7 +588,10 @@ class RubberPainter extends CustomPainter {
         ..color = _white.withValues(alpha: 0.5 * pulse)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.6),
     );
-    canvas.drawPath(RubberGlitterTexture.starPath(c, r * 1.25 * pulse), Paint()..color = _white.withValues(alpha: 0.95));
+    canvas.drawPath(
+      RubberGlitterTexture.starPath(c, r * 1.25 * pulse),
+      Paint()..color = _white.withValues(alpha: 0.95),
+    );
   }
 
   @override
@@ -523,7 +627,12 @@ class RubberClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
     if (sim.size != size) {
-      return Path()..addRRect(RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(sim.radius)));
+      return Path()..addRRect(
+        RRect.fromRectAndRadius(
+          Offset.zero & size,
+          Radius.circular(sim.radius),
+        ),
+      );
     }
     return sim.outline;
   }

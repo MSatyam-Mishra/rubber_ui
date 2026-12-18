@@ -24,7 +24,13 @@ sealed class RubberSelectEntry<T> {
 
 /// One option of a [RubberSelect].
 class RubberSelectItem<T> extends RubberSelectEntry<T> {
-  const RubberSelectItem({required this.value, required this.label, this.leading, this.child, this.enabled = true});
+  const RubberSelectItem({
+    required this.value,
+    required this.label,
+    this.leading,
+    this.child,
+    this.enabled = true,
+  });
 
   final T value;
 
@@ -127,7 +133,10 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
 
   /// False while the panel is still popping open (see [_Settle]).
   final ValueNotifier<bool> _settled = ValueNotifier<bool>(false);
-  late final Listenable _panelState = Listenable.merge(<Listenable>[_highlight, _settled]);
+  late final Listenable _panelState = Listenable.merge(<Listenable>[
+    _highlight,
+    _settled,
+  ]);
   final Map<int, GlobalKey> _rowKeys = <int, GlobalKey>{};
   FocusNode? _ownFocus;
   bool _hovered = false;
@@ -140,9 +149,11 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
   Timer? _typeTimer;
   int _opens = 0;
 
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberSelect'));
+  FocusNode get _focus =>
+      widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberSelect'));
   bool get _enabled => widget.enabled && widget.onChanged != null;
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
   void initState() {
@@ -166,7 +177,9 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
   }
 
   bool get _showFocus =>
-      _focused && !_pointerFocus && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+      _focused &&
+      !_pointerFocus &&
+      FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
 
   /// Every option in display order (groups flattened).
   List<RubberSelectItem<T>> get _items => <RubberSelectItem<T>>[
@@ -178,8 +191,9 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
       },
   ];
 
-  int _indexOfValue(List<RubberSelectItem<T>> items) =>
-      widget.value == null ? -1 : items.indexWhere((item) => item.value == widget.value);
+  int _indexOfValue(List<RubberSelectItem<T>> items) => widget.value == null
+      ? -1
+      : items.indexWhere((item) => item.value == widget.value);
 
   /// The next enabled index after [from] in direction [dir], or null.
   int? _step(List<RubberSelectItem<T>> items, int from, int dir) {
@@ -201,7 +215,9 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
   void _handleOpen() {
     final items = _items;
     final selected = _indexOfValue(items);
-    final start = selected >= 0 && items[selected].enabled ? selected : _step(items, -1, 1);
+    final start = selected >= 0 && items[selected].enabled
+        ? selected
+        : _step(items, -1, 1);
     _highlight.value = start;
     _settled.value = false;
     _opens++;
@@ -215,7 +231,11 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
 
   void _handleClose() {
     _typed = '';
-    if (mounted && SchedulerBinding.instance.schedulerPhase != SchedulerPhase.persistentCallbacks) setState(() {});
+    if (mounted &&
+        SchedulerBinding.instance.schedulerPhase !=
+            SchedulerPhase.persistentCallbacks) {
+      setState(() {});
+    }
   }
 
   void _choose(int index) {
@@ -234,7 +254,9 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
   void _move(int dir) {
     final items = _items;
     final current = _highlight.value;
-    final next = current == null ? _step(items, dir > 0 ? -1 : items.length, dir) : _step(items, current, dir);
+    final next = current == null
+        ? _step(items, dir > 0 ? -1 : items.length, dir)
+        : _step(items, current, dir);
     if (next != null) _highlightAt(next);
   }
 
@@ -268,7 +290,11 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
     if (center || _reduceMotion) {
       position.jumpTo(target);
     } else {
-      position.animateTo(target, duration: const Duration(milliseconds: 160), curve: Curves.easeOutCubic);
+      position.animateTo(
+        target,
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
+      );
     }
   }
 
@@ -276,7 +302,11 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
 
   String? _printable(KeyEvent event) {
     final keyboard = HardwareKeyboard.instance;
-    if (keyboard.isControlPressed || keyboard.isMetaPressed || keyboard.isAltPressed) return null;
+    if (keyboard.isControlPressed ||
+        keyboard.isMetaPressed ||
+        keyboard.isAltPressed) {
+      return null;
+    }
     var c = event.character;
     if (c == null || c.isEmpty) {
       final label = event.logicalKey.keyLabel;
@@ -304,7 +334,9 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
     for (var k = 0; k < items.length; k++) {
       final i = (start + k) % items.length;
       final item = items[i];
-      if (!item.enabled || !item.label.toLowerCase().startsWith(search)) continue;
+      if (!item.enabled || !item.label.toLowerCase().startsWith(search)) {
+        continue;
+      }
       if (open) {
         _highlightAt(i);
       } else if (item.value != widget.value) {
@@ -317,10 +349,14 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (_pointerFocus) setState(() => _pointerFocus = false);
-    if (!_enabled || (event is! KeyDownEvent && event is! KeyRepeatEvent)) return KeyEventResult.ignored;
+    if (!_enabled || (event is! KeyDownEvent && event is! KeyRepeatEvent)) {
+      return KeyEventResult.ignored;
+    }
     final key = event.logicalKey;
     final open = _menu.isOpen;
-    final enter = key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter;
+    final enter =
+        key == LogicalKeyboardKey.enter ||
+        key == LogicalKeyboardKey.numpadEnter;
     if (!open) {
       if (enter ||
           key == LogicalKeyboardKey.space ||
@@ -402,7 +438,11 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
     );
   }
 
-  Widget _buildTrigger(BuildContext context, MenuController menu, Widget? child) {
+  Widget _buildTrigger(
+    BuildContext context,
+    MenuController menu,
+    Widget? child,
+  ) {
     final theme = RubberTheme.of(context);
     final items = _items;
     final index = _indexOfValue(items);
@@ -425,12 +465,18 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: textStyle.copyWith(
-              color: selected == null ? theme.mutedForeground.withValues(alpha: 0.9) : theme.foreground,
+              color: selected == null
+                  ? theme.mutedForeground.withValues(alpha: 0.9)
+                  : theme.foreground,
             ),
           ),
         ),
         const SizedBox(width: 8),
-        RubberIcon(RubberIcons.chevronsUpDown, size: 16, color: theme.mutedForeground),
+        RubberIcon(
+          RubberIcons.chevronsUpDown,
+          size: 16,
+          color: theme.mutedForeground,
+        ),
       ],
     );
 
@@ -472,7 +518,9 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
         onKeyEvent: _onKey,
         onFocusChange: _focusChanged,
         child: MouseRegion(
-          cursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+          cursor: _enabled
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.forbidden,
           onEnter: (_) => setState(() => _hovered = true),
           onExit: (_) => setState(() => _hovered = false),
           child: GestureDetector(
@@ -534,7 +582,11 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
     );
   }
 
-  List<Widget> _buildRows(BuildContext context, int? highlighted, RubberColor blob) {
+  List<Widget> _buildRows(
+    BuildContext context,
+    int? highlighted,
+    RubberColor blob,
+  ) {
     final theme = RubberTheme.of(context);
     final rows = <Widget>[];
     var index = 0;
@@ -624,12 +676,28 @@ class _SelectRow<T> extends StatelessWidget {
       child: Row(
         children: [
           if (item.leading != null) ...[
-            IconTheme.merge(data: const IconThemeData(size: 16), child: item.leading!),
+            IconTheme.merge(
+              data: const IconThemeData(size: 16),
+              child: item.leading!,
+            ),
             const SizedBox(width: 9),
           ],
-          Expanded(child: item.child ?? Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+          Expanded(
+            child:
+                item.child ??
+                Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
           const SizedBox(width: 12),
-          SizedBox(width: 16, child: selected ? const RubberIcon(RubberIcons.check, size: 15, strokeWidth: 2.4) : null),
+          SizedBox(
+            width: 16,
+            child: selected
+                ? const RubberIcon(
+                    RubberIcons.check,
+                    size: 15,
+                    strokeWidth: 2.4,
+                  )
+                : null,
+          ),
         ],
       ),
     );
@@ -637,7 +705,12 @@ class _SelectRow<T> extends StatelessWidget {
       tween: ColorTween(end: highlighted ? highlightColor : color),
       duration: const Duration(milliseconds: 140),
       builder: (context, c, child) => DefaultTextStyle.merge(
-        style: TextStyle(color: c, fontSize: 14, height: 1.4, fontWeight: selected ? FontWeight.w600 : FontWeight.w400),
+        style: TextStyle(
+          color: c,
+          fontSize: 14,
+          height: 1.4,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+        ),
         child: IconTheme.merge(
           data: IconThemeData(color: c),
           child: child!,

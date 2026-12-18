@@ -17,7 +17,11 @@ sealed class RubberNativeSelectEntry<T> {
 
 /// One choice of a [RubberNativeSelect].
 class RubberNativeSelectOption<T> extends RubberNativeSelectEntry<T> {
-  const RubberNativeSelectOption({required this.value, required this.label, this.enabled = true});
+  const RubberNativeSelectOption({
+    required this.value,
+    required this.label,
+    this.enabled = true,
+  });
 
   final T value;
   final String label;
@@ -96,16 +100,18 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
   bool _hovered = false;
   int? _highlight;
 
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberNativeSelect'));
+  FocusNode get _focus =>
+      widget.focusNode ??
+      (_ownFocus ??= FocusNode(debugLabel: 'RubberNativeSelect'));
   bool get _enabled => widget.onChanged != null;
 
   List<RubberNativeSelectOption<T>> get _flat => [
-        for (final e in widget.items)
-          ...switch (e) {
-            RubberNativeSelectOption<T>() => [e],
-            RubberNativeSelectGroup<T>() => e.options,
-          },
-      ];
+    for (final e in widget.items)
+      ...switch (e) {
+        RubberNativeSelectOption<T>() => [e],
+        RubberNativeSelectGroup<T>() => e.options,
+      },
+  ];
 
   int? get _selectedIndex {
     if (widget.value == null) return null;
@@ -139,7 +145,9 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
 
   /// The next enabled option after [from] in [delta]'s direction (no wrap).
   int? _step(List<RubberNativeSelectOption<T>> flat, int? from, int delta) {
-    if (from == null) return delta > 0 ? _firstEnabled(flat) : _lastEnabled(flat);
+    if (from == null) {
+      return delta > 0 ? _firstEnabled(flat) : _lastEnabled(flat);
+    }
     for (var i = from + delta; i >= 0 && i < flat.length; i += delta) {
       if (flat[i].enabled) return i;
     }
@@ -147,7 +155,11 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
   }
 
   /// The next enabled option whose label starts with [char], after [from].
-  int? _typeahead(List<RubberNativeSelectOption<T>> flat, int? from, String char) {
+  int? _typeahead(
+    List<RubberNativeSelectOption<T>> flat,
+    int? from,
+    String char,
+  ) {
     final c = char.toLowerCase();
     final n = flat.length;
     final start = from ?? -1;
@@ -217,7 +229,9 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
         alignment: jump ? 0.5 : 0,
         alignmentPolicy: jump
             ? ScrollPositionAlignmentPolicy.explicit
-            : (down ? ScrollPositionAlignmentPolicy.keepVisibleAtEnd : ScrollPositionAlignmentPolicy.keepVisibleAtStart),
+            : (down
+                  ? ScrollPositionAlignmentPolicy.keepVisibleAtEnd
+                  : ScrollPositionAlignmentPolicy.keepVisibleAtStart),
         duration: jump ? Duration.zero : const Duration(milliseconds: 120),
       );
     });
@@ -232,9 +246,11 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
         _moveHighlight(_step(flat, _highlight, 1));
       } else if (key == LogicalKeyboardKey.arrowUp) {
         _moveHighlight(_step(flat, _highlight, -1));
-      } else if (key == LogicalKeyboardKey.home || key == LogicalKeyboardKey.pageUp) {
+      } else if (key == LogicalKeyboardKey.home ||
+          key == LogicalKeyboardKey.pageUp) {
         _moveHighlight(_firstEnabled(flat));
-      } else if (key == LogicalKeyboardKey.end || key == LogicalKeyboardKey.pageDown) {
+      } else if (key == LogicalKeyboardKey.end ||
+          key == LogicalKeyboardKey.pageDown) {
         _moveHighlight(_lastEnabled(flat));
       } else if (key == LogicalKeyboardKey.enter ||
           key == LogicalKeyboardKey.numpadEnter ||
@@ -286,7 +302,9 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
     final c = event.character;
     if (c == null || c.length != 1 || c == ' ') return false;
     final hw = HardwareKeyboard.instance;
-    if (hw.isControlPressed || hw.isMetaPressed || hw.isAltPressed) return false;
+    if (hw.isControlPressed || hw.isMetaPressed || hw.isAltPressed) {
+      return false;
+    }
     return RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(c);
   }
 
@@ -308,11 +326,24 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
         padding: const EdgeInsets.fromLTRB(10, 7, 8, 7),
         child: Row(
           children: [
-            Expanded(child: Text(o.label, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false)),
+            Expanded(
+              child: Text(
+                o.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                softWrap: false,
+              ),
+            ),
             const SizedBox(width: 12),
             SizedBox.square(
               dimension: 15,
-              child: isSelected ? const RubberIcon(RubberIcons.check, size: 15, strokeWidth: 2.4) : null,
+              child: isSelected
+                  ? const RubberIcon(
+                      RubberIcons.check,
+                      size: 15,
+                      strokeWidth: 2.4,
+                    )
+                  : null,
             ),
           ],
         ),
@@ -326,7 +357,9 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
           color: highlighted ? theme.secondary.on : theme.foreground,
         ),
         child: IconTheme.merge(
-          data: IconThemeData(color: highlighted ? theme.secondary.on : theme.foreground),
+          data: IconThemeData(
+            color: highlighted ? theme.secondary.on : theme.foreground,
+          ),
           child: row,
         ),
       );
@@ -336,7 +369,9 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
         selected: isSelected,
         enabled: o.enabled,
         child: MouseRegion(
-          cursor: o.enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+          cursor: o.enabled
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.forbidden,
           onEnter: o.enabled ? (_) => setState(() => _highlight = i) : null,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -355,13 +390,18 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
         case RubberNativeSelectOption<T>():
           rows.add(option(e, index++));
         case RubberNativeSelectGroup<T>():
-          rows.add(Padding(
-            padding: EdgeInsets.fromLTRB(10, rows.isEmpty ? 6 : 12, 10, 4),
-            child: Text(
-              e.label,
-              style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w600),
+          rows.add(
+            Padding(
+              padding: EdgeInsets.fromLTRB(10, rows.isEmpty ? 6 : 12, 10, 4),
+              child: Text(
+                e.label,
+                style: theme.typography.small.copyWith(
+                  color: theme.mutedForeground,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
-          ));
+          );
           for (final o in e.options) {
             rows.add(option(o, index++));
           }
@@ -400,15 +440,27 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
   Widget _buildTrigger(RubberThemeData theme) {
     final flat = _flat;
     final selected = _selectedIndex;
-    final textStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.4, color: theme.foreground);
+    final textStyle = theme.textStyle.copyWith(
+      fontSize: 14,
+      height: 1.4,
+      color: theme.foreground,
+    );
     final shown = selected != null
-        ? Text(flat[selected].label, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false, style: textStyle)
+        ? Text(
+            flat[selected].label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            softWrap: false,
+            style: textStyle,
+          )
         : Text(
             widget.placeholder ?? '',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             softWrap: false,
-            style: textStyle.copyWith(color: theme.mutedForeground.withValues(alpha: 0.85)),
+            style: textStyle.copyWith(
+              color: theme.mutedForeground.withValues(alpha: 0.85),
+            ),
           );
 
     Widget row(bool bounded) {
@@ -421,26 +473,50 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
           children: [
             for (final o in flat)
               ExcludeSemantics(
-                child: Opacity(opacity: 0, child: Text(o.label, maxLines: 1, softWrap: false, style: textStyle)),
+                child: Opacity(
+                  opacity: 0,
+                  child: Text(
+                    o.label,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: textStyle,
+                  ),
+                ),
               ),
             if (widget.placeholder != null)
               ExcludeSemantics(
                 child: Opacity(
                   opacity: 0,
-                  child: Text(widget.placeholder!, maxLines: 1, softWrap: false, style: textStyle),
+                  child: Text(
+                    widget.placeholder!,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: textStyle,
+                  ),
                 ),
               ),
-            Positioned.fill(child: Align(alignment: AlignmentDirectional.centerStart, child: shown)),
+            Positioned.fill(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: shown,
+              ),
+            ),
           ],
         );
         if (bounded) label = Flexible(child: label);
       }
       return Row(
-        mainAxisSize: widget.expand && bounded ? MainAxisSize.max : MainAxisSize.min,
+        mainAxisSize: widget.expand && bounded
+            ? MainAxisSize.max
+            : MainAxisSize.min,
         children: [
           label,
           const SizedBox(width: 10),
-          RubberIcon(RubberIcons.chevronsUpDown, size: 16, color: theme.mutedForeground),
+          RubberIcon(
+            RubberIcons.chevronsUpDown,
+            size: 16,
+            color: theme.mutedForeground,
+          ),
         ],
       );
     }
@@ -456,10 +532,14 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
       focused: _focusVisible || _open,
       ringColor: widget.invalid
           ? theme.destructive.colors.first
-          : (_hovered && _enabled && !_open ? theme.focusRing.withValues(alpha: 0.25) : null),
+          : (_hovered && _enabled && !_open
+                ? theme.focusRing.withValues(alpha: 0.25)
+                : null),
       ringWidth: widget.invalid ? 1.6 : 1,
       padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
-      child: LayoutBuilder(builder: (context, constraints) => row(constraints.hasBoundedWidth)),
+      child: LayoutBuilder(
+        builder: (context, constraints) => row(constraints.hasBoundedWidth),
+      ),
     );
   }
 
@@ -493,7 +573,9 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
             enabled: _enabled,
             focusNode: _focus,
             autofocus: widget.autofocus,
-            mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+            mouseCursor: _enabled
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.forbidden,
             onShowFocusHighlight: (v) => setState(() => _focusVisible = v),
             onShowHoverHighlight: (v) => setState(() => _hovered = v),
             child: GestureDetector(

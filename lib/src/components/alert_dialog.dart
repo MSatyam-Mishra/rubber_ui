@@ -44,10 +44,11 @@ class RubberDialogRoute<T> extends PopupRoute<T> {
     bool barrierDismissible = false,
     String? barrierLabel,
     super.settings,
-  })  : _themes = themes, // ignore: prefer_initializing_formals
-        _barrierColor = barrierColor ?? const Color(0x80000000),
-        _barrierDismissible = barrierDismissible, // ignore: prefer_initializing_formals
-        _barrierLabel = barrierLabel ?? 'Dismiss';
+  }) : _themes = themes, // ignore: prefer_initializing_formals
+       _barrierColor = barrierColor ?? const Color(0x80000000),
+       // ignore: prefer_initializing_formals
+       _barrierDismissible = barrierDismissible,
+       _barrierLabel = barrierLabel ?? 'Dismiss';
 
   final WidgetBuilder builder;
   final CapturedThemes? _themes;
@@ -71,7 +72,11 @@ class RubberDialogRoute<T> extends PopupRoute<T> {
   Duration get reverseTransitionDuration => const Duration(milliseconds: 260);
 
   @override
-  Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) {
+  Widget buildPage(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+  ) {
     final page = Builder(builder: builder);
     return _themes?.wrap(page) ?? page;
   }
@@ -132,7 +137,11 @@ class _RubberDialogTransition extends StatelessWidget {
           final squash = 0.16 * decay * math.cos(q * math.pi * 3.4);
           sy = 1 - squash;
           sx = 1 + squash * 0.75;
-          dy = -22 * math.exp(-5 * q) * math.sin(q * math.pi * 2.2).abs() * (1 - q);
+          dy =
+              -22 *
+              math.exp(-5 * q) *
+              math.sin(q * math.pi * 2.2).abs() *
+              (1 - q);
         }
 
         final blur = (reversing ? t : (t / _land).clamp(0.0, 1.0)) * 5;
@@ -206,7 +215,8 @@ class RubberAlertDialog extends StatelessWidget {
             label: 'Alert dialog',
             child: CallbackShortcuts(
               bindings: <ShortcutActivator, VoidCallback>{
-                const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).maybePop(),
+                const SingleActivator(LogicalKeyboardKey.escape): () =>
+                    Navigator.of(context).maybePop(),
               },
               child: FocusScope(
                 autofocus: true,
@@ -222,21 +232,35 @@ class RubberAlertDialog extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (icon != null) ...[
-                        IconTheme.merge(data: const IconThemeData(size: 26), child: icon!),
+                        IconTheme.merge(
+                          data: const IconThemeData(size: 26),
+                          child: icon!,
+                        ),
                         const SizedBox(height: 14),
                       ],
                       DefaultTextStyle.merge(
-                        style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, height: 1.3),
+                        style: const TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w700,
+                          height: 1.3,
+                        ),
                         child: title,
                       ),
                       if (description != null) ...[
                         const SizedBox(height: 8),
                         DefaultTextStyle.merge(
-                          style: TextStyle(fontSize: 14, height: 1.55, color: c.on.withValues(alpha: 0.75)),
+                          style: TextStyle(
+                            fontSize: 14,
+                            height: 1.55,
+                            color: c.on.withValues(alpha: 0.75),
+                          ),
                           child: description!,
                         ),
                       ],
-                      if (content != null) ...[const SizedBox(height: 16), content!],
+                      if (content != null) ...[
+                        const SizedBox(height: 16),
+                        content!,
+                      ],
                       if (actions.isNotEmpty) ...[
                         const SizedBox(height: 24),
                         SizedBox(

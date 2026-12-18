@@ -18,7 +18,14 @@ import 'spinner.dart';
 enum RubberSonnerType { normal, success, info, warning, error, loading }
 
 /// Corner (or edge centre) of the screen where toasts stack up.
-enum RubberSonnerPosition { topLeft, topCenter, topRight, bottomLeft, bottomCenter, bottomRight }
+enum RubberSonnerPosition {
+  topLeft,
+  topCenter,
+  topRight,
+  bottomLeft,
+  bottomCenter,
+  bottomRight,
+}
 
 /// A button inside a toast. Pressing it also dismisses the toast.
 @immutable
@@ -97,7 +104,10 @@ class RubberToasterConfig {
 }
 
 /// Builds the content of a custom toast. Call [dismiss] to close it.
-typedef RubberSonnerBuilder = Widget Function(BuildContext context, VoidCallback dismiss);
+typedef RubberSonnerBuilder = Widget Function(
+  BuildContext context,
+  VoidCallback dismiss,
+);
 
 /// An opinionated toast stack (like sonner) that needs no setup.
 ///
@@ -178,19 +188,21 @@ abstract final class RubberSonner {
     bool? richColors,
     bool? closeButton,
     VoidCallback? onDismissed,
-  }) =>
-      show(context, title,
-          type: RubberSonnerType.success,
-          description: description,
-          action: action,
-          cancel: cancel,
-          duration: duration,
-          icon: icon,
-          id: id,
-          position: position,
-          richColors: richColors,
-          closeButton: closeButton,
-          onDismissed: onDismissed);
+  }) => show(
+    context,
+    title,
+    type: RubberSonnerType.success,
+    description: description,
+    action: action,
+    cancel: cancel,
+    duration: duration,
+    icon: icon,
+    id: id,
+    position: position,
+    richColors: richColors,
+    closeButton: closeButton,
+    onDismissed: onDismissed,
+  );
 
   /// A toast with an error icon.
   static Object error(
@@ -206,19 +218,21 @@ abstract final class RubberSonner {
     bool? richColors,
     bool? closeButton,
     VoidCallback? onDismissed,
-  }) =>
-      show(context, title,
-          type: RubberSonnerType.error,
-          description: description,
-          action: action,
-          cancel: cancel,
-          duration: duration,
-          icon: icon,
-          id: id,
-          position: position,
-          richColors: richColors,
-          closeButton: closeButton,
-          onDismissed: onDismissed);
+  }) => show(
+    context,
+    title,
+    type: RubberSonnerType.error,
+    description: description,
+    action: action,
+    cancel: cancel,
+    duration: duration,
+    icon: icon,
+    id: id,
+    position: position,
+    richColors: richColors,
+    closeButton: closeButton,
+    onDismissed: onDismissed,
+  );
 
   /// A toast with an info icon.
   static Object info(
@@ -234,19 +248,21 @@ abstract final class RubberSonner {
     bool? richColors,
     bool? closeButton,
     VoidCallback? onDismissed,
-  }) =>
-      show(context, title,
-          type: RubberSonnerType.info,
-          description: description,
-          action: action,
-          cancel: cancel,
-          duration: duration,
-          icon: icon,
-          id: id,
-          position: position,
-          richColors: richColors,
-          closeButton: closeButton,
-          onDismissed: onDismissed);
+  }) => show(
+    context,
+    title,
+    type: RubberSonnerType.info,
+    description: description,
+    action: action,
+    cancel: cancel,
+    duration: duration,
+    icon: icon,
+    id: id,
+    position: position,
+    richColors: richColors,
+    closeButton: closeButton,
+    onDismissed: onDismissed,
+  );
 
   /// A toast with a warning icon.
   static Object warning(
@@ -262,19 +278,21 @@ abstract final class RubberSonner {
     bool? richColors,
     bool? closeButton,
     VoidCallback? onDismissed,
-  }) =>
-      show(context, title,
-          type: RubberSonnerType.warning,
-          description: description,
-          action: action,
-          cancel: cancel,
-          duration: duration,
-          icon: icon,
-          id: id,
-          position: position,
-          richColors: richColors,
-          closeButton: closeButton,
-          onDismissed: onDismissed);
+  }) => show(
+    context,
+    title,
+    type: RubberSonnerType.warning,
+    description: description,
+    action: action,
+    cancel: cancel,
+    duration: duration,
+    icon: icon,
+    id: id,
+    position: position,
+    richColors: richColors,
+    closeButton: closeButton,
+    onDismissed: onDismissed,
+  );
 
   /// A toast with a spinner that stays until it is updated (show again with
   /// its id) or dismissed.
@@ -286,14 +304,16 @@ abstract final class RubberSonner {
     RubberSonnerPosition? position,
     bool? closeButton,
     VoidCallback? onDismissed,
-  }) =>
-      show(context, title,
-          type: RubberSonnerType.loading,
-          description: description,
-          id: id,
-          position: position,
-          closeButton: closeButton,
-          onDismissed: onDismissed);
+  }) => show(
+    context,
+    title,
+    type: RubberSonnerType.loading,
+    description: description,
+    id: id,
+    position: position,
+    closeButton: closeButton,
+    onDismissed: onDismissed,
+  );
 
   /// Shows a loading toast while [future] runs, then turns it into a success
   /// toast (titled by [success]) or an error toast (titled by [error]).
@@ -307,7 +327,13 @@ abstract final class RubberSonner {
     RubberSonnerPosition? position,
     Duration? duration,
   }) {
-    final id = show(context, loading, type: RubberSonnerType.loading, description: description, position: position);
+    final id = show(
+      context,
+      loading,
+      type: RubberSonnerType.loading,
+      description: description,
+      position: position,
+    );
     future.then<void>(
       (value) => _hub.update(id, (t) {
         t
@@ -368,9 +394,9 @@ abstract final class RubberSonner {
 
   /// Ids of the toasts currently shown (not counting ones on their way out).
   static List<Object> get ids => [
-        for (final t in _hub.toasts)
-          if (!t.removing) t.id,
-      ];
+    for (final t in _hub.toasts)
+      if (!t.removing) t.id,
+  ];
 }
 
 // ---------------------------------------------------------------- internals
@@ -379,9 +405,7 @@ final _SonnerHub _hub = _SonnerHub();
 
 /// A damped spring for one animated value.
 class _Spring {
-  _Spring(double value)
-      : x = value,
-        target = value;
+  _Spring(double value) : x = value, target = value;
 
   double x;
   double v = 0;
@@ -468,7 +492,12 @@ class _SonnerHub {
     return null;
   }
 
-  Object upsert(BuildContext context, Object? id, RubberSonnerPosition? position, void Function(_Toast t) apply) {
+  Object upsert(
+    BuildContext context,
+    Object? id,
+    RubberSonnerPosition? position,
+    void Function(_Toast t) apply,
+  ) {
     _attach(context);
     var t = id == null ? null : find(id);
     final isNew = t == null;
@@ -553,7 +582,11 @@ class _SonnerHub {
 
   /// Runs the toast's countdown unless it is paused (hovered, swiped).
   void _syncTimer(_Toast t) {
-    final run = !t.removing && t.remaining < RubberSonner.forever && !t.swiping && !expanded.contains(t.position);
+    final run =
+        !t.removing &&
+        t.remaining < RubberSonner.forever &&
+        !t.swiping &&
+        !expanded.contains(t.position);
     if (run && t.timer == null) {
       t.clock
         ..reset()
@@ -588,7 +621,8 @@ class _SonnerHub {
       if (entry == created && target.mounted) target.insert(created);
     }
 
-    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
       SchedulerBinding.instance.addPostFrameCallback((_) => insert());
     } else {
       insert();
@@ -635,7 +669,8 @@ class _SonnerHost extends StatefulWidget {
   State<_SonnerHost> createState() => _SonnerHostState();
 }
 
-class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderStateMixin {
+class _SonnerHostState extends State<_SonnerHost>
+    with SingleTickerProviderStateMixin {
   /// How far each older toast peeks out of a collapsed pile.
   static const double _peek = 14;
 
@@ -667,7 +702,8 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
 
   void wake() {
     if (!mounted) return;
-    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
       SchedulerBinding.instance.addPostFrameCallback((_) => wake());
       return;
     }
@@ -836,8 +872,17 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
     return Stack(clipBehavior: Clip.none, children: groups);
   }
 
-  Widget _group(RubberSonnerPosition p, List<_Toast> members, Size size, EdgeInsets safe, RubberToasterConfig cfg) {
-    final top = p == RubberSonnerPosition.topLeft || p == RubberSonnerPosition.topCenter || p == RubberSonnerPosition.topRight;
+  Widget _group(
+    RubberSonnerPosition p,
+    List<_Toast> members,
+    Size size,
+    EdgeInsets safe,
+    RubberToasterConfig cfg,
+  ) {
+    final top =
+        p == RubberSonnerPosition.topLeft ||
+        p == RubberSonnerPosition.topCenter ||
+        p == RubberSonnerPosition.topRight;
     final align = switch (p) {
       RubberSonnerPosition.topLeft || RubberSonnerPosition.bottomLeft => -1,
       RubberSonnerPosition.topCenter || RubberSonnerPosition.bottomCenter => 0,
@@ -854,13 +899,17 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
       extent = math.max(extent, t.y.x + t.height.x);
     }
 
-    final children = <Widget>[const Positioned.fill(child: Listener(behavior: HitTestBehavior.opaque))];
+    final children = <Widget>[
+      const Positioned.fill(child: Listener(behavior: HitTestBehavior.opaque)),
+    ];
     for (final t in members.reversed) {
       children.add(_toast(t, p, top, align, groupW, widthOf(t)));
     }
 
     return Positioned(
-      left: align < 0 ? offset + safe.left : (align == 0 ? (size.width - groupW) / 2 : null),
+      left: align < 0
+          ? offset + safe.left
+          : (align == 0 ? (size.width - groupW) / 2 : null),
       right: align > 0 ? offset + safe.right : null,
       top: top ? offset + safe.top : null,
       bottom: top ? null : offset + safe.bottom,
@@ -878,20 +927,35 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
     );
   }
 
-  Widget _toast(_Toast t, RubberSonnerPosition p, bool top, int align, double groupW, double w) {
+  Widget _toast(
+    _Toast t,
+    RubberSonnerPosition p,
+    bool top,
+    int align,
+    double groupW,
+    double w,
+  ) {
     final dir = align < 0 ? -1.0 : 1.0;
     final sx = t.x.x;
     final pull = (sx.abs() / math.max(1, w)).clamp(0.0, 1.0);
-    final opacity = (t.opacity.x * (1 - (sx.abs() / (w * 1.15))).clamp(0.0, 1.0)).clamp(0.0, 1.0);
+    final opacity =
+        (t.opacity.x * (1 - (sx.abs() / (w * 1.15))).clamp(0.0, 1.0)).clamp(
+          0.0,
+          1.0,
+        );
     final hiddenNow = opacity < 0.04;
 
     Widget card = t.card ??= _card(t);
-    if (t.natural != null) card = SizedBox(height: math.max(0.0, t.height.x), child: card);
+    if (t.natural != null) {
+      card = SizedBox(height: math.max(0.0, t.height.x), child: card);
+    }
 
     // The stack scale: older toasts shrink toward the side that peeks out.
     card = Transform.scale(
       scale: math.max(0.0, t.scale.x),
-      alignment: t.removing && !t.flung ? Alignment.center : (top ? Alignment.bottomCenter : Alignment.topCenter),
+      alignment: t.removing && !t.flung
+          ? Alignment.center
+          : (top ? Alignment.bottomCenter : Alignment.topCenter),
       child: card,
     );
     // Swipe: the leading edge follows the pointer, the trailing edge lags,
@@ -900,7 +964,9 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
     card = Transform.translate(
       offset: Offset(sx * 0.75 * dir, 0),
       child: Transform(
-        alignment: outward == (dir > 0) ? Alignment.centerLeft : Alignment.centerRight,
+        alignment: outward == (dir > 0)
+            ? Alignment.centerLeft
+            : Alignment.centerRight,
         transform: Matrix4.diagonal3Values(1 + 0.25 * pull, 1 - 0.07 * pull, 1),
         child: card,
       ),
@@ -909,11 +975,17 @@ class _SonnerHostState extends State<_SonnerHost> with SingleTickerProviderState
 
     card = GestureDetector(
       onHorizontalDragStart: t.dismissible ? (_) => _swipeStart(t) : null,
-      onHorizontalDragUpdate: t.dismissible ? (d) => _swipeUpdate(t, d.delta.dx * dir) : null,
-      onHorizontalDragEnd: t.dismissible ? (d) => _swipeEnd(t, d.velocity.pixelsPerSecond.dx * dir, w) : null,
+      onHorizontalDragUpdate: t.dismissible
+          ? (d) => _swipeUpdate(t, d.delta.dx * dir)
+          : null,
+      onHorizontalDragEnd: t.dismissible
+          ? (d) => _swipeEnd(t, d.velocity.pixelsPerSecond.dx * dir, w)
+          : null,
       onHorizontalDragCancel: t.dismissible ? () => _swipeEnd(t, 0, w) : null,
       onTapUp: (d) {
-        if (d.kind == PointerDeviceKind.touch) _hub.setExpanded(p, !_hub.expanded.contains(p));
+        if (d.kind == PointerDeviceKind.touch) {
+          _hub.setExpanded(p, !_hub.expanded.contains(p));
+        }
       },
       child: IgnorePointer(ignoring: hiddenNow || t.removing, child: card),
     );
@@ -967,10 +1039,20 @@ class _SonnerCard extends StatelessWidget {
     if (builder != null) {
       content = Padding(
         padding: t.padding ?? EdgeInsets.zero,
-        child: Builder(builder: (context) => builder(context, () => hub.remove(t))),
+        child: Builder(
+          builder: (context) => builder(context, () => hub.remove(t)),
+        ),
       );
     } else {
-      content = _defaultContent(context, t, theme, c, status, rich, t.closeButton ?? cfg.closeButton);
+      content = _defaultContent(
+        context,
+        t,
+        theme,
+        c,
+        status,
+        rich,
+        t.closeButton ?? cfg.closeButton,
+      );
     }
     content = ValueListenableBuilder<double>(
       valueListenable: t.contentOpacity,
@@ -989,7 +1071,10 @@ class _SonnerCard extends StatelessWidget {
         squishiness: 0.8,
         child: DefaultTextStyle.merge(
           style: theme.textStyle.copyWith(color: c.on),
-          child: _NaturalHeight(onNatural: (h) => hub.measured(t, h), child: content),
+          child: _NaturalHeight(
+            onNatural: (h) => hub.measured(t, h),
+            child: content,
+          ),
         ),
       ),
     );
@@ -1004,14 +1089,22 @@ class _SonnerCard extends StatelessWidget {
     bool rich,
     bool closeButton,
   ) {
-    final iconColor = rich || status == null ? c.on : (theme.glow ? status.colors.first : status.deep);
-    final Widget? icon = t.icon ??
+    final iconColor = rich || status == null
+        ? c.on
+        : (theme.glow ? status.colors.first : status.deep);
+    final Widget? icon =
+        t.icon ??
         switch (t.type) {
           RubberSonnerType.success => const RubberIcon(RubberIcons.circleCheck),
           RubberSonnerType.info => const RubberIcon(RubberIcons.info),
-          RubberSonnerType.warning => const RubberIcon(RubberIcons.triangleAlert),
+          RubberSonnerType.warning => const RubberIcon(
+            RubberIcons.triangleAlert,
+          ),
           RubberSonnerType.error => const RubberIcon(RubberIcons.circleAlert),
-          RubberSonnerType.loading => RubberSpinner(size: 17, color: theme.primary),
+          RubberSonnerType.loading => RubberSpinner(
+            size: 17,
+            color: theme.primary,
+          ),
           RubberSonnerType.normal => null,
         };
     final action = t.action;
@@ -1021,7 +1114,10 @@ class _SonnerCard extends StatelessWidget {
       child: Row(
         children: [
           if (icon != null) ...[
-            IconTheme.merge(data: IconThemeData(size: 18, color: iconColor), child: icon),
+            IconTheme.merge(
+              data: IconThemeData(size: 18, color: iconColor),
+              child: icon,
+            ),
             const SizedBox(width: 11),
           ],
           Expanded(
@@ -1029,12 +1125,23 @@ class _SonnerCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(t.title, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, height: 1.35)),
+                Text(
+                  t.title,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    height: 1.35,
+                  ),
+                ),
                 if (t.description != null) ...[
                   const SizedBox(height: 2),
                   Text(
                     t.description!,
-                    style: TextStyle(fontSize: 13, height: 1.4, color: c.on.withValues(alpha: 0.72)),
+                    style: TextStyle(
+                      fontSize: 13,
+                      height: 1.4,
+                      color: c.on.withValues(alpha: 0.72),
+                    ),
                   ),
                 ],
               ],
@@ -1107,7 +1214,13 @@ class _CloseDotState extends State<_CloseDot> {
               shape: BoxShape.circle,
               color: widget.color.withValues(alpha: _hover ? 0.16 : 0.07),
             ),
-            child: Center(child: RubberIcon(RubberIcons.close, size: 11, color: widget.color)),
+            child: Center(
+              child: RubberIcon(
+                RubberIcons.close,
+                size: 11,
+                color: widget.color,
+              ),
+            ),
           ),
         ),
       ),
@@ -1124,10 +1237,14 @@ class _NaturalHeight extends SingleChildRenderObjectWidget {
   final ValueChanged<double> onNatural;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderNaturalHeight(onNatural);
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderNaturalHeight(onNatural);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderNaturalHeight renderObject) {
+  void updateRenderObject(
+    BuildContext context,
+    _RenderNaturalHeight renderObject,
+  ) {
     renderObject.onNatural = onNatural;
   }
 }
@@ -1139,13 +1256,16 @@ class _RenderNaturalHeight extends RenderProxyBox {
   final LayerHandle<ClipRectLayer> _clip = LayerHandle<ClipRectLayer>();
   bool _overflows = false;
 
-  BoxConstraints _childConstraints(BoxConstraints c) => BoxConstraints(minWidth: c.minWidth, maxWidth: c.maxWidth);
+  BoxConstraints _childConstraints(BoxConstraints c) =>
+      BoxConstraints(minWidth: c.minWidth, maxWidth: c.maxWidth);
 
   @override
   Size computeDryLayout(BoxConstraints constraints) {
     final child = this.child;
     if (child == null) return constraints.smallest;
-    return constraints.constrain(child.getDryLayout(_childConstraints(constraints)));
+    return constraints.constrain(
+      child.getDryLayout(_childConstraints(constraints)),
+    );
   }
 
   @override

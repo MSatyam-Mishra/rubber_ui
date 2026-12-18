@@ -47,7 +47,10 @@ const _timezones = <RubberSelectEntry<String>>[
       RubberSelectItem(value: 'gmt', label: 'Greenwich Mean Time (GMT)'),
       RubberSelectItem(value: 'cet', label: 'Central European Time (CET)'),
       RubberSelectItem(value: 'eet', label: 'Eastern European Time (EET)'),
-      RubberSelectItem(value: 'west', label: 'Western European Summer Time (WEST)'),
+      RubberSelectItem(
+        value: 'west',
+        label: 'Western European Summer Time (WEST)',
+      ),
       RubberSelectItem(value: 'cat', label: 'Central Africa Time (CAT)'),
       RubberSelectItem(value: 'eat', label: 'East Africa Time (EAT)'),
     ],
@@ -61,17 +64,32 @@ const _timezones = <RubberSelectEntry<String>>[
       RubberSelectItem(value: 'cst_china', label: 'China Standard Time (CST)'),
       RubberSelectItem(value: 'jst', label: 'Japan Standard Time (JST)'),
       RubberSelectItem(value: 'kst', label: 'Korea Standard Time (KST)'),
-      RubberSelectItem(value: 'wita', label: 'Indonesia Central Standard Time (WITA)'),
+      RubberSelectItem(
+        value: 'wita',
+        label: 'Indonesia Central Standard Time (WITA)',
+      ),
     ],
   ),
   RubberSelectSeparator(),
   RubberSelectGroup(
     label: 'Australia & Pacific',
     items: [
-      RubberSelectItem(value: 'awst', label: 'Australian Western Standard Time (AWST)'),
-      RubberSelectItem(value: 'acst', label: 'Australian Central Standard Time (ACST)'),
-      RubberSelectItem(value: 'aest', label: 'Australian Eastern Standard Time (AEST)'),
-      RubberSelectItem(value: 'nzst', label: 'New Zealand Standard Time (NZST)'),
+      RubberSelectItem(
+        value: 'awst',
+        label: 'Australian Western Standard Time (AWST)',
+      ),
+      RubberSelectItem(
+        value: 'acst',
+        label: 'Australian Central Standard Time (ACST)',
+      ),
+      RubberSelectItem(
+        value: 'aest',
+        label: 'Australian Eastern Standard Time (AEST)',
+      ),
+      RubberSelectItem(
+        value: 'nzst',
+        label: 'New Zealand Standard Time (NZST)',
+      ),
       RubberSelectItem(value: 'fjt', label: 'Fiji Time (FJT)'),
     ],
   ),
@@ -127,7 +145,9 @@ class _SelectDemoState extends State<_SelectDemo> {
                 value: _fruit,
                 onChanged: (v) => setState(() => _fruit = v),
               ),
-              DemoCaption(_fruit == null ? 'Nothing picked yet' : 'Picked: $_fruit'),
+              DemoCaption(
+                _fruit == null ? 'Nothing picked yet' : 'Picked: $_fruit',
+              ),
             ],
           ),
         ),
@@ -152,9 +172,21 @@ class _SelectDemoState extends State<_SelectDemo> {
             child: RubberSelect<String>(
               width: 200,
               items: const [
-                RubberSelectItem(value: 'light', label: 'Light', leading: RubberIcon(RubberIcons.sun)),
-                RubberSelectItem(value: 'dark', label: 'Dark', leading: RubberIcon(RubberIcons.moon)),
-                RubberSelectItem(value: 'system', label: 'System', leading: RubberIcon(RubberIcons.settings)),
+                RubberSelectItem(
+                  value: 'light',
+                  label: 'Light',
+                  leading: RubberIcon(RubberIcons.sun),
+                ),
+                RubberSelectItem(
+                  value: 'dark',
+                  label: 'Dark',
+                  leading: RubberIcon(RubberIcons.moon),
+                ),
+                RubberSelectItem(
+                  value: 'system',
+                  label: 'System',
+                  leading: RubberIcon(RubberIcons.settings),
+                ),
               ],
               value: _theme,
               onChanged: (v) => setState(() => _theme = v),
@@ -163,7 +195,8 @@ class _SelectDemoState extends State<_SelectDemo> {
         ),
         DemoSection(
           title: 'States',
-          description: 'Disabled options, a disabled select, and a validation error.',
+          description:
+              'Disabled options, a disabled select, and a validation error.',
           child: Wrap(
             spacing: 16,
             runSpacing: 16,
@@ -174,15 +207,31 @@ class _SelectDemoState extends State<_SelectDemo> {
                 placeholder: 'In season only',
                 items: const [
                   RubberSelectItem(value: 'cherries', label: 'Cherries'),
-                  RubberSelectItem(value: 'mango', label: 'Mango (out of season)', enabled: false),
+                  RubberSelectItem(
+                    value: 'mango',
+                    label: 'Mango (out of season)',
+                    enabled: false,
+                  ),
                   RubberSelectItem(value: 'peaches', label: 'Peaches'),
-                  RubberSelectItem(value: 'plums', label: 'Plums (sold out)', enabled: false),
-                  RubberSelectItem(value: 'strawberries', label: 'Strawberries'),
+                  RubberSelectItem(
+                    value: 'plums',
+                    label: 'Plums (sold out)',
+                    enabled: false,
+                  ),
+                  RubberSelectItem(
+                    value: 'strawberries',
+                    label: 'Strawberries',
+                  ),
                 ],
                 value: _seasonal,
                 onChanged: (v) => setState(() => _seasonal = v),
               ),
-              const RubberSelect<String>(width: 160, enabled: false, placeholder: 'Disabled', items: _fruits),
+              const RubberSelect<String>(
+                width: 160,
+                enabled: false,
+                placeholder: 'Disabled',
+                items: _fruits,
+              ),
               Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -213,7 +262,12 @@ class _SelectDemoState extends State<_SelectDemo> {
                   ),
                   if (invalid) ...[
                     const SizedBox(height: 6),
-                    Text('Please pick a size.', style: theme.typography.small.copyWith(color: theme.destructive.deep)),
+                    Text(
+                      'Please pick a size.',
+                      style: theme.typography.small.copyWith(
+                        color: theme.destructive.deep,
+                      ),
+                    ),
                   ],
                 ],
               ),
@@ -233,7 +287,10 @@ class _SelectDemoState extends State<_SelectDemo> {
                     width: null,
                     items: const [
                       RubberSelectItem(value: 'all', label: 'All new messages'),
-                      RubberSelectItem(value: 'mentions', label: 'Direct messages and mentions'),
+                      RubberSelectItem(
+                        value: 'mentions',
+                        label: 'Direct messages and mentions',
+                      ),
                       RubberSelectItem(value: 'none', label: 'Nothing'),
                     ],
                     value: _notify,
@@ -260,11 +317,13 @@ class _SelectDemoState extends State<_SelectDemo> {
                 Row(
                   children: [
                     RubberButton(
-                      onPressed: () => setState(() => _saved = '$_notify / $_digest'),
+                      onPressed: () =>
+                          setState(() => _saved = '$_notify / $_digest'),
                       child: const Text('Save preferences'),
                     ),
                     const SizedBox(width: 14),
-                    if (_saved != null) Flexible(child: DemoCaption('Saved: $_saved')),
+                    if (_saved != null)
+                      Flexible(child: DemoCaption('Saved: $_saved')),
                   ],
                 ),
               ],

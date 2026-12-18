@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo calendarDemo = Demo(
   name: 'Calendar',
   group: 'Forms',
-  description: 'A month grid for picking dates. The selected day is a single rubber blob that oozes from day to '
+  description:
+      'A month grid for picking dates. The selected day is a single rubber blob that oozes from day to '
       'day, ranges stretch a rubber band across the weeks, picked days pop up as rubber discs, and months slide '
       'over with a springy settle.',
   builder: _build,
@@ -38,12 +39,15 @@ class _CalendarDemoState extends State<_CalendarDemo> {
 
   static DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
-  static bool _weekend(DateTime d) => d.weekday == DateTime.saturday || d.weekday == DateTime.sunday;
+  static bool _weekend(DateTime d) =>
+      d.weekday == DateTime.saturday || d.weekday == DateTime.sunday;
 
   String _rangeText() {
     final r = _range;
     if (r == null) return 'Pick the first day.';
-    if (r.end == null) return 'From ${RubberCalendar.formatDate(r.start)}: now pick the last day.';
+    if (r.end == null) {
+      return 'From ${RubberCalendar.formatDate(r.start)}: now pick the last day.';
+    }
     return '${RubberCalendar.formatDate(r.start, short: true)} - ${RubberCalendar.formatDate(r.end!, short: true)} '
         '(${r.lengthInDays} days)';
   }
@@ -64,7 +68,11 @@ class _CalendarDemoState extends State<_CalendarDemo> {
                 onSelected: (d) => setState(() => _single = d),
               ),
               const SizedBox(height: 12),
-              DemoCaption(_single == null ? 'No date selected.' : 'Selected: ${RubberCalendar.formatDate(_single!)}'),
+              DemoCaption(
+                _single == null
+                    ? 'No date selected.'
+                    : 'Selected: ${RubberCalendar.formatDate(_single!)}',
+              ),
             ],
           ),
         ),
@@ -87,7 +95,8 @@ class _CalendarDemoState extends State<_CalendarDemo> {
         ),
         DemoSection(
           title: 'Multiple days',
-          description: 'Each picked day pops up as its own rubber disc (up to 6).',
+          description:
+              'Each picked day pops up as its own rubber disc (up to 6).',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -105,7 +114,8 @@ class _CalendarDemoState extends State<_CalendarDemo> {
         ),
         DemoSection(
           title: 'Disabled days and week start',
-          description: 'Weekends and past days are disabled on the left; the right one starts on Sunday and hides '
+          description:
+              'Weekends and past days are disabled on the left; the right one starts on Sunday and hides '
               'outside days.',
           child: DemoWrap(
             spacing: 18,
@@ -122,7 +132,11 @@ class _CalendarDemoState extends State<_CalendarDemo> {
                     onSelected: (d) => setState(() => _meeting = d),
                   ),
                   const SizedBox(height: 10),
-                  DemoCaption(_meeting == null ? 'Book a weekday.' : 'Meeting on ${RubberCalendar.formatDate(_meeting!)}'),
+                  DemoCaption(
+                    _meeting == null
+                        ? 'Book a weekday.'
+                        : 'Meeting on ${RubberCalendar.formatDate(_meeting!)}',
+                  ),
                 ],
               ),
               RubberCalendar(

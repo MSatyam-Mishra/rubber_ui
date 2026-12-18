@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo dialogDemo = Demo(
   name: 'Dialog',
   group: 'Overlays',
-  description: 'A window overlaid on the page that drops in, squashes and wobbles. Close it with the corner button, '
+  description:
+      'A window overlaid on the page that drops in, squashes and wobbles. Close it with the corner button, '
       'Escape or a tap on the blurred backdrop; long content scrolls inside the rubber.',
   builder: _build,
 );
@@ -21,8 +22,12 @@ class _DialogDemo extends StatefulWidget {
 }
 
 class _DialogDemoState extends State<_DialogDemo> {
-  final TextEditingController _name = TextEditingController(text: 'Pedro Duarte');
-  final TextEditingController _username = TextEditingController(text: '@peduarte');
+  final TextEditingController _name = TextEditingController(
+    text: 'Pedro Duarte',
+  );
+  final TextEditingController _username = TextEditingController(
+    text: '@peduarte',
+  );
   String _profileResult = 'Nothing saved yet.';
   String _termsResult = 'Terms not accepted yet.';
   String _shareResult = 'Link not copied yet.';
@@ -40,7 +45,9 @@ class _DialogDemoState extends State<_DialogDemo> {
       context: context,
       builder: (context) => RubberDialog(
         title: const Text('Edit profile'),
-        description: const Text("Make changes to your profile here. Click save when you're done."),
+        description: const Text(
+          "Make changes to your profile here. Click save when you're done.",
+        ),
         actions: [
           const RubberDialogClose(child: Text('Cancel')),
           RubberButton(
@@ -81,17 +88,25 @@ class _DialogDemoState extends State<_DialogDemo> {
         return RubberDialog(
           maxWidth: 520,
           title: const Text('Terms of service'),
-          description: const Text('Please read them all the way to the bottom. Or at least scroll a bit.'),
+          description: const Text(
+            'Please read them all the way to the bottom. Or at least scroll a bit.',
+          ),
           actions: [
             const RubberDialogClose(result: false, child: Text('Decline')),
-            RubberButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Accept')),
+            RubberButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Accept'),
+            ),
           ],
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (final (i, (title, text)) in _termsText.indexed) ...[
                 if (i > 0) const SizedBox(height: 14),
-                Text('${i + 1}. $title', style: type.large.copyWith(fontSize: 14.5)),
+                Text(
+                  '${i + 1}. $title',
+                  style: type.large.copyWith(fontSize: 14.5),
+                ),
                 const SizedBox(height: 4),
                 Text(text, style: type.muted.copyWith(height: 1.5)),
               ],
@@ -101,11 +116,13 @@ class _DialogDemoState extends State<_DialogDemo> {
       },
     );
     if (!mounted) return;
-    setState(() => _termsResult = switch (accepted) {
-          true => 'Accepted. The rubber thanks you.',
-          false => 'Declined.',
-          null => 'Closed without answering.',
-        });
+    setState(
+      () => _termsResult = switch (accepted) {
+        true => 'Accepted. The rubber thanks you.',
+        false => 'Declined.',
+        null => 'Closed without answering.',
+      },
+    );
   }
 
   Future<void> _share() async {
@@ -115,14 +132,18 @@ class _DialogDemoState extends State<_DialogDemo> {
         showCloseButton: false,
         maxWidth: 440,
         title: const Text('Share link'),
-        description: const Text('Anyone who has this link will be able to view this.'),
+        description: const Text(
+          'Anyone who has this link will be able to view this.',
+        ),
         actions: const [RubberDialogClose(child: Text('Close'))],
         child: Row(
           children: [
             Expanded(
               child: RubberInput(
                 readOnly: true,
-                controller: TextEditingController(text: 'https://rubber.ui/docs/installation'),
+                controller: TextEditingController(
+                  text: 'https://rubber.ui/docs/installation',
+                ),
               ),
             ),
             const SizedBox(width: 10),
@@ -136,7 +157,11 @@ class _DialogDemoState extends State<_DialogDemo> {
       ),
     );
     if (!mounted) return;
-    setState(() => _shareResult = copied == true ? 'Copied the link (pretend).' : 'Closed with the footer button.');
+    setState(
+      () => _shareResult = copied == true
+          ? 'Copied the link (pretend).'
+          : 'Closed with the footer button.',
+    );
   }
 
   Future<void> _locked() async {
@@ -146,8 +171,16 @@ class _DialogDemoState extends State<_DialogDemo> {
       builder: (context) => const RubberDialog(
         maxWidth: 400,
         title: Text('Hold on'),
-        description: Text('Backdrop taps are ignored here. Use the corner button, Escape or Got it.'),
-        actions: [RubberDialogClose(variant: RubberButtonVariant.primary, autofocus: true, child: Text('Got it'))],
+        description: Text(
+          'Backdrop taps are ignored here. Use the corner button, Escape or Got it.',
+        ),
+        actions: [
+          RubberDialogClose(
+            variant: RubberButtonVariant.primary,
+            autofocus: true,
+            child: Text('Got it'),
+          ),
+        ],
       ),
     );
   }
@@ -191,7 +224,8 @@ class _DialogDemoState extends State<_DialogDemo> {
         ),
         DemoSection(
           title: 'Custom close button',
-          description: 'Hide the corner button and close from the footer instead.',
+          description:
+              'Hide the corner button and close from the footer instead.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -208,7 +242,8 @@ class _DialogDemoState extends State<_DialogDemo> {
         ),
         DemoSection(
           title: 'Ignore backdrop taps',
-          description: 'Pass barrierDismissible: false when an answer is required.',
+          description:
+              'Pass barrierDismissible: false when an answer is required.',
           child: Align(
             alignment: Alignment.centerLeft,
             child: RubberButton(
@@ -224,7 +259,11 @@ class _DialogDemoState extends State<_DialogDemo> {
 }
 
 class _Field extends StatelessWidget {
-  const _Field({required this.label, required this.controller, this.autofocus = false});
+  const _Field({
+    required this.label,
+    required this.controller,
+    this.autofocus = false,
+  });
 
   final String label;
   final TextEditingController controller;
@@ -256,35 +295,35 @@ const List<(String, String)> _termsText = [
   (
     'Acceptance',
     'By poking, squishing or otherwise touching any Rubber UI component you agree that it may wobble back at you. '
-        'Wobbling is a feature, not a defect, and cannot be returned for a refund.'
+        'Wobbling is a feature, not a defect, and cannot be returned for a refund.',
   ),
   (
     'Elasticity',
     'Components stretch within reasonable limits. Stretching beyond those limits engages rubber-band resistance. '
-        'We are not responsible for components that snap back faster than expected.'
+        'We are not responsible for components that snap back faster than expected.',
   ),
   (
     'Textures',
     'Holographic, glitter and other textures are provided as is. Sparkle levels may vary between light and dark '
-        'themes and between finishes. Matte surfaces are less shiny by design.'
+        'themes and between finishes. Matte surfaces are less shiny by design.',
   ),
   (
     'Motion',
     'If your platform asks for reduced motion, the rubber calms down. It still feels squishy, it just stops '
-        'bouncing around on its own.'
+        'bouncing around on its own.',
   ),
   (
     'Overlays',
     'Dialogs, sheets and drawers may splat onto the screen. You may dismiss them with Escape, a tap on the '
-        'backdrop or a confident flick. Some dialogs insist on an answer.'
+        'backdrop or a confident flick. Some dialogs insist on an answer.',
   ),
   (
     'Notifications',
     'Toasts pile up in a corner. Hovering a pile fans it out and pauses its timers. Swiping a toast away is '
-        'final; it will not come back to apologise.'
+        'final; it will not come back to apologise.',
   ),
   (
     'Changes',
-    'These terms may change whenever the rubber feels like it. Continued squishing means you accept the changes.'
+    'These terms may change whenever the rubber feels like it. Continued squishing means you accept the changes.',
   ),
 ];

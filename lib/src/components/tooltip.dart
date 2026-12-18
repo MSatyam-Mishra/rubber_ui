@@ -46,7 +46,10 @@ class RubberTooltip extends StatefulWidget {
     this.color,
     this.texture,
     this.semanticLabel,
-  }) : assert(message != null || content != null, 'RubberTooltip needs a message or content.');
+  }) : assert(
+         message != null || content != null,
+         'RubberTooltip needs a message or content.',
+       );
 
   /// The trigger.
   final Widget child;
@@ -105,7 +108,8 @@ class RubberTooltip extends StatefulWidget {
   State<RubberTooltip> createState() => _RubberTooltipState();
 }
 
-class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProviderStateMixin {
+class _RubberTooltipState extends State<RubberTooltip>
+    with SingleTickerProviderStateMixin {
   /// Tooltips that are showing (or popping in), in the order they opened.
   static final Set<_RubberTooltipState> _visible = <_RubberTooltipState>{};
 
@@ -116,7 +120,9 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
     PointerDeviceKind.unknown,
   };
 
-  final OverlayPortalController _portal = OverlayPortalController(debugLabel: 'RubberTooltip');
+  final OverlayPortalController _portal = OverlayPortalController(
+    debugLabel: 'RubberTooltip',
+  );
   late final AnimationController _anim = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -131,7 +137,8 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
   bool _hasFocus = false;
 
   bool get _isVisible => _visible.contains(this);
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
   void initState() {
@@ -188,7 +195,9 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
     _timer?.cancel();
     _timer = null;
     if (!mounted || !widget.enabled) return;
-    if (_visible.isEmpty) FocusManager.instance.addEarlyKeyEventHandler(_handleEscape);
+    if (_visible.isEmpty) {
+      FocusManager.instance.addEarlyKeyEventHandler(_handleEscape);
+    }
     _visible.add(this);
     _portal.show();
     if (_reduceMotion) {
@@ -210,7 +219,9 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
       return;
     }
     _visible.remove(this);
-    if (_visible.isEmpty) FocusManager.instance.removeEarlyKeyEventHandler(_handleEscape);
+    if (_visible.isEmpty) {
+      FocusManager.instance.removeEarlyKeyEventHandler(_handleEscape);
+    }
     if (_reduceMotion || _anim.isDismissed) {
       _anim.value = 0;
       if (_portal.isShowing) _portal.hide();
@@ -220,12 +231,20 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
   }
 
   void _statusChanged(AnimationStatus status) {
-    if (status == AnimationStatus.dismissed && !_isVisible && _portal.isShowing) _portal.hide();
+    if (status == AnimationStatus.dismissed &&
+        !_isVisible &&
+        _portal.isShowing) {
+      _portal.hide();
+    }
   }
 
   static KeyEventResult _handleEscape(KeyEvent event) {
-    if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.escape && _visible.isNotEmpty) {
-      return RubberTooltip.dismissAll() ? KeyEventResult.handled : KeyEventResult.ignored;
+    if (event is KeyDownEvent &&
+        event.logicalKey == LogicalKeyboardKey.escape &&
+        _visible.isNotEmpty) {
+      return RubberTooltip.dismissAll()
+          ? KeyEventResult.handled
+          : KeyEventResult.ignored;
     }
     return KeyEventResult.ignored;
   }
@@ -233,17 +252,23 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
   // ---------------------------------------------------------------- inputs
 
   void _globalPointer(PointerEvent event) {
-    if (event is! PointerDownEvent || event.pointer == _longPressPointer) return;
+    if (event is! PointerDownEvent || event.pointer == _longPressPointer) {
+      return;
+    }
     if (_timer == null && !_isVisible) return;
     _hide();
   }
 
   void _pointerDown(PointerDownEvent event) {
     if (!widget.enabled || !_touchKinds.contains(event.kind)) return;
-    final recognizer = _longPress ??= LongPressGestureRecognizer(debugOwner: this, supportedDevices: _touchKinds)
-      ..onLongPress = _longPressed
-      ..onLongPressUp = _longPressReleased
-      ..onLongPressCancel = () => _longPressPointer = null;
+    final recognizer = _longPress ??=
+        LongPressGestureRecognizer(
+            debugOwner: this,
+            supportedDevices: _touchKinds,
+          )
+          ..onLongPress = _longPressed
+          ..onLongPressUp = _longPressReleased
+          ..onLongPressCancel = () => _longPressPointer = null;
     _longPressPointer = event.pointer;
     recognizer.addPointer(event);
   }
@@ -265,7 +290,9 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
     if (focused) {
       // Keyboard focus shows the bubble right away; a click that focuses the
       // child is already handled by hover.
-      if (!_overChild && FocusManager.instance.highlightMode == FocusHighlightMode.traditional) {
+      if (!_overChild &&
+          FocusManager.instance.highlightMode ==
+              FocusHighlightMode.traditional) {
         _scheduleShow(now: true);
       }
     } else if (!_overChild && !_overBubble) {
@@ -301,14 +328,25 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
   String? get _semantic => widget.semanticLabel ?? widget.message;
 
   Widget _buildBubble(BuildContext context, OverlayChildLayoutInfo info) {
-    if (info.childPaintTransform.determinant() == 0) return const SizedBox.shrink();
-    final anchor = MatrixUtils.transformRect(info.childPaintTransform, Offset.zero & info.childSize);
+    if (info.childPaintTransform.determinant() == 0) {
+      return const SizedBox.shrink();
+    }
+    final anchor = MatrixUtils.transformRect(
+      info.childPaintTransform,
+      Offset.zero & info.childSize,
+    );
     final theme = RubberTheme.of(context);
-    final color = widget.color ?? (theme.glow ? RubberColor.frost : RubberColor.nebula);
+    final color =
+        widget.color ?? (theme.glow ? RubberColor.frost : RubberColor.nebula);
 
     Widget content = widget.content ?? Text(widget.message!);
     content = DefaultTextStyle(
-      style: theme.textStyle.copyWith(fontSize: 12.5, height: 1.35, fontWeight: FontWeight.w500, color: color.on),
+      style: theme.textStyle.copyWith(
+        fontSize: 12.5,
+        height: 1.35,
+        fontWeight: FontWeight.w500,
+        color: color.on,
+      ),
       child: IconTheme.merge(
         data: IconThemeData(size: 14, color: color.on),
         child: content,
@@ -360,7 +398,11 @@ class _RubberTooltipState extends State<RubberTooltip> with SingleTickerProvider
       child: MouseRegion(
         onEnter: _enterChild,
         onExit: _exitChild,
-        child: Listener(behavior: HitTestBehavior.translucent, onPointerDown: _pointerDown, child: result),
+        child: Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: _pointerDown,
+          child: result,
+        ),
       ),
     );
     return OverlayPortal.overlayChildLayoutBuilder(
@@ -420,10 +462,22 @@ class _BubbleFlow extends FlowDelegate {
     );
     final r = place.offset & childSize;
     final origin = switch (place.side) {
-      RubberSide.bottom => Offset(anchor.center.dx.clamp(r.left, r.right), r.top),
-      RubberSide.top => Offset(anchor.center.dx.clamp(r.left, r.right), r.bottom),
-      RubberSide.right => Offset(r.left, anchor.center.dy.clamp(r.top, r.bottom)),
-      RubberSide.left => Offset(r.right, anchor.center.dy.clamp(r.top, r.bottom)),
+      RubberSide.bottom => Offset(
+        anchor.center.dx.clamp(r.left, r.right),
+        r.top,
+      ),
+      RubberSide.top => Offset(
+        anchor.center.dx.clamp(r.left, r.right),
+        r.bottom,
+      ),
+      RubberSide.right => Offset(
+        r.left,
+        anchor.center.dy.clamp(r.top, r.bottom),
+      ),
+      RubberSide.left => Offset(
+        r.right,
+        anchor.center.dy.clamp(r.top, r.bottom),
+      ),
     };
     final v = animation.value;
     double sx, sy, opacity;
@@ -433,18 +487,24 @@ class _BubbleFlow extends FlowDelegate {
     } else {
       final along = 0.3 + 0.7 * _elastic(v, 10, 5.5);
       final across = 0.62 + 0.38 * _elastic(v, 8, 4.5);
-      final vertical = place.side == RubberSide.top || place.side == RubberSide.bottom;
+      final vertical =
+          place.side == RubberSide.top || place.side == RubberSide.bottom;
       sx = vertical ? across : along;
       sy = vertical ? along : across;
       opacity = (v * 5).clamp(0.0, 1.0);
     }
     final m = Matrix4.diagonal3Values(sx, sy, 1)
-      ..setTranslationRaw(origin.dx + (r.left - origin.dx) * sx, origin.dy + (r.top - origin.dy) * sy, 0);
+      ..setTranslationRaw(
+        origin.dx + (r.left - origin.dx) * sx,
+        origin.dy + (r.top - origin.dy) * sy,
+        0,
+      );
     context.paintChild(0, transform: m, opacity: opacity);
   }
 
   @override
-  bool shouldRelayout(_BubbleFlow oldDelegate) => oldDelegate.maxWidth != maxWidth;
+  bool shouldRelayout(_BubbleFlow oldDelegate) =>
+      oldDelegate.maxWidth != maxWidth;
 
   @override
   bool shouldRepaint(_BubbleFlow oldDelegate) =>

@@ -15,7 +15,8 @@ enum RubberFieldOrientation {
 }
 
 /// Ink used for validation messages and invalid labels.
-Color _errorInk(RubberThemeData theme) => theme.glow ? theme.destructive.colors.first : theme.destructive.deep;
+Color _errorInk(RubberThemeData theme) =>
+    theme.glow ? theme.destructive.colors.first : theme.destructive.deep;
 
 /// A form control with its label, helper text and validation message.
 ///
@@ -96,15 +97,21 @@ class RubberField extends StatefulWidget {
   State<RubberField> createState() => _RubberFieldState();
 }
 
-class _RubberFieldState extends State<RubberField> with SingleTickerProviderStateMixin {
-  late final AnimationController _shake = AnimationController(vsync: this, duration: const Duration(milliseconds: 620));
+class _RubberFieldState extends State<RubberField>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 620),
+  );
 
   @override
   void didUpdateWidget(RubberField oldWidget) {
     super.didUpdateWidget(oldWidget);
     final error = widget.error;
     if (error == null) return;
-    if (error != oldWidget.error || widget.shakeToken != oldWidget.shakeToken) shake();
+    if (error != oldWidget.error || widget.shakeToken != oldWidget.shakeToken) {
+      shake();
+    }
   }
 
   /// Plays the rubber shake.
@@ -120,7 +127,8 @@ class _RubberFieldState extends State<RubberField> with SingleTickerProviderStat
   }
 
   /// Horizontal offset of the shake at time [t] (0..1): a few decaying swings.
-  static double _offset(double t) => 9 * math.exp(-4.2 * t) * math.sin(t * math.pi * 2 * 4.2) * (1 - t);
+  static double _offset(double t) =>
+      9 * math.exp(-4.2 * t) * math.sin(t * math.pi * 2 * 4.2) * (1 - t);
 
   @override
   Widget build(BuildContext context) {
@@ -147,12 +155,19 @@ class _RubberFieldState extends State<RubberField> with SingleTickerProviderStat
     Widget? description;
     if (widget.description != null) {
       description = DefaultTextStyle.merge(
-        style: theme.textStyle.copyWith(fontSize: 13, height: 1.45, color: theme.mutedForeground),
+        style: theme.textStyle.copyWith(
+          fontSize: 13,
+          height: 1.45,
+          color: theme.mutedForeground,
+        ),
         child: widget.description!,
       );
     }
 
-    final message = _RubberFieldMessage(error: widget.error, topGap: widget.gap * 0.75);
+    final message = _RubberFieldMessage(
+      error: widget.error,
+      topGap: widget.gap * 0.75,
+    );
 
     Widget content;
     if (!horizontal) {
@@ -162,7 +177,10 @@ class _RubberFieldState extends State<RubberField> with SingleTickerProviderStat
         children: [
           if (label != null) ...[label, SizedBox(height: widget.gap)],
           widget.child,
-          if (description != null) ...[SizedBox(height: widget.gap * 0.75), description],
+          if (description != null) ...[
+            SizedBox(height: widget.gap * 0.75),
+            description,
+          ],
           message,
         ],
       );
@@ -172,7 +190,10 @@ class _RubberFieldState extends State<RubberField> with SingleTickerProviderStat
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ?label,
-          if (description != null) ...[SizedBox(height: label != null ? 3 : 0), description],
+          if (description != null) ...[
+            SizedBox(height: label != null ? 3 : 0),
+            description,
+          ],
           message,
         ],
       );
@@ -180,9 +201,15 @@ class _RubberFieldState extends State<RubberField> with SingleTickerProviderStat
         content = Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            if (widget.labelWidth != null) SizedBox(width: widget.labelWidth, child: text) else Expanded(child: text),
+            if (widget.labelWidth != null)
+              SizedBox(width: widget.labelWidth, child: text)
+            else
+              Expanded(child: text),
             const SizedBox(width: 16),
-            if (widget.labelWidth != null) Expanded(child: widget.child) else widget.child,
+            if (widget.labelWidth != null)
+              Expanded(child: widget.child)
+            else
+              widget.child,
           ],
         );
       } else {
@@ -191,7 +218,12 @@ class _RubberFieldState extends State<RubberField> with SingleTickerProviderStat
           children: [
             widget.child,
             const SizedBox(width: 12),
-            Flexible(child: Padding(padding: const EdgeInsets.only(top: 2), child: text)),
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: text,
+              ),
+            ),
           ],
         );
       }
@@ -214,7 +246,11 @@ class _RubberFieldState extends State<RubberField> with SingleTickerProviderStat
               ..setTranslationRaw(dx, 0, 0)
               ..setEntry(0, 1, (-v / 900).clamp(-0.06, 0.06));
           }
-          return Transform(transform: m, alignment: Alignment.center, child: child);
+          return Transform(
+            transform: m,
+            alignment: Alignment.center,
+            child: child,
+          );
         },
         child: content,
       ),
@@ -233,7 +269,8 @@ class _RubberFieldMessage extends StatefulWidget {
   State<_RubberFieldMessage> createState() => _RubberFieldMessageState();
 }
 
-class _RubberFieldMessageState extends State<_RubberFieldMessage> with SingleTickerProviderStateMixin {
+class _RubberFieldMessageState extends State<_RubberFieldMessage>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -260,7 +297,10 @@ class _RubberFieldMessageState extends State<_RubberFieldMessage> with SingleTic
       }
       return;
     }
-    _grow = oldWidget.error == null || _c.status == AnimationStatus.reverse || _c.value < 0.5;
+    _grow =
+        oldWidget.error == null ||
+        _c.status == AnimationStatus.reverse ||
+        _c.value < 0.5;
     _shown = error;
     if (reduce) {
       _c.value = 1;
@@ -284,7 +324,12 @@ class _RubberFieldMessageState extends State<_RubberFieldMessage> with SingleTic
         liveRegion: true,
         child: Text(
           _shown ?? '',
-          style: theme.textStyle.copyWith(fontSize: 13, height: 1.4, fontWeight: FontWeight.w500, color: _errorInk(theme)),
+          style: theme.textStyle.copyWith(
+            fontSize: 13,
+            height: 1.4,
+            fontWeight: FontWeight.w500,
+            color: _errorInk(theme),
+          ),
         ),
       ),
     );
@@ -301,7 +346,9 @@ class _RubberFieldMessageState extends State<_RubberFieldMessage> with SingleTic
           dy = 0;
           sy = 1;
         } else {
-          height = _grow ? Curves.easeOutCubic.transform(math.min(1, t * 2.2)) : 1;
+          height = _grow
+              ? Curves.easeOutCubic.transform(math.min(1, t * 2.2))
+              : 1;
           opacity = math.min(1, t * 3.5);
           // Falls from above, lands, squashes and bounces once or twice.
           final ring = math.exp(-5.5 * t) * (1 - t);
@@ -317,7 +364,8 @@ class _RubberFieldMessageState extends State<_RubberFieldMessage> with SingleTic
               opacity: opacity.clamp(0.0, 1.0),
               child: Transform(
                 alignment: Alignment.bottomLeft,
-                transform: Matrix4.diagonal3Values(1, sy, 1)..setTranslationRaw(0, dy, 0),
+                transform: Matrix4.diagonal3Values(1, sy, 1)
+                  ..setTranslationRaw(0, dy, 0),
                 child: child,
               ),
             ),
@@ -335,7 +383,8 @@ class _MessageClip extends CustomClipper<Rect> {
   const _MessageClip();
 
   @override
-  Rect getClip(Size size) => Rect.fromLTRB(-40, -16, size.width + 40, size.height);
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(-40, -16, size.width + 40, size.height);
 
   @override
   bool shouldReclip(_MessageClip oldClipper) => false;
@@ -398,11 +447,15 @@ class RubberFieldSet extends StatelessWidget {
           if (description != null) ...[
             SizedBox(height: legend != null ? 4 : 0),
             DefaultTextStyle.merge(
-              style: theme.textStyle.copyWith(fontSize: 13.5, color: theme.mutedForeground),
+              style: theme.textStyle.copyWith(
+                fontSize: 13.5,
+                color: theme.mutedForeground,
+              ),
               child: description!,
             ),
           ],
-          if (legend != null || description != null) SizedBox(height: spacing * 0.8),
+          if (legend != null || description != null)
+            SizedBox(height: spacing * 0.8),
           body,
         ],
       ),
@@ -412,7 +465,11 @@ class RubberFieldSet extends StatelessWidget {
 
 /// Stacks fields (or field sets) with consistent spacing.
 class RubberFieldGroup extends StatelessWidget {
-  const RubberFieldGroup({super.key, required this.children, this.spacing = 20});
+  const RubberFieldGroup({
+    super.key,
+    required this.children,
+    this.spacing = 20,
+  });
 
   final List<Widget> children;
   final double spacing;

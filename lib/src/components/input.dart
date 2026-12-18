@@ -96,9 +96,11 @@ class RubberInput extends StatefulWidget {
   State<RubberInput> createState() => _RubberInputState();
 }
 
-class _RubberInputState extends State<RubberInput> implements TextSelectionGestureDetectorBuilderDelegate {
+class _RubberInputState extends State<RubberInput>
+    implements TextSelectionGestureDetectorBuilderDelegate {
   @override
-  final GlobalKey<EditableTextState> editableTextKey = GlobalKey<EditableTextState>();
+  final GlobalKey<EditableTextState> editableTextKey =
+      GlobalKey<EditableTextState>();
   final GlobalKey _bodyKey = GlobalKey();
   final RubberController _body = RubberController();
   late final _GestureBuilder _gestures = _GestureBuilder(this);
@@ -109,8 +111,10 @@ class _RubberInputState extends State<RubberInput> implements TextSelectionGestu
   bool _hovered = false;
   String _lastText = '';
 
-  TextEditingController get _controller => widget.controller ?? (_ownController ??= TextEditingController());
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberInput'));
+  TextEditingController get _controller =>
+      widget.controller ?? (_ownController ??= TextEditingController());
+  FocusNode get _focus =>
+      widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberInput'));
 
   @override
   bool get forcePressEnabled => false;
@@ -170,8 +174,16 @@ class _RubberInputState extends State<RubberInput> implements TextSelectionGestu
     final editable = editableTextKey.currentState?.renderEditable;
     final body = _bodyKey.currentContext?.findRenderObject();
     final sel = _controller.selection;
-    if (editable == null || body is! RenderBox || !sel.isValid || !editable.attached || !body.attached) return;
-    final caret = editable.getLocalRectForCaret(TextPosition(offset: sel.extentOffset));
+    if (editable == null ||
+        body is! RenderBox ||
+        !sel.isValid ||
+        !editable.attached ||
+        !body.attached) {
+      return;
+    }
+    final caret = editable.getLocalRectForCaret(
+      TextPosition(offset: sel.extentOffset),
+    );
     final local = body.globalToLocal(editable.localToGlobal(caret.center));
     _body.poke(Offset(local.dx, body.size.height), strength);
   }
@@ -181,7 +193,9 @@ class _RubberInputState extends State<RubberInput> implements TextSelectionGestu
     final theme = RubberTheme.of(context);
     final color = widget.color ?? theme.surface;
     final multiline = widget.maxLines != 1;
-    final textStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.4, color: theme.foreground).merge(widget.style);
+    final textStyle = theme.textStyle
+        .copyWith(fontSize: 14, height: 1.4, color: theme.foreground)
+        .merge(widget.style);
 
     Widget field = EditableText(
       key: editableTextKey,
@@ -197,14 +211,19 @@ class _RubberInputState extends State<RubberInput> implements TextSelectionGestu
       cursorRadius: const Radius.circular(2),
       cursorOpacityAnimates: true,
       backgroundCursorColor: theme.mutedForeground,
-      selectionColor: theme.focusRing.withValues(alpha: theme.glow ? 0.45 : 0.3),
+      selectionColor: theme.focusRing.withValues(
+        alpha: theme.glow ? 0.45 : 0.3,
+      ),
       maxLines: widget.obscureText ? 1 : widget.maxLines,
       minLines: widget.obscureText ? null : widget.minLines,
-      keyboardType: widget.keyboardType ?? (multiline ? TextInputType.multiline : TextInputType.text),
+      keyboardType:
+          widget.keyboardType ??
+          (multiline ? TextInputType.multiline : TextInputType.text),
       textInputAction: widget.textInputAction,
       textCapitalization: widget.textCapitalization,
       inputFormatters: [
-        if (widget.maxLength != null) LengthLimitingTextInputFormatter(widget.maxLength),
+        if (widget.maxLength != null)
+          LengthLimitingTextInputFormatter(widget.maxLength),
         ...?widget.inputFormatters,
       ],
       autofillHints: widget.autofillHints,
@@ -229,7 +248,9 @@ class _RubberInputState extends State<RubberInput> implements TextSelectionGestu
                   maxLines: multiline ? null : 1,
                   overflow: multiline ? null : TextOverflow.ellipsis,
                   textAlign: widget.textAlign,
-                  style: textStyle.copyWith(color: theme.mutedForeground.withValues(alpha: 0.85)),
+                  style: textStyle.copyWith(
+                    color: theme.mutedForeground.withValues(alpha: 0.85),
+                  ),
                 ),
               ),
             ),
@@ -239,7 +260,9 @@ class _RubberInputState extends State<RubberInput> implements TextSelectionGestu
     }
 
     field = Row(
-      crossAxisAlignment: multiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      crossAxisAlignment: multiline
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.center,
       children: [
         if (widget.leading != null) ...[
           IconTheme.merge(
@@ -269,19 +292,30 @@ class _RubberInputState extends State<RubberInput> implements TextSelectionGestu
       squishiness: 0.45,
       elevation: 0,
       focused: _focused,
-      ringColor: widget.invalid ? theme.destructive.colors.first : (_hovered && !_focused ? theme.focusRing.withValues(alpha: 0.25) : null),
+      ringColor: widget.invalid
+          ? theme.destructive.colors.first
+          : (_hovered && !_focused
+                ? theme.focusRing.withValues(alpha: 0.25)
+                : null),
       ringWidth: widget.invalid ? 1.6 : 1,
-      padding: widget.padding ?? EdgeInsets.symmetric(horizontal: 14, vertical: multiline ? 11 : 10),
+      padding:
+          widget.padding ??
+          EdgeInsets.symmetric(horizontal: 14, vertical: multiline ? 11 : 10),
       child: field,
     );
 
-    body = _gestures.buildGestureDetector(behavior: HitTestBehavior.translucent, child: body);
+    body = _gestures.buildGestureDetector(
+      behavior: HitTestBehavior.translucent,
+      child: body,
+    );
 
     return Semantics(
       label: widget.semanticLabel,
       enabled: widget.enabled,
       child: MouseRegion(
-        cursor: widget.enabled ? SystemMouseCursors.text : SystemMouseCursors.forbidden,
+        cursor: widget.enabled
+            ? SystemMouseCursors.text
+            : SystemMouseCursors.forbidden,
         onEnter: (_) => setState(() => _hovered = true),
         onExit: (_) => setState(() => _hovered = false),
         child: AnimatedOpacity(

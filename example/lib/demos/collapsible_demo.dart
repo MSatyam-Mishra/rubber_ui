@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo collapsibleDemo = Demo(
   name: 'Collapsible',
   group: 'Display',
-  description: 'A section that expands and collapses its content. The content springs open with a rubbery '
+  description:
+      'A section that expands and collapses its content. The content springs open with a rubbery '
       'overshoot, stretching as it grows and jiggling as it settles.',
   builder: _build,
 );
@@ -22,7 +23,11 @@ class _CollapsibleDemo extends StatefulWidget {
 
 class _CollapsibleDemoState extends State<_CollapsibleDemo> {
   bool _advanced = false;
-  final Map<String, bool> _options = {'Bouncy scrolling': true, 'Glitter trails': false, 'Squeak on press': true};
+  final Map<String, bool> _options = {
+    'Bouncy scrolling': true,
+    'Glitter trails': false,
+    'Squeak on press': true,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -48,13 +53,18 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                           const Expanded(
                             child: Text(
                               '@peduarte starred 3 repositories',
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
                           RubberButton.icon(
                             icon: const RubberIcon(RubberIcons.chevronsUpDown),
-                            semanticLabel: open ? 'Hide repositories' : 'Show repositories',
+                            semanticLabel: open
+                                ? 'Hide repositories'
+                                : 'Show repositories',
                             variant: RubberButtonVariant.ghost,
                             onPressed: toggle,
                           ),
@@ -90,7 +100,9 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                 value: open,
                 onChanged: (_) => toggle(),
                 label: const Text('Show advanced options'),
-                description: Text(open ? 'Careful: these get wobbly.' : 'Hidden by default.'),
+                description: Text(
+                  open ? 'Careful: these get wobbly.' : 'Hidden by default.',
+                ),
               ),
               child: RubberBody(
                 inset: true,
@@ -107,7 +119,8 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                         child: RubberCheckbox(
                           value: entry.value,
                           size: 20,
-                          onChanged: (v) => setState(() => _options[entry.key] = v ?? false),
+                          onChanged: (v) =>
+                              setState(() => _options[entry.key] = v ?? false),
                           label: Text(entry.key),
                         ),
                       ),
@@ -119,7 +132,8 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
         ),
         DemoSection(
           title: 'Order details',
-          description: 'Initially open, with a chevron that turns on the same toggle.',
+          description:
+              'Initially open, with a chevron that turns on the same toggle.',
           child: Align(
             alignment: Alignment.centerLeft,
             child: SizedBox(
@@ -135,9 +149,18 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Order #3102', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                            Text(
+                              'Order #3102',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                             SizedBox(height: 2),
-                            RubberBadge(variant: RubberBadgeVariant.success, child: Text('Shipped')),
+                            RubberBadge(
+                              variant: RubberBadgeVariant.success,
+                              child: Text('Shipped'),
+                            ),
                           ],
                         ),
                       ),
@@ -167,15 +190,26 @@ class _CollapsibleDemoState extends State<_CollapsibleDemo> {
                           child: Row(
                             children: [
                               Expanded(child: Text(item)),
-                              Text(price, style: TextStyle(color: theme.mutedForeground)),
+                              Text(
+                                price,
+                                style: TextStyle(color: theme.mutedForeground),
+                              ),
                             ],
                           ),
                         ),
                       const RubberSeparator(margin: 4),
                       const Row(
                         children: [
-                          Expanded(child: Text('Total', style: TextStyle(fontWeight: FontWeight.w700))),
-                          Text(r'$29.49', style: TextStyle(fontWeight: FontWeight.w700)),
+                          Expanded(
+                            child: Text(
+                              'Total',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          Text(
+                            r'$29.49',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
                         ],
                       ),
                     ],
@@ -209,7 +243,13 @@ class _RepoRow extends StatelessWidget {
         name,
         style: const TextStyle(
           fontFamily: 'Consolas',
-          fontFamilyFallback: ['Cascadia Mono', 'Menlo', 'Roboto Mono', 'Courier New', 'monospace'],
+          fontFamilyFallback: [
+            'Cascadia Mono',
+            'Menlo',
+            'Roboto Mono',
+            'Courier New',
+            'monospace',
+          ],
           fontSize: 13.5,
         ),
       ),

@@ -8,7 +8,8 @@ import '../gallery.dart';
 const Demo drawerDemo = Demo(
   name: 'Drawer',
   group: 'Overlays',
-  description: 'A bottom drawer with a grab handle. Flick it down to dismiss; pull it up and the rubber stretches, '
+  description:
+      'A bottom drawer with a grab handle. Flick it down to dismiss; pull it up and the rubber stretches, '
       'then springs back with a wobble. Snap points let it rest half open.',
   builder: _build,
 );
@@ -25,8 +26,12 @@ class _DrawerDemo extends StatefulWidget {
 class _DrawerDemoState extends State<_DrawerDemo> {
   int _goal = 350;
   String _goalResult = 'Goal: 350 calories/day.';
-  final TextEditingController _email = TextEditingController(text: 'shadcn@example.com');
-  final TextEditingController _username = TextEditingController(text: '@shadcn');
+  final TextEditingController _email = TextEditingController(
+    text: 'shadcn@example.com',
+  );
+  final TextEditingController _username = TextEditingController(
+    text: '@shadcn',
+  );
   String _profileResult = 'Nothing saved yet.';
   String _track = 'Nothing playing.';
 
@@ -45,7 +50,9 @@ class _DrawerDemoState extends State<_DrawerDemo> {
     if (!mounted) return;
     setState(() {
       if (goal != null) _goal = goal;
-      _goalResult = goal == null ? 'Cancelled. Goal stays at $_goal.' : 'Goal set to $goal calories/day.';
+      _goalResult = goal == null
+          ? 'Cancelled. Goal stays at $_goal.'
+          : 'Goal set to $goal calories/day.';
     });
   }
 
@@ -59,7 +66,9 @@ class _DrawerDemoState extends State<_DrawerDemo> {
         builder: (context) => RubberDialog(
           maxWidth: 425,
           title: const Text('Edit profile'),
-          description: const Text("Make changes to your profile here. Click save when you're done."),
+          description: const Text(
+            "Make changes to your profile here. Click save when you're done.",
+          ),
           child: _ProfileForm(email: _email, username: _username),
         ),
       );
@@ -68,8 +77,15 @@ class _DrawerDemoState extends State<_DrawerDemo> {
         context: context,
         builder: (context) => RubberDrawer(
           title: const Text('Edit profile'),
-          description: const Text("Make changes to your profile here. Click save when you're done."),
-          actions: const [RubberDialogClose(variant: RubberButtonVariant.outline, child: Text('Cancel'))],
+          description: const Text(
+            "Make changes to your profile here. Click save when you're done.",
+          ),
+          actions: const [
+            RubberDialogClose(
+              variant: RubberButtonVariant.outline,
+              child: Text('Cancel'),
+            ),
+          ],
           child: _ProfileForm(email: _email, username: _username),
         ),
       );
@@ -94,7 +110,9 @@ class _DrawerDemoState extends State<_DrawerDemo> {
         final type = RubberTheme.of(context).typography;
         return RubberDrawer(
           title: const Text('Up next'),
-          description: const Text('Rests half open. Drag up for the full list, down to put it away.'),
+          description: const Text(
+            'Rests half open. Drag up for the full list, down to put it away.',
+          ),
           maxContentWidth: 560,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -108,9 +126,15 @@ class _DrawerDemoState extends State<_DrawerDemo> {
                     onPressed: () => Navigator.of(context).pop(title),
                     leading: SizedBox(
                       width: 22,
-                      child: Text('${i + 1}', style: type.muted.copyWith(fontSize: 12.5)),
+                      child: Text(
+                        '${i + 1}',
+                        style: type.muted.copyWith(fontSize: 12.5),
+                      ),
                     ),
-                    trailing: Text(length, style: type.muted.copyWith(fontSize: 12.5)),
+                    trailing: Text(
+                      length,
+                      style: type.muted.copyWith(fontSize: 12.5),
+                    ),
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Text.rich(
@@ -119,7 +143,10 @@ class _DrawerDemoState extends State<_DrawerDemo> {
                           children: [
                             TextSpan(
                               text: '  $artist',
-                              style: type.muted.copyWith(fontSize: 12.5, fontWeight: FontWeight.w400),
+                              style: type.muted.copyWith(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
                           ],
                         ),
@@ -150,7 +177,11 @@ class _DrawerDemoState extends State<_DrawerDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              RubberButton(variant: RubberButtonVariant.outline, onPressed: _moveGoal, child: const Text('Open drawer')),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
+                onPressed: _moveGoal,
+                child: const Text('Open drawer'),
+              ),
               const SizedBox(height: 10),
               DemoCaption(_goalResult),
             ],
@@ -158,7 +189,8 @@ class _DrawerDemoState extends State<_DrawerDemo> {
         ),
         DemoSection(
           title: 'Responsive form',
-          description: 'A dialog on wide screens and a drawer on narrow ones. '
+          description:
+              'A dialog on wide screens and a drawer on narrow ones. '
               'This window is ${wide ? 'wide, so it opens a dialog' : 'narrow, so it opens a drawer'}.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,13 +250,20 @@ class _ProfileForm extends StatelessWidget {
         const SizedBox(height: 4),
         const RubberLabel('Email'),
         const SizedBox(height: 6),
-        RubberInput(controller: email, keyboardType: TextInputType.emailAddress),
+        RubberInput(
+          controller: email,
+          keyboardType: TextInputType.emailAddress,
+        ),
         const SizedBox(height: 14),
         const RubberLabel('Username'),
         const SizedBox(height: 6),
         RubberInput(controller: username),
         const SizedBox(height: 18),
-        RubberButton(onPressed: () => Navigator.of(context).pop(true), expand: true, child: const Text('Save changes')),
+        RubberButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          expand: true,
+          child: const Text('Save changes'),
+        ),
       ],
     );
   }
@@ -254,8 +293,14 @@ class _MoveGoalState extends State<_MoveGoal> {
       title: const Text('Move goal'),
       description: const Text('Set your daily activity goal.'),
       actions: [
-        RubberButton(onPressed: () => Navigator.of(context).pop(_goal), child: const Text('Submit')),
-        const RubberDialogClose(variant: RubberButtonVariant.outline, child: Text('Cancel')),
+        RubberButton(
+          onPressed: () => Navigator.of(context).pop(_goal),
+          child: const Text('Submit'),
+        ),
+        const RubberDialogClose(
+          variant: RubberButtonVariant.outline,
+          child: Text('Cancel'),
+        ),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -283,7 +328,13 @@ class _MoveGoalState extends State<_MoveGoal> {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Text('CALORIES/DAY', style: type.muted.copyWith(fontSize: 11.5, letterSpacing: 0.8)),
+                    Text(
+                      'CALORIES/DAY',
+                      style: type.muted.copyWith(
+                        fontSize: 11.5,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -305,7 +356,21 @@ class _MoveGoalState extends State<_MoveGoal> {
   }
 }
 
-const List<int> _goalHistory = [400, 300, 200, 300, 200, 278, 189, 239, 300, 200, 278, 189, 349];
+const List<int> _goalHistory = [
+  400,
+  300,
+  200,
+  300,
+  200,
+  278,
+  189,
+  239,
+  300,
+  200,
+  278,
+  189,
+  349,
+];
 
 /// A small bar chart whose bars are painted as glossy rubber. Bars that meet
 /// the goal are fully saturated, the rest are faded. They all jiggle
@@ -320,7 +385,8 @@ class _RubberBars extends StatefulWidget {
   State<_RubberBars> createState() => _RubberBarsState();
 }
 
-class _RubberBarsState extends State<_RubberBars> with SingleTickerProviderStateMixin {
+class _RubberBarsState extends State<_RubberBars>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _jiggle = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
@@ -330,7 +396,8 @@ class _RubberBarsState extends State<_RubberBars> with SingleTickerProviderState
   @override
   void didUpdateWidget(_RubberBars oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.goal != widget.goal && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
+    if (oldWidget.goal != widget.goal &&
+        !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
       _jiggle.forward(from: 0);
     }
   }
@@ -418,20 +485,32 @@ class _BarsPainter extends CustomPainter {
       canvas.drawRRect(
         shape.shift(const Offset(0, 2)),
         Paint()
-          ..color = const Color(0xFF000000).withValues(alpha: dark ? 0.35 : 0.14)
+          ..color = const Color(0xFF000000)
+              .withValues(alpha: dark ? 0.35 : 0.14)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
       );
 
       // Body.
       final a = reached ? 1.0 : (dark ? 0.34 : 0.42);
       final colors = <Color>[
-        for (final c in [met.colors.first, met.colors[met.colors.length ~/ 2], met.colors.last])
-          Color.alphaBlend(c.withValues(alpha: a), rest.withValues(alpha: reached ? 0 : 0.12)),
+        for (final c in [
+          met.colors.first,
+          met.colors[met.colors.length ~/ 2],
+          met.colors.last,
+        ])
+          Color.alphaBlend(
+            c.withValues(alpha: a),
+            rest.withValues(alpha: reached ? 0 : 0.12),
+          ),
       ];
       canvas.drawRRect(
         shape,
-        Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors)
-            .createShader(rect),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: colors,
+          ).createShader(rect),
       );
 
       // Rim on the far side and a glossy stripe on the near side.
@@ -442,7 +521,12 @@ class _BarsPainter extends CustomPainter {
           ..strokeWidth = 1
           ..color = met.rim.withValues(alpha: reached ? 0.55 : 0.22),
       );
-      final gloss = Rect.fromLTWH(rect.left + w * 0.18, rect.top + 3, w * 0.22, math.max(0, h - 8));
+      final gloss = Rect.fromLTWH(
+        rect.left + w * 0.18,
+        rect.top + 3,
+        w * 0.22,
+        math.max(0, h - 8),
+      );
       canvas.drawRRect(
         RRect.fromRectAndRadius(gloss, Radius.circular(gloss.width / 2)),
         Paint()
@@ -464,7 +548,11 @@ class _BarsPainter extends CustomPainter {
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round;
     for (var x = 0.0; x < size.width; x += 9) {
-      canvas.drawLine(Offset(x, y), Offset(math.min(size.width, x + 4), y), dash);
+      canvas.drawLine(
+        Offset(x, y),
+        Offset(math.min(size.width, x + 4), y),
+        dash,
+      );
     }
   }
 

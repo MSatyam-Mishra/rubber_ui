@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo checkboxDemo = Demo(
   name: 'Checkbox',
   group: 'Forms',
-  description: 'A control that toggles between checked and not checked. A glossy rubber cap pops into the well '
+  description:
+      'A control that toggles between checked and not checked. A glossy rubber cap pops into the well '
       'and the check mark draws itself as it lands.',
   builder: _build,
 );
@@ -23,7 +24,11 @@ class _CheckboxDemo extends StatefulWidget {
 class _CheckboxDemoState extends State<_CheckboxDemo> {
   bool _terms = true;
   bool _news = false;
-  final Map<String, bool> _toppings = {'Sprinkles': true, 'Glitter': false, 'Bubbles': true};
+  final Map<String, bool> _toppings = {
+    'Sprinkles': true,
+    'Glitter': false,
+    'Bubbles': true,
+  };
 
   bool? get _all {
     final values = _toppings.values;
@@ -46,7 +51,9 @@ class _CheckboxDemoState extends State<_CheckboxDemo> {
                 value: _terms,
                 onChanged: (v) => setState(() => _terms = v!),
                 label: const Text('Accept terms and conditions'),
-                description: const Text('You agree to our Terms of Service and Privacy Policy.'),
+                description: const Text(
+                  'You agree to our Terms of Service and Privacy Policy.',
+                ),
               ),
               const SizedBox(height: 16),
               RubberCheckbox(
@@ -55,13 +62,18 @@ class _CheckboxDemoState extends State<_CheckboxDemo> {
                 label: const Text('Send me the rubber newsletter'),
               ),
               const SizedBox(height: 16),
-              const RubberCheckbox(value: true, onChanged: null, label: Text('Disabled (checked)')),
+              const RubberCheckbox(
+                value: true,
+                onChanged: null,
+                label: Text('Disabled (checked)'),
+              ),
             ],
           ),
         ),
         DemoSection(
           title: 'Indeterminate',
-          description: 'The parent shows a dash when only some children are checked.',
+          description:
+              'The parent shows a dash when only some children are checked.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -93,10 +105,29 @@ class _CheckboxDemoState extends State<_CheckboxDemo> {
           child: DemoWrap(
             spacing: 18,
             children: [
-              RubberCheckbox(value: true, onChanged: (_) {}, color: RubberColor.lime, size: 18),
-              RubberCheckbox(value: true, onChanged: (_) {}, color: RubberColor.honey),
-              RubberCheckbox(value: true, onChanged: (_) {}, color: RubberColor.cherry, size: 28),
-              RubberCheckbox(value: true, onChanged: (_) {}, color: RubberColor.ocean, size: 34),
+              RubberCheckbox(
+                value: true,
+                onChanged: (_) {},
+                color: RubberColor.lime,
+                size: 18,
+              ),
+              RubberCheckbox(
+                value: true,
+                onChanged: (_) {},
+                color: RubberColor.honey,
+              ),
+              RubberCheckbox(
+                value: true,
+                onChanged: (_) {},
+                color: RubberColor.cherry,
+                size: 28,
+              ),
+              RubberCheckbox(
+                value: true,
+                onChanged: (_) {},
+                color: RubberColor.ocean,
+                size: 34,
+              ),
             ],
           ),
         ),

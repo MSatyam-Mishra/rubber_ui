@@ -56,10 +56,17 @@ class RubberProgress extends StatefulWidget {
   State<RubberProgress> createState() => _RubberProgressState();
 }
 
-class _RubberProgressState extends State<RubberProgress> with TickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 170, damping: 12.5);
+class _RubberProgressState extends State<RubberProgress>
+    with TickerProviderStateMixin {
+  static const _spring = SpringDescription(
+    mass: 1,
+    stiffness: 170,
+    damping: 12.5,
+  );
 
-  late final AnimationController _fill = AnimationController.unbounded(vsync: this)..addListener(_fillTick);
+  late final AnimationController _fill = AnimationController.unbounded(
+    vsync: this,
+  )..addListener(_fillTick);
   late final AnimationController _loop = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1900),
@@ -109,7 +116,15 @@ class _RubberProgressState extends State<RubberProgress> with TickerProviderStat
       return;
     }
     if (!_fill.isAnimating && (_fill.value - target).abs() < 1e-4) return;
-    _fill.animateWith(SpringSimulation(_spring, _fill.value, target, _fill.velocity, snapToEnd: true));
+    _fill.animateWith(
+      SpringSimulation(
+        _spring,
+        _fill.value,
+        target,
+        _fill.velocity,
+        snapToEnd: true,
+      ),
+    );
     if (!initial) _blob.jiggle(0.3);
   }
 
@@ -140,7 +155,8 @@ class _RubberProgressState extends State<RubberProgress> with TickerProviderStat
     super.dispose();
   }
 
-  static double _ease(double x) => 0.5 - 0.5 * math.cos(math.pi * x.clamp(0.0, 1.0));
+  static double _ease(double x) =>
+      0.5 - 0.5 * math.cos(math.pi * x.clamp(0.0, 1.0));
 
   Rect _determinateRect(Size box) {
     final w = box.width, h = box.height;
@@ -179,7 +195,9 @@ class _RubberProgressState extends State<RubberProgress> with TickerProviderStat
       left = travel - lead * travel;
       right = w - trail * travel;
     }
-    final stretch = blob <= 0 ? 0.0 : ((right - left) / blob - 1).clamp(0.0, 1.0);
+    final stretch = blob <= 0
+        ? 0.0
+        : ((right - left) / blob - 1).clamp(0.0, 1.0);
     final bh = h * (1 - 0.28 * stretch);
     return Rect.fromLTRB(left, (h - bh) / 2, right, (h + bh) / 2);
   }
@@ -195,7 +213,9 @@ class _RubberProgressState extends State<RubberProgress> with TickerProviderStat
     return Semantics(
       container: true,
       label: widget.semanticLabel,
-      value: widget.semanticsValue ?? (v == null ? null : '${(v.clamp(0.0, 1.0) * 100).round()}%'),
+      value:
+          widget.semanticsValue ??
+          (v == null ? null : '${(v.clamp(0.0, 1.0) * 100).round()}%'),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final w = constraints.hasBoundedWidth ? constraints.maxWidth : 240.0;
@@ -251,11 +271,14 @@ class _FillLayout extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final r = rectFor(constraints.biggest);
-    return BoxConstraints.tight(Size(math.max(0, r.width), math.max(0, r.height)));
+    return BoxConstraints.tight(
+      Size(math.max(0, r.width), math.max(0, r.height)),
+    );
   }
 
   @override
-  Offset getPositionForChild(Size size, Size childSize) => rectFor(size).topLeft;
+  Offset getPositionForChild(Size size, Size childSize) =>
+      rectFor(size).topLeft;
 
   @override
   bool shouldRelayout(_FillLayout oldDelegate) => true;

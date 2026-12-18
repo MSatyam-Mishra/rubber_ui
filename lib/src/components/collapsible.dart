@@ -3,7 +3,11 @@ import 'package:flutter/widgets.dart';
 
 /// Builds the always-visible part of a [RubberCollapsible]. Call [toggle]
 /// from a button to open or close the content.
-typedef RubberCollapsibleBuilder = Widget Function(BuildContext context, bool open, VoidCallback toggle);
+typedef RubberCollapsibleBuilder = Widget Function(
+  BuildContext context,
+  bool open,
+  VoidCallback toggle,
+);
 
 /// A section that shows and hides its [child].
 ///
@@ -48,12 +52,24 @@ class RubberCollapsible extends StatefulWidget {
   State<RubberCollapsible> createState() => _RubberCollapsibleState();
 }
 
-class _RubberCollapsibleState extends State<RubberCollapsible> with SingleTickerProviderStateMixin {
-  static const _openSpring = SpringDescription(mass: 1, stiffness: 240, damping: 13);
-  static const _closeSpring = SpringDescription(mass: 1, stiffness: 320, damping: 30);
+class _RubberCollapsibleState extends State<RubberCollapsible>
+    with SingleTickerProviderStateMixin {
+  static const _openSpring = SpringDescription(
+    mass: 1,
+    stiffness: 240,
+    damping: 13,
+  );
+  static const _closeSpring = SpringDescription(
+    mass: 1,
+    stiffness: 320,
+    damping: 30,
+  );
 
   late bool _uncontrolled = widget.initiallyOpen;
-  late final AnimationController _c = AnimationController.unbounded(vsync: this, value: _isOpen ? 1 : 0);
+  late final AnimationController _c = AnimationController.unbounded(
+    vsync: this,
+    value: _isOpen ? 1 : 0,
+  );
 
   bool get _isOpen => widget.open ?? _uncontrolled;
 
@@ -80,7 +96,13 @@ class _RubberCollapsibleState extends State<RubberCollapsible> with SingleTicker
       return;
     }
     _c.animateWith(
-      SpringSimulation(open ? _openSpring : _closeSpring, _c.value, open ? 1 : 0, _c.velocity, snapToEnd: true),
+      SpringSimulation(
+        open ? _openSpring : _closeSpring,
+        _c.value,
+        open ? 1 : 0,
+        _c.velocity,
+        snapToEnd: true,
+      ),
     );
   }
 
@@ -114,7 +136,11 @@ class _RubberCollapsibleState extends State<RubberCollapsible> with SingleTicker
                 opacity: v.clamp(0.0, 1.0),
                 child: Transform(
                   alignment: Alignment.topCenter,
-                  transform: Matrix4.diagonal3Values(1 - stretch * 0.3, 1 + stretch, 1),
+                  transform: Matrix4.diagonal3Values(
+                    1 - stretch * 0.3,
+                    1 + stretch,
+                    1,
+                  ),
                   child: child,
                 ),
               ),
@@ -127,7 +153,10 @@ class _RubberCollapsibleState extends State<RubberCollapsible> with SingleTicker
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(expanded: open, child: widget.builder(context, open, _toggle)),
+        Semantics(
+          expanded: open,
+          child: widget.builder(context, open, _toggle),
+        ),
         // Hidden content leaves the focus order and the semantics tree.
         content,
       ],

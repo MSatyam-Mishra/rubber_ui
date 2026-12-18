@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo textareaDemo = Demo(
   name: 'Textarea',
   group: 'Forms',
-  description: 'A multi-line text field pressed into the rubber. It grows line by line as you type, dimples '
+  description:
+      'A multi-line text field pressed into the rubber. It grows line by line as you type, dimples '
       'under the caret, and its character counter jiggles when you hit the limit.',
   builder: _build,
 );
@@ -54,7 +55,10 @@ class _TextareaDemoState extends State<_TextareaDemo> {
           const DemoSection(
             title: 'Default',
             description: 'Starts three lines tall and grows (up to eight lines here) as you type.',
-            child: RubberTextarea(placeholder: 'Type your message here.', maxLines: 8),
+            child: RubberTextarea(
+              placeholder: 'Type your message here.',
+              maxLines: 8,
+            ),
           ),
           DemoSection(
             title: 'With label and helper text',
@@ -71,11 +75,15 @@ class _TextareaDemoState extends State<_TextareaDemo> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  tooShort ? 'Please write at least 10 characters.' : 'Your feedback goes straight to the rubber lab.',
+                  tooShort
+                      ? 'Please write at least 10 characters.'
+                      : 'Your feedback goes straight to the rubber lab.',
                   style: theme.typography.small.copyWith(
                     fontWeight: FontWeight.w400,
                     color: tooShort
-                        ? (theme.glow ? theme.destructive.colors.first : theme.destructive.deep)
+                        ? (theme.glow
+                              ? theme.destructive.colors.first
+                              : theme.destructive.deep)
                         : theme.mutedForeground,
                   ),
                 ),
@@ -90,7 +98,11 @@ class _TextareaDemoState extends State<_TextareaDemo> {
               children: [
                 RubberLabel('Bio'),
                 SizedBox(height: 8),
-                RubberTextarea(placeholder: 'Tell us a little bit about yourself.', maxLength: 80, minLines: 2),
+                RubberTextarea(
+                  placeholder: 'Tell us a little bit about yourself.',
+                  maxLength: 80,
+                  minLines: 2,
+                ),
               ],
             ),
           ),
@@ -121,7 +133,10 @@ class _TextareaDemoState extends State<_TextareaDemo> {
           ),
           const DemoSection(
             title: 'Disabled',
-            child: RubberTextarea(placeholder: 'Comments are closed.', enabled: false),
+            child: RubberTextarea(
+              placeholder: 'Comments are closed.',
+              enabled: false,
+            ),
           ),
         ],
       ),

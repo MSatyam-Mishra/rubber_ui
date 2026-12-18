@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo toggleDemo = Demo(
   name: 'Toggle',
   group: 'Actions',
-  description: 'A two-state button that can be either on or off. It is a ghost while off; switch it on and '
+  description:
+      'A two-state button that can be either on or off. It is a ghost while off; switch it on and '
       'rubber pops in with a splat, stretching, landing and wobbling.',
   builder: _build,
 );
@@ -73,7 +74,9 @@ class _ToggleDemoState extends State<_ToggleDemo> {
                 style: theme.typography.large.copyWith(
                   fontWeight: _bold ? FontWeight.w800 : FontWeight.w400,
                   fontStyle: _italic ? FontStyle.italic : FontStyle.normal,
-                  decoration: _underline ? TextDecoration.underline : TextDecoration.none,
+                  decoration: _underline
+                      ? TextDecoration.underline
+                      : TextDecoration.none,
                   decorationColor: theme.foreground,
                 ),
               ),
@@ -147,8 +150,18 @@ class _ToggleDemoState extends State<_ToggleDemo> {
           child: DemoWrap(
             spacing: 10,
             children: [
-              RubberToggle(pressed: false, onPressedChanged: null, semanticLabel: 'Underline', icon: RubberIcon(RubberIcons.underline)),
-              RubberToggle(pressed: true, onPressedChanged: null, icon: RubberIcon(RubberIcons.bold), label: Text('Bold')),
+              RubberToggle(
+                pressed: false,
+                onPressedChanged: null,
+                semanticLabel: 'Underline',
+                icon: RubberIcon(RubberIcons.underline),
+              ),
+              RubberToggle(
+                pressed: true,
+                onPressedChanged: null,
+                icon: RubberIcon(RubberIcons.bold),
+                label: Text('Bold'),
+              ),
             ],
           ),
         ),

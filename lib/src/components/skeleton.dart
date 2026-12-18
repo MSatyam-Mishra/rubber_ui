@@ -42,10 +42,10 @@ class RubberSkeleton extends StatefulWidget {
     this.color,
     this.animate = true,
     this.semanticLabel,
-  })  : width = size,
-        height = size,
-        borderRadius = null,
-        circle = true;
+  }) : width = size,
+       height = size,
+       borderRadius = null,
+       circle = true;
 
   /// Null fills the available width (or 120 px when unbounded).
   final double? width;
@@ -74,12 +74,18 @@ class RubberSkeleton extends StatefulWidget {
   State<RubberSkeleton> createState() => _RubberSkeletonState();
 }
 
-class _RubberSkeletonState extends State<RubberSkeleton> with SingleTickerProviderStateMixin {
+class _RubberSkeletonState extends State<RubberSkeleton>
+    with SingleTickerProviderStateMixin {
   // The controller only drives repaints; the painter reads the shared frame
   // clock so that every skeleton on screen stays in sync.
-  late final AnimationController _tick = AnimationController(vsync: this, duration: const Duration(seconds: 1));
+  late final AnimationController _tick = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 1),
+  );
 
-  bool get _running => widget.animate && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+  bool get _running =>
+      widget.animate &&
+      !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
 
   @override
   void didChangeDependencies() {
@@ -115,7 +121,9 @@ class _RubberSkeletonState extends State<RubberSkeleton> with SingleTickerProvid
       child: _SkeletonBox(
         width: widget.width,
         height: widget.height,
-        radius: widget.circle ? double.infinity : (widget.borderRadius ?? theme.radius * 0.6),
+        radius: widget.circle
+            ? double.infinity
+            : (widget.borderRadius ?? theme.radius * 0.6),
         color: theme.resolve(widget.color ?? theme.surface),
         glow: theme.glow,
         animate: _running,
@@ -154,8 +162,16 @@ class _SkeletonBox extends LeafRenderObjectWidget {
   final double viewWidth;
 
   @override
-  RenderObject createRenderObject(BuildContext context) =>
-      _RenderSkeleton(width, height, radius, color, glow, animate, repaint, viewWidth);
+  RenderObject createRenderObject(BuildContext context) => _RenderSkeleton(
+    width,
+    height,
+    radius,
+    color,
+    glow,
+    animate,
+    repaint,
+    viewWidth,
+  );
 
   @override
   void updateRenderObject(BuildContext context, _RenderSkeleton renderObject) {
@@ -285,12 +301,22 @@ class _RenderSkeleton extends RenderBox {
   Path _shape(Size size, double breath, double phase) {
     final w = size.width, h = size.height;
     final r = math.min(_radius, size.shortestSide / 2);
-    if (!_animate) return Path()..addRRect(RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(r)));
+    if (!_animate) {
+      return Path()..addRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(r)),
+      );
+    }
 
     final round = (w - 2 * r) < 1 && (h - 2 * r) < 1;
     if (round) {
       final e = 0.035 * breath;
-      return Path()..addOval(Rect.fromCenter(center: size.center(Offset.zero), width: w * (1 + e), height: h * (1 - e)));
+      return Path()..addOval(
+        Rect.fromCenter(
+          center: size.center(Offset.zero),
+          width: w * (1 + e),
+          height: h * (1 - e),
+        ),
+      );
     }
     final amp = math.min(1.3, h * 0.07);
     final top = amp * breath;
@@ -334,9 +360,13 @@ class _RenderSkeleton extends RenderBox {
     final glow = _glow;
 
     // Shared clock + screen position: one band of light for the whole page.
-    final t = _animate ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds / 1e6 : 0.0;
+    final t = _animate
+        ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds /
+              1e6
+        : 0.0;
     final origin = _animate ? localToGlobal(Offset.zero) : Offset.zero;
-    final phase = 2 * math.pi * t / _breathPeriod + origin.dx * 0.011 + origin.dy * 0.017;
+    final phase =
+        2 * math.pi * t / _breathPeriod + origin.dx * 0.011 + origin.dy * 0.017;
     final breath = _animate ? math.sin(phase) : 0.0;
 
     canvas.save();
@@ -348,18 +378,20 @@ class _RenderSkeleton extends RenderBox {
     final pulse = 1 + 0.18 * breath;
     canvas.drawPath(
       path,
-      Paint()..color = glow ? color.rim.withValues(alpha: 0.05 * pulse) : color.deep.withValues(alpha: 0.1 * pulse),
+      Paint()
+        ..color = glow
+            ? color.rim.withValues(alpha: 0.05 * pulse)
+            : color.deep.withValues(alpha: 0.1 * pulse),
     );
-    final holo = [for (final c in color.colors) c.withValues(alpha: glow ? 0.62 : 0.3)];
+    final holo = [
+      for (final c in color.colors) c.withValues(alpha: glow ? 0.62 : 0.3),
+    ];
     canvas.drawPath(
       path,
       Paint()
-        ..shader = ui.Gradient.linear(
-          Offset.zero,
-          Offset(w, h),
-          holo,
-          [for (var i = 0; i < holo.length; i++) i / (holo.length - 1)],
-        ),
+        ..shader = ui.Gradient.linear(Offset.zero, Offset(w, h), holo, [
+          for (var i = 0; i < holo.length; i++) i / (holo.length - 1),
+        ]),
     );
 
     canvas.save();
@@ -385,7 +417,9 @@ class _RenderSkeleton extends RenderBox {
         final dir = Offset(1, 0.38) / Offset(1, 0.38).distance;
         // Global (x, 0) on the slanted band, converted to local coordinates.
         final center = Offset(x, 0) - origin;
-        final highlight = glow ? color.rim.withValues(alpha: 0.2) : const Color(0xC7FFFFFF);
+        final highlight = glow
+            ? color.rim.withValues(alpha: 0.2)
+            : const Color(0xC7FFFFFF);
         final clear = highlight.withValues(alpha: 0);
         canvas.drawRect(
           Offset.zero & size,
@@ -393,7 +427,13 @@ class _RenderSkeleton extends RenderBox {
             ..shader = ui.Gradient.linear(
               center - dir * band,
               center + dir * band,
-              [clear, highlight.withValues(alpha: highlight.a * 0.55), highlight, highlight.withValues(alpha: highlight.a * 0.55), clear],
+              [
+                clear,
+                highlight.withValues(alpha: highlight.a * 0.55),
+                highlight,
+                highlight.withValues(alpha: highlight.a * 0.55),
+                clear,
+              ],
               const [0.0, 0.38, 0.5, 0.62, 1.0],
             ),
         );
@@ -407,14 +447,22 @@ class _RenderSkeleton extends RenderBox {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [
-          color.deep.withValues(alpha: glow ? 0.4 : 0.14),
-          color.deep.withValues(alpha: 0),
-          (glow ? color.rim : const Color(0xFFFFFFFF)).withValues(alpha: glow ? 0.2 : 0.95),
-        ], const [0.0, 0.45, 1.0]),
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, h),
+          [
+            color.deep.withValues(alpha: glow ? 0.4 : 0.14),
+            color.deep.withValues(alpha: 0),
+            (glow ? color.rim : const Color(0xFFFFFFFF)).withValues(
+              alpha: glow ? 0.2 : 0.95,
+            ),
+          ],
+          const [0.0, 0.45, 1.0],
+        ),
     );
     canvas.restore();
   }
 
-  static double _ease(double x) => 0.5 - 0.5 * math.cos(math.pi * x.clamp(0.0, 1.0));
+  static double _ease(double x) =>
+      0.5 - 0.5 * math.cos(math.pi * x.clamp(0.0, 1.0));
 }

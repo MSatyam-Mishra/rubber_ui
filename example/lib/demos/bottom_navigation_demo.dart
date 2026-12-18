@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo bottomNavigationDemo = Demo(
   name: 'Bottom Navigation',
   group: 'Navigation',
-  description: 'A bar of destinations at the bottom of a phone app. One rubber blob slides to the picked '
+  description:
+      'A bar of destinations at the bottom of a phone app. One rubber blob slides to the picked '
       'destination like goo, its icon hops out and squashes as it lands, and the bar dimples under your finger. '
       'Tap the current destination again to splat it.',
   builder: _build,
@@ -30,7 +31,10 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
 
   // Phone 2: docked bar with a center action.
   String _tab2 = 'feed';
-  final List<String> _posts = ['Stretched a rubber band to the moon', 'Bounced twice, landed once'];
+  final List<String> _posts = [
+    'Stretched a rubber band to the moon',
+    'Bounced twice, landed once',
+  ];
 
   // Label modes.
   String _always = 'home';
@@ -46,7 +50,8 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
     'Today I squished a cloud',
   ];
 
-  ScrollController _scroll(String tab) => _scrolls.putIfAbsent(tab, ScrollController.new);
+  ScrollController _scroll(String tab) =>
+      _scrolls.putIfAbsent(tab, ScrollController.new);
 
   @override
   void dispose() {
@@ -63,7 +68,8 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
       children: [
         DemoSection(
           title: 'Floating, with badges',
-          description: 'A rubber capsule hovering above the edge. Opening Inbox clears its count; the dot on '
+          description:
+              'A rubber capsule hovering above the edge. Opening Inbox clears its count; the dot on '
               'Profile is a RubberBadge.dot.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,13 +86,28 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
                   onReselect: (v) {
                     final c = _scroll(v);
                     if (c.hasClients) {
-                      c.animateTo(0, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic);
+                      c.animateTo(
+                        0,
+                        duration: const Duration(milliseconds: 420),
+                        curve: Curves.easeOutCubic,
+                      );
                     }
-                    setState(() => _note = '${_label(v)} again: scrolled back to the top.');
+                    setState(
+                      () => _note =
+                          '${_label(v)} again: scrolled back to the top.',
+                    );
                   },
                   items: [
-                    const RubberBottomNavItem(value: 'home', icon: RubberIcon(RubberIcons.home), label: 'Home'),
-                    const RubberBottomNavItem(value: 'search', icon: RubberIcon(RubberIcons.search), label: 'Search'),
+                    const RubberBottomNavItem(
+                      value: 'home',
+                      icon: RubberIcon(RubberIcons.home),
+                      label: 'Home',
+                    ),
+                    const RubberBottomNavItem(
+                      value: 'search',
+                      icon: RubberIcon(RubberIcons.search),
+                      label: 'Search',
+                    ),
                     RubberBottomNavItem(
                       value: 'inbox',
                       icon: const RubberIcon(RubberIcons.inbox),
@@ -107,7 +128,10 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
                     ),
                   ],
                 ),
-                child: _Fade(key: ValueKey(_tab), child: _screen(context, _tab)),
+                child: _Fade(
+                  key: ValueKey(_tab),
+                  child: _screen(context, _tab),
+                ),
               ),
               const SizedBox(height: 10),
               Row(
@@ -129,7 +153,8 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
         ),
         DemoSection(
           title: 'Docked, with a center action',
-          description: 'A full-width slab glued to the bottom edge. Labels spring in only under the selected '
+          description:
+              'A full-width slab glued to the bottom edge. Labels spring in only under the selected '
               'destination, and the round action bulges up out of the middle.',
           child: Align(
             alignment: AlignmentDirectional.centerStart,
@@ -149,10 +174,26 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
                   }),
                 ),
                 items: const [
-                  RubberBottomNavItem(value: 'feed', icon: RubberIcon(RubberIcons.home), label: 'Feed'),
-                  RubberBottomNavItem(value: 'explore', icon: RubberIcon(RubberIcons.globe), label: 'Explore'),
-                  RubberBottomNavItem(value: 'saved', icon: RubberIcon(RubberIcons.heart), label: 'Saved'),
-                  RubberBottomNavItem(value: 'settings', icon: RubberIcon(RubberIcons.settings), label: 'Settings'),
+                  RubberBottomNavItem(
+                    value: 'feed',
+                    icon: RubberIcon(RubberIcons.home),
+                    label: 'Feed',
+                  ),
+                  RubberBottomNavItem(
+                    value: 'explore',
+                    icon: RubberIcon(RubberIcons.globe),
+                    label: 'Explore',
+                  ),
+                  RubberBottomNavItem(
+                    value: 'saved',
+                    icon: RubberIcon(RubberIcons.heart),
+                    label: 'Saved',
+                  ),
+                  RubberBottomNavItem(
+                    value: 'settings',
+                    icon: RubberIcon(RubberIcons.settings),
+                    label: 'Settings',
+                  ),
                 ],
               ),
               child: _Fade(key: ValueKey(_tab2), child: _feedScreen(context)),
@@ -161,7 +202,8 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
         ),
         DemoSection(
           title: 'Label modes and colors',
-          description: 'labels: always, selected or never (the names still reach screen readers). Any RubberColor '
+          description:
+              'labels: always, selected or never (the names still reach screen readers). Any RubberColor '
               'works for the bar and for the blob.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,14 +236,18 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
                   value: _never,
                   onChanged: (v) => setState(() => _never = v),
                   labels: RubberBottomNavLabels.never,
-                  color: RubberTheme.of(context).glow ? RubberColor.nebula : RubberColor.frost,
+                  color: RubberTheme.of(context).glow
+                      ? RubberColor.nebula
+                      : RubberColor.frost,
                   indicatorColor: RubberColor.ocean,
                   margin: EdgeInsets.zero,
                   items: _plain,
                 ),
               ),
               const SizedBox(height: 10),
-              const DemoCaption('Hover, press and drag across the bars: each dimple lands where your pointer does.'),
+              const DemoCaption(
+                'Hover, press and drag across the bars: each dimple lands where your pointer does.',
+              ),
             ],
           ),
         ),
@@ -210,18 +256,34 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
   }
 
   static const _plain = [
-    RubberBottomNavItem(value: 'home', icon: RubberIcon(RubberIcons.home), label: 'Home'),
-    RubberBottomNavItem(value: 'search', icon: RubberIcon(RubberIcons.search), label: 'Search'),
-    RubberBottomNavItem(value: 'heart', icon: RubberIcon(RubberIcons.heart), label: 'Likes'),
-    RubberBottomNavItem(value: 'bell', icon: RubberIcon(RubberIcons.bell), label: 'Alerts'),
+    RubberBottomNavItem(
+      value: 'home',
+      icon: RubberIcon(RubberIcons.home),
+      label: 'Home',
+    ),
+    RubberBottomNavItem(
+      value: 'search',
+      icon: RubberIcon(RubberIcons.search),
+      label: 'Search',
+    ),
+    RubberBottomNavItem(
+      value: 'heart',
+      icon: RubberIcon(RubberIcons.heart),
+      label: 'Likes',
+    ),
+    RubberBottomNavItem(
+      value: 'bell',
+      icon: RubberIcon(RubberIcons.bell),
+      label: 'Alerts',
+    ),
   ];
 
   static String _label(String tab) => switch (tab) {
-        'home' => 'Home',
-        'search' => 'Search',
-        'inbox' => 'Inbox',
-        _ => 'Profile',
-      };
+    'home' => 'Home',
+    'search' => 'Search',
+    'inbox' => 'Inbox',
+    _ => 'Profile',
+  };
 
   Widget _screen(BuildContext context, String tab) {
     final theme = RubberTheme.of(context);
@@ -246,7 +308,13 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                   const SizedBox(height: 2),
                   Text(sub, style: const TextStyle(fontSize: 12.5)),
                 ],
@@ -260,18 +328,34 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
         body = [
           Text('Search', style: type.h3),
           const SizedBox(height: 12),
-          const RubberInput(placeholder: 'Search rubber things', leading: RubberIcon(RubberIcons.search)),
+          const RubberInput(
+            placeholder: 'Search rubber things',
+            leading: RubberIcon(RubberIcons.search),
+          ),
           const SizedBox(height: 14),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final t in ['Bouncy', 'Glossy', 'Squishy', 'Jelly', 'Matte', 'Glitter'])
-                RubberBadge(variant: RubberBadgeVariant.secondary, child: Text(t)),
+              for (final t in [
+                'Bouncy',
+                'Glossy',
+                'Squishy',
+                'Jelly',
+                'Matte',
+                'Glitter',
+              ])
+                RubberBadge(
+                  variant: RubberBadgeVariant.secondary,
+                  child: Text(t),
+                ),
             ],
           ),
           const SizedBox(height: 18),
-          Text('Recent', style: type.small.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            'Recent',
+            style: type.small.copyWith(fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 8),
           for (var i = 0; i < 5; i++) _Line(widthFactor: 0.9 - (i % 3) * 0.2),
         ];
@@ -298,8 +382,19 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                        Text(message, maxLines: 1, overflow: TextOverflow.ellipsis, style: type.muted),
+                        Text(
+                          name,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          message,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: type.muted,
+                        ),
                       ],
                     ),
                   ),
@@ -310,7 +405,13 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
       default:
         body = [
           const SizedBox(height: 12),
-          const Center(child: RubberAvatar(name: 'Rae Bounce', size: 76, interactive: false)),
+          const Center(
+            child: RubberAvatar(
+              name: 'Rae Bounce',
+              size: 76,
+              interactive: false,
+            ),
+          ),
           const SizedBox(height: 12),
           Center(child: Text('Rae Bounce', style: type.h4)),
           Center(child: Text('@raebounce', style: type.muted)),
@@ -318,7 +419,11 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              for (final (n, what) in const [('128', 'Bounces'), ('2.4k', 'Squeaks'), ('31', 'Wobbles')])
+              for (final (n, what) in const [
+                ('128', 'Bounces'),
+                ('2.4k', 'Squeaks'),
+                ('31', 'Wobbles'),
+              ])
                 Column(
                   children: [
                     Text(n, style: type.large),
@@ -334,7 +439,10 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
     return SingleChildScrollView(
       controller: _scroll(tab),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: body),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: body,
+      ),
     );
   }
 
@@ -354,7 +462,9 @@ class _BottomNavDemoState extends State<_BottomNavDemo> {
           Text(title, style: type.h3),
           const SizedBox(height: 4),
           Text(
-            _tab2 == 'feed' ? '${_posts.length} posts. Press + to add one.' : 'Nothing here yet. Try the Feed.',
+            _tab2 == 'feed'
+                ? '${_posts.length} posts. Press + to add one.'
+                : 'Nothing here yet. Try the Feed.',
             style: type.muted,
           ),
           const SizedBox(height: 14),
@@ -401,14 +511,18 @@ class _Phone extends StatelessWidget {
               child: Container(
                 width: 88,
                 height: 24,
-                decoration: BoxDecoration(color: edge, borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(
+                  color: edge,
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
             const SizedBox(height: 8),
             Expanded(child: child),
             MediaQuery(
               // Pretend the phone has a home indicator under the bar.
-              data: MediaQuery.of(context).copyWith(padding: const EdgeInsets.only(bottom: 8)),
+              data: MediaQuery.of(context)
+                  .copyWith(padding: const EdgeInsets.only(bottom: 8)),
               child: bar,
             ),
           ],
@@ -433,7 +547,10 @@ class _Fade extends StatelessWidget {
       child: child,
       builder: (context, v, child) => Opacity(
         opacity: v,
-        child: Transform.translate(offset: Offset(0, 12 * (1 - v)), child: child),
+        child: Transform.translate(
+          offset: Offset(0, 12 * (1 - v)),
+          child: child,
+        ),
       ),
     );
   }
@@ -478,7 +595,12 @@ class _Post extends StatelessWidget {
       children: [
         const RubberIcon(RubberIcons.sparkles, size: 18),
         const SizedBox(width: 10),
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          ),
+        ),
       ],
     );
     if (!fresh) {
