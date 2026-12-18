@@ -31,6 +31,22 @@ class _DocsSidebarState extends State<DocsSidebar> {
     _reveal();
   }
 
+  bool _rail = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final rail = RubberSidebarLayout.maybeOf(context)?.rail ?? false;
+    // Back from the icon rail: once the labels have sprung open, bring the
+    // current page (often a component, hidden in the rail) into view.
+    if (_rail && !rail) {
+      Future<void>.delayed(const Duration(milliseconds: 450), () {
+        if (mounted) _reveal();
+      });
+    }
+    _rail = rail;
+  }
+
   @override
   void didUpdateWidget(DocsSidebar oldWidget) {
     super.didUpdateWidget(oldWidget);
