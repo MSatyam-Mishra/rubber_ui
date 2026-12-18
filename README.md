@@ -13,7 +13,7 @@ Squishy, wobbly, **holographic rubber** components for Flutter.
 
 ## Components
 
-All 60, each with a page in the example gallery.
+All 61, each with a page in the example gallery.
 
 | Component | Widgets |
 |---|---|
@@ -32,6 +32,7 @@ All 60, each with a page in the example gallery.
 | Carousel | `RubberCarousel`, `RubberCarouselController` |
 | Chart | `RubberBarChart`, `RubberLineChart`, `RubberAreaChart`, `RubberPieChart` |
 | Checkbox | `RubberCheckbox` (tristate) |
+| Code Block | `RubberCodeBlock`, `RubberCodePalette`, `RubberCodeLanguage` (Dart, YAML, JSON, shell; line numbers, highlighted lines, copy, fold; colors follow the theme) |
 | Collapsible | `RubberCollapsible` |
 | Combobox | `RubberCombobox`, `RubberComboboxItem` |
 | Command | `RubberCommand`, `RubberCommandItem`, `RubberCommandGroup`, `showRubberCommandDialog` |
@@ -142,12 +143,20 @@ RubberButton(color: RubberColor.grape.toSolid(), ...)                           
 
 Presets: `holo` (the signature lavender / blue / sky / pink), `lime`, `ocean`, `honey`, `cherry`, `grape`, `bubblegum`, plus `frost` and `lilac` (light surfaces) and `nebula` and `dusk` (dark surfaces).
 
-**Color the whole kit.** A `RubberScheme` tints everything: the page, surfaces, quiet controls, text and focus ring. There are eight: `holo` (default), `ocean`, `mint`, `sunset`, `cherry`, `grape`, `lemon` and `mono`. Each works in light and dark.
+**Color the whole kit.** A `RubberScheme` is a gradient: it is the primary rubber exactly as given, and it tints the page, surfaces, quiet controls, text and focus ring. There are 30, each working in light and dark:
+
+- warm: `ember`, `honey`, `citrus`, `scarlet`, `raspberry`, `sorbet`, `blush`
+- pink and purple: `magenta`, `berry`, `wine`, `orchid`, `plum`, `dusk`, `amethyst`
+- blue: `royal` (default), `cobalt`, `twilight`, `deepSea`, `harbor`, `steel`
+- green: `teal`, `emerald`, `lagoon`, `fern`, `moss`, `olive`
+- neutral: `clay`, `slate`, `graphite`, `onyx`
 
 ```dart
-RubberThemeData.light(scheme: RubberScheme.ocean)
-RubberThemeData.dark(scheme: RubberScheme.sunset, primary: RubberColor.cherry) // swap just the accent
+RubberThemeData.light(scheme: RubberScheme.cobalt)
+RubberThemeData.dark(scheme: RubberScheme.ember, primary: RubberColor.cherry) // swap just the accent
 ```
+
+Keep any gradient exactly, CSS stops included, with `RubberColor.gradient([Color(0xFF363795), Color(0xFF005C97)])`.
 
 **Your own colors.** `fromSeed` grows a full theme from one brand color; `accent` steers where the gradient goes.
 
@@ -158,7 +167,7 @@ RubberThemeData.fromSeed(Color(0xFFE11D48), accent: Color(0xFFF59E0B), brightnes
 **Gradient or solid.** `gradient: false` makes every rubber one flat color, including colors you give a single component. The gloss, rim, texture and wobble stay.
 
 ```dart
-RubberThemeData.light(scheme: RubberScheme.mint, gradient: false)
+RubberThemeData.light(scheme: RubberScheme.fern, gradient: false)
 ```
 
 The gallery's **Theming** page shows all of this, and its settings bar switches scheme and fill live.
@@ -205,7 +214,7 @@ cd example
 flutter run -d windows   # or: -d chrome, -d macos, -d linux
 ```
 
-On the web, `#/<component>` opens a page directly (for example `#/data-table`). Options: `?light` starts in the light theme, `scheme=<name>` picks a color scheme, and `solid` turns gradients off (`#/calendar?light&scheme=mint&solid`).
+On the web, `#/<component>` opens a page directly (for example `#/data-table`). Options: `?light` starts in the light theme, `scheme=<name>` picks a color scheme, and `solid` turns gradients off (`#/calendar?light&scheme=fern&solid`).
 
 ## Documentation
 

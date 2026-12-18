@@ -38,12 +38,13 @@ class ThemingPage extends StatelessWidget {
         const Prose(
           'Pass a `RubberThemeData` to `RubberApp` (or a `RubberTheme`). The `light` and `dark` factories take a '
           '`RubberScheme` and the look of the rubber: `gradient`, `texture`, `finish`, `wobble`, `radius` and '
-          '`alive` (idle wobble).',
+          '`alive` (idle wobble). A scheme is a gradient: it becomes the primary rubber as it is, and tints the page, '
+          'surfaces, text and focus ring. Keep any gradient of your own with `RubberColor.gradient([...])`.',
         ),
         const CodeBlock(
           'RubberApp(\n'
           '  theme: RubberThemeData.light(\n'
-          '    scheme: RubberScheme.ocean,          // holo, ocean, mint, sunset, cherry, grape, lemon, mono\n'
+          '    scheme: RubberScheme.cobalt,         // 30 gradients: ember, sorbet, dusk, deepSea, fern, onyx...\n'
           '    primary: RubberColor.bubblegum,      // swap just the accent rubber\n'
           '    gradient: true,                      // false: every rubber is one flat color\n'
           '    texture: RubberTexture.bubbles,\n'

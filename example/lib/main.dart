@@ -23,7 +23,7 @@ class ShowcaseSettings {
     this.wobble = RubberWobble.rubber,
     this.texture = RubberTexture.glitter,
     this.finish = RubberFinish.glossy,
-    this.scheme = RubberScheme.holo,
+    this.scheme = RubberScheme.royal,
     this.gradient = true,
   });
 
@@ -59,7 +59,7 @@ class ShowcaseApp extends StatefulWidget {
   /// Slug of the page to open first (defaults to the URL path, then Overview).
   final String? initialDemo;
 
-  /// Settings to start with (defaults to the URL options, then dark holo).
+  /// Settings to start with (defaults to the URL options, then dark royal).
   final ShowcaseSettings? initialSettings;
 
   @override
@@ -76,7 +76,7 @@ class _ShowcaseAppState extends State<ShowcaseApp> {
       _settings = widget.initialSettings!;
       return;
     }
-    // URL options (web), handy for screenshots: #/button?light&scheme=ocean&solid
+    // URL options (web), handy for screenshots: #/button?light&scheme=cobalt&solid
     final query = Uri.tryParse(startRoute())?.queryParameters ?? const <String, String>{};
     final scheme = RubberScheme.values.where((s) => s.name == query['scheme']).firstOrNull;
     _settings = _settings.copyWith(
@@ -241,7 +241,9 @@ class _Nav extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text('Rubber UI', style: type.h4),
+                  Flexible(
+                    child: Text('Rubber UI', style: type.h4, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
                 ],
               ),
             ),

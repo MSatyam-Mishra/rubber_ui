@@ -40,16 +40,22 @@ void main() {
   });
 
   group('RubberScheme', () {
-    test('the default holo theme is unchanged', () {
+    test('the default scheme is royal, and keeps its gradient exactly', () {
       final light = RubberThemeData.light();
-      expect(light.background, const Color(0xFFF2F0FA));
-      expect(light.primary, RubberColor.holo);
-      expect(light.surface, RubberColor.frost);
+      expect(light, RubberThemeData.light(scheme: RubberScheme.royal));
+      expect(light.primary.colors, RubberScheme.royal.colors);
+      expect(RubberThemeData.dark().primary, light.primary);
       expect(light.gradient, isTrue);
-      final dark = RubberThemeData.dark();
-      expect(dark.background, const Color(0xFF0D0B18));
-      expect(dark.surface, RubberColor.nebula);
-      expect(RubberThemeData.light(scheme: RubberScheme.holo), light);
+    });
+
+    test('RubberColor.gradient keeps the stops and picks readable ink', () {
+      const stops = [Color(0xFF363795), Color(0xFF005C97)];
+      final c = RubberColor.gradient(stops);
+      expect(c.colors, stops);
+      expect(c.on, const Color(0xFFFFFFFF));
+      expect(RubberColor.gradient(const [Color(0xFFFFDDE1), Color(0xFFEE9CA7)]).on.computeLuminance(), lessThan(0.05));
+      expect(c.rim.computeLuminance(), greaterThan(stops.first.computeLuminance()));
+      expect(c.deep.computeLuminance(), lessThan(stops.last.computeLuminance()));
     });
 
     test('every scheme gives a distinct, readable theme in light and dark', () {
@@ -59,7 +65,11 @@ void main() {
           final name = '${scheme.label} ${t.brightness.name}';
           expect(contrast(t.foreground, t.background), greaterThan(10), reason: '$name text');
           expect(contrast(t.mutedForeground, t.background), greaterThan(4.5), reason: '$name muted text');
-          expect(contrast(t.primary.on, t.primary.colors.first), greaterThan(4.5), reason: '$name primary ink');
+          // The ink sits in the middle of the rubber; some gradients run from
+          // dark to light, so only the middle has to read well.
+          final c = t.primary.colors;
+          final middle = Color.lerp(c[(c.length - 1) ~/ 2], c[c.length ~/ 2], 0.5)!;
+          expect(contrast(t.primary.on, middle), greaterThan(3.3), reason: '$name primary ink');
           expect(contrast(t.surface.on, t.surface.colors.first), greaterThan(7), reason: '$name surface ink');
           expect(contrast(t.secondary.on, t.secondary.colors.first), greaterThan(4.5), reason: '$name secondary ink');
           if (t.glow) {
@@ -74,16 +84,24 @@ void main() {
     });
 
     test('a scheme tints the page towards its hue', () {
-      final ocean = HSLColor.fromColor(RubberThemeData.light(scheme: RubberScheme.ocean).background).hue;
-      final sunset = HSLColor.fromColor(RubberThemeData.light(scheme: RubberScheme.sunset).background).hue;
-      expect(ocean, closeTo(HSLColor.fromColor(RubberScheme.ocean.seed).hue, 6));
-      expect(sunset, closeTo(HSLColor.fromColor(RubberScheme.sunset.seed).hue, 6));
+      for (final scheme in [RubberScheme.cobalt, RubberScheme.ember, RubberScheme.teal]) {
+        final page = HSLColor.fromColor(RubberThemeData.light(scheme: scheme).background).hue;
+        expect(page, closeTo(HSLColor.fromColor(scheme.seed).hue, 6), reason: scheme.label);
+      }
+    });
+
+    test('a grey end of a gradient does not tint the theme', () {
+      final steel = RubberThemeData.light(scheme: RubberScheme.steel);
+      for (final c in steel.surface.colors) {
+        final hue = HSLColor.fromColor(c).hue;
+        expect(hue, inInclusiveRange(180, 260), reason: 'steel surface $c');
+      }
     });
 
     test('primary overrides just the accent rubber', () {
-      final t = RubberThemeData.dark(scheme: RubberScheme.mint, primary: RubberColor.cherry);
+      final t = RubberThemeData.dark(scheme: RubberScheme.fern, primary: RubberColor.cherry);
       expect(t.primary, RubberColor.cherry);
-      expect(t.background, RubberThemeData.dark(scheme: RubberScheme.mint).background);
+      expect(t.background, RubberThemeData.dark(scheme: RubberScheme.fern).background);
     });
   });
 

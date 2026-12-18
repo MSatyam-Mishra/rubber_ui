@@ -4,9 +4,10 @@ import 'package:flutter/painting.dart';
 /// The "material" of a rubber surface: an iridescent gradient plus the
 /// colors used for its glossy rim, its depth/shadow and the content on top.
 ///
-/// Use one of the presets ([holo], [lime], [ocean], ...), build a classic
-/// two-color rubber with [RubberColor.twoTone], or derive a full holographic
-/// set from a single color with [RubberColor.fromSeed].
+/// Use one of the presets ([holo], [lime], [ocean], ...), keep an exact
+/// gradient with [RubberColor.gradient], build a classic two-color rubber
+/// with [RubberColor.twoTone], or derive a full holographic set from a single
+/// color with [RubberColor.fromSeed].
 @immutable
 class RubberColor {
   const RubberColor({
@@ -58,6 +59,50 @@ class RubberColor {
       on: on ?? _contentColorFor(mid),
       opacity: opacity,
     );
+  }
+
+  /// Your gradient, kept exactly: [colors] run from start to end (the stops of
+  /// a CSS `linear-gradient` work as they are). The rim comes from the
+  /// lightest stop, the depth from the darkest, and the ink is whichever of
+  /// white or a dark tint reads best over the middle of the gradient.
+  factory RubberColor.gradient(List<Color> colors, {Color? on, double opacity = 0.94}) {
+    assert(colors.length >= 2, 'A gradient needs at least two colors.');
+    final byLight = [...colors]..sort((a, b) => a.computeLuminance().compareTo(b.computeLuminance()));
+    final light = HSLColor.fromColor(byLight.last);
+    final dark = HSLColor.fromColor(byLight.first);
+    final mid = _at(colors, 0.5);
+    return RubberColor(
+      colors: List<Color>.unmodifiable(colors),
+      rim: light
+          .withLightness((light.lightness + 0.3).clamp(0.0, 0.97))
+          .withSaturation((light.saturation * 0.6).clamp(0.0, 1.0))
+          .toColor(),
+      deep: dark.withLightness((dark.lightness - 0.3).clamp(0.04, 1.0)).toColor(),
+      on: on ?? _inkOver([mid, Color.lerp(colors.first, colors[colors.length ~/ 2], 0.5)!]),
+      opacity: opacity,
+    );
+  }
+
+  /// The color [t] of the way along evenly spaced [colors].
+  static Color _at(List<Color> colors, double t) {
+    final x = t * (colors.length - 1);
+    final i = x.floor().clamp(0, colors.length - 2);
+    return Color.lerp(colors[i], colors[i + 1], x - i)!;
+  }
+
+  /// White, or a dark tint of the first of [backs]: whichever keeps the
+  /// better contrast over all of them.
+  static Color _inkOver(List<Color> backs) {
+    double contrast(Color a, Color b) {
+      final la = a.computeLuminance(), lb = b.computeLuminance();
+      return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+    }
+
+    double worst(Color ink) => backs.map((b) => contrast(ink, b)).reduce((x, y) => x < y ? x : y);
+    final hsl = HSLColor.fromColor(backs.first);
+    final dark = hsl.withLightness(0.1).withSaturation((hsl.saturation * 0.8).clamp(0.0, 1.0)).toColor();
+    const white = Color(0xFFFFFFFF);
+    return worst(white) >= worst(dark) ? white : dark;
   }
 
   /// Builds a holographic set (four shifted hues) from one seed color.

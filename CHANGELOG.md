@@ -1,6 +1,9 @@
 ## Unreleased
 
-* Color themes: `RubberScheme` (holo, ocean, mint, sunset, cherry, grape, lemon, mono) for `RubberThemeData.light` / `.dark`, and `RubberThemeData.fromSeed(seed, accent:)` for your own colors. Each tints the page, surfaces, secondary controls, text and focus ring, with readable contrast in light and dark.
+* Color schemes are now 30 gradients (`ember`, `honey`, `citrus`, `scarlet`, `raspberry`, `sorbet`, `blush`, `magenta`, `berry`, `wine`, `orchid`, `plum`, `dusk`, `amethyst`, `royal`, `cobalt`, `twilight`, `deepSea`, `harbor`, `steel`, `teal`, `emerald`, `lagoon`, `fern`, `moss`, `olive`, `clay`, `slate`, `graphite`, `onyx`). A scheme's gradient is the primary rubber exactly as given (`RubberScheme.colors`, `RubberScheme.primary`). The default is `royal`. **Breaking:** `holo`, `ocean`, `mint`, `sunset`, `cherry`, `grape`, `lemon` and `mono` are gone (the `RubberColor` presets of the same names stay).
+* `RubberColor.gradient(colors)`: keeps a gradient's stops exactly and derives the rim, depth and readable ink.
+* Code Block: `RubberCodeBlock` highlights Dart, YAML, JSON and shell, with a file header, line numbers, highlighted lines, copy and fold. It wears the theme's texture and finish, and `RubberCodePalette.of(theme)` takes keyword and type colors from the scheme.
+* Color themes: `RubberScheme` for `RubberThemeData.light` / `.dark`, and `RubberThemeData.fromSeed(seed, accent:)` for your own colors. Each tints the page, surfaces, secondary controls, text and focus ring, with readable contrast in light and dark.
 * Solid mode: `gradient: false` on any theme flattens every rubber, including colors passed to a single component (`RubberThemeData.resolve`). `RubberColor.solid`, `RubberColor.toSolid()` and `RubberColor.isSolid`.
 * Charts: the first series defaults to the theme's primary rubber.
 * All 60 components. New since 0.0.1:

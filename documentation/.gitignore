@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Flutter SDK fetched by tool/vercel_build.sh on Vercel
+/.flutter-sdk/

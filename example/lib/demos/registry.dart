@@ -40,6 +40,7 @@ import 'spinner_demo.dart';
 import 'table_demo.dart';
 import 'data_table_demo.dart';
 import 'typography_demo.dart';
+import 'code_block_demo.dart';
 import 'alert_dialog_demo.dart';
 import 'dialog_demo.dart';
 import 'drawer_demo.dart';
@@ -105,6 +106,7 @@ const List<Demo> allDemos = [
   tableDemo,
   dataTableDemo,
   typographyDemo,
+  codeBlockDemo,
   alertDialogDemo,
   dialogDemo,
   drawerDemo,

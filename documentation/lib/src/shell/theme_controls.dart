@@ -55,7 +55,7 @@ class SchemeDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
-    final c = RubberThemeData.light(scheme: scheme, gradient: gradient).primary;
+    final c = gradient ? scheme.primary : scheme.primary.toSolid();
     return Container(
       width: size,
       height: size,
@@ -95,7 +95,47 @@ class TextureSwatch extends StatelessWidget {
   }
 }
 
-/// Dropdown of the eight color schemes plus the gradient / solid switch.
+/// The color schemes, by family: one row each in [SchemeGrid].
+const List<List<RubberScheme>> schemeFamilies = [
+  [
+    RubberScheme.ember,
+    RubberScheme.honey,
+    RubberScheme.citrus,
+    RubberScheme.scarlet,
+    RubberScheme.raspberry,
+    RubberScheme.sorbet,
+    RubberScheme.blush,
+  ],
+  [
+    RubberScheme.magenta,
+    RubberScheme.berry,
+    RubberScheme.wine,
+    RubberScheme.orchid,
+    RubberScheme.plum,
+    RubberScheme.dusk,
+    RubberScheme.amethyst,
+  ],
+  [
+    RubberScheme.royal,
+    RubberScheme.cobalt,
+    RubberScheme.twilight,
+    RubberScheme.deepSea,
+    RubberScheme.harbor,
+    RubberScheme.steel,
+  ],
+  [
+    RubberScheme.teal,
+    RubberScheme.emerald,
+    RubberScheme.lagoon,
+    RubberScheme.fern,
+    RubberScheme.moss,
+    RubberScheme.olive,
+  ],
+  [RubberScheme.clay, RubberScheme.slate, RubberScheme.graphite, RubberScheme.onyx],
+];
+
+/// The color scheme picker in the top bar: a popover with every gradient
+/// and the gradient / solid switch.
 class SchemeMenu extends StatelessWidget {
   const SchemeMenu({super.key, this.compact = false});
 
@@ -103,12 +143,11 @@ class SchemeMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scope = DocsSettingsScope.of(context);
-    final s = scope.settings;
-    return RubberDropdownMenu(
+    final s = DocsSettingsScope.of(context).settings;
+    return RubberPopover(
       align: RubberAlign.end,
-      minWidth: 220,
-      semanticLabel: 'Color scheme',
+      width: 318,
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       builder: (context, controller) => RubberTooltip(
         message: 'Color scheme',
         enabled: compact,
@@ -122,34 +161,133 @@ class SchemeMenu extends StatelessWidget {
           child: compact ? SchemeDot(scheme: s.scheme, gradient: s.gradient, size: 16) : Text(s.scheme.label),
         ),
       ),
+      content: const _SchemePicker(),
+    );
+  }
+}
+
+class _SchemePicker extends StatelessWidget {
+  const _SchemePicker();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = RubberTheme.of(context);
+    final scope = DocsSettingsScope.of(context);
+    final s = scope.settings;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const RubberMenuLabel(child: Text('Color scheme')),
-        RubberMenuRadioGroup<RubberScheme>(
-          value: s.scheme,
-          onChanged: (v) => scope.update((s) => s.copyWith(scheme: v)),
+        Row(
           children: [
-            for (final scheme in RubberScheme.values)
-              RubberMenuRadioItem<RubberScheme>(
-                value: scheme,
-                textValue: scheme.label,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SchemeDot(scheme: scheme, gradient: s.gradient),
-                    const SizedBox(width: 10),
-                    Text(scheme.label),
-                  ],
-                ),
-              ),
+            Expanded(child: Text('Color scheme', style: theme.typography.large)),
+            Text(s.scheme.label, style: theme.typography.small.copyWith(color: theme.mutedForeground)),
           ],
         ),
-        const RubberMenuSeparator(),
-        RubberMenuCheckboxItem(
-          value: s.gradient,
-          onChanged: (v) => scope.update((s) => s.copyWith(gradient: v)),
-          child: const Text('Gradient fill'),
+        const SizedBox(height: 12),
+        const SchemeGrid(),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            Expanded(child: Text('Gradient fill', style: theme.textStyle)),
+            RubberSwitch(
+              value: s.gradient,
+              semanticLabel: 'Gradient fill',
+              onChanged: (v) => scope.update((s) => s.copyWith(gradient: v)),
+            ),
+          ],
         ),
       ],
+    );
+  }
+}
+
+/// Every scheme as a little piece of rubber, a row per family; tap one to
+/// use it.
+class SchemeGrid extends StatelessWidget {
+  const SchemeGrid({super.key, this.size = 34, this.spacing = 7});
+
+  final double size;
+  final double spacing;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = DocsSettingsScope.of(context);
+    final s = scope.settings;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: spacing,
+      children: [
+        for (final family in schemeFamilies)
+          Wrap(
+            spacing: spacing,
+            runSpacing: spacing,
+            children: [
+              for (final scheme in family)
+                _SchemeSwatch(
+                  scheme: scheme,
+                  gradient: s.gradient,
+                  size: size,
+                  selected: s.scheme == scheme,
+                  onTap: () => scope.update((s) => s.copyWith(scheme: scheme)),
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+class _SchemeSwatch extends StatelessWidget {
+  const _SchemeSwatch({
+    required this.scheme,
+    required this.gradient,
+    required this.size,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final RubberScheme scheme;
+  final bool gradient;
+  final double size;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = RubberTheme.of(context);
+    final c = gradient ? scheme.primary : scheme.primary.toSolid();
+    return RubberTooltip(
+      message: scheme.label,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: scheme.label,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: onTap,
+            child: SizedBox.square(
+              dimension: size,
+              child: RubberBody(
+                color: c,
+                borderRadius: size * 0.3,
+                alive: false,
+                elevation: 0.5,
+                squishiness: 0.8,
+                ringColor: theme.foreground,
+                ringWidth: selected ? 2 : 0,
+                child: selected
+                    ? Center(
+                        child: RubberIcon(RubberIcons.check, size: size * 0.45, color: c.on),
+                      )
+                    : null,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -280,29 +418,8 @@ class ThemeCustomizer extends StatelessWidget {
             RubberToggleGroupItem(value: true, icon: RubberIcon(RubberIcons.moon, size: 15), label: Text('Dark')),
           ],
         ),
-        label('Color'),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final scheme in RubberScheme.values)
-              RubberTooltip(
-                message: scheme.label,
-                child: GestureDetector(
-                  onTap: () => set((s) => s.copyWith(scheme: scheme)),
-                  child: MouseRegion(
-                    cursor: SystemMouseCursors.click,
-                    child: Semantics(
-                      button: true,
-                      selected: s.scheme == scheme,
-                      label: scheme.label,
-                      child: SchemeDot(scheme: scheme, gradient: s.gradient, size: 26, ring: s.scheme == scheme),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
+        label('Color \u00b7 ${s.scheme.label}'),
+        const SchemeGrid(size: 32, spacing: 6),
         label('Fill'),
         RubberToggleGroup<bool>(
           size: RubberToggleSize.sm,

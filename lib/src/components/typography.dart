@@ -102,14 +102,16 @@ class RubberHeading extends StatelessWidget {
   final int? maxLines;
   final TextStyle? style;
 
-  /// The holographic gradient used for [holo] text in [theme].
+  /// The holographic gradient used for [holo] text in [theme]: the primary
+  /// gradient, darkened on a light page and lightened on a dark one so the
+  /// glyphs always read.
   static List<Color> holoColors(RubberThemeData theme) {
     final colors = theme.primary.colors;
-    if (theme.glow) return colors;
     return [
       for (final c in colors)
         () {
           final hsl = HSLColor.fromColor(c);
+          if (theme.glow) return hsl.withLightness(math.max(hsl.lightness, 0.66)).toColor();
           return hsl
               .withLightness(math.min(hsl.lightness, 0.47))
               .withSaturation(math.min(1.0, hsl.saturation * 1.05 + 0.15))

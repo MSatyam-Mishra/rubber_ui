@@ -4,7 +4,7 @@ The documentation website for [rubber_ui](../README.md), written in Flutter
 with nothing but rubber_ui widgets (no Material, no Cupertino).
 
 - **Sidebar** – Getting started, Foundations (theming, dark mode, colors,
-  textures & finishes, physics, icons) and the 60 components in nine groups
+  textures & finishes, physics, icons) and the 61 components in nine groups
   (Actions, Forms, Date & time, Data display, Feedback, Layout, Overlays,
   Menus, Navigation). The open page unfolds a sub-menu of its sections that
   follows the scroll.
@@ -39,6 +39,16 @@ hash URLs (`#/components/button`), so no rewrite rules are needed. A query
 after the page opens it with those theme settings:
 `#/components/button?dark&scheme=ocean&texture=bubbles` (also `light` and
 `solid`).
+
+### Deploy on Vercel
+
+Import the GitHub repo on Vercel and set the project's **Root Directory** to
+`documentation`. `vercel.json` takes it from there: `tool/vercel_build.sh`
+installs the pinned Flutter (keep `FLUTTER_VERSION` in step with yours),
+builds the site and serves `build/web`. Every push then deploys: `main` to
+production, other branches as previews. The docs read `../lib` and
+`../example`, so leave Vercel's "Include files outside the root directory"
+setting on (the default).
 
 ## Regenerate the code and API data
 

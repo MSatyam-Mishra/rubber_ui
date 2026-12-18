@@ -4,51 +4,126 @@ import 'rubber_color.dart';
 import 'rubber_physics.dart';
 import 'rubber_surface.dart';
 
-/// Ready-made color themes. Each one tints the whole kit (page, surfaces,
-/// secondary controls, text and focus ring) and works in light and dark mode,
-/// with or without gradients:
+/// Ready-made color themes, each built on a gradient. The gradient is the
+/// primary rubber exactly as listed in [colors]; the page, surfaces, quiet
+/// controls, text and focus ring are tinted from [seed]. Every scheme works in
+/// light and dark mode, with or without gradients:
 ///
 /// ```dart
-/// RubberThemeData.light(scheme: RubberScheme.ocean)
-/// RubberThemeData.dark(scheme: RubberScheme.sunset, gradient: false)
+/// RubberThemeData.light(scheme: RubberScheme.cobalt)
+/// RubberThemeData.dark(scheme: RubberScheme.ember, gradient: false)
 /// ```
 ///
-/// For your own brand colors use [RubberThemeData.fromSeed].
+/// For your own brand colors use [RubberThemeData.fromSeed], or pass
+/// `primary: RubberColor.gradient([...])` to keep a scheme's page and swap
+/// the accent.
 enum RubberScheme {
-  /// Lavender, periwinkle, sky and pink: the signature holographic rubber.
-  holo('Holo', Color(0xFF8C7CFF), Color(0xFFF4BDF3)),
+  /// Amber into tangerine.
+  ember('Ember', Color(0xFFF46B45), [Color(0xFFEEA849), Color(0xFFF46B45)]),
 
-  /// Deep blue into aqua.
-  ocean('Ocean', Color(0xFF3D8BFF), Color(0xFF3DDCE8)),
+  /// Pale honey into caramel.
+  honey('Honey', Color(0xFFD1913C), [Color(0xFFFFD194), Color(0xFFD1913C)]),
 
-  /// Fresh green into lime.
-  mint('Mint', Color(0xFF2FD39A), Color(0xFFB8F05A)),
+  /// Grapefruit, orange, lemon and lime into mint.
+  citrus('Citrus', Color(0xFFFE8944), [Color(0xFFE26C65), Color(0xFFFE8944), Color(0xFFFDAF3F), Color(0xFFFCD050), Color(0xFFD5E07A), Color(0xFF9BDCAA)]),
 
-  /// Tangerine into hot pink.
-  sunset('Sunset', Color(0xFFFF8A4C), Color(0xFFFF5FA8)),
+  /// Coral red into scarlet.
+  scarlet('Scarlet', Color(0xFFE53935), [Color(0xFFE35D5B), Color(0xFFE53935)]),
 
-  /// Cherry red into peach.
-  cherry('Cherry', Color(0xFFFF4D6D), Color(0xFFFF9E7A)),
+  /// Coral into raspberry.
+  raspberry('Raspberry', Color(0xFFF83562), [Color(0xFFFF664F), Color(0xFFFF4859), Color(0xFFF83562), Color(0xFFBA346C), Color(0xFFA13469)]),
 
-  /// Violet into orchid.
-  grape('Grape', Color(0xFF8E5CFF), Color(0xFFE06CFF)),
+  /// Coral, pink and lilac into sky blue.
+  sorbet('Sorbet', Color(0xFFFF6252), [Color(0xFFFF6252), Color(0xFFFF7B70), Color(0xFFFD9598), Color(0xFFE3BFD5), Color(0xFFB4D4F4), Color(0xFF5DB7F2)]),
 
-  /// Lemon into orange.
-  lemon('Lemon', Color(0xFFFFCF2E), Color(0xFFFF9A3D)),
+  /// Pale pink into rose.
+  blush('Blush', Color(0xFFEE9CA7), [Color(0xFFFFDDE1), Color(0xFFEE9CA7)]),
 
-  /// Cool greys: silver rubber.
-  mono('Mono', Color(0xFF7D8294), Color(0xFF9AA0B4));
+  /// Black cherry into hot magenta.
+  magenta('Magenta', Color(0xFFFF0084), [Color(0xFF33001B), Color(0xFFFF0084)]),
 
-  const RubberScheme(this.label, this.seed, this.accent);
+  /// Crimson into violet.
+  berry('Berry', Color(0xFFDC2430), [Color(0xFFDC2430), Color(0xFF7B4397)]),
+
+  /// Burgundy into orchid pink.
+  wine('Wine', Color(0xFFA94872), [Color(0xFF572A2E), Color(0xFF83344B), Color(0xFFA94872), Color(0xFFBA6297), Color(0xFFB47BAE)]),
+
+  /// Soft violet into lilac.
+  orchid('Orchid', Color(0xFF966AA4), [Color(0xFF70487E), Color(0xFF80578F), Color(0xFF966AA4), Color(0xFFA97FB9), Color(0xFFB88FC9)]),
+
+  /// Misty mauve into deep plum.
+  plum('Plum', Color(0xFF5F4B61), [Color(0xFFD0BFCE), Color(0xFFB09BAE), Color(0xFF8A7388), Color(0xFF5F4B61), Color(0xFF3A2D40), Color(0xFF1E1726)]),
+
+  /// Night purple into dusty rose.
+  dusk('Dusk', Color(0xFF6F3863), [Color(0xFF1E1028), Color(0xFF2D1738), Color(0xFF46234D), Color(0xFF6F3863), Color(0xFF9C607F), Color(0xFFC38D9E)]),
+
+  /// Near-black into deep violet.
+  amethyst('Amethyst', Color(0xFF4B0082), [Color(0xFF0B0014), Color(0xFF140025), Color(0xFF1F003E), Color(0xFF2E005B), Color(0xFF3E0172), Color(0xFF4B0082)]),
+
+  /// Indigo into sapphire blue.
+  royal('Royal', Color(0xFF363795), [Color(0xFF363795), Color(0xFF005C97)]),
+
+  /// Navy into electric cobalt.
+  cobalt('Cobalt', Color(0xFF024BFF), [Color(0xFF031852), Color(0xFF0028A5), Color(0xFF0039E4), Color(0xFF024BFF), Color(0xFF065EFE), Color(0xFF0B70FA)]),
+
+  /// Navy through violet into white.
+  twilight('Twilight', Color(0xFF9E6EE5), [Color(0xFF071731), Color(0xFF162D61), Color(0xFF463D98), Color(0xFF9E6EE5), Color(0xFFD7D6EE), Color(0xFFF0F5FE)]),
+
+  /// The deep ocean floor up to shallow aqua.
+  deepSea('Deep Sea', Color(0xFF47C6CA), [Color(0xFF030712), Color(0xFF10233F), Color(0xFF194B6D), Color(0xFF1A8395), Color(0xFF47C6CA), Color(0xFFD9FFFF)]),
+
+  /// Sky blue into slate navy.
+  harbor('Harbor', Color(0xFF3498DB), [Color(0xFF3498DB), Color(0xFF2C3E50)]),
+
+  /// Denim blue into steel grey.
+  steel('Steel', Color(0xFF3D72B4), [Color(0xFF3D72B4), Color(0xFF525252)]),
+
+  /// Sea green into petrol blue.
+  teal('Teal', Color(0xFF136A8A), [Color(0xFF267871), Color(0xFF136A8A)]),
+
+  /// Black-green into emerald.
+  emerald('Emerald', Color(0xFF00BF8F), [Color(0xFF001510), Color(0xFF00BF8F)]),
+
+  /// Deep teal into pale sand.
+  lagoon('Lagoon', Color(0xFF135058), [Color(0xFF135058), Color(0xFFF1F2B5)]),
+
+  /// Bright lime into forest green.
+  fern('Fern', Color(0xFFA1E638), [Color(0xFFD2FD49), Color(0xFFA1E638), Color(0xFF61BB3D), Color(0xFF28823F), Color(0xFF115939), Color(0xFF0B3A2E)]),
+
+  /// Charcoal into moss green.
+  moss('Moss', Color(0xFF6A9113), [Color(0xFF141517), Color(0xFF6A9113)]),
+
+  /// Olive into pale sage.
+  olive('Olive', Color(0xFF757519), [Color(0xFF757519), Color(0xFFCCCCB2)]),
+
+  /// Sand into terracotta clay.
+  clay('Clay', Color(0xFF93726D), [Color(0xFFCDC3B8), Color(0xFFB9A79B), Color(0xFFAE978C), Color(0xFFA48880), Color(0xFF93726D)]),
+
+  /// Warm stone into slate.
+  slate('Slate', Color(0xFF304352), [Color(0xFFD7D2CC), Color(0xFF304352)]),
+
+  /// Graphite greys.
+  graphite('Graphite', Color(0xFF131418), [Color(0xFF131418), Color(0xFF1E1F23), Color(0xFF2C2C2F), Color(0xFF36363A), Color(0xFF3D3D41)]),
+
+  /// Black into charcoal.
+  onyx('Onyx', Color(0xFF505050), [Color(0xFF000000), Color(0xFF010101), Color(0xFF0C0C0C), Color(0xFF282828), Color(0xFF3F3F3F), Color(0xFF505050)]);
+
+  const RubberScheme(this.label, this.seed, this.colors);
 
   /// A display name.
   final String label;
 
-  /// The main hue: tints the page, surfaces and ink, and starts the gradient.
+  /// The hue that tints the page, surfaces, ink and focus ring.
   final Color seed;
 
-  /// Where the primary gradient travels to.
-  final Color accent;
+  /// The primary rubber's gradient, from start to end.
+  final List<Color> colors;
+
+  /// Where the gradient ends.
+  Color get accent => colors.last;
+
+  /// The primary rubber of this scheme: [colors] with derived lighting.
+  RubberColor get primary => RubberColor.gradient(colors);
 }
 
 /// Visual + physical configuration for every Rubber UI widget below it.
@@ -79,11 +154,11 @@ class RubberThemeData {
 
   /// Light theme: frosted rubber on a soft, tinted page.
   ///
-  /// [scheme] picks the colors (the default is the holographic lavender look),
+  /// [scheme] picks the colors (the default is [RubberScheme.royal]),
   /// [primary] overrides just the accent rubber, and `gradient: false` makes
   /// every surface a single flat color.
   factory RubberThemeData.light({
-    RubberScheme scheme = RubberScheme.holo,
+    RubberScheme scheme = RubberScheme.royal,
     RubberColor? primary,
     bool gradient = true,
     RubberWobble wobble = RubberWobble.rubber,
@@ -93,23 +168,7 @@ class RubberThemeData {
     RubberFinish finish = RubberFinish.glossy,
     String? fontFamily,
   }) {
-    final base = scheme == RubberScheme.holo
-        ? const RubberThemeData(
-            brightness: Brightness.light,
-            background: Color(0xFFF2F0FA),
-            foreground: Color(0xFF1B1640),
-            mutedForeground: Color(0xFF6A6590),
-            primary: RubberColor.holo,
-            secondary: RubberColor.lilac,
-            surface: RubberColor.frost,
-            info: RubberColor.ocean,
-            success: RubberColor.lime,
-            warning: RubberColor.honey,
-            destructive: RubberColor.cherry,
-            focusRing: Color(0xFF8C7CFF),
-            barrierColor: Color(0x591B1640),
-          )
-        : _generate(scheme.seed, scheme.accent, Brightness.light);
+    final base = _generate(scheme.seed, scheme.accent, Brightness.light, primary: scheme.primary);
     return base._finish(
       primary: primary,
       gradient: gradient,
@@ -126,7 +185,7 @@ class RubberThemeData {
   ///
   /// See [RubberThemeData.light] for [scheme], [primary] and [gradient].
   factory RubberThemeData.dark({
-    RubberScheme scheme = RubberScheme.holo,
+    RubberScheme scheme = RubberScheme.royal,
     RubberColor? primary,
     bool gradient = true,
     RubberWobble wobble = RubberWobble.rubber,
@@ -136,23 +195,7 @@ class RubberThemeData {
     RubberFinish finish = RubberFinish.glossy,
     String? fontFamily,
   }) {
-    final base = scheme == RubberScheme.holo
-        ? const RubberThemeData(
-            brightness: Brightness.dark,
-            background: Color(0xFF0D0B18),
-            foreground: Color(0xFFEDEAFF),
-            mutedForeground: Color(0xFF9C97C2),
-            primary: RubberColor.holo,
-            secondary: RubberColor.dusk,
-            surface: RubberColor.nebula,
-            info: RubberColor.ocean,
-            success: RubberColor.lime,
-            warning: RubberColor.honey,
-            destructive: RubberColor.cherry,
-            focusRing: Color(0xFFB4A8FF),
-            barrierColor: Color(0xA605040D),
-          )
-        : _generate(scheme.seed, scheme.accent, Brightness.dark);
+    final base = _generate(scheme.seed, scheme.accent, Brightness.dark, primary: scheme.primary);
     return base._finish(
       primary: primary,
       gradient: gradient,
@@ -240,10 +283,12 @@ class RubberThemeData {
     return hsl.toColor();
   }
 
-  /// Derives a whole palette from two colors, modelled on the hand-tuned holo theme.
-  static RubberThemeData _generate(Color seed, Color accent, Brightness brightness) {
+  /// Derives a whole palette from two colors. [primary] replaces the pastel
+  /// accent rubber built from them (schemes pass their exact gradient).
+  static RubberThemeData _generate(Color seed, Color accent, Brightness brightness, {RubberColor? primary}) {
     final s = HSLColor.fromColor(seed);
-    final a = HSLColor.fromColor(accent);
+    // A grey accent has no hue of its own: borrow the seed's.
+    final a = HSLColor.fromColor(accent).saturation < 0.15 ? s : HSLColor.fromColor(accent);
     final h = s.hue;
     // A greyish seed keeps the whole theme greyish.
     final chroma = s.saturation;
@@ -258,14 +303,15 @@ class RubberThemeData {
     final night = dark && h >= 30 && h <= 85 ? 0.5 : 1.0;
     Color shade(double hue, double saturation, double lightness) => tone(hue, saturation * night, lightness);
     final foreground = dark ? tone(h, 1, 0.96) : tone(h, 0.5, 0.15);
-    // The accent rubber is the same in both modes, like the holo theme:
-    // seed, accent, then a lighter step of each, for an iridescent sweep.
-    final primary = RubberColor(
-      colors: [pastel(s, 0, 0.8), pastel(a, 0, 0.79), pastel(s, 22, 0.86), pastel(a, -18, 0.84)],
-      rim: tone(h, 0.8, 0.97),
-      deep: tone(h, 0.55, 0.36),
-      on: tone(h, 0.6, 0.14),
-    );
+    // The accent rubber is the same in both modes: seed, accent, then a
+    // lighter step of each, for an iridescent sweep.
+    final accentRubber = primary ??
+        RubberColor(
+          colors: [pastel(s, 0, 0.8), pastel(a, 0, 0.79), pastel(s, 22, 0.86), pastel(a, -18, 0.84)],
+          rim: tone(h, 0.8, 0.97),
+          deep: tone(h, 0.55, 0.36),
+          on: tone(h, 0.6, 0.14),
+        );
     final surface = dark
         ? RubberColor(
             colors: [shade(h, 0.4, 0.245), shade(h + 22, 0.42, 0.235), shade(a.hue, 0.4, 0.25), shade(h - 20, 0.4, 0.245)],
@@ -301,7 +347,7 @@ class RubberThemeData {
       // Yellows and greens look lighter at the same lightness, so step the
       // muted ink until it still reads against the page.
       mutedForeground: _readable(dark ? tone(h, 0.27, 0.68) : tone(h, 0.2, 0.46), background, 4.8),
-      primary: primary,
+      primary: accentRubber,
       secondary: secondary,
       surface: surface,
       info: RubberColor.ocean,

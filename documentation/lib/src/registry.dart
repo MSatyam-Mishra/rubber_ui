@@ -181,6 +181,7 @@ const Map<String, String> _componentGroup = {
   'data-table': 'data-display',
   'chart': 'data-display',
   'typography': 'data-display',
+  'code-block': 'data-display',
   'alert': 'feedback',
   'progress': 'feedback',
   'skeleton': 'feedback',
