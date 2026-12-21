@@ -1,4 +1,4 @@
-## Unreleased
+## 0.1.2
 
 * Much faster, above all on the web, with the same look. Shadows, lips, grooves and reflections are drawn once per look into an image that bends with the rubber, instead of from scratch on every frame.
 * The idle wobble and twinkle of all surfaces share one clock. Surfaces that are scrolled away or hidden stand still, and a slow device gets a slower clock.

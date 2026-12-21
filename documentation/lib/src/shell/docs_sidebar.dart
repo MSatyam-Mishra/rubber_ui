@@ -6,7 +6,7 @@ import '../registry.dart';
 import 'docs_nav.dart';
 
 /// Version of the documented package (keep in step with ../pubspec.yaml).
-const String rubberUiVersion = '0.1.1';
+const String rubberUiVersion = '0.1.2';
 
 /// The site navigation: collapsible groups of pages; every page opens a
 /// sub-menu of its sections, and the active section follows the scroll.

@@ -14,7 +14,7 @@ Uri startUri() {
   return Uri.tryParse(route) ?? Uri(path: '/');
 }
 
-/// Settings from the URL query (`?dark&scheme=ocean&texture=bubbles`).
+/// Settings from the URL query (`?dark&scheme=cobalt&texture=bubbles`).
 DocsSettings settingsFromUri(Uri uri, DocsSettings base) {
   final q = uri.queryParameters;
   final scheme = RubberScheme.values.where((s) => s.name == q['scheme']).firstOrNull;
@@ -33,7 +33,7 @@ class DocsApp extends StatefulWidget {
   /// Page to open first, e.g. `components/button` (defaults to the URL).
   final String? initialSlug;
 
-  /// Defaults to the URL options, then the platform's light / dark mode.
+  /// Defaults to the URL options on top of the site's own look.
   final DocsSettings? initialSettings;
 
   @override
@@ -51,8 +51,7 @@ class _DocsAppState extends State<DocsApp> with WidgetsBindingObserver {
     // new #/path, browser back and forward) open a page in the shell instead
     // of pushing an unknown named route.
     WidgetsBinding.instance.addObserver(this);
-    final platformDark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
-    _settings = widget.initialSettings ?? settingsFromUri(startUri(), DocsSettings(dark: platformDark));
+    _settings = widget.initialSettings ?? settingsFromUri(startUri(), const DocsSettings());
   }
 
   @override

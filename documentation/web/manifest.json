@@ -3,7 +3,7 @@
     "short_name": "Rubber UI",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#F2F0FA",
+    "background_color": "#F1F3F6",
     "theme_color": "#8C7CFF",
     "description": "Squishy, wobbly, holographic rubber components for Flutter.",
     "orientation": "portrait-primary",

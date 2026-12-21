@@ -28,15 +28,16 @@ String finishLabel(RubberFinish f) => switch (f) {
   RubberFinish.matte => 'Matte',
 };
 
-/// Everything the theme controls in the top bar change.
+/// Everything the theme controls in the top bar change. The defaults are the
+/// look the site opens with: light Steel with glitter, matte and jelly.
 @immutable
 class DocsSettings {
   const DocsSettings({
     this.dark = false,
-    this.scheme = RubberScheme.royal,
+    this.scheme = RubberScheme.steel,
     this.texture = 0,
-    this.finish = RubberFinish.glossy,
-    this.wobble = 1,
+    this.finish = RubberFinish.matte,
+    this.wobble = 2,
     this.gradient = true,
     this.alive = true,
     this.radius = 16,
@@ -82,7 +83,8 @@ class DocsSettings {
           );
   }
 
-  /// The theme as code, for the "Copy theme" button.
+  /// The theme as code, for the "Copy theme" button. It leaves out what is
+  /// already the default in the package (not the default of this site).
   String get themeCode {
     final args = <String>[
       if (scheme != RubberScheme.royal) 'scheme: RubberScheme.${scheme.name}',
