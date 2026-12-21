@@ -14,7 +14,7 @@ Uri startUri() {
   return Uri.tryParse(route) ?? Uri(path: '/');
 }
 
-/// Settings from the URL query (`?light&scheme=cobalt&texture=bubbles`).
+/// Settings from the URL query (`?dark&scheme=cobalt&texture=bubbles`).
 DocsSettings settingsFromUri(Uri uri, DocsSettings base) {
   final q = uri.queryParameters;
   final scheme = RubberScheme.values.where((s) => s.name == q['scheme']).firstOrNull;

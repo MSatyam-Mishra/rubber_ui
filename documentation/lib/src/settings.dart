@@ -29,11 +29,11 @@ String finishLabel(RubberFinish f) => switch (f) {
 };
 
 /// Everything the theme controls in the top bar change. The defaults are the
-/// look the site opens with: dark Steel with glitter, matte and jelly.
+/// look the site opens with: light Steel with glitter, matte and jelly.
 @immutable
 class DocsSettings {
   const DocsSettings({
-    this.dark = true,
+    this.dark = false,
     this.scheme = RubberScheme.steel,
     this.texture = 0,
     this.finish = RubberFinish.matte,
