@@ -75,18 +75,23 @@ class _RubberContextMenuState extends State<RubberContextMenu> {
   static int _browserMenuDisablers = 0;
   MenuController? _internal;
 
-  MenuController get _controller => widget.controller ?? (_internal ??= MenuController());
+  MenuController get _controller =>
+      widget.controller ?? (_internal ??= MenuController());
 
   @override
   void initState() {
     super.initState();
     // On the web the browser's own context menu would cover ours.
-    if (kIsWeb && _browserMenuDisablers++ == 0) BrowserContextMenu.disableContextMenu();
+    if (kIsWeb && _browserMenuDisablers++ == 0) {
+      BrowserContextMenu.disableContextMenu();
+    }
   }
 
   @override
   void dispose() {
-    if (kIsWeb && --_browserMenuDisablers == 0) BrowserContextMenu.enableContextMenu();
+    if (kIsWeb && --_browserMenuDisablers == 0) {
+      BrowserContextMenu.enableContextMenu();
+    }
     super.dispose();
   }
 
@@ -145,7 +150,8 @@ class _ContextArea extends StatelessWidget {
 
   void _pointerDown(PointerDownEvent event) {
     if (!enabled) return;
-    if (event.kind == PointerDeviceKind.mouse && (event.buttons & kSecondaryMouseButton) != 0) {
+    if (event.kind == PointerDeviceKind.mouse &&
+        (event.buttons & kSecondaryMouseButton) != 0) {
       onOpenAt(event.localPosition);
     } else if (controller.isOpen) {
       controller.close();
@@ -160,10 +166,18 @@ class _ContextArea extends StatelessWidget {
       onKeyEvent: (node, event) {
         if (!enabled || event is! KeyDownEvent) return KeyEventResult.ignored;
         final key = event.logicalKey;
-        final shiftF10 = key == LogicalKeyboardKey.f10 && HardwareKeyboard.instance.isShiftPressed;
-        if (key != LogicalKeyboardKey.contextMenu && !shiftF10) return KeyEventResult.ignored;
+        final shiftF10 =
+            key == LogicalKeyboardKey.f10 &&
+            HardwareKeyboard.instance.isShiftPressed;
+        if (key != LogicalKeyboardKey.contextMenu && !shiftF10) {
+          return KeyEventResult.ignored;
+        }
         final box = context.findRenderObject();
-        onOpenAt(box is RenderBox && box.hasSize ? box.size.center(Offset.zero) : Offset.zero);
+        onOpenAt(
+          box is RenderBox && box.hasSize
+              ? box.size.center(Offset.zero)
+              : Offset.zero,
+        );
         return KeyEventResult.handled;
       },
       child: Listener(
@@ -172,7 +186,9 @@ class _ContextArea extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           supportedDevices: _touch,
-          onLongPressStart: enabled && longPress ? (d) => onOpenAt(d.localPosition) : null,
+          onLongPressStart: enabled && longPress
+              ? (d) => onOpenAt(d.localPosition)
+              : null,
           child: child,
         ),
       ),

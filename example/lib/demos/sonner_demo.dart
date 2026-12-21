@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo sonnerDemo = Demo(
   name: 'Sonner',
   group: 'Overlays',
-  description: 'An opinionated toast stack that needs no setup. Toasts splat into a corner pile, fan out on hover '
+  description:
+      'An opinionated toast stack that needs no setup. Toasts splat into a corner pile, fan out on hover '
       '(which also pauses their timers), and stretch like rubber when you swipe them away.',
   builder: _build,
 );
@@ -58,10 +59,20 @@ class _SonnerDemoState extends State<_SonnerDemo> {
   }
 
   void _loading() {
-    final id = RubberSonner.loading(context, 'Uploading avatar.png', position: _position, closeButton: _closeButton);
+    final id = RubberSonner.loading(
+      context,
+      'Uploading avatar.png',
+      position: _position,
+      closeButton: _closeButton,
+    );
     Future<void>.delayed(const Duration(milliseconds: 2200), () {
       if (!mounted || !RubberSonner.ids.contains(id)) return;
-      _show('Avatar uploaded', description: 'It looks great.', type: RubberSonnerType.success, id: id);
+      _show(
+        'Avatar uploaded',
+        description: 'It looks great.',
+        type: RubberSonnerType.success,
+        id: id,
+      );
     });
   }
 
@@ -92,7 +103,11 @@ class _SonnerDemoState extends State<_SonnerDemo> {
       Future<void>.delayed(Duration(milliseconds: 130 * i), () {
         if (!mounted) return;
         _burst++;
-        _show('Toast number $_burst', description: 'Hover the pile to fan it out.', type: types[i % types.length]);
+        _show(
+          'Toast number $_burst',
+          description: 'Hover the pile to fan it out.',
+          type: types[i % types.length],
+        );
       });
     }
   }
@@ -106,14 +121,24 @@ class _SonnerDemoState extends State<_SonnerDemo> {
         final type = RubberTheme.of(context).typography;
         return Row(
           children: [
-            const RubberAvatar(name: 'Pedro Duarte', size: 36, interactive: false),
+            const RubberAvatar(
+              name: 'Pedro Duarte',
+              size: 36,
+              interactive: false,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Pedro Duarte', style: type.body.copyWith(fontWeight: FontWeight.w600, fontSize: 13.5)),
+                  Text(
+                    'Pedro Duarte',
+                    style: type.body.copyWith(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13.5,
+                    ),
+                  ),
                   const SizedBox(height: 2),
                   Text(
                     'Is the new dialog supposed to bounce like that?',
@@ -125,7 +150,11 @@ class _SonnerDemoState extends State<_SonnerDemo> {
               ),
             ),
             const SizedBox(width: 10),
-            RubberButton(size: RubberButtonSize.sm, onPressed: dismiss, child: const Text('Reply')),
+            RubberButton(
+              size: RubberButtonSize.sm,
+              onPressed: dismiss,
+              child: const Text('Reply'),
+            ),
           ],
         );
       },
@@ -149,23 +178,32 @@ class _SonnerDemoState extends State<_SonnerDemo> {
               ),
               RubberButton(
                 variant: RubberButtonVariant.outline,
-                onPressed: () => _show('Changes saved', type: RubberSonnerType.success),
+                onPressed: () =>
+                    _show('Changes saved', type: RubberSonnerType.success),
                 child: const Text('Success'),
               ),
               RubberButton(
                 variant: RubberButtonVariant.outline,
-                onPressed: () =>
-                    _show('Be at the area 10 minutes before the event time', type: RubberSonnerType.info),
+                onPressed: () => _show(
+                  'Be at the area 10 minutes before the event time',
+                  type: RubberSonnerType.info,
+                ),
                 child: const Text('Info'),
               ),
               RubberButton(
                 variant: RubberButtonVariant.outline,
-                onPressed: () => _show('Event start time cannot be earlier than 8am', type: RubberSonnerType.warning),
+                onPressed: () => _show(
+                  'Event start time cannot be earlier than 8am',
+                  type: RubberSonnerType.warning,
+                ),
                 child: const Text('Warning'),
               ),
               RubberButton(
                 variant: RubberButtonVariant.outline,
-                onPressed: () => _show('Event has not been created', type: RubberSonnerType.error),
+                onPressed: () => _show(
+                  'Event has not been created',
+                  type: RubberSonnerType.error,
+                ),
                 child: const Text('Error'),
               ),
               RubberButton(
@@ -188,7 +226,8 @@ class _SonnerDemoState extends State<_SonnerDemo> {
                   description: 'Sunday, December 03, 2023 at 9:00 AM',
                   action: RubberSonnerAction(
                     label: 'Undo',
-                    onPressed: () => _show('Event removed', type: RubberSonnerType.info),
+                    onPressed: () =>
+                        _show('Event removed', type: RubberSonnerType.info),
                   ),
                 ),
                 child: const Text('With action'),
@@ -200,13 +239,18 @@ class _SonnerDemoState extends State<_SonnerDemo> {
                   description: 'They will be gone for good.',
                   action: RubberSonnerAction(
                     label: 'Delete',
-                    onPressed: () => _show('Files deleted', type: RubberSonnerType.success),
+                    onPressed: () =>
+                        _show('Files deleted', type: RubberSonnerType.success),
                   ),
                   cancel: RubberSonnerAction(label: 'Cancel', onPressed: () {}),
                 ),
                 child: const Text('Action and cancel'),
               ),
-              RubberButton(variant: RubberButtonVariant.outline, onPressed: _custom, child: const Text('Custom content')),
+              RubberButton(
+                variant: RubberButtonVariant.outline,
+                onPressed: _custom,
+                child: const Text('Custom content'),
+              ),
             ],
           ),
         ),
@@ -233,7 +277,10 @@ class _SonnerDemoState extends State<_SonnerDemo> {
           description: 'Newest in front; older toasts peek out behind, scaled down. Only three are visible at a time.',
           child: DemoWrap(
             children: [
-              RubberButton(onPressed: () => _burstOf(5), child: const Text('Fire five')),
+              RubberButton(
+                onPressed: () => _burstOf(5),
+                child: const Text('Fire five'),
+              ),
               RubberButton(
                 variant: RubberButtonVariant.secondary,
                 onPressed: () => RubberSonner.dismiss(),
@@ -265,7 +312,9 @@ class _SonnerDemoState extends State<_SonnerDemo> {
                     value: _expand,
                     onChanged: (v) {
                       setState(() => _expand = v ?? false);
-                      RubberSonner.config = RubberSonner.config.copyWith(expand: _expand);
+                      RubberSonner.config = RubberSonner.config.copyWith(
+                        expand: _expand,
+                      );
                     },
                     label: const Text('Always expanded'),
                   ),
@@ -284,7 +333,10 @@ class _SonnerDemoState extends State<_SonnerDemo> {
                       onPressed: () {
                         setState(() => _position = p);
                         final way = p.name.endsWith('Left') ? 'left' : 'right';
-                        _show('Hello from ${_label(p)}', description: 'Swipe me $way to dismiss.');
+                        _show(
+                          'Hello from ${_label(p)}',
+                          description: 'Swipe me $way to dismiss.',
+                        );
                       },
                       child: Text(_label(p)),
                     ),
@@ -299,10 +351,10 @@ class _SonnerDemoState extends State<_SonnerDemo> {
 }
 
 String _label(RubberSonnerPosition p) => switch (p) {
-      RubberSonnerPosition.topLeft => 'Top left',
-      RubberSonnerPosition.topCenter => 'Top center',
-      RubberSonnerPosition.topRight => 'Top right',
-      RubberSonnerPosition.bottomLeft => 'Bottom left',
-      RubberSonnerPosition.bottomCenter => 'Bottom center',
-      RubberSonnerPosition.bottomRight => 'Bottom right',
-    };
+  RubberSonnerPosition.topLeft => 'Top left',
+  RubberSonnerPosition.topCenter => 'Top center',
+  RubberSonnerPosition.topRight => 'Top right',
+  RubberSonnerPosition.bottomLeft => 'Bottom left',
+  RubberSonnerPosition.bottomCenter => 'Bottom center',
+  RubberSonnerPosition.bottomRight => 'Bottom right',
+};

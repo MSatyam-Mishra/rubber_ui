@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_overlay.dart';
 import '../foundation/rubber_surface.dart';
@@ -152,7 +153,9 @@ class RubberCombobox<T> extends StatefulWidget {
 class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
   final MenuController _menu = MenuController();
   final RubberController _body = RubberController();
-  final FocusScopeNode _panelScope = FocusScopeNode(debugLabel: 'RubberCombobox panel');
+  final FocusScopeNode _panelScope = FocusScopeNode(
+    debugLabel: 'RubberCombobox panel',
+  );
   FocusNode? _ownFocus;
   bool _hovered = false;
   bool _focused = false;
@@ -164,12 +167,20 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
   bool _pointerInPanel = true;
   int _opens = 0;
 
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberCombobox'));
+  FocusNode get _focus =>
+      widget.focusNode ??
+      (_ownFocus ??= FocusNode(debugLabel: 'RubberCombobox'));
 
-  bool get _enabled => widget.enabled && (widget.multiple ? widget.onValuesChanged != null : widget.onChanged != null);
+  bool get _enabled =>
+      widget.enabled &&
+      (widget.multiple
+          ? widget.onValuesChanged != null
+          : widget.onChanged != null);
 
   bool get _showFocus =>
-      _focused && !_pointerFocus && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+      _focused &&
+      !_pointerFocus &&
+      FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
 
   @override
   void initState() {
@@ -189,7 +200,8 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
     if (mounted && _focused) setState(() {});
   }
 
-  bool _isSelected(T value) => widget.multiple ? widget.values.contains(value) : widget.value == value;
+  bool _isSelected(T value) =>
+      widget.multiple ? widget.values.contains(value) : widget.value == value;
 
   RubberComboboxItem<T>? _itemFor(T value) {
     for (final item in widget.items) {
@@ -236,7 +248,9 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
       _pointerFocus = _pointerInPanel;
       _focus.requestFocus();
     }
-    if (mounted && SchedulerBinding.instance.schedulerPhase != SchedulerPhase.persistentCallbacks) {
+    if (mounted &&
+        SchedulerBinding.instance.schedulerPhase !=
+            SchedulerPhase.persistentCallbacks) {
       setState(() {});
     }
   }
@@ -289,7 +303,8 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
   }
 
   Widget _buildPanel(BuildContext context, MenuController menu) {
-    final width = widget.panelWidth ?? math.max(widget.width ?? 0, 200).toDouble();
+    final width =
+        widget.panelWidth ?? math.max(widget.width ?? 0, 200).toDouble();
     return FocusScope(
       node: _panelScope,
       onKeyEvent: (node, event) {
@@ -331,12 +346,20 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
     );
   }
 
-  Widget _buildTrigger(BuildContext context, MenuController menu, Widget? child) {
+  Widget _buildTrigger(
+    BuildContext context,
+    MenuController menu,
+    Widget? child,
+  ) {
     final theme = RubberTheme.of(context);
     final open = menu.isOpen;
     final enabled = _enabled;
     final muted = theme.mutedForeground;
-    final textStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.4, fontWeight: FontWeight.w500);
+    final textStyle = theme.textStyle.copyWith(
+      fontSize: 14,
+      height: 1.4,
+      fontWeight: FontWeight.w500,
+    );
 
     Widget content;
     String? semanticValue;
@@ -357,12 +380,17 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
         ],
       );
     } else {
-      final item = widget.multiple || widget.value == null ? null : _itemFor(widget.value as T);
+      final item = widget.multiple || widget.value == null
+          ? null
+          : _itemFor(widget.value as T);
       semanticValue = item?.label;
       content = Row(
         children: [
           if (item?.icon != null) ...[
-            IconTheme.merge(data: const IconThemeData(size: 16), child: item!.icon!),
+            IconTheme.merge(
+              data: const IconThemeData(size: 16),
+              child: item!.icon!,
+            ),
             const SizedBox(width: 8),
           ],
           Flexible(
@@ -370,7 +398,9 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
               item?.label ?? widget.placeholder,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: item == null ? textStyle.copyWith(color: muted) : textStyle,
+              style: item == null
+                  ? textStyle.copyWith(color: muted)
+                  : textStyle,
             ),
           ),
         ],
@@ -399,10 +429,18 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
         focused: _showFocus,
         ringColor: widget.invalid ? theme.destructive.colors.first : null,
         ringWidth: widget.invalid ? 1.6 : 0,
-        padding: EdgeInsets.fromLTRB(chips ? 7 : 14, chips ? 7 : 10, 12, chips ? 7 : 10),
+        padding: EdgeInsets.fromLTRB(
+          chips ? 7 : 14,
+          chips ? 7 : 10,
+          12,
+          chips ? 7 : 10,
+        ),
         child: child,
       ),
-      child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 20), child: row),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 20),
+        child: row,
+      ),
     );
     if (widget.width != null) body = SizedBox(width: widget.width, child: body);
 
@@ -418,13 +456,15 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
         onKeyEvent: _onKey,
         onFocusChange: _focusChanged,
         child: MouseRegion(
-          cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+          cursor: enabled
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.forbidden,
           onEnter: (_) => setState(() => _hovered = true),
           onExit: (_) => setState(() => _hovered = false),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: enabled ? _toggle : null,
-            child: AnimatedOpacity(
+            child: RubberAnimatedFade(
               opacity: enabled ? 1 : 0.5,
               duration: const Duration(milliseconds: 150),
               child: body,
@@ -452,7 +492,8 @@ class _Chip extends StatelessWidget {
       tween: Tween<double>(begin: reduceMotion ? 1 : 0.4, end: 1),
       duration: const Duration(milliseconds: 560),
       curve: Curves.elasticOut,
-      builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
+      builder: (context, scale, child) =>
+          Transform.scale(scale: scale, child: child),
       child: RubberBody(
         color: theme.secondary,
         texture: RubberTexture.none,
@@ -464,7 +505,14 @@ class _Chip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(label, style: const TextStyle(fontSize: 12.5, height: 1.4, fontWeight: FontWeight.w600)),
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 12.5,
+                height: 1.4,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             const SizedBox(width: 2),
             Semantics(
               button: true,
@@ -473,10 +521,16 @@ class _Chip extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 onTap: onRemove,
                 child: MouseRegion(
-                  cursor: onRemove != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
+                  cursor: onRemove != null
+                      ? SystemMouseCursors.click
+                      : SystemMouseCursors.basic,
                   child: const Padding(
                     padding: EdgeInsets.all(3),
-                    child: RubberIcon(RubberIcons.close, size: 12, strokeWidth: 2.2),
+                    child: RubberIcon(
+                      RubberIcons.close,
+                      size: 12,
+                      strokeWidth: 2.2,
+                    ),
                   ),
                 ),
               ),

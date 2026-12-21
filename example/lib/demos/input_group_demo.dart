@@ -7,7 +7,8 @@ import '../gallery.dart';
 const Demo inputGroupDemo = Demo(
   name: 'Input Group',
   group: 'Forms',
-  description: 'A text field with extras moulded into the same rubber well: prefixes and suffixes, icons, inline '
+  description:
+      'A text field with extras moulded into the same rubber well: prefixes and suffixes, icons, inline '
       'buttons, spinners, keyboard hints and whole toolbars. The well glows, jiggles on focus and dimples under '
       'the caret like a plain input.',
   builder: _build,
@@ -24,7 +25,9 @@ class _InputGroupDemo extends StatefulWidget {
 
 class _InputGroupDemoState extends State<_InputGroupDemo> {
   final TextEditingController _search = TextEditingController();
-  final TextEditingController _link = TextEditingController(text: 'https://rubber.dev/c/abc123');
+  final TextEditingController _link = TextEditingController(
+    text: 'https://rubber.dev/c/abc123',
+  );
   final TextEditingController _chat = TextEditingController();
   bool _obscure = true;
   bool _copied = false;
@@ -81,8 +84,13 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                   placeholder: 'example',
                   semanticLabel: 'Website',
                   addons: [
-                    RubberInputGroupAddon(child: RubberInputGroupText('https://')),
-                    RubberInputGroupAddon(align: RubberInputGroupAlign.inlineEnd, child: RubberInputGroupText('.com')),
+                    RubberInputGroupAddon(
+                      child: RubberInputGroupText('https://'),
+                    ),
+                    RubberInputGroupAddon(
+                      align: RubberInputGroupAlign.inlineEnd,
+                      child: RubberInputGroupText('.com'),
+                    ),
                   ],
                 ),
                 SizedBox(height: 12),
@@ -92,7 +100,10 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                   keyboardType: TextInputType.numberWithOptions(decimal: true),
                   addons: [
                     RubberInputGroupAddon(child: RubberInputGroupText(r'$')),
-                    RubberInputGroupAddon(align: RubberInputGroupAlign.inlineEnd, child: RubberInputGroupText('USD')),
+                    RubberInputGroupAddon(
+                      align: RubberInputGroupAlign.inlineEnd,
+                      child: RubberInputGroupText('USD'),
+                    ),
                   ],
                 ),
               ],
@@ -100,7 +111,8 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
           ),
           DemoSection(
             title: 'Search with a keyboard hint',
-            description: 'Press Enter to search; a spinner shows while it runs.',
+            description:
+                'Press Enter to search; a spinner shows while it runs.',
             child: RubberInputGroup(
               controller: _search,
               placeholder: 'Search components...',
@@ -108,11 +120,15 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
               textInputAction: TextInputAction.search,
               onSubmitted: _runSearch,
               addons: [
-                const RubberInputGroupAddon(child: RubberIcon(RubberIcons.search)),
+                const RubberInputGroupAddon(
+                  child: RubberIcon(RubberIcons.search),
+                ),
                 RubberInputGroupAddon(
                   align: RubberInputGroupAlign.inlineEnd,
                   padding: const EdgeInsets.only(right: 6),
-                  child: _searching ? const RubberSpinner(size: 16) : const RubberKbd('Ctrl K'),
+                  child: _searching
+                      ? const RubberSpinner(size: 16)
+                      : const RubberKbd('Ctrl K'),
                 ),
               ],
             ),
@@ -124,11 +140,15 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
               semanticLabel: 'Password',
               obscureText: _obscure,
               addons: [
-                const RubberInputGroupAddon(child: RubberIcon(RubberIcons.lock)),
+                const RubberInputGroupAddon(
+                  child: RubberIcon(RubberIcons.lock),
+                ),
                 RubberInputGroupAddon(
                   align: RubberInputGroupAlign.inlineEnd,
                   child: RubberInputGroupButton.icon(
-                    icon: RubberIcon(_obscure ? RubberIcons.eye : RubberIcons.eyeOff),
+                    icon: RubberIcon(
+                      _obscure ? RubberIcons.eye : RubberIcons.eyeOff,
+                    ),
                     semanticLabel: _obscure ? 'Show password' : 'Hide password',
                     onPressed: () => setState(() => _obscure = !_obscure),
                   ),
@@ -146,11 +166,15 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                   readOnly: true,
                   semanticLabel: 'Share link',
                   addons: [
-                    const RubberInputGroupAddon(child: RubberIcon(RubberIcons.link)),
+                    const RubberInputGroupAddon(
+                      child: RubberIcon(RubberIcons.link),
+                    ),
                     RubberInputGroupAddon(
                       align: RubberInputGroupAlign.inlineEnd,
                       child: RubberInputGroupButton.icon(
-                        icon: RubberIcon(_copied ? RubberIcons.check : RubberIcons.copy),
+                        icon: RubberIcon(
+                          _copied ? RubberIcons.check : RubberIcons.copy,
+                        ),
                         semanticLabel: 'Copy link',
                         onPressed: _copy,
                       ),
@@ -213,7 +237,10 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                       padding: const EdgeInsets.only(bottom: 8),
                       child: RubberBody(
                         color: theme.primary,
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
                         child: Text(m),
                       ),
                     ),
@@ -232,7 +259,12 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                           const RubberIcon(RubberIcons.file, size: 14),
                           const SizedBox(width: 6),
                           Flexible(
-                            child: Text('gallery.dart', maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.typography.small),
+                            child: Text(
+                              'gallery.dart',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.typography.small,
+                            ),
                           ),
                         ],
                       ),
@@ -250,11 +282,20 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                           ),
                           const SizedBox(width: 4),
                           RubberInputGroupButton(
-                            onPressed: () => setState(() => _mode = _modes[(_modes.indexOf(_mode) + 1) % _modes.length]),
+                            onPressed: () => setState(
+                              () => _mode =
+                                  _modes[(_modes.indexOf(_mode) + 1) %
+                                      _modes.length],
+                            ),
                             child: Text(_mode),
                           ),
                           const Spacer(),
-                          Text('52% used', style: theme.typography.small.copyWith(color: theme.mutedForeground)),
+                          Text(
+                            '52% used',
+                            style: theme.typography.small.copyWith(
+                              color: theme.mutedForeground,
+                            ),
+                          ),
                           const SizedBox(width: 8),
                           RubberInputGroupButton.icon(
                             icon: const RubberIcon(RubberIcons.arrowUp),
@@ -293,7 +334,9 @@ class _InputGroupDemoState extends State<_InputGroupDemo> {
                 RubberInputGroup(
                   placeholder: 'Locked',
                   enabled: false,
-                  addons: [RubberInputGroupAddon(child: RubberIcon(RubberIcons.lock))],
+                  addons: [
+                    RubberInputGroupAddon(child: RubberIcon(RubberIcons.lock)),
+                  ],
                 ),
               ],
             ),

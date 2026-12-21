@@ -80,7 +80,14 @@ enum RubberIcons {
 
 /// Draws one of [RubberIcons]. Color and size come from [IconTheme] unless given.
 class RubberIcon extends StatelessWidget {
-  const RubberIcon(this.icon, {super.key, this.size, this.color, this.strokeWidth = 2, this.semanticLabel});
+  const RubberIcon(
+    this.icon, {
+    super.key,
+    this.size,
+    this.color,
+    this.strokeWidth = 2,
+    this.semanticLabel,
+  });
 
   final RubberIcons icon;
   final double? size;
@@ -92,8 +99,15 @@ class RubberIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final s = size ?? iconTheme.size ?? 20;
-    final c = color ?? iconTheme.color ?? DefaultTextStyle.of(context).style.color ?? const Color(0xFF000000);
-    final paint = CustomPaint(size: Size.square(s), painter: _RubberIconPainter(icon, c, strokeWidth));
+    final c =
+        color ??
+        iconTheme.color ??
+        DefaultTextStyle.of(context).style.color ??
+        const Color(0xFF000000);
+    final paint = CustomPaint(
+      size: Size.square(s),
+      painter: _RubberIconPainter(icon, c, strokeWidth),
+    );
     if (semanticLabel == null) return ExcludeSemantics(child: paint);
     return Semantics(label: semanticLabel, child: paint);
   }
@@ -125,7 +139,8 @@ class _RubberIconPainter extends CustomPainter {
       canvas.drawPath(p, stroke);
     }
 
-    void dot(double x, double y) => canvas.drawCircle(Offset(x, y), strokeWidth * 0.62, fill);
+    void dot(double x, double y) =>
+        canvas.drawCircle(Offset(x, y), strokeWidth * 0.62, fill);
 
     switch (icon) {
       case RubberIcons.chevronDown:
@@ -143,11 +158,23 @@ class _RubberIconPainter extends CustomPainter {
         final p = Path()
           ..moveTo(10.29, 3.86)
           ..lineTo(1.82, 18)
-          ..arcToPoint(const Offset(3.53, 21), radius: const Radius.circular(2), clockwise: false)
+          ..arcToPoint(
+            const Offset(3.53, 21),
+            radius: const Radius.circular(2),
+            clockwise: false,
+          )
           ..lineTo(20.47, 21)
-          ..arcToPoint(const Offset(22.18, 18), radius: const Radius.circular(2), clockwise: false)
+          ..arcToPoint(
+            const Offset(22.18, 18),
+            radius: const Radius.circular(2),
+            clockwise: false,
+          )
           ..lineTo(13.71, 3.86)
-          ..arcToPoint(const Offset(10.29, 3.86), radius: const Radius.circular(2), clockwise: false)
+          ..arcToPoint(
+            const Offset(10.29, 3.86),
+            radius: const Radius.circular(2),
+            clockwise: false,
+          )
           ..close();
         canvas.drawPath(p, stroke);
         line(const [Offset(12, 9), Offset(12, 13)]);
@@ -192,13 +219,25 @@ class _RubberIconPainter extends CustomPainter {
         for (var i = 0; i < 8; i++) {
           final a = i * math.pi / 4;
           final d = Offset(math.cos(a), math.sin(a));
-          line([const Offset(12, 12) + d * 7.5, const Offset(12, 12) + d * 9.5]);
+          line([
+            const Offset(12, 12) + d * 7.5,
+            const Offset(12, 12) + d * 9.5,
+          ]);
         }
       case RubberIcons.moon:
         final p = Path()
           ..moveTo(12, 3)
-          ..arcToPoint(const Offset(21, 12), radius: const Radius.circular(6.5), clockwise: false)
-          ..arcToPoint(const Offset(12, 3), radius: const Radius.circular(9), largeArc: true, clockwise: true)
+          ..arcToPoint(
+            const Offset(21, 12),
+            radius: const Radius.circular(6.5),
+            clockwise: false,
+          )
+          ..arcToPoint(
+            const Offset(12, 3),
+            radius: const Radius.circular(9),
+            largeArc: true,
+            clockwise: true,
+          )
           ..close();
         canvas.drawPath(p, stroke);
       case RubberIcons.trash:
@@ -211,7 +250,14 @@ class _RubberIconPainter extends CustomPainter {
           ..arcToPoint(const Offset(6, 20), radius: const Radius.circular(2))
           ..lineTo(5, 6);
         canvas.drawPath(p, stroke);
-        line(const [Offset(8, 6), Offset(8, 4), Offset(10, 2), Offset(14, 2), Offset(16, 4), Offset(16, 6)]);
+        line(const [
+          Offset(8, 6),
+          Offset(8, 4),
+          Offset(10, 2),
+          Offset(14, 2),
+          Offset(16, 4),
+          Offset(16, 6),
+        ]);
       case RubberIcons.chevronUp:
         line(const [Offset(6, 15), Offset(12, 9), Offset(18, 15)]);
       case RubberIcons.chevronLeft:
@@ -246,7 +292,10 @@ class _RubberIconPainter extends CustomPainter {
         canvas.drawCircle(const Offset(11, 11), 7, stroke);
         line(const [Offset(21, 21), Offset(16.2, 16.2)]);
       case RubberIcons.calendar:
-        canvas.drawRRect(RRect.fromLTRBR(3, 4, 21, 22, const Radius.circular(2.5)), stroke);
+        canvas.drawRRect(
+          RRect.fromLTRBR(3, 4, 21, 22, const Radius.circular(2.5)),
+          stroke,
+        );
         line(const [Offset(16, 2), Offset(16, 6)]);
         line(const [Offset(8, 2), Offset(8, 6)]);
         line(const [Offset(3, 10), Offset(21, 10)]);
@@ -280,7 +329,12 @@ class _RubberIconPainter extends CustomPainter {
           ..arcToPoint(const Offset(3, 20), radius: const Radius.circular(2))
           ..close();
         canvas.drawPath(p, stroke);
-        line(const [Offset(9, 22), Offset(9, 14), Offset(15, 14), Offset(15, 22)]);
+        line(const [
+          Offset(9, 22),
+          Offset(9, 14),
+          Offset(15, 14),
+          Offset(15, 22),
+        ]);
       case RubberIcons.settings:
         canvas.drawCircle(const Offset(12, 12), 3, stroke);
         final gear = Path();
@@ -310,7 +364,10 @@ class _RubberIconPainter extends CustomPainter {
         canvas.drawPath(p, stroke);
         line(const [Offset(10.3, 21), Offset(13.7, 21)]);
       case RubberIcons.mail:
-        canvas.drawRRect(RRect.fromLTRBR(2, 4, 22, 20, const Radius.circular(2.5)), stroke);
+        canvas.drawRRect(
+          RRect.fromLTRBR(2, 4, 22, 20, const Radius.circular(2.5)),
+          stroke,
+        );
         line(const [Offset(2.5, 6.5), Offset(12, 13), Offset(21.5, 6.5)]);
       case RubberIcons.heart:
         final p = Path()
@@ -353,8 +410,20 @@ class _RubberIconPainter extends CustomPainter {
         canvas.drawCircle(const Offset(12, 12), 3, stroke);
         line(const [Offset(3, 3), Offset(21, 21)]);
       case RubberIcons.copy:
-        canvas.drawRRect(RRect.fromLTRBR(9, 9, 21, 21, const Radius.circular(2)), stroke);
-        line(const [Offset(5, 15), Offset(4, 15), Offset(3, 14), Offset(3, 4), Offset(4, 3), Offset(14, 3), Offset(15, 4), Offset(15, 5)]);
+        canvas.drawRRect(
+          RRect.fromLTRBR(9, 9, 21, 21, const Radius.circular(2)),
+          stroke,
+        );
+        line(const [
+          Offset(5, 15),
+          Offset(4, 15),
+          Offset(3, 14),
+          Offset(3, 4),
+          Offset(4, 3),
+          Offset(14, 3),
+          Offset(15, 4),
+          Offset(15, 5),
+        ]);
       case RubberIcons.pencil:
         final p = Path()
           ..moveTo(16.5, 3.5)
@@ -366,11 +435,25 @@ class _RubberIconPainter extends CustomPainter {
         canvas.drawPath(p, stroke);
         line(const [Offset(14, 6), Offset(18, 10)]);
       case RubberIcons.logOut:
-        line(const [Offset(9, 21), Offset(5, 21), Offset(3, 19), Offset(3, 5), Offset(5, 3), Offset(9, 3)]);
+        line(const [
+          Offset(9, 21),
+          Offset(5, 21),
+          Offset(3, 19),
+          Offset(3, 5),
+          Offset(5, 3),
+          Offset(9, 3),
+        ]);
         line(const [Offset(16, 17), Offset(21, 12), Offset(16, 7)]);
         line(const [Offset(21, 12), Offset(9, 12)]);
       case RubberIcons.inbox:
-        line(const [Offset(22, 12), Offset(16, 12), Offset(14, 15), Offset(10, 15), Offset(8, 12), Offset(2, 12)]);
+        line(const [
+          Offset(22, 12),
+          Offset(16, 12),
+          Offset(14, 15),
+          Offset(10, 15),
+          Offset(8, 12),
+          Offset(2, 12),
+        ]);
         final p = Path()
           ..moveTo(5.5, 5)
           ..lineTo(18.5, 5)
@@ -383,15 +466,37 @@ class _RubberIconPainter extends CustomPainter {
           ..close();
         canvas.drawPath(p, stroke);
       case RubberIcons.file:
-        line(const [Offset(14, 2), Offset(6, 2), Offset(4, 4), Offset(4, 20), Offset(6, 22), Offset(18, 22), Offset(20, 20), Offset(20, 8), Offset(14, 2)]);
+        line(const [
+          Offset(14, 2),
+          Offset(6, 2),
+          Offset(4, 4),
+          Offset(4, 20),
+          Offset(6, 22),
+          Offset(18, 22),
+          Offset(20, 20),
+          Offset(20, 8),
+          Offset(14, 2),
+        ]);
         line(const [Offset(14, 2), Offset(14, 8), Offset(20, 8)]);
       case RubberIcons.folder:
         line(const [
-          Offset(4, 20), Offset(20, 20), Offset(22, 18), Offset(22, 8), Offset(20, 6), Offset(12, 6), //
-          Offset(10, 3), Offset(4, 3), Offset(2, 5), Offset(2, 18), Offset(4, 20),
+          Offset(4, 20),
+          Offset(20, 20),
+          Offset(22, 18),
+          Offset(22, 8),
+          Offset(20, 6),
+          Offset(12, 6), //
+          Offset(10, 3),
+          Offset(4, 3),
+          Offset(2, 5),
+          Offset(2, 18),
+          Offset(4, 20),
         ]);
       case RubberIcons.image:
-        canvas.drawRRect(RRect.fromLTRBR(3, 3, 21, 21, const Radius.circular(2.5)), stroke);
+        canvas.drawRRect(
+          RRect.fromLTRBR(3, 3, 21, 21, const Radius.circular(2.5)),
+          stroke,
+        );
         canvas.drawCircle(const Offset(9, 9), 2, stroke);
         line(const [Offset(21, 15), Offset(16, 10), Offset(5, 21)]);
       case RubberIcons.link:
@@ -414,13 +519,22 @@ class _RubberIconPainter extends CustomPainter {
       case RubberIcons.globe:
         canvas.drawCircle(const Offset(12, 12), 10, stroke);
         line(const [Offset(2, 12), Offset(22, 12)]);
-        canvas.drawOval(Rect.fromCenter(center: const Offset(12, 12), width: 9, height: 20), stroke);
+        canvas.drawOval(
+          Rect.fromCenter(center: const Offset(12, 12), width: 9, height: 20),
+          stroke,
+        );
       case RubberIcons.lock:
-        canvas.drawRRect(RRect.fromLTRBR(4, 11, 20, 22, const Radius.circular(2.5)), stroke);
+        canvas.drawRRect(
+          RRect.fromLTRBR(4, 11, 20, 22, const Radius.circular(2.5)),
+          stroke,
+        );
         final p = Path()
           ..moveTo(7.5, 11)
           ..lineTo(7.5, 7)
-          ..arcToPoint(const Offset(16.5, 7), radius: const Radius.circular(4.5))
+          ..arcToPoint(
+            const Offset(16.5, 7),
+            radius: const Radius.circular(4.5),
+          )
           ..lineTo(16.5, 11);
         canvas.drawPath(p, stroke);
       case RubberIcons.bold:
@@ -444,7 +558,11 @@ class _RubberIconPainter extends CustomPainter {
         final p = Path()
           ..moveTo(6, 3)
           ..lineTo(6, 10)
-          ..arcToPoint(const Offset(18, 10), radius: const Radius.circular(6), clockwise: false)
+          ..arcToPoint(
+            const Offset(18, 10),
+            radius: const Radius.circular(6),
+            clockwise: false,
+          )
           ..lineTo(18, 3);
         canvas.drawPath(p, stroke);
         line(const [Offset(4, 21), Offset(20, 21)]);
@@ -461,7 +579,10 @@ class _RubberIconPainter extends CustomPainter {
         line(const [Offset(9, 12), Offset(21, 12)]);
         line(const [Offset(6, 18), Offset(21, 18)]);
       case RubberIcons.panelLeft:
-        canvas.drawRRect(RRect.fromLTRBR(3, 3, 21, 21, const Radius.circular(2.5)), stroke);
+        canvas.drawRRect(
+          RRect.fromLTRBR(3, 3, 21, 21, const Radius.circular(2.5)),
+          stroke,
+        );
         line(const [Offset(9, 3), Offset(9, 21)]);
       case RubberIcons.gripVertical:
         for (final y in const [5.0, 12.0, 19.0]) {
@@ -474,15 +595,35 @@ class _RubberIconPainter extends CustomPainter {
           dot(x, 15);
         }
       case RubberIcons.upload:
-        line(const [Offset(21, 15), Offset(21, 19), Offset(19, 21), Offset(5, 21), Offset(3, 19), Offset(3, 15)]);
+        line(const [
+          Offset(21, 15),
+          Offset(21, 19),
+          Offset(19, 21),
+          Offset(5, 21),
+          Offset(3, 19),
+          Offset(3, 15),
+        ]);
         line(const [Offset(17, 8), Offset(12, 3), Offset(7, 8)]);
         line(const [Offset(12, 3), Offset(12, 15)]);
       case RubberIcons.download:
-        line(const [Offset(21, 15), Offset(21, 19), Offset(19, 21), Offset(5, 21), Offset(3, 19), Offset(3, 15)]);
+        line(const [
+          Offset(21, 15),
+          Offset(21, 19),
+          Offset(19, 21),
+          Offset(5, 21),
+          Offset(3, 19),
+          Offset(3, 15),
+        ]);
         line(const [Offset(7, 10), Offset(12, 15), Offset(17, 10)]);
         line(const [Offset(12, 15), Offset(12, 3)]);
       case RubberIcons.refresh:
-        canvas.drawArc(Rect.fromCircle(center: const Offset(12, 12), radius: 8.5), -math.pi * 0.35, math.pi * 1.75, false, stroke);
+        canvas.drawArc(
+          Rect.fromCircle(center: const Offset(12, 12), radius: 8.5),
+          -math.pi * 0.35,
+          math.pi * 1.75,
+          false,
+          stroke,
+        );
         line(const [Offset(21, 3), Offset(20.5, 8.5), Offset(15, 8)]);
       case RubberIcons.filter:
         final p = Path()
@@ -495,24 +636,50 @@ class _RubberIconPainter extends CustomPainter {
           ..close();
         canvas.drawPath(p, stroke);
       case RubberIcons.creditCard:
-        canvas.drawRRect(RRect.fromLTRBR(2, 5, 22, 19, const Radius.circular(2.5)), stroke);
+        canvas.drawRRect(
+          RRect.fromLTRBR(2, 5, 22, 19, const Radius.circular(2.5)),
+          stroke,
+        );
         line(const [Offset(2, 10), Offset(22, 10)]);
         line(const [Offset(6, 15), Offset(9, 15)]);
       case RubberIcons.command:
         final p = Path()
           ..moveTo(9, 9)
           ..lineTo(9, 6)
-          ..arcToPoint(const Offset(6, 9), radius: const Radius.circular(3), largeArc: true, clockwise: false)
+          ..arcToPoint(
+            const Offset(6, 9),
+            radius: const Radius.circular(3),
+            largeArc: true,
+            clockwise: false,
+          )
           ..lineTo(18, 9)
-          ..arcToPoint(const Offset(15, 6), radius: const Radius.circular(3), largeArc: true, clockwise: false)
+          ..arcToPoint(
+            const Offset(15, 6),
+            radius: const Radius.circular(3),
+            largeArc: true,
+            clockwise: false,
+          )
           ..lineTo(15, 18)
-          ..arcToPoint(const Offset(18, 15), radius: const Radius.circular(3), largeArc: true, clockwise: false)
+          ..arcToPoint(
+            const Offset(18, 15),
+            radius: const Radius.circular(3),
+            largeArc: true,
+            clockwise: false,
+          )
           ..lineTo(6, 15)
-          ..arcToPoint(const Offset(9, 18), radius: const Radius.circular(3), largeArc: true, clockwise: false)
+          ..arcToPoint(
+            const Offset(9, 18),
+            radius: const Radius.circular(3),
+            largeArc: true,
+            clockwise: false,
+          )
           ..close();
         canvas.drawPath(p, stroke);
       case RubberIcons.keyboard:
-        canvas.drawRRect(RRect.fromLTRBR(2, 5, 22, 19, const Radius.circular(2.5)), stroke);
+        canvas.drawRRect(
+          RRect.fromLTRBR(2, 5, 22, 19, const Radius.circular(2.5)),
+          stroke,
+        );
         for (final x in const [6.0, 10.0, 14.0, 18.0]) {
           dot(x, 9.5);
         }

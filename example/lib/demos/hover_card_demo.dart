@@ -32,7 +32,11 @@ Widget _build(BuildContext context) {
                   'created and maintained by Google.',
               joined: 'Joined December 2021',
             ),
-            child: RubberButton(variant: RubberButtonVariant.link, onPressed: () {}, child: const Text('@flutterdev')),
+            child: RubberButton(
+              variant: RubberButtonVariant.link,
+              onPressed: () {},
+              child: const Text('@flutterdev'),
+            ),
           ),
         ),
       ),
@@ -70,27 +74,37 @@ Widget _build(BuildContext context) {
       ),
       DemoSection(
         title: 'Placement and timing',
-        description: 'Pick a side, open instantly, or linger longer before closing.',
+        description:
+            'Pick a side, open instantly, or linger longer before closing.',
         child: DemoWrap(
           children: [
             RubberHoverCard(
               side: RubberSide.right,
               align: RubberAlign.start,
               width: 230,
-              content: Text('I open on the right side of my trigger.', style: type.body),
+              content: Text(
+                'I open on the right side of my trigger.',
+                style: type.body,
+              ),
               child: _chip(context, 'Right side'),
             ),
             RubberHoverCard(
               side: RubberSide.top,
               openDelay: Duration.zero,
               width: 230,
-              content: Text('No waiting: I pop as soon as you arrive.', style: type.body),
+              content: Text(
+                'No waiting: I pop as soon as you arrive.',
+                style: type.body,
+              ),
               child: _chip(context, 'Instant'),
             ),
             RubberHoverCard(
               closeDelay: const Duration(milliseconds: 1200),
               width: 230,
-              content: Text('I hang around for over a second after you leave.', style: type.body),
+              content: Text(
+                'I hang around for over a second after you leave.',
+                style: type.body,
+              ),
               child: _chip(context, 'Slow to close'),
             ),
           ],
@@ -112,7 +126,12 @@ InlineSpan _mention(BuildContext context, _Profile profile) {
         cursor: SystemMouseCursors.click,
         child: Text(
           profile.handle,
-          style: theme.textStyle.copyWith(fontSize: 15, height: 1.7, color: ink, fontWeight: FontWeight.w600),
+          style: theme.textStyle.copyWith(
+            fontSize: 15,
+            height: 1.7,
+            color: ink,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     ),
@@ -127,12 +146,20 @@ Widget _chip(BuildContext context, String label) {
     borderRadius: 999,
     elevation: 0.7,
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-    child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+    child: Text(
+      label,
+      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+    ),
   );
 }
 
 class _Profile extends StatelessWidget {
-  const _Profile({required this.handle, required this.name, required this.bio, required this.joined});
+  const _Profile({
+    required this.handle,
+    required this.name,
+    required this.bio,
+    required this.joined,
+  });
 
   final String handle;
   final String name;
@@ -153,18 +180,37 @@ class _Profile extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(handle, style: type.large.copyWith(fontSize: 15, color: theme.surface.on)),
+              Text(
+                handle,
+                style: type.large.copyWith(
+                  fontSize: 15,
+                  color: theme.surface.on,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(bio, style: type.body.copyWith(fontSize: 13.5, color: theme.surface.on)),
+              Text(
+                bio,
+                style: type.body.copyWith(
+                  fontSize: 13.5,
+                  color: theme.surface.on,
+                ),
+              ),
               const SizedBox(height: 10),
               Row(
                 children: [
-                  RubberIcon(RubberIcons.calendar, size: 14, color: theme.mutedForeground),
+                  RubberIcon(
+                    RubberIcons.calendar,
+                    size: 14,
+                    color: theme.mutedForeground,
+                  ),
                   const SizedBox(width: 7),
                   Flexible(
                     child: Text(
                       joined,
-                      style: type.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+                      style: type.small.copyWith(
+                        color: theme.mutedForeground,
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
                   ),
                 ],

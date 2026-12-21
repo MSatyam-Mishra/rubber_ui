@@ -9,7 +9,8 @@ import '../gallery.dart';
 const Demo progressDemo = Demo(
   name: 'Progress',
   group: 'Display',
-  description: 'Shows how far a task has come. The rubber fill springs to each new value, thins out as it races '
+  description:
+      'Shows how far a task has come. The rubber fill springs to each new value, thins out as it races '
       'and wobbles when it lands; without a value a gooey blob shuttles back and forth.',
   builder: _build,
 );
@@ -63,13 +64,17 @@ class _ProgressDemoState extends State<_ProgressDemo> {
       children: [
         DemoSection(
           title: 'Value',
-          description: 'Jump between values and watch the fill overshoot and settle.',
+          description:
+              'Jump between values and watch the fill overshoot and settle.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
-                child: RubberProgress(value: _value, semanticLabel: 'Example progress'),
+                child: RubberProgress(
+                  value: _value,
+                  semanticLabel: 'Example progress',
+                ),
               ),
               const SizedBox(height: 16),
               DemoWrap(
@@ -78,7 +83,9 @@ class _ProgressDemoState extends State<_ProgressDemo> {
                   for (final v in const [0.0, 0.25, 0.5, 0.75, 1.0])
                     RubberButton(
                       size: RubberButtonSize.sm,
-                      variant: _value == v ? RubberButtonVariant.primary : RubberButtonVariant.secondary,
+                      variant: _value == v
+                          ? RubberButtonVariant.primary
+                          : RubberButtonVariant.secondary,
                       onPressed: () => setState(() => _value = v),
                       child: Text('${(v * 100).round()}%'),
                     ),
@@ -86,7 +93,8 @@ class _ProgressDemoState extends State<_ProgressDemo> {
                     size: RubberButtonSize.sm,
                     variant: RubberButtonVariant.outline,
                     leading: const RubberIcon(RubberIcons.sparkles),
-                    onPressed: () => setState(() => _value = _random.nextDouble()),
+                    onPressed: () =>
+                        setState(() => _value = _random.nextDouble()),
                     child: const Text('Random'),
                   ),
                 ],
@@ -108,17 +116,23 @@ class _ProgressDemoState extends State<_ProgressDemo> {
               description: Text(
                 _upload >= 1
                     ? 'All $_files files uploaded.'
-                    : (_uploading ? 'Uploading $done of $_files files...' : 'Ready to upload $_files files.'),
+                    : (_uploading
+                          ? 'Uploading $done of $_files files...'
+                          : 'Ready to upload $_files files.'),
               ),
               action: RubberBadge(
-                variant: _upload >= 1 ? RubberBadgeVariant.success : RubberBadgeVariant.secondary,
+                variant: _upload >= 1
+                    ? RubberBadgeVariant.success
+                    : RubberBadgeVariant.secondary,
                 child: Text('${(_upload * 100).round()}%'),
               ),
               footer: Align(
                 alignment: Alignment.centerLeft,
                 child: RubberButton(
                   size: RubberButtonSize.sm,
-                  leading: RubberIcon(_upload > 0 ? RubberIcons.refresh : RubberIcons.upload),
+                  leading: RubberIcon(
+                    _upload > 0 ? RubberIcons.refresh : RubberIcons.upload,
+                  ),
                   onPressed: _uploading ? null : _startUpload,
                   child: Text(_upload > 0 ? 'Upload again' : 'Start upload'),
                 ),
@@ -144,13 +158,22 @@ class _ProgressDemoState extends State<_ProgressDemo> {
                   children: [
                     const RubberSpinner(size: 16),
                     const SizedBox(width: 10),
-                    Flexible(child: Text('Connecting to the rubber mine...', style: type.muted)),
+                    Flexible(
+                      child: Text(
+                        'Connecting to the rubber mine...',
+                        style: type.muted,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 12),
                 const RubberProgress(semanticLabel: 'Connecting'),
                 const SizedBox(height: 20),
-                RubberProgress(height: 22, color: theme.secondary, semanticLabel: 'Syncing'),
+                RubberProgress(
+                  height: 22,
+                  color: theme.secondary,
+                  semanticLabel: 'Syncing',
+                ),
               ],
             ),
           ),
@@ -173,11 +196,25 @@ class _ProgressDemoState extends State<_ProgressDemo> {
                     padding: const EdgeInsets.only(bottom: 14),
                     child: Row(
                       children: [
-                        SizedBox(width: 84, child: Text(label, style: type.small)),
-                        Expanded(child: RubberProgress(value: value, color: color, height: height, semanticLabel: label)),
+                        SizedBox(
+                          width: 84,
+                          child: Text(label, style: type.small),
+                        ),
+                        Expanded(
+                          child: RubberProgress(
+                            value: value,
+                            color: color,
+                            height: height,
+                            semanticLabel: label,
+                          ),
+                        ),
                         SizedBox(
                           width: 46,
-                          child: Text('${(value * 100).round()}%', textAlign: TextAlign.end, style: type.small),
+                          child: Text(
+                            '${(value * 100).round()}%',
+                            textAlign: TextAlign.end,
+                            style: type.small,
+                          ),
                         ),
                       ],
                     ),

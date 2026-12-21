@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -79,7 +80,9 @@ class _RubberAccordionState extends State<RubberAccordion> {
   void _toggle(Object value) {
     final next = {..._current};
     if (next.contains(value)) {
-      if (widget.type == RubberAccordionType.single && !widget.collapsible) return;
+      if (widget.type == RubberAccordionType.single && !widget.collapsible) {
+        return;
+      }
       next.remove(value);
     } else {
       if (widget.type == RubberAccordionType.single) next.clear();
@@ -129,8 +132,13 @@ class _RubberAccordionTile extends StatefulWidget {
   State<_RubberAccordionTile> createState() => _RubberAccordionTileState();
 }
 
-class _RubberAccordionTileState extends State<_RubberAccordionTile> with SingleTickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 230, damping: 14);
+class _RubberAccordionTileState extends State<_RubberAccordionTile>
+    with SingleTickerProviderStateMixin {
+  static const _spring = SpringDescription(
+    mass: 1,
+    stiffness: 230,
+    damping: 14,
+  );
 
   late final AnimationController _expand = AnimationController.unbounded(
     vsync: this,
@@ -144,7 +152,13 @@ class _RubberAccordionTileState extends State<_RubberAccordionTile> with SingleT
     super.didUpdateWidget(oldWidget);
     if (oldWidget.expanded != widget.expanded) {
       _expand.animateWith(
-        SpringSimulation(_spring, _expand.value, widget.expanded ? 1 : 0, _expand.velocity, snapToEnd: true),
+        SpringSimulation(
+          _spring,
+          _expand.value,
+          widget.expanded ? 1 : 0,
+          _expand.velocity,
+          snapToEnd: true,
+        ),
       );
       _rubber.jiggle(0.55);
     }
@@ -164,13 +178,17 @@ class _RubberAccordionTileState extends State<_RubberAccordionTile> with SingleT
 
     final header = FocusableActionDetector(
       enabled: item.enabled,
-      mouseCursor: item.enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+      mouseCursor: item.enabled
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
       onShowFocusHighlight: (v) => setState(() => _focused = v),
       actions: <Type, Action<Intent>>{
-        ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-          widget.onToggle();
-          return null;
-        }),
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onToggle();
+            return null;
+          },
+        ),
       },
       child: Semantics(
         button: true,
@@ -183,17 +201,27 @@ class _RubberAccordionTileState extends State<_RubberAccordionTile> with SingleT
             padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
             child: Row(
               children: [
-                if (item.leading != null) ...[item.leading!, const SizedBox(width: 12)],
+                if (item.leading != null) ...[
+                  item.leading!,
+                  const SizedBox(width: 12),
+                ],
                 Expanded(
                   child: DefaultTextStyle.merge(
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, height: 1.3),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      height: 1.3,
+                    ),
                     child: item.title,
                   ),
                 ),
                 const SizedBox(width: 12),
                 AnimatedBuilder(
                   animation: _expand,
-                  builder: (context, child) => Transform.rotate(angle: _expand.value * math.pi, child: child),
+                  builder: (context, child) => Transform.rotate(
+                    angle: _expand.value * math.pi,
+                    child: child,
+                  ),
                   child: const RubberIcon(RubberIcons.chevronDown, size: 18),
                 ),
               ],
@@ -209,12 +237,13 @@ class _RubberAccordionTileState extends State<_RubberAccordionTile> with SingleT
         final v = _expand.value;
         if (v <= 0.002) return const SizedBox.shrink();
         return ClipRect(
+          clipBehavior: v >= 0.999 && v <= 1.001 ? Clip.none : Clip.hardEdge,
           child: Align(
             alignment: Alignment.topCenter,
             heightFactor: v,
             child: SizedBox(
               width: double.infinity,
-              child: Opacity(opacity: v.clamp(0.0, 1.0), child: child),
+              child: RubberFade(opacity: v.clamp(0.0, 1.0), child: child),
             ),
           ),
         );
@@ -222,13 +251,16 @@ class _RubberAccordionTileState extends State<_RubberAccordionTile> with SingleT
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
         child: DefaultTextStyle.merge(
-          style: TextStyle(color: color.on.withValues(alpha: 0.78), height: 1.55),
+          style: TextStyle(
+            color: color.on.withValues(alpha: 0.78),
+            height: 1.55,
+          ),
           child: item.content,
         ),
       ),
     );
 
-    return Opacity(
+    return RubberFade(
       opacity: item.enabled ? 1 : 0.55,
       child: RubberBody(
         controller: _rubber,

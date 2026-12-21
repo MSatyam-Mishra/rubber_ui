@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo emptyDemo = Demo(
   name: 'Empty',
   group: 'Display',
-  description: 'An empty state with an icon, a title, a description and actions. The icon sits in a big blob of '
+  description:
+      'An empty state with an icon, a title, a description and actions. The icon sits in a big blob of '
       'jelly that idly bobs and breathes; tap it and it splats.',
   builder: _build,
 );
@@ -21,11 +22,19 @@ class _EmptyDemo extends StatefulWidget {
 }
 
 class _EmptyDemoState extends State<_EmptyDemo> {
-  final TextEditingController _search = TextEditingController(text: 'glow-in-the-dark duck');
+  final TextEditingController _search = TextEditingController(
+    text: 'glow-in-the-dark duck',
+  );
   final List<String> _projects = [];
   bool _caughtUp = true;
 
-  static const _catalog = ['Rubber duck', 'Bouncy ball', 'Jelly mould', 'Squeaky hammer', 'Glitter rubber'];
+  static const _catalog = [
+    'Rubber duck',
+    'Bouncy ball',
+    'Jelly mould',
+    'Squeaky hammer',
+    'Glitter rubber',
+  ];
 
   @override
   void dispose() {
@@ -37,7 +46,10 @@ class _EmptyDemoState extends State<_EmptyDemo> {
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final query = _search.text.trim().toLowerCase();
-    final results = [for (final c in _catalog) if (c.toLowerCase().contains(query)) c];
+    final results = [
+      for (final c in _catalog)
+        if (c.toLowerCase().contains(query)) c,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -53,13 +65,15 @@ class _EmptyDemoState extends State<_EmptyDemo> {
                   actions: [
                     RubberButton(
                       leading: const RubberIcon(RubberIcons.plus),
-                      onPressed: () => setState(() => _projects.add('Untitled project')),
+                      onPressed: () =>
+                          setState(() => _projects.add('Untitled project')),
                       child: const Text('Create project'),
                     ),
                     RubberButton(
                       variant: RubberButtonVariant.outline,
                       leading: const RubberIcon(RubberIcons.download),
-                      onPressed: () => setState(() => _projects.add('Imported project')),
+                      onPressed: () =>
+                          setState(() => _projects.add('Imported project')),
                       child: const Text('Import project'),
                     ),
                   ],
@@ -116,7 +130,9 @@ class _EmptyDemoState extends State<_EmptyDemo> {
                   color: theme.secondary,
                   media: const RubberIcon(RubberIcons.search),
                   title: const Text('No results found'),
-                  description: Text('Nothing matches "${_search.text.trim()}". Try a different search.'),
+                  description: Text(
+                    'Nothing matches "${_search.text.trim()}". Try a different search.',
+                  ),
                   actions: [
                     RubberButton(
                       variant: RubberButtonVariant.secondary,
@@ -128,7 +144,13 @@ class _EmptyDemoState extends State<_EmptyDemo> {
               else
                 DemoWrap(
                   spacing: 8,
-                  children: [for (final r in results) RubberBadge(variant: RubberBadgeVariant.secondary, child: Text(r))],
+                  children: [
+                    for (final r in results)
+                      RubberBadge(
+                        variant: RubberBadgeVariant.secondary,
+                        child: Text(r),
+                      ),
+                  ],
                 ),
             ],
           ),
@@ -141,7 +163,9 @@ class _EmptyDemoState extends State<_EmptyDemo> {
               width: 340,
               child: RubberCard(
                 title: const Text('Notifications'),
-                description: Text(_caughtUp ? 'Nothing new.' : 'You have 1 unread message.'),
+                description: Text(
+                  _caughtUp ? 'Nothing new.' : 'You have 1 unread message.',
+                ),
                 action: RubberButton.icon(
                   icon: const RubberIcon(RubberIcons.refresh),
                   semanticLabel: 'Refresh',
@@ -154,7 +178,9 @@ class _EmptyDemoState extends State<_EmptyDemo> {
                         color: RubberColor.lime,
                         media: const RubberIcon(RubberIcons.bell),
                         title: const Text("You're all caught up"),
-                        description: const Text('New notifications will show up here.'),
+                        description: const Text(
+                          'New notifications will show up here.',
+                        ),
                       )
                     : const RubberItem(
                         variant: RubberItemVariant.muted,

@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -83,7 +84,8 @@ class _Spring {
     x += v * dt;
   }
 
-  bool settled([double eps = 1e-3]) => (x - target).abs() < eps && v.abs() < eps * 10;
+  bool settled([double eps = 1e-3]) =>
+      (x - target).abs() < eps && v.abs() < eps * 10;
 
   void snap([double? value]) {
     x = target = value ?? target;
@@ -91,7 +93,8 @@ class _Spring {
   }
 }
 
-class _RubberSwitchState extends State<RubberSwitch> with SingleTickerProviderStateMixin {
+class _RubberSwitchState extends State<RubberSwitch>
+    with SingleTickerProviderStateMixin {
   late final Ticker _ticker = createTicker(_tick);
   late final _Spring _pos = _Spring(widget.value ? 1 : 0);
   final _Spring _press = _Spring(0);
@@ -107,13 +110,14 @@ class _RubberSwitchState extends State<RubberSwitch> with SingleTickerProviderSt
   bool _hovered = false;
 
   bool get _enabled => widget.onChanged != null;
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   ({double w, double h, double d}) get _m => switch (widget.size) {
-        RubberSwitchSize.sm => (w: 36.0, h: 20.0, d: 14.0),
-        RubberSwitchSize.md => (w: 46.0, h: 26.0, d: 20.0),
-        RubberSwitchSize.lg => (w: 58.0, h: 32.0, d: 26.0),
-      };
+    RubberSwitchSize.sm => (w: 36.0, h: 20.0, d: 14.0),
+    RubberSwitchSize.md => (w: 46.0, h: 26.0, d: 20.0),
+    RubberSwitchSize.lg => (w: 58.0, h: 32.0, d: 26.0),
+  };
 
   @override
   void didUpdateWidget(RubberSwitch oldWidget) {
@@ -248,7 +252,12 @@ class _RubberSwitchState extends State<RubberSwitch> with SingleTickerProviderSt
   }
 
   /// Where the ball is drawn: its centre and how much it is stretched.
-  ({double cx, double sx, double sy}) _geometry(double pad, double travel, double d, double trackWidth) {
+  ({double cx, double sx, double sy}) _geometry(
+    double pad,
+    double travel,
+    double d,
+    double trackWidth,
+  ) {
     final p = _pos.x;
     final rest = p.clamp(0.0, 1.0);
     final over = (p - rest) * travel;
@@ -302,7 +311,9 @@ class _RubberSwitchState extends State<RubberSwitch> with SingleTickerProviderSt
               elevation: 0,
               squishiness: 0.6,
               focused: _focused,
-              ringColor: _hovered && _enabled ? theme.focusRing.withValues(alpha: 0.3) : null,
+              ringColor: _hovered && _enabled
+                  ? theme.focusRing.withValues(alpha: 0.3)
+                  : null,
               ringWidth: 1,
             ),
           ),
@@ -359,7 +370,9 @@ class _RubberSwitchState extends State<RubberSwitch> with SingleTickerProviderSt
         onHorizontalDragStart: _enabled ? _dragStart : null,
         onHorizontalDragUpdate: _enabled ? _dragUpdate : null,
         onHorizontalDragEnd: _enabled ? _dragEnd : null,
-        onHorizontalDragCancel: _enabled ? () => _dragEnd(DragEndDetails(primaryVelocity: 0)) : null,
+        onHorizontalDragCancel: _enabled
+            ? () => _dragEnd(DragEndDetails(primaryVelocity: 0))
+            : null,
         child: RepaintBoundary(child: _buildSwitch(theme)),
       ),
     );
@@ -374,13 +387,20 @@ class _RubberSwitchState extends State<RubberSwitch> with SingleTickerProviderSt
           children: [
             if (widget.label != null)
               DefaultTextStyle.merge(
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, height: 1.35),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  height: 1.35,
+                ),
                 child: widget.label!,
               ),
             if (widget.description != null) ...[
               const SizedBox(height: 3),
               DefaultTextStyle.merge(
-                style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+                style: theme.typography.small.copyWith(
+                  color: theme.mutedForeground,
+                  fontWeight: FontWeight.w400,
+                ),
                 child: widget.description!,
               ),
             ],
@@ -406,19 +426,23 @@ class _RubberSwitchState extends State<RubberSwitch> with SingleTickerProviderSt
           enabled: _enabled,
           focusNode: widget.focusNode,
           autofocus: widget.autofocus,
-          mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+          mouseCursor: _enabled
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.forbidden,
           onShowFocusHighlight: (v) => setState(() => _focused = v),
           onShowHoverHighlight: (v) => setState(() => _hovered = v),
           actions: <Type, Action<Intent>>{
-            ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-              _toggle();
-              return null;
-            }),
+            ActivateIntent: CallbackAction<ActivateIntent>(
+              onInvoke: (_) {
+                _toggle();
+                return null;
+              },
+            ),
           },
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _enabled ? _toggle : null,
-            child: Opacity(opacity: _enabled ? 1 : 0.5, child: result),
+            child: RubberFade(opacity: _enabled ? 1 : 0.5, child: result),
           ),
         ),
       ),
@@ -444,7 +468,9 @@ class _FillPainter extends CustomPainter {
   final double travel;
   final double d;
 
-  static List<double> _stops(int n) => [for (var i = 0; i < n; i++) n == 1 ? 0.0 : i / (n - 1)];
+  static List<double> _stops(int n) => [
+    for (var i = 0; i < n; i++) n == 1 ? 0.0 : i / (n - 1),
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -453,8 +479,16 @@ class _FillPainter extends CustomPainter {
     final alpha = 1 - (1 - a) * (1 - a);
     final g = state._geometry(pad, travel, d, size.width);
     const inset = 2.0;
-    final right = math.min(size.width - inset, g.cx + d * g.sx / 2 + pad - inset);
-    final rect = Rect.fromLTRB(inset, inset, math.max(size.height - inset, right), size.height - inset);
+    final right = math.min(
+      size.width - inset,
+      g.cx + d * g.sx / 2 + pad - inset,
+    );
+    final rect = Rect.fromLTRB(
+      inset,
+      inset,
+      math.max(size.height - inset, right),
+      size.height - inset,
+    );
     final rr = RRect.fromRectAndRadius(rect, Radius.circular(rect.height / 2));
 
     if (glow) {
@@ -465,10 +499,18 @@ class _FillPainter extends CustomPainter {
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
       );
     }
-    final colors = [for (final c in color.colors) c.withValues(alpha: c.a * alpha * 0.96)];
+    final colors = [
+      for (final c in color.colors) c.withValues(alpha: c.a * alpha * 0.96),
+    ];
     canvas.drawRRect(
       rr,
-      Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(size.width, size.height), colors, _stops(colors.length)),
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(size.width, size.height),
+          colors,
+          _stops(colors.length),
+        ),
     );
     canvas.save();
     canvas.clipRRect(rr);
@@ -476,15 +518,25 @@ class _FillPainter extends CustomPainter {
     canvas.drawRect(
       rect,
       Paint()
-        ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [
-          color.deep.withValues(alpha: (glow ? 0.45 : 0.3) * alpha),
-          color.deep.withValues(alpha: 0),
-        ], [0.0, 0.55]),
+        ..shader = ui.Gradient.linear(
+          rect.topCenter,
+          rect.bottomCenter,
+          [
+            color.deep.withValues(alpha: (glow ? 0.45 : 0.3) * alpha),
+            color.deep.withValues(alpha: 0),
+          ],
+          [0.0, 0.55],
+        ),
     );
     // A soft glossy streak.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(rect.left + rect.height * 0.35, rect.top + rect.height * 0.5, math.max(0, rect.width - rect.height * 0.7), rect.height * 0.22),
+        Rect.fromLTWH(
+          rect.left + rect.height * 0.35,
+          rect.top + rect.height * 0.5,
+          math.max(0, rect.width - rect.height * 0.7),
+          rect.height * 0.22,
+        ),
         Radius.circular(rect.height * 0.11),
       ),
       Paint()..color = color.rim.withValues(alpha: 0.35 * alpha),
@@ -496,14 +548,24 @@ class _FillPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2
-        ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [
-          color.rim.withValues(alpha: 0),
-          color.rim.withValues(alpha: 0.75 * alpha),
-        ], [0.5, 1.0]),
+        ..shader = ui.Gradient.linear(
+          rect.topCenter,
+          rect.bottomCenter,
+          [
+            color.rim.withValues(alpha: 0),
+            color.rim.withValues(alpha: 0.75 * alpha),
+          ],
+          [0.5, 1.0],
+        ),
     );
   }
 
   @override
   bool shouldRepaint(_FillPainter old) =>
-      old.color != color || old.glow != glow || old.pad != pad || old.travel != travel || old.d != d || old.state != state;
+      old.color != color ||
+      old.glow != glow ||
+      old.pad != pad ||
+      old.travel != travel ||
+      old.d != d ||
+      old.state != state;
 }

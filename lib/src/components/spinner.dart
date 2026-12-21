@@ -40,8 +40,12 @@ class RubberSpinner extends StatefulWidget {
   State<RubberSpinner> createState() => _RubberSpinnerState();
 }
 
-class _RubberSpinnerState extends State<RubberSpinner> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1300));
+class _RubberSpinnerState extends State<RubberSpinner>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1300),
+  );
 
   @override
   void didChangeDependencies() {
@@ -66,14 +70,21 @@ class _RubberSpinnerState extends State<RubberSpinner> with SingleTickerProvider
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final color = theme.resolve(widget.color ?? theme.primary);
-    final size = widget.style == RubberSpinnerStyle.dots ? Size(widget.size * 2.2, widget.size) : Size.square(widget.size);
+    final size = widget.style == RubberSpinnerStyle.dots
+        ? Size(widget.size * 2.2, widget.size)
+        : Size.square(widget.size);
     return Semantics(
       label: widget.semanticLabel,
       child: RepaintBoundary(
         child: CustomPaint(
           size: size,
           painter: widget.style == RubberSpinnerStyle.ring
-              ? _RingPainter(_c, color, widget.strokeWidth ?? widget.size * 0.17, theme.glow)
+              ? _RingPainter(
+                  _c,
+                  color,
+                  widget.strokeWidth ?? widget.size * 0.17,
+                  theme.glow,
+                )
               : _DotsPainter(_c, color, theme.glow),
         ),
       ),
@@ -82,7 +93,8 @@ class _RubberSpinnerState extends State<RubberSpinner> with SingleTickerProvider
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter(this.anim, this.color, this.stroke, this.glow) : super(repaint: anim);
+  _RingPainter(this.anim, this.color, this.stroke, this.glow)
+    : super(repaint: anim);
 
   final Animation<double> anim;
   final RubberColor color;
@@ -141,12 +153,11 @@ class _RingPainter extends CustomPainter {
           TileMode.clamp,
           0,
           2 * math.pi,
-          (Matrix4.rotationZ(start)
-                ..setTranslationRaw(
-                  c.dx - (math.cos(start) * c.dx - math.sin(start) * c.dy),
-                  c.dy - (math.sin(start) * c.dx + math.cos(start) * c.dy),
-                  0,
-                ))
+          (Matrix4.rotationZ(start)..setTranslationRaw(
+                c.dx - (math.cos(start) * c.dx - math.sin(start) * c.dy),
+                c.dy - (math.sin(start) * c.dx + math.cos(start) * c.dy),
+                0,
+              ))
               .storage,
         ),
     );
@@ -165,7 +176,8 @@ class _RingPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_RingPainter old) => old.color != color || old.stroke != stroke || old.glow != glow;
+  bool shouldRepaint(_RingPainter old) =>
+      old.color != color || old.stroke != stroke || old.glow != glow;
 }
 
 class _DotsPainter extends CustomPainter {
@@ -190,12 +202,22 @@ class _DotsPainter extends CustomPainter {
       final sy = 1 - 0.3 * ground + 0.1 * hop;
       final cx = size.width * (0.2 + 0.3 * i);
       final center = Offset(cx, y - r * (sy - 1));
-      final oval = Rect.fromCenter(center: center, width: 2 * r * sx, height: 2 * r * sy);
+      final oval = Rect.fromCenter(
+        center: center,
+        width: 2 * r * sx,
+        height: 2 * r * sy,
+      );
       final base = color.colors[i % color.colors.length];
       canvas.drawOval(
-        Rect.fromCenter(center: Offset(cx, floor + r * 0.85), width: 2 * r * (0.6 + 0.6 * (1 - hop)), height: r * 0.45),
+        Rect.fromCenter(
+          center: Offset(cx, floor + r * 0.85),
+          width: 2 * r * (0.6 + 0.6 * (1 - hop)),
+          height: r * 0.45,
+        ),
         Paint()
-          ..color = color.deep.withValues(alpha: (glow ? 0.45 : 0.2) * (1 - hop * 0.7))
+          ..color = color.deep.withValues(
+            alpha: (glow ? 0.45 : 0.2) * (1 - hop * 0.7),
+          )
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.3),
       );
       canvas.drawOval(
@@ -217,5 +239,6 @@ class _DotsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DotsPainter old) => old.color != color || old.glow != glow;
+  bool shouldRepaint(_DotsPainter old) =>
+      old.color != color || old.glow != glow;
 }

@@ -42,16 +42,25 @@ class RubberApp extends StatelessWidget {
         navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: debugShowCheckedModeBanner,
         textStyle: data.textStyle,
-        pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) => PageRouteBuilder<T>(
-          settings: settings,
-          pageBuilder: (context, animation, secondaryAnimation) => builder(context),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) =>
-              FadeTransition(opacity: animation, child: child),
-        ),
+        pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
+            PageRouteBuilder<T>(
+              settings: settings,
+              pageBuilder: (context, animation, secondaryAnimation) =>
+                  builder(context),
+              transitionsBuilder: (
+                context,
+                animation,
+                secondaryAnimation,
+                child,
+              ) => FadeTransition(opacity: animation, child: child),
+            ),
         builder: (context, child) {
           Widget result = IconTheme(
             data: IconThemeData(color: data.foreground, size: 20),
-            child: ColoredBox(color: data.background, child: child ?? const SizedBox.shrink()),
+            child: ColoredBox(
+              color: data.background,
+              child: child ?? const SizedBox.shrink(),
+            ),
           );
           if (builder != null) result = builder!(context, result);
           return result;

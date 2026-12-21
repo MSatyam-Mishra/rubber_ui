@@ -75,12 +75,17 @@ class RubberTextarea extends StatefulWidget {
   State<RubberTextarea> createState() => _RubberTextareaState();
 }
 
-class _RubberTextareaState extends State<RubberTextarea> with SingleTickerProviderStateMixin {
-  late final AnimationController _jiggle = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
+class _RubberTextareaState extends State<RubberTextarea>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _jiggle = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 520),
+  );
   TextEditingController? _ownController;
   int _count = 0;
 
-  TextEditingController get _controller => widget.controller ?? (_ownController ??= TextEditingController());
+  TextEditingController get _controller =>
+      widget.controller ?? (_ownController ??= TextEditingController());
 
   @override
   void initState() {
@@ -161,17 +166,28 @@ class _RubberTextareaState extends State<RubberTextarea> with SingleTickerProvid
         final scale = active ? 1 + 0.18 * math.sin(v * math.pi) * (1 - v) : 1.0;
         return Transform.translate(
           offset: Offset(dx, 0),
-          child: Transform.scale(scale: scale, alignment: Alignment.centerRight, child: child),
+          child: Transform.scale(
+            scale: scale,
+            alignment: Alignment.centerRight,
+            child: child,
+          ),
         );
       },
       child: AnimatedDefaultTextStyle(
         duration: const Duration(milliseconds: 160),
         style: theme.typography.small.copyWith(
-          color: full ? (theme.glow ? theme.destructive.colors.first : theme.destructive.deep) : theme.mutedForeground,
+          color: full
+              ? (theme.glow
+                    ? theme.destructive.colors.first
+                    : theme.destructive.deep)
+              : theme.mutedForeground,
           fontWeight: full ? FontWeight.w700 : FontWeight.w500,
           fontFeatures: const [FontFeature.tabularFigures()],
         ),
-        child: Text('$_count/$max', semanticsLabel: '$_count of $max characters'),
+        child: Text(
+          '$_count/$max',
+          semanticsLabel: '$_count of $max characters',
+        ),
       ),
     );
 
@@ -195,10 +211,15 @@ class _LimitFormatter extends TextInputFormatter {
   final VoidCallback onOverflow;
 
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     if (newValue.text.characters.length <= max) return newValue;
     onOverflow();
-    if (oldValue.text.characters.length == max && oldValue.selection.isValid) return oldValue;
+    if (oldValue.text.characters.length == max && oldValue.selection.isValid) {
+      return oldValue;
+    }
     final text = newValue.text.characters.take(max).toString();
     final sel = newValue.selection;
     final composing = newValue.composing;
@@ -208,7 +229,9 @@ class _LimitFormatter extends TextInputFormatter {
         baseOffset: math.min(sel.baseOffset, text.length),
         extentOffset: math.min(sel.extentOffset, text.length),
       ),
-      composing: !composing.isCollapsed && composing.end <= text.length ? composing : TextRange.empty,
+      composing: !composing.isCollapsed && composing.end <= text.length
+          ? composing
+          : TextRange.empty,
     );
   }
 }

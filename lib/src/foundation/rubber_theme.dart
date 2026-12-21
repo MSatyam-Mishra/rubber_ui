@@ -25,16 +25,36 @@ enum RubberScheme {
   honey('Honey', Color(0xFFD1913C), [Color(0xFFFFD194), Color(0xFFD1913C)]),
 
   /// Grapefruit, orange, lemon and lime into mint.
-  citrus('Citrus', Color(0xFFFE8944), [Color(0xFFE26C65), Color(0xFFFE8944), Color(0xFFFDAF3F), Color(0xFFFCD050), Color(0xFFD5E07A), Color(0xFF9BDCAA)]),
+  citrus('Citrus', Color(0xFFFE8944), [
+    Color(0xFFE26C65),
+    Color(0xFFFE8944),
+    Color(0xFFFDAF3F),
+    Color(0xFFFCD050),
+    Color(0xFFD5E07A),
+    Color(0xFF9BDCAA),
+  ]),
 
   /// Coral red into scarlet.
   scarlet('Scarlet', Color(0xFFE53935), [Color(0xFFE35D5B), Color(0xFFE53935)]),
 
   /// Coral into raspberry.
-  raspberry('Raspberry', Color(0xFFF83562), [Color(0xFFFF664F), Color(0xFFFF4859), Color(0xFFF83562), Color(0xFFBA346C), Color(0xFFA13469)]),
+  raspberry('Raspberry', Color(0xFFF83562), [
+    Color(0xFFFF664F),
+    Color(0xFFFF4859),
+    Color(0xFFF83562),
+    Color(0xFFBA346C),
+    Color(0xFFA13469),
+  ]),
 
   /// Coral, pink and lilac into sky blue.
-  sorbet('Sorbet', Color(0xFFFF6252), [Color(0xFFFF6252), Color(0xFFFF7B70), Color(0xFFFD9598), Color(0xFFE3BFD5), Color(0xFFB4D4F4), Color(0xFF5DB7F2)]),
+  sorbet('Sorbet', Color(0xFFFF6252), [
+    Color(0xFFFF6252),
+    Color(0xFFFF7B70),
+    Color(0xFFFD9598),
+    Color(0xFFE3BFD5),
+    Color(0xFFB4D4F4),
+    Color(0xFF5DB7F2),
+  ]),
 
   /// Pale pink into rose.
   blush('Blush', Color(0xFFEE9CA7), [Color(0xFFFFDDE1), Color(0xFFEE9CA7)]),
@@ -46,31 +66,85 @@ enum RubberScheme {
   berry('Berry', Color(0xFFDC2430), [Color(0xFFDC2430), Color(0xFF7B4397)]),
 
   /// Burgundy into orchid pink.
-  wine('Wine', Color(0xFFA94872), [Color(0xFF572A2E), Color(0xFF83344B), Color(0xFFA94872), Color(0xFFBA6297), Color(0xFFB47BAE)]),
+  wine('Wine', Color(0xFFA94872), [
+    Color(0xFF572A2E),
+    Color(0xFF83344B),
+    Color(0xFFA94872),
+    Color(0xFFBA6297),
+    Color(0xFFB47BAE),
+  ]),
 
   /// Soft violet into lilac.
-  orchid('Orchid', Color(0xFF966AA4), [Color(0xFF70487E), Color(0xFF80578F), Color(0xFF966AA4), Color(0xFFA97FB9), Color(0xFFB88FC9)]),
+  orchid('Orchid', Color(0xFF966AA4), [
+    Color(0xFF70487E),
+    Color(0xFF80578F),
+    Color(0xFF966AA4),
+    Color(0xFFA97FB9),
+    Color(0xFFB88FC9),
+  ]),
 
   /// Misty mauve into deep plum.
-  plum('Plum', Color(0xFF5F4B61), [Color(0xFFD0BFCE), Color(0xFFB09BAE), Color(0xFF8A7388), Color(0xFF5F4B61), Color(0xFF3A2D40), Color(0xFF1E1726)]),
+  plum('Plum', Color(0xFF5F4B61), [
+    Color(0xFFD0BFCE),
+    Color(0xFFB09BAE),
+    Color(0xFF8A7388),
+    Color(0xFF5F4B61),
+    Color(0xFF3A2D40),
+    Color(0xFF1E1726),
+  ]),
 
   /// Night purple into dusty rose.
-  dusk('Dusk', Color(0xFF6F3863), [Color(0xFF1E1028), Color(0xFF2D1738), Color(0xFF46234D), Color(0xFF6F3863), Color(0xFF9C607F), Color(0xFFC38D9E)]),
+  dusk('Dusk', Color(0xFF6F3863), [
+    Color(0xFF1E1028),
+    Color(0xFF2D1738),
+    Color(0xFF46234D),
+    Color(0xFF6F3863),
+    Color(0xFF9C607F),
+    Color(0xFFC38D9E),
+  ]),
 
   /// Near-black into deep violet.
-  amethyst('Amethyst', Color(0xFF4B0082), [Color(0xFF0B0014), Color(0xFF140025), Color(0xFF1F003E), Color(0xFF2E005B), Color(0xFF3E0172), Color(0xFF4B0082)]),
+  amethyst('Amethyst', Color(0xFF4B0082), [
+    Color(0xFF0B0014),
+    Color(0xFF140025),
+    Color(0xFF1F003E),
+    Color(0xFF2E005B),
+    Color(0xFF3E0172),
+    Color(0xFF4B0082),
+  ]),
 
   /// Indigo into sapphire blue.
   royal('Royal', Color(0xFF363795), [Color(0xFF363795), Color(0xFF005C97)]),
 
   /// Navy into electric cobalt.
-  cobalt('Cobalt', Color(0xFF024BFF), [Color(0xFF031852), Color(0xFF0028A5), Color(0xFF0039E4), Color(0xFF024BFF), Color(0xFF065EFE), Color(0xFF0B70FA)]),
+  cobalt('Cobalt', Color(0xFF024BFF), [
+    Color(0xFF031852),
+    Color(0xFF0028A5),
+    Color(0xFF0039E4),
+    Color(0xFF024BFF),
+    Color(0xFF065EFE),
+    Color(0xFF0B70FA),
+  ]),
 
   /// Navy through violet into white.
-  twilight('Twilight', Color(0xFF9E6EE5), [Color(0xFF071731), Color(0xFF162D61), Color(0xFF463D98), Color(0xFF9E6EE5), Color(0xFFD7D6EE), Color(0xFFF0F5FE)]),
+  twilight('Twilight', Color(0xFF9E6EE5), [
+    Color(0xFF071731),
+    Color(0xFF162D61),
+    Color(0xFF463D98),
+    Color(0xFF9E6EE5),
+    Color(0xFFD7D6EE),
+    Color(0xFFF0F5FE),
+  ]),
 
   /// The deep ocean floor up to shallow aqua.
-  deepSea('Deep Sea', Color(0xFF47C6CA), [Color(0xFF030712), Color(0xFF10233F), Color(0xFF194B6D), Color(0xFF1A8395), Color(0xFF47C6CA), Color(0xFFD9FFFF)]),
+  deepSea('Deep Sea', Color(0xFF47C6CA), [
+    Color(0xFF030712),
+    Color(0xFF10233F),
+    Color(0xFF194B6D),
+    Color(0xFF1A8395),
+    Color(0xFF47C6CA),
+    Color(0xFFD9FFFF),
+  ]),
 
   /// Sky blue into slate navy.
   harbor('Harbor', Color(0xFF3498DB), [Color(0xFF3498DB), Color(0xFF2C3E50)]),
@@ -88,7 +162,14 @@ enum RubberScheme {
   lagoon('Lagoon', Color(0xFF135058), [Color(0xFF135058), Color(0xFFF1F2B5)]),
 
   /// Bright lime into forest green.
-  fern('Fern', Color(0xFFA1E638), [Color(0xFFD2FD49), Color(0xFFA1E638), Color(0xFF61BB3D), Color(0xFF28823F), Color(0xFF115939), Color(0xFF0B3A2E)]),
+  fern('Fern', Color(0xFFA1E638), [
+    Color(0xFFD2FD49),
+    Color(0xFFA1E638),
+    Color(0xFF61BB3D),
+    Color(0xFF28823F),
+    Color(0xFF115939),
+    Color(0xFF0B3A2E),
+  ]),
 
   /// Charcoal into moss green.
   moss('Moss', Color(0xFF6A9113), [Color(0xFF141517), Color(0xFF6A9113)]),
@@ -97,16 +178,35 @@ enum RubberScheme {
   olive('Olive', Color(0xFF757519), [Color(0xFF757519), Color(0xFFCCCCB2)]),
 
   /// Sand into terracotta clay.
-  clay('Clay', Color(0xFF93726D), [Color(0xFFCDC3B8), Color(0xFFB9A79B), Color(0xFFAE978C), Color(0xFFA48880), Color(0xFF93726D)]),
+  clay('Clay', Color(0xFF93726D), [
+    Color(0xFFCDC3B8),
+    Color(0xFFB9A79B),
+    Color(0xFFAE978C),
+    Color(0xFFA48880),
+    Color(0xFF93726D),
+  ]),
 
   /// Warm stone into slate.
   slate('Slate', Color(0xFF304352), [Color(0xFFD7D2CC), Color(0xFF304352)]),
 
   /// Graphite greys.
-  graphite('Graphite', Color(0xFF131418), [Color(0xFF131418), Color(0xFF1E1F23), Color(0xFF2C2C2F), Color(0xFF36363A), Color(0xFF3D3D41)]),
+  graphite('Graphite', Color(0xFF131418), [
+    Color(0xFF131418),
+    Color(0xFF1E1F23),
+    Color(0xFF2C2C2F),
+    Color(0xFF36363A),
+    Color(0xFF3D3D41),
+  ]),
 
   /// Black into charcoal.
-  onyx('Onyx', Color(0xFF505050), [Color(0xFF000000), Color(0xFF010101), Color(0xFF0C0C0C), Color(0xFF282828), Color(0xFF3F3F3F), Color(0xFF505050)]);
+  onyx('Onyx', Color(0xFF505050), [
+    Color(0xFF000000),
+    Color(0xFF010101),
+    Color(0xFF0C0C0C),
+    Color(0xFF282828),
+    Color(0xFF3F3F3F),
+    Color(0xFF505050),
+  ]);
 
   const RubberScheme(this.label, this.seed, this.colors);
 
@@ -168,7 +268,12 @@ class RubberThemeData {
     RubberFinish finish = RubberFinish.glossy,
     String? fontFamily,
   }) {
-    final base = _generate(scheme.seed, scheme.accent, Brightness.light, primary: scheme.primary);
+    final base = _generate(
+      scheme.seed,
+      scheme.accent,
+      Brightness.light,
+      primary: scheme.primary,
+    );
     return base._finish(
       primary: primary,
       gradient: gradient,
@@ -195,7 +300,12 @@ class RubberThemeData {
     RubberFinish finish = RubberFinish.glossy,
     String? fontFamily,
   }) {
-    final base = _generate(scheme.seed, scheme.accent, Brightness.dark, primary: scheme.primary);
+    final base = _generate(
+      scheme.seed,
+      scheme.accent,
+      Brightness.dark,
+      primary: scheme.primary,
+    );
     return base._finish(
       primary: primary,
       gradient: gradient,
@@ -272,55 +382,91 @@ class RubberThemeData {
   static Color _readable(Color ink, Color page, double ratio) {
     double contrast(Color a, Color b) {
       final la = a.computeLuminance(), lb = b.computeLuminance();
-      return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+      return (la > lb ? la + 0.05 : lb + 0.05) /
+          (la > lb ? lb + 0.05 : la + 0.05);
     }
 
     final lighten = page.computeLuminance() < 0.18;
     var hsl = HSLColor.fromColor(ink);
     for (var i = 0; i < 40 && contrast(hsl.toColor(), page) < ratio; i++) {
-      hsl = hsl.withLightness((hsl.lightness + (lighten ? 0.015 : -0.015)).clamp(0.0, 1.0));
+      hsl = hsl.withLightness(
+        (hsl.lightness + (lighten ? 0.015 : -0.015)).clamp(0.0, 1.0),
+      );
     }
     return hsl.toColor();
   }
 
   /// Derives a whole palette from two colors. [primary] replaces the pastel
   /// accent rubber built from them (schemes pass their exact gradient).
-  static RubberThemeData _generate(Color seed, Color accent, Brightness brightness, {RubberColor? primary}) {
+  static RubberThemeData _generate(
+    Color seed,
+    Color accent,
+    Brightness brightness, {
+    RubberColor? primary,
+  }) {
     final s = HSLColor.fromColor(seed);
     // A grey accent has no hue of its own: borrow the seed's.
-    final a = HSLColor.fromColor(accent).saturation < 0.15 ? s : HSLColor.fromColor(accent);
+    final a = HSLColor.fromColor(accent).saturation < 0.15
+        ? s
+        : HSLColor.fromColor(accent);
     final h = s.hue;
     // A greyish seed keeps the whole theme greyish.
     final chroma = s.saturation;
     Color tone(double hue, double saturation, double lightness) =>
-        HSLColor.fromAHSL(1, hue % 360, (saturation * chroma).clamp(0.0, 1.0), lightness.clamp(0.0, 1.0)).toColor();
-    Color pastel(HSLColor c, double dh, double lightness) =>
-        HSLColor.fromAHSL(1, (c.hue + dh) % 360, c.saturation, lightness).toColor();
+        HSLColor.fromAHSL(
+          1,
+          hue % 360,
+          (saturation * chroma).clamp(0.0, 1.0),
+          lightness.clamp(0.0, 1.0),
+        ).toColor();
+    Color pastel(HSLColor c, double dh, double lightness) => HSLColor.fromAHSL(
+      1,
+      (c.hue + dh) % 360,
+      c.saturation,
+      lightness,
+    ).toColor();
 
     final dark = brightness == Brightness.dark;
     // Yellows and oranges go olive and brown in the dark, so the night page
     // and its surfaces carry less of them.
     final night = dark && h >= 30 && h <= 85 ? 0.5 : 1.0;
-    Color shade(double hue, double saturation, double lightness) => tone(hue, saturation * night, lightness);
+    Color shade(double hue, double saturation, double lightness) =>
+        tone(hue, saturation * night, lightness);
     final foreground = dark ? tone(h, 1, 0.96) : tone(h, 0.5, 0.15);
     // The accent rubber is the same in both modes: seed, accent, then a
     // lighter step of each, for an iridescent sweep.
-    final accentRubber = primary ??
+    final accentRubber =
+        primary ??
         RubberColor(
-          colors: [pastel(s, 0, 0.8), pastel(a, 0, 0.79), pastel(s, 22, 0.86), pastel(a, -18, 0.84)],
+          colors: [
+            pastel(s, 0, 0.8),
+            pastel(a, 0, 0.79),
+            pastel(s, 22, 0.86),
+            pastel(a, -18, 0.84),
+          ],
           rim: tone(h, 0.8, 0.97),
           deep: tone(h, 0.55, 0.36),
           on: tone(h, 0.6, 0.14),
         );
     final surface = dark
         ? RubberColor(
-            colors: [shade(h, 0.4, 0.245), shade(h + 22, 0.42, 0.235), shade(a.hue, 0.4, 0.25), shade(h - 20, 0.4, 0.245)],
+            colors: [
+              shade(h, 0.4, 0.245),
+              shade(h + 22, 0.42, 0.235),
+              shade(a.hue, 0.4, 0.25),
+              shade(h - 20, 0.4, 0.245),
+            ],
             rim: tone(h, 1, 0.86),
             deep: const Color(0xFF000000),
             on: foreground,
           )
         : RubberColor(
-            colors: [tone(h, 0.8, 0.985), tone(h + 25, 0.8, 0.965), tone(a.hue, 0.8, 0.97), tone(h - 20, 0.8, 0.98)],
+            colors: [
+              tone(h, 0.8, 0.985),
+              tone(h + 25, 0.8, 0.965),
+              tone(a.hue, 0.8, 0.97),
+              tone(h - 20, 0.8, 0.98),
+            ],
             rim: const Color(0xFFFFFFFF),
             deep: tone(h, 0.35, 0.52),
             on: foreground,
@@ -328,13 +474,23 @@ class RubberThemeData {
           );
     final secondary = dark
         ? RubberColor(
-            colors: [shade(h, 0.4, 0.34), shade(h + 22, 0.42, 0.33), shade(a.hue, 0.38, 0.33), shade(h - 20, 0.38, 0.34)],
+            colors: [
+              shade(h, 0.4, 0.34),
+              shade(h + 22, 0.42, 0.33),
+              shade(a.hue, 0.38, 0.33),
+              shade(h - 20, 0.38, 0.34),
+            ],
             rim: tone(h, 1, 0.89),
             deep: const Color(0xFF000000),
             on: tone(h, 1, 0.97),
           )
         : RubberColor(
-            colors: [tone(h, 0.85, 0.92), tone(h + 22, 0.85, 0.9), tone(a.hue, 0.85, 0.93), tone(h - 18, 0.85, 0.93)],
+            colors: [
+              tone(h, 0.85, 0.92),
+              tone(h + 22, 0.85, 0.9),
+              tone(a.hue, 0.85, 0.93),
+              tone(h - 18, 0.85, 0.93),
+            ],
             rim: const Color(0xFFFFFFFF),
             deep: tone(h, 0.35, 0.46),
             on: tone(h, 0.5, 0.2),
@@ -346,7 +502,11 @@ class RubberThemeData {
       foreground: foreground,
       // Yellows and greens look lighter at the same lightness, so step the
       // muted ink until it still reads against the page.
-      mutedForeground: _readable(dark ? tone(h, 0.27, 0.68) : tone(h, 0.2, 0.46), background, 4.8),
+      mutedForeground: _readable(
+        dark ? tone(h, 0.27, 0.68) : tone(h, 0.2, 0.46),
+        background,
+        4.8,
+      ),
       primary: accentRubber,
       secondary: secondary,
       surface: surface,
@@ -355,7 +515,9 @@ class RubberThemeData {
       warning: RubberColor.honey,
       destructive: RubberColor.cherry,
       focusRing: dark ? tone(h, 1, 0.83) : tone(h, 1, 0.74),
-      barrierColor: dark ? tone(h, 0.4, 0.03).withValues(alpha: 0.65) : foreground.withValues(alpha: 0.35),
+      barrierColor: dark
+          ? tone(h, 0.4, 0.03).withValues(alpha: 0.65)
+          : foreground.withValues(alpha: 0.35),
     );
   }
 
@@ -412,13 +574,13 @@ class RubberThemeData {
   bool get glow => brightness == Brightness.dark;
 
   TextStyle get textStyle => TextStyle(
-        fontFamily: fontFamily,
-        fontSize: 14,
-        height: 1.45,
-        color: foreground,
-        fontWeight: FontWeight.w400,
-        decoration: TextDecoration.none,
-      );
+    fontFamily: fontFamily,
+    fontSize: 14,
+    height: 1.45,
+    color: foreground,
+    fontWeight: FontWeight.w400,
+    decoration: TextDecoration.none,
+  );
 
   RubberTypography get typography => RubberTypography._(this);
 
@@ -493,8 +655,26 @@ class RubberThemeData {
       other.fontFamily == fontFamily;
 
   @override
-  int get hashCode => Object.hash(brightness, background, foreground, mutedForeground, primary, secondary, surface, info,
-      success, warning, destructive, focusRing, barrierColor, radius, wobble, alive, Object.hash(texture, finish, gradient), fontFamily);
+  int get hashCode => Object.hash(
+    brightness,
+    background,
+    foreground,
+    mutedForeground,
+    primary,
+    secondary,
+    surface,
+    info,
+    success,
+    warning,
+    destructive,
+    focusRing,
+    barrierColor,
+    radius,
+    wobble,
+    alive,
+    Object.hash(texture, finish, gradient),
+    fontFamily,
+  );
 }
 
 /// Basic text styles derived from a [RubberThemeData].
@@ -504,14 +684,33 @@ class RubberTypography {
 
   TextStyle get _base => _t.textStyle;
 
-  TextStyle get h1 => _base.copyWith(fontSize: 40, height: 1.1, fontWeight: FontWeight.w800, letterSpacing: -1.0);
-  TextStyle get h2 => _base.copyWith(fontSize: 28, height: 1.2, fontWeight: FontWeight.w700, letterSpacing: -0.5);
-  TextStyle get h3 => _base.copyWith(fontSize: 22, height: 1.25, fontWeight: FontWeight.w700, letterSpacing: -0.3);
-  TextStyle get h4 => _base.copyWith(fontSize: 18, height: 1.3, fontWeight: FontWeight.w700);
-  TextStyle get lead => _base.copyWith(fontSize: 17, height: 1.5, color: _t.mutedForeground);
+  TextStyle get h1 => _base.copyWith(
+    fontSize: 40,
+    height: 1.1,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1.0,
+  );
+  TextStyle get h2 => _base.copyWith(
+    fontSize: 28,
+    height: 1.2,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.5,
+  );
+  TextStyle get h3 => _base.copyWith(
+    fontSize: 22,
+    height: 1.25,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.3,
+  );
+  TextStyle get h4 =>
+      _base.copyWith(fontSize: 18, height: 1.3, fontWeight: FontWeight.w700);
+  TextStyle get lead =>
+      _base.copyWith(fontSize: 17, height: 1.5, color: _t.mutedForeground);
   TextStyle get body => _base;
-  TextStyle get large => _base.copyWith(fontSize: 16, fontWeight: FontWeight.w600);
-  TextStyle get small => _base.copyWith(fontSize: 12.5, fontWeight: FontWeight.w500, height: 1.3);
+  TextStyle get large =>
+      _base.copyWith(fontSize: 16, fontWeight: FontWeight.w600);
+  TextStyle get small =>
+      _base.copyWith(fontSize: 12.5, fontWeight: FontWeight.w500, height: 1.3);
   TextStyle get muted => _base.copyWith(color: _t.mutedForeground);
 }
 
@@ -522,11 +721,13 @@ class RubberTheme extends InheritedTheme {
   final RubberThemeData data;
 
   static RubberThemeData of(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<RubberTheme>()?.data ?? RubberThemeData.fallback;
+    return context.dependOnInheritedWidgetOfExactType<RubberTheme>()?.data ??
+        RubberThemeData.fallback;
   }
 
   @override
-  Widget wrap(BuildContext context, Widget child) => RubberTheme(data: data, child: child);
+  Widget wrap(BuildContext context, Widget child) =>
+      RubberTheme(data: data, child: child);
 
   @override
   bool updateShouldNotify(RubberTheme oldWidget) => data != oldWidget.data;

@@ -4,7 +4,12 @@ import 'package:rubber_ui/rubber_ui.dart';
 /// One page of the gallery.
 @immutable
 class Demo {
-  const Demo({required this.name, required this.group, required this.description, required this.builder});
+  const Demo({
+    required this.name,
+    required this.group,
+    required this.description,
+    required this.builder,
+  });
 
   /// Component name, e.g. `Button`.
   final String name;
@@ -24,7 +29,12 @@ class Demo {
 
 /// A titled block on a demo page.
 class DemoSection extends StatelessWidget {
-  const DemoSection({super.key, required this.title, this.description, required this.child});
+  const DemoSection({
+    super.key,
+    required this.title,
+    this.description,
+    required this.child,
+  });
 
   final String title;
   final String? description;
@@ -57,7 +67,11 @@ class DemoSection extends StatelessWidget {
 /// Lets an app that embeds the demos (the documentation site) render every
 /// [DemoSection] below it its own way, e.g. with a Preview / Code switch.
 class DemoSectionHost extends InheritedWidget {
-  const DemoSectionHost({super.key, required this.builder, required super.child});
+  const DemoSectionHost({
+    super.key,
+    required this.builder,
+    required super.child,
+  });
 
   final Widget Function(BuildContext context, DemoSection section) builder;
 
@@ -65,7 +79,8 @@ class DemoSectionHost extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<DemoSectionHost>();
 
   @override
-  bool updateShouldNotify(DemoSectionHost oldWidget) => oldWidget.builder != builder;
+  bool updateShouldNotify(DemoSectionHost oldWidget) =>
+      oldWidget.builder != builder;
 }
 
 /// Lays demo widgets out in a wrapping row with consistent spacing.
@@ -95,7 +110,13 @@ class DemoCaption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
-    return Text(text, style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400));
+    return Text(
+      text,
+      style: theme.typography.small.copyWith(
+        color: theme.mutedForeground,
+        fontWeight: FontWeight.w400,
+      ),
+    );
   }
 }
 
@@ -117,12 +138,17 @@ final RubberTexture heartsTexture = RubberTexture.custom((canvas, ctx) {
   final w = ctx.size.width, h = ctx.size.height;
   const gap = 24.0;
   final rise = (ctx.time * 7) % (gap * 2);
-  final paint = Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: (ctx.darkRubber ? 0.3 : 0.6) * ctx.strength);
+  final paint = Paint()
+    ..color = const Color(0xFFFFFFFF)
+        .withValues(alpha: (ctx.darkRubber ? 0.3 : 0.6) * ctx.strength);
   var row = 0;
   for (var y = -rise; y < h + gap; y += gap, row++) {
     final xo = row.isOdd ? gap / 2 : 0.0;
     for (var x = xo - gap; x < w + gap; x += gap) {
-      canvas.drawPath(_heartPath(Offset(x + ctx.tilt.dx * 2, y + ctx.tilt.dy * 2), 4.5), paint);
+      canvas.drawPath(
+        _heartPath(Offset(x + ctx.tilt.dx * 2, y + ctx.tilt.dy * 2), 4.5),
+        paint,
+      );
     }
   }
 });
@@ -130,8 +156,22 @@ final RubberTexture heartsTexture = RubberTexture.custom((canvas, ctx) {
 Path _heartPath(Offset c, double s) {
   return Path()
     ..moveTo(c.dx, c.dy + s)
-    ..cubicTo(c.dx - s * 1.6, c.dy, c.dx - s * 0.9, c.dy - s * 1.4, c.dx, c.dy - s * 0.45)
-    ..cubicTo(c.dx + s * 0.9, c.dy - s * 1.4, c.dx + s * 1.6, c.dy, c.dx, c.dy + s)
+    ..cubicTo(
+      c.dx - s * 1.6,
+      c.dy,
+      c.dx - s * 0.9,
+      c.dy - s * 1.4,
+      c.dx,
+      c.dy - s * 0.45,
+    )
+    ..cubicTo(
+      c.dx + s * 0.9,
+      c.dy - s * 1.4,
+      c.dx + s * 1.6,
+      c.dy,
+      c.dx,
+      c.dy + s,
+    )
     ..close();
 }
 
@@ -149,10 +189,10 @@ final List<(String, RubberTexture)> textureChoices = [
 ];
 
 String finishName(RubberFinish f) => switch (f) {
-      RubberFinish.glossy => 'Glossy',
-      RubberFinish.satin => 'Satin',
-      RubberFinish.matte => 'Matte',
-    };
+  RubberFinish.glossy => 'Glossy',
+  RubberFinish.satin => 'Satin',
+  RubberFinish.matte => 'Matte',
+};
 
 /// Lets a gallery page read and change the gallery-wide color settings.
 class ShowcaseControls extends InheritedWidget {
@@ -196,9 +236,19 @@ class ColorSwatchDot extends StatelessWidget {
         color: solid ? color.colors.first : null,
         gradient: solid
             ? null
-            : LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: color.colors),
+            : LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: color.colors,
+              ),
         border: Border.all(color: color.rim.withValues(alpha: 0.9), width: 1.2),
-        boxShadow: [BoxShadow(color: color.deep.withValues(alpha: 0.35), blurRadius: 3, offset: const Offset(0, 1))],
+        boxShadow: [
+          BoxShadow(
+            color: color.deep.withValues(alpha: 0.35),
+            blurRadius: 3,
+            offset: const Offset(0, 1),
+          ),
+        ],
       ),
     );
   }

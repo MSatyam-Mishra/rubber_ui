@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
@@ -117,7 +118,10 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
 
   T? get _current => widget.value ?? _internal;
 
-  FocusNode _node(T value) => _nodes.putIfAbsent(value, () => FocusNode(debugLabel: 'RubberTab $value'));
+  FocusNode _node(T value) => _nodes.putIfAbsent(
+    value,
+    () => FocusNode(debugLabel: 'RubberTab $value'),
+  );
 
   @override
   void didUpdateWidget(RubberTabs<T> oldWidget) {
@@ -129,7 +133,11 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
       return true;
     });
     // Changed from outside (not by a tap here): wobble the blob too.
-    if (oldWidget.value != widget.value && widget.value != null && widget.value != _requested) _blob.jiggle(0.45);
+    if (oldWidget.value != widget.value &&
+        widget.value != null &&
+        widget.value != _requested) {
+      _blob.jiggle(0.45);
+    }
     _requested = null;
   }
 
@@ -157,7 +165,9 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
     final node = _node(item.value)..requestFocus();
     // Bring the tab into view when the list scrolls.
     final tabContext = node.context;
-    final scrollable = tabContext == null ? null : Scrollable.maybeOf(tabContext, axis: Axis.horizontal);
+    final scrollable = tabContext == null
+        ? null
+        : Scrollable.maybeOf(tabContext, axis: Axis.horizontal);
     final box = tabContext?.findRenderObject();
     if (scrollable != null && box != null && box.attached) {
       scrollable.position.ensureVisible(
@@ -172,7 +182,9 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
   int get _focusedIndex {
     final items = widget.items;
     final focused = items.indexWhere((i) => _nodes[i.value]?.hasFocus ?? false);
-    return focused >= 0 ? focused : items.indexWhere((i) => i.value == _current);
+    return focused >= 0
+        ? focused
+        : items.indexWhere((i) => i.value == _current);
   }
 
   void _step(int delta) {
@@ -204,10 +216,14 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
     final color = widget.color ?? theme.primary;
     final current = _current;
     final line = widget.variant == RubberTabsVariant.line;
-    final currentItem = widget.items.where((i) => i.value == current).firstOrNull;
+    final currentItem = widget.items
+        .where((i) => i.value == current)
+        .firstOrNull;
     // Roving focus: only the active tab is a Tab stop (or the first enabled
     // one when the active tab is unusable).
-    final rovingValue = currentItem != null && currentItem.enabled ? current : _firstEnabled;
+    final rovingValue = currentItem != null && currentItem.enabled
+        ? current
+        : _firstEnabled;
 
     final tabs = <Widget>[];
     for (final item in widget.items) {
@@ -220,11 +236,16 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
         activeInk: color.on,
         onSelect: () => _activate(item),
       );
-      if (!line) tab = RubberIndicatorTarget(id: _TabId(item.value), child: tab);
+      if (!line) {
+        tab = RubberIndicatorTarget(id: _TabId(item.value), child: tab);
+      }
       tabs.add(widget.expand ? Expanded(child: tab) : tab);
     }
 
-    Widget list = Row(mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min, children: tabs);
+    Widget list = Row(
+      mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
+      children: tabs,
+    );
     final active = currentItem == null ? null : _TabId(current);
     if (line) {
       list = RubberIndicator(
@@ -255,7 +276,12 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
       );
     }
 
-    list = Semantics(role: SemanticsRole.tabBar, container: true, explicitChildNodes: true, child: list);
+    list = Semantics(
+      role: SemanticsRole.tabBar,
+      container: true,
+      explicitChildNodes: true,
+      child: list,
+    );
     if (!widget.expand) {
       // Too many tabs for the width: let the list scroll sideways.
       final inner = list;
@@ -263,7 +289,8 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
         builder: (context, constraints) {
           if (!constraints.hasBoundedWidth) return inner;
           return ScrollConfiguration(
-            behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+            behavior: ScrollConfiguration.of(context)
+                .copyWith(scrollbars: false),
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,
@@ -283,14 +310,18 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
       },
       child: Actions(
         actions: <Type, Action<Intent>>{
-          _TabsStepIntent: CallbackAction<_TabsStepIntent>(onInvoke: (i) {
-            _step(i.delta);
-            return null;
-          }),
-          _TabsEdgeIntent: CallbackAction<_TabsEdgeIntent>(onInvoke: (i) {
-            _edge(i.last);
-            return null;
-          }),
+          _TabsStepIntent: CallbackAction<_TabsStepIntent>(
+            onInvoke: (i) {
+              _step(i.delta);
+              return null;
+            },
+          ),
+          _TabsEdgeIntent: CallbackAction<_TabsEdgeIntent>(
+            onInvoke: (i) {
+              _edge(i.last);
+              return null;
+            },
+          ),
         },
         child: list,
       ),
@@ -302,7 +333,9 @@ class _RubberTabsState<T> extends State<RubberTabs<T>> {
 
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: widget.expand ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
+      crossAxisAlignment: widget.expand
+          ? CrossAxisAlignment.stretch
+          : CrossAxisAlignment.start,
       children: [
         list,
         SizedBox(height: widget.contentGap),
@@ -367,14 +400,22 @@ class _RubberTabState<T> extends State<_RubberTab<T>> {
 
     Widget label = AnimatedDefaultTextStyle(
       duration: const Duration(milliseconds: 180),
-      style: theme.textStyle.copyWith(fontSize: 14, height: 1.3, fontWeight: FontWeight.w600, color: ink),
+      style: theme.textStyle.copyWith(
+        fontSize: 14,
+        height: 1.3,
+        fontWeight: FontWeight.w600,
+        color: ink,
+      ),
       child: item.label,
     );
     if (item.icon != null) {
       label = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconTheme.merge(data: IconThemeData(size: 16, color: ink), child: item.icon!),
+          IconTheme.merge(
+            data: IconThemeData(size: 16, color: ink),
+            child: item.icon!,
+          ),
           const SizedBox(width: 7),
           Flexible(child: label),
         ],
@@ -384,9 +425,15 @@ class _RubberTabState<T> extends State<_RubberTab<T>> {
 
     final radius = math.max(4.0, theme.radius - 4);
     Widget tab = CustomPaint(
-      foregroundPainter: _FocusRingPainter(visible: _focused, color: theme.focusRing, radius: radius),
+      foregroundPainter: _FocusRingPainter(
+        visible: _focused,
+        color: theme.focusRing,
+        radius: radius,
+      ),
       child: Padding(
-        padding: widget.line ? const EdgeInsets.fromLTRB(14, 8, 14, 14) : const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: widget.line
+            ? const EdgeInsets.fromLTRB(14, 8, 14, 14)
+            : const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: label,
       ),
     );
@@ -404,7 +451,10 @@ class _RubberTabState<T> extends State<_RubberTab<T>> {
               heightFactor: 1,
               child: FractionallySizedBox(
                 widthFactor: 0.6,
-                child: RubberIndicatorTarget(id: _TabId(item.value), child: const SizedBox(height: 5)),
+                child: RubberIndicatorTarget(
+                  id: _TabId(item.value),
+                  child: const SizedBox(height: 5),
+                ),
               ),
             ),
           ),
@@ -422,19 +472,23 @@ class _RubberTabState<T> extends State<_RubberTab<T>> {
         child: FocusableActionDetector(
           focusNode: widget.focusNode,
           enabled: enabled,
-          mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+          mouseCursor: enabled
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.forbidden,
           onShowFocusHighlight: (v) => setState(() => _focused = v),
           onShowHoverHighlight: (v) => setState(() => _hovered = v),
           actions: <Type, Action<Intent>>{
-            ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-              widget.onSelect();
-              return null;
-            }),
+            ActivateIntent: CallbackAction<ActivateIntent>(
+              onInvoke: (_) {
+                widget.onSelect();
+                return null;
+              },
+            ),
           },
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: enabled ? widget.onSelect : null,
-            child: Opacity(opacity: enabled ? 1 : 0.45, child: tab),
+            child: RubberFade(opacity: enabled ? 1 : 0.45, child: tab),
           ),
         ),
       ),
@@ -444,7 +498,11 @@ class _RubberTabState<T> extends State<_RubberTab<T>> {
 
 /// A soft rounded focus ring painted around a tab (cheaper than a body).
 class _FocusRingPainter extends CustomPainter {
-  _FocusRingPainter({required this.visible, required this.color, required this.radius});
+  _FocusRingPainter({
+    required this.visible,
+    required this.color,
+    required this.radius,
+  });
 
   final bool visible;
   final Color color;
@@ -453,7 +511,10 @@ class _FocusRingPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (!visible) return;
-    final r = RRect.fromRectAndRadius((Offset.zero & size).deflate(1), Radius.circular(radius));
+    final r = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(1),
+      Radius.circular(radius),
+    );
     canvas.drawRRect(
       r.inflate(1.5),
       Paint()
@@ -472,7 +533,8 @@ class _FocusRingPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FocusRingPainter old) => old.visible != visible || old.color != color || old.radius != radius;
+  bool shouldRepaint(_FocusRingPainter old) =>
+      old.visible != visible || old.color != color || old.radius != radius;
 }
 
 /// The groove the line variant's tabs stand on.
@@ -490,7 +552,9 @@ class _BaselinePainter extends CustomPainter {
       Paint()
         ..strokeWidth = 1.6
         ..strokeCap = StrokeCap.round
-        ..color = theme.glow ? const Color(0xB3000000) : theme.surface.deep.withValues(alpha: 0.3),
+        ..color = theme.glow
+            ? const Color(0xB3000000)
+            : theme.surface.deep.withValues(alpha: 0.3),
     );
     canvas.drawLine(
       Offset(0, y + 1.3),
@@ -498,7 +562,9 @@ class _BaselinePainter extends CustomPainter {
       Paint()
         ..strokeWidth = 1.1
         ..strokeCap = StrokeCap.round
-        ..color = theme.glow ? theme.surface.rim.withValues(alpha: 0.14) : const Color(0xE6FFFFFF),
+        ..color = theme.glow
+            ? theme.surface.rim.withValues(alpha: 0.14)
+            : const Color(0xE6FFFFFF),
     );
   }
 
@@ -517,7 +583,8 @@ class _RubberTabsPanel extends StatefulWidget {
   State<_RubberTabsPanel> createState() => _RubberTabsPanelState();
 }
 
-class _RubberTabsPanelState extends State<_RubberTabsPanel> with SingleTickerProviderStateMixin {
+class _RubberTabsPanelState extends State<_RubberTabsPanel>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -527,7 +594,8 @@ class _RubberTabsPanelState extends State<_RubberTabsPanel> with SingleTickerPro
   @override
   void didUpdateWidget(_RubberTabsPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.valueKey != widget.valueKey && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
+    if (oldWidget.valueKey != widget.valueKey &&
+        !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
       _c.forward(from: 0);
     }
   }
@@ -553,16 +621,20 @@ class _RubberTabsPanelState extends State<_RubberTabsPanel> with SingleTickerPro
           final sx = 1 + 0.025 * ring;
           final sy = 1 - 0.055 * ring;
           final dy = 6 * (1 - Curves.easeOutCubic.transform(t));
-          return Opacity(
+          return RubberFade(
             opacity: math.min(1, t * 4),
             child: Transform(
               alignment: Alignment.topCenter,
-              transform: Matrix4.diagonal3Values(sx, sy, 1)..setTranslationRaw(0, dy, 0),
+              transform: Matrix4.diagonal3Values(sx, sy, 1)
+                ..setTranslationRaw(0, dy, 0),
               child: child,
             ),
           );
         },
-        child: KeyedSubtree(key: ValueKey<Object>(widget.valueKey), child: widget.child),
+        child: KeyedSubtree(
+          key: ValueKey<Object>(widget.valueKey),
+          child: widget.child,
+        ),
       ),
     );
   }

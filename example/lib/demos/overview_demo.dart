@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo overviewDemo = Demo(
   name: 'Overview',
   group: 'Getting started',
-  description: 'Squishy, wobbly rubber components for Flutter. Every surface is a soft body: hover it, press it, '
+  description:
+      'Squishy, wobbly rubber components for Flutter. Every surface is a soft body: hover it, press it, '
       'drag an edge outward and let go. The switches above re-skin every page.',
   builder: _build,
 );
@@ -17,7 +18,8 @@ Widget _build(BuildContext context) {
     children: [
       DemoSection(
         title: 'Textures & finishes',
-        description: 'The pattern inside the rubber can be anything: pick a built-in, configure one, layer several, '
+        description:
+            'The pattern inside the rubber can be anything: pick a built-in, configure one, layer several, '
             'or paint your own. Each finish changes how shiny the rubber is.',
         child: _TexturesDemo(),
       ),
@@ -62,7 +64,11 @@ class _TexturesDemo extends StatelessWidget {
                       alignment: Alignment.bottomLeft,
                       child: Text(
                         textureChoices[i].$1,
-                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5, height: 1.2),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12.5,
+                          height: 1.2,
+                        ),
                       ),
                     ),
                   ),
@@ -89,8 +95,14 @@ class _MaterialsDemo extends StatelessWidget {
       ('Cherry', RubberColor.cherry),
       ('Grape', RubberColor.grape),
       ('Bubblegum', RubberColor.bubblegum),
-      ('Two-tone: peach / sky', RubberColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF))),
-      ('Two-tone: mint / violet', RubberColor.twoTone(const Color(0xFF9CF2D3), const Color(0xFFB59CFF))),
+      (
+        'Two-tone: peach / sky',
+        RubberColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF)),
+      ),
+      (
+        'Two-tone: mint / violet',
+        RubberColor.twoTone(const Color(0xFF9CF2D3), const Color(0xFFB59CFF)),
+      ),
       ('From seed: teal', RubberColor.fromSeed(const Color(0xFF39C6B5))),
     ];
     return Wrap(
@@ -106,7 +118,14 @@ class _MaterialsDemo extends StatelessWidget {
               padding: const EdgeInsets.all(14),
               child: Align(
                 alignment: Alignment.bottomLeft,
-                child: Text(name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, height: 1.2)),
+                child: Text(
+                  name,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    height: 1.2,
+                  ),
+                ),
               ),
             ),
           ),

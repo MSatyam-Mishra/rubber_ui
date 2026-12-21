@@ -33,17 +33,22 @@ class RubberPopover extends StatelessWidget {
     this.onOpen,
     this.onClose,
     this.autofocus = true,
-  }) : assert(content != null || contentBuilder != null, 'Give content or contentBuilder.');
+  }) : assert(
+         content != null || contentBuilder != null,
+         'Give content or contentBuilder.',
+       );
 
   /// Builds the trigger; call `controller.toggle()` from it.
-  final Widget Function(BuildContext context, MenuController controller) builder;
+  final Widget Function(BuildContext context, MenuController controller)
+  builder;
 
   /// What goes inside the panel.
   final Widget? content;
 
   /// Builds the panel content with the popover's controller, so the content
   /// can close it (e.g. a menu of actions). Used instead of [content].
-  final Widget Function(BuildContext context, MenuController controller)? contentBuilder;
+  final Widget Function(BuildContext context, MenuController controller)?
+  contentBuilder;
   final MenuController? controller;
   final RubberSide side;
   final RubberAlign align;

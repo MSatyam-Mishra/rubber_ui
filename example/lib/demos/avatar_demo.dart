@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo avatarDemo = Demo(
   name: 'Avatar',
   group: 'Display',
-  description: 'An image element with a fallback for representing the user. Images are encased in rubber; '
+  description:
+      'An image element with a fallback for representing the user. Images are encased in rubber; '
       'initials sit on rubber discs.',
   builder: _build,
 );
@@ -20,8 +21,16 @@ Widget _build(BuildContext context) {
         child: DemoWrap(
           spacing: 18,
           children: [
-            RubberAvatar(image: NetworkImage('https://github.com/flutter.png'), name: 'Flutter', size: 72),
-            RubberAvatar(image: NetworkImage('https://github.com/dart-lang.png'), name: 'Dart', size: 60),
+            RubberAvatar(
+              image: NetworkImage('https://github.com/flutter.png'),
+              name: 'Flutter',
+              size: 72,
+            ),
+            RubberAvatar(
+              image: NetworkImage('https://github.com/dart-lang.png'),
+              name: 'Dart',
+              size: 60,
+            ),
             RubberAvatar(name: 'Ada Lovelace', size: 56),
             RubberAvatar(name: 'Grace Hopper', size: 48),
             RubberAvatar(name: 'Alan Turing', size: 40),
@@ -31,7 +40,8 @@ Widget _build(BuildContext context) {
       ),
       DemoSection(
         title: 'Group',
-        description: 'Hover the group to spread it. Shows at most 5 and a +N bubble.',
+        description:
+            'Hover the group to spread it. Shows at most 5 and a +N bubble.',
         child: Align(
           alignment: Alignment.centerLeft,
           child: RubberAvatarGroup(

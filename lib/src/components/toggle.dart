@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -38,7 +39,10 @@ class RubberToggle extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
     this.semanticLabel,
-  }) : assert(icon != null || label != null, 'A toggle needs an icon or a label.');
+  }) : assert(
+         icon != null || label != null,
+         'A toggle needs an icon or a label.',
+       );
 
   final bool pressed;
 
@@ -62,15 +66,35 @@ class RubberToggle extends StatefulWidget {
 }
 
 /// Sizes shared by toggles.
-({double height, double padding, double icon, double font, double gap}) _metrics(RubberToggleSize size) {
+({double height, double padding, double icon, double font, double gap})
+_metrics(RubberToggleSize size) {
   return switch (size) {
-    RubberToggleSize.sm => (height: 32.0, padding: 9.0, icon: 15.0, font: 13.0, gap: 6.0),
-    RubberToggleSize.md => (height: 38.0, padding: 11.0, icon: 16.0, font: 14.0, gap: 7.0),
-    RubberToggleSize.lg => (height: 44.0, padding: 14.0, icon: 18.0, font: 15.0, gap: 8.0),
+    RubberToggleSize.sm => (
+      height: 32.0,
+      padding: 9.0,
+      icon: 15.0,
+      font: 13.0,
+      gap: 6.0,
+    ),
+    RubberToggleSize.md => (
+      height: 38.0,
+      padding: 11.0,
+      icon: 16.0,
+      font: 14.0,
+      gap: 7.0,
+    ),
+    RubberToggleSize.lg => (
+      height: 44.0,
+      padding: 14.0,
+      icon: 18.0,
+      font: 15.0,
+      gap: 8.0,
+    ),
   };
 }
 
-class _RubberToggleState extends State<RubberToggle> with TickerProviderStateMixin {
+class _RubberToggleState extends State<RubberToggle>
+    with TickerProviderStateMixin {
   late final AnimationController _on = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 200),
@@ -126,22 +150,37 @@ class _RubberToggleState extends State<RubberToggle> with TickerProviderStateMix
     final onColor = widget.color ?? theme.primary;
 
     Widget content;
-    final icon = widget.icon == null ? null : IconTheme.merge(data: IconThemeData(size: m.icon), child: widget.icon!);
+    final icon = widget.icon == null
+        ? null
+        : IconTheme.merge(
+            data: IconThemeData(size: m.icon),
+            child: widget.icon!,
+          );
     final label = widget.label == null
         ? null
         : DefaultTextStyle.merge(
-            style: TextStyle(fontSize: m.font, fontWeight: FontWeight.w600, height: 1.2),
+            style: TextStyle(
+              fontSize: m.font,
+              fontWeight: FontWeight.w600,
+              height: 1.2,
+            ),
             child: widget.label!,
           );
     if (icon != null && label != null) {
       content = Row(
         mainAxisSize: MainAxisSize.min,
-        children: [icon, SizedBox(width: m.gap), Flexible(child: label)],
+        children: [
+          icon,
+          SizedBox(width: m.gap),
+          Flexible(child: label),
+        ],
       );
     } else {
       content = icon ?? label!;
     }
-    final padding = EdgeInsets.symmetric(horizontal: iconOnly ? (m.height - m.icon) / 2 : m.padding);
+    final padding = EdgeInsets.symmetric(
+      horizontal: iconOnly ? (m.height - m.icon) / 2 : m.padding,
+    );
     content = ConstrainedBox(
       constraints: BoxConstraints(
         minWidth: math.max(0, m.height - padding.horizontal),
@@ -159,14 +198,17 @@ class _RubberToggleState extends State<RubberToggle> with TickerProviderStateMix
         final opacity = rest + (1 - rest) * t;
         final v = _pop.value;
         // The pop: a quick swell past full size that rings down.
-        final scale = _pop.isAnimating ? 1 + 0.22 * math.sin(v * 13) * math.exp(-5.5 * v) : 1.0;
+        final scale = _pop.isAnimating
+            ? 1 + 0.22 * math.sin(v * 13) * math.exp(-5.5 * v)
+            : 1.0;
         return Transform.scale(
           scale: scale,
           child: RubberBody(
             controller: _body,
             color: RubberColor.lerp(offColor, onColor, t),
             padding: padding,
-            borderRadius: theme.radius * (widget.size == RubberToggleSize.sm ? 0.6 : 0.7),
+            borderRadius:
+                theme.radius * (widget.size == RubberToggleSize.sm ? 0.6 : 0.7),
             texture: t > 0.5 ? null : RubberTexture.none,
             elevation: outline ? 0.55 + 0.45 * t : opacity,
             interactive: _enabled,
@@ -188,19 +230,23 @@ class _RubberToggleState extends State<RubberToggle> with TickerProviderStateMix
         enabled: _enabled,
         focusNode: widget.focusNode,
         autofocus: widget.autofocus,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.forbidden,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) => setState(() => _hovered = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _toggle();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _toggle();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _enabled ? _toggle : null,
-          child: AnimatedOpacity(
+          child: RubberAnimatedFade(
             opacity: _enabled ? 1 : 0.5,
             duration: const Duration(milliseconds: 150),
             child: visual,

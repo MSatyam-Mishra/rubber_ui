@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_surface.dart';
@@ -54,29 +55,38 @@ class RubberCalendarRange {
   bool operator ==(Object other) =>
       other is RubberCalendarRange &&
       _dn(other.start) == _dn(start) &&
-      (other.end == null ? end == null : end != null && _dn(other.end!) == _dn(end!));
+      (other.end == null
+          ? end == null
+          : end != null && _dn(other.end!) == _dn(end!));
 
   @override
   int get hashCode => Object.hash(_dn(start), end == null ? null : _dn(end!));
 
   @override
-  String toString() => 'RubberCalendarRange(${RubberCalendar.formatDate(start, short: true)} - '
+  String toString() =>
+      'RubberCalendarRange(${RubberCalendar.formatDate(start, short: true)} - '
       '${end == null ? '...' : RubberCalendar.formatDate(end!, short: true)})';
 }
 
 // ------------------------------------------------------------------ dates
 
 /// Day number (days since 1970-01-01), independent of time zones and DST.
-int _dn(DateTime d) => DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+int _dn(DateTime d) =>
+    DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/
+    Duration.millisecondsPerDay;
 
 DateTime _fromDn(int dn) {
-  final u = DateTime.fromMillisecondsSinceEpoch(dn * Duration.millisecondsPerDay, isUtc: true);
+  final u = DateTime.fromMillisecondsSinceEpoch(
+    dn * Duration.millisecondsPerDay,
+    isUtc: true,
+  );
   return DateTime(u.year, u.month, u.day);
 }
 
 DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 DateTime _monthStart(DateTime d) => DateTime(d.year, d.month);
-DateTime _addMonths(DateTime month, int n) => DateTime(month.year, month.month + n);
+DateTime _addMonths(DateTime month, int n) =>
+    DateTime(month.year, month.month + n);
 int _monthIndex(DateTime d) => d.year * 12 + d.month - 1;
 int _daysIn(int year, int month) => DateTime.utc(year, month + 1, 0).day;
 
@@ -122,8 +132,10 @@ class RubberCalendar extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
     this.semanticLabel,
-  })  : assert(numberOfMonths >= 1),
-        assert(weekStartsOn >= DateTime.monday && weekStartsOn <= DateTime.sunday);
+  }) : assert(numberOfMonths >= 1),
+       assert(
+         weekStartsOn >= DateTime.monday && weekStartsOn <= DateTime.sunday,
+       );
 
   final RubberCalendarMode mode;
 
@@ -224,7 +236,11 @@ class RubberCalendar extends StatefulWidget {
 }
 
 class _CalendarMoveIntent extends Intent {
-  const _CalendarMoveIntent({this.days = 0, this.months = 0, this.weekEdge = 0});
+  const _CalendarMoveIntent({
+    this.days = 0,
+    this.months = 0,
+    this.weekEdge = 0,
+  });
 
   final int days;
   final int months;
@@ -233,18 +249,31 @@ class _CalendarMoveIntent extends Intent {
   final int weekEdge;
 }
 
-class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 240, damping: 21);
+class _RubberCalendarState extends State<RubberCalendar>
+    with TickerProviderStateMixin {
+  static const _spring = SpringDescription(
+    mass: 1,
+    stiffness: 240,
+    damping: 21,
+  );
 
   static const _shortcuts = <ShortcutActivator, Intent>{
-    SingleActivator(LogicalKeyboardKey.arrowLeft): _CalendarMoveIntent(days: -1),
-    SingleActivator(LogicalKeyboardKey.arrowRight): _CalendarMoveIntent(days: 1),
+    SingleActivator(LogicalKeyboardKey.arrowLeft): _CalendarMoveIntent(
+      days: -1,
+    ),
+    SingleActivator(LogicalKeyboardKey.arrowRight): _CalendarMoveIntent(
+      days: 1,
+    ),
     SingleActivator(LogicalKeyboardKey.arrowUp): _CalendarMoveIntent(days: -7),
     SingleActivator(LogicalKeyboardKey.arrowDown): _CalendarMoveIntent(days: 7),
     SingleActivator(LogicalKeyboardKey.pageUp): _CalendarMoveIntent(months: -1),
-    SingleActivator(LogicalKeyboardKey.pageDown): _CalendarMoveIntent(months: 1),
-    SingleActivator(LogicalKeyboardKey.pageUp, shift: true): _CalendarMoveIntent(months: -12),
-    SingleActivator(LogicalKeyboardKey.pageDown, shift: true): _CalendarMoveIntent(months: 12),
+    SingleActivator(LogicalKeyboardKey.pageDown): _CalendarMoveIntent(
+      months: 1,
+    ),
+    SingleActivator(LogicalKeyboardKey.pageUp, shift: true):
+        _CalendarMoveIntent(months: -12),
+    SingleActivator(LogicalKeyboardKey.pageDown, shift: true):
+        _CalendarMoveIntent(months: 12),
     SingleActivator(LogicalKeyboardKey.home): _CalendarMoveIntent(weekEdge: -1),
     SingleActivator(LogicalKeyboardKey.end): _CalendarMoveIntent(weekEdge: 1),
     SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
@@ -252,7 +281,10 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
     SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
   };
 
-  late final AnimationController _slide = AnimationController.unbounded(vsync: this, value: 1);
+  late final AnimationController _slide = AnimationController.unbounded(
+    vsync: this,
+    value: 1,
+  );
   late final _CalendarFx _fx = _CalendarFx(this);
   final RubberController _card = RubberController();
   FocusNode? _ownFocus;
@@ -271,15 +303,17 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
   bool _showFocus = false;
   bool _hasFocus = false;
 
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberCalendar'));
+  FocusNode get _focus =>
+      widget.focusNode ??
+      (_ownFocus ??= FocusNode(debugLabel: 'RubberCalendar'));
 
   DateTime get _today => _dateOnly(widget.today ?? DateTime.now());
 
   bool get _canSelect => switch (widget.mode) {
-        RubberCalendarMode.single => widget.onSelected != null,
-        RubberCalendarMode.multiple => widget.onSelectedDaysChanged != null,
-        RubberCalendarMode.range => widget.onRangeChanged != null,
-      };
+    RubberCalendarMode.single => widget.onSelected != null,
+    RubberCalendarMode.multiple => widget.onSelectedDaysChanged != null,
+    RubberCalendarMode.range => widget.onRangeChanged != null,
+  };
 
   @override
   void initState() {
@@ -287,7 +321,8 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
     _single = widget.selected == null ? null : _dateOnly(widget.selected!);
     _multi = widget.selectedDays.map(_dateOnly).toSet();
     _range = _normalize(widget.selectedRange);
-    final anchor = widget.initialMonth ??
+    final anchor =
+        widget.initialMonth ??
         _single ??
         _range?.start ??
         (_multi.isEmpty ? null : (_multi.toList()..sort()).first) ??
@@ -330,14 +365,17 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
     if (r == null) return null;
     final s = _dateOnly(r.start);
     final e = r.end == null ? null : _dateOnly(r.end!);
-    if (e != null && e.isBefore(s)) return RubberCalendarRange(start: e, end: s);
+    if (e != null && e.isBefore(s)) {
+      return RubberCalendarRange(start: e, end: s);
+    }
     return RubberCalendarRange(start: s, end: e);
   }
 
   DateTime _clampMonth(DateTime month) {
     final min = widget.minDate, max = widget.maxDate;
     var m = month;
-    if (max != null && _monthIndex(m) + widget.numberOfMonths - 1 > _monthIndex(max)) {
+    if (max != null &&
+        _monthIndex(m) + widget.numberOfMonths - 1 > _monthIndex(max)) {
       m = _addMonths(_monthStart(max), -(widget.numberOfMonths - 1));
     }
     if (min != null && _monthIndex(m) < _monthIndex(min)) m = _monthStart(min);
@@ -346,8 +384,12 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
 
   DateTime _clampDay(DateTime day) {
     var d = day;
-    if (widget.minDate != null && _dn(d) < _dn(widget.minDate!)) d = _dateOnly(widget.minDate!);
-    if (widget.maxDate != null && _dn(d) > _dn(widget.maxDate!)) d = _dateOnly(widget.maxDate!);
+    if (widget.minDate != null && _dn(d) < _dn(widget.minDate!)) {
+      d = _dateOnly(widget.minDate!);
+    }
+    if (widget.maxDate != null && _dn(d) > _dn(widget.maxDate!)) {
+      d = _dateOnly(widget.maxDate!);
+    }
     return d;
   }
 
@@ -365,13 +407,20 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
   }
 
   bool get _canPrev {
-    if (_years) return widget.minDate == null || widget.minDate!.year < _yearPage;
-    return widget.minDate == null || _monthIndex(_month) > _monthIndex(widget.minDate!);
+    if (_years) {
+      return widget.minDate == null || widget.minDate!.year < _yearPage;
+    }
+    return widget.minDate == null ||
+        _monthIndex(_month) > _monthIndex(widget.minDate!);
   }
 
   bool get _canNext {
-    if (_years) return widget.maxDate == null || widget.maxDate!.year > _yearPage + 11;
-    return widget.maxDate == null || _monthIndex(_month) + widget.numberOfMonths - 1 < _monthIndex(widget.maxDate!);
+    if (_years) {
+      return widget.maxDate == null || widget.maxDate!.year > _yearPage + 11;
+    }
+    return widget.maxDate == null ||
+        _monthIndex(_month) + widget.numberOfMonths - 1 <
+            _monthIndex(widget.maxDate!);
   }
 
   // ---------------------------------------------------------- navigation
@@ -387,15 +436,27 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
       if (!_visible(_focusDn)) {
         // Keep the keyboard focus inside the visible months (same day number).
         final d = _fromDn(_focusDn);
-        _focusDn = _dn(_clampDay(DateTime(target.year, target.month, math.min(d.day, _daysIn(target.year, target.month)))));
+        _focusDn = _dn(
+          _clampDay(
+            DateTime(
+              target.year,
+              target.month,
+              math.min(d.day, _daysIn(target.year, target.month)),
+            ),
+          ),
+        );
       }
     });
     _fx.setFocus(_focusDn, _showFocus && _hasFocus);
     if (!reduce) {
       _slide.value = 0;
-      _slide.animateWith(SpringSimulation(_spring, 0, 1, 0, snapToEnd: true)).whenCompleteOrCancel(() {
-        if (mounted && !_slide.isAnimating && _fromMonth != null) setState(() => _fromMonth = null);
-      });
+      _slide
+          .animateWith(SpringSimulation(_spring, 0, 1, 0, snapToEnd: true))
+          .whenCompleteOrCancel(() {
+            if (mounted && !_slide.isAnimating && _fromMonth != null) {
+              setState(() => _fromMonth = null);
+            }
+          });
       if (widget.surface) _card.jiggle(0.25);
     } else {
       _slide.value = 1;
@@ -494,7 +555,11 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
     }
     if (intent.weekEdge != 0) {
       final col = (d.weekday - widget.weekStartsOn + 7) % 7;
-      d = DateTime(d.year, d.month, d.day + (intent.weekEdge < 0 ? -col : 6 - col));
+      d = DateTime(
+        d.year,
+        d.month,
+        d.day + (intent.weekEdge < 0 ? -col : 6 - col),
+      );
     }
     d = _clampDay(DateTime(d.year, d.month, d.day + intent.days));
     _focusDn = _dn(d);
@@ -520,16 +585,24 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     _fx.reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return LayoutBuilder(builder: (context, constraints) => _buildCalendar(context, theme, constraints));
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          _buildCalendar(context, theme, constraints),
+    );
   }
 
-  Widget _buildCalendar(BuildContext context, RubberThemeData theme, BoxConstraints constraints) {
+  Widget _buildCalendar(
+    BuildContext context,
+    RubberThemeData theme,
+    BoxConstraints constraints,
+  ) {
     final n = widget.numberOfMonths;
     const gap = 24.0, clipPad = 6.0;
     final pad = widget.surface ? 12.0 : 0.0;
     var cell = widget.cellSize;
     if (constraints.maxWidth.isFinite) {
-      final avail = constraints.maxWidth - 2 * pad - 2 * clipPad - gap * (n - 1);
+      final avail =
+          constraints.maxWidth - 2 * pad - 2 * clipPad - gap * (n - 1);
       cell = math.min(cell, math.max(24.0, (avail / (7 * n)).floorToDouble()));
     }
     final monthW = cell * 7;
@@ -558,8 +631,13 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
                   height: weekdayH,
                   child: Center(
                     child: Text(
-                      RubberCalendar.weekdayNames[(widget.weekStartsOn - 1 + i) % 7].substring(0, 2),
-                      style: theme.typography.small.copyWith(color: theme.mutedForeground, fontSize: 12),
+                      RubberCalendar
+                          .weekdayNames[(widget.weekStartsOn - 1 + i) % 7]
+                          .substring(0, 2),
+                      style: theme.typography.small.copyWith(
+                        color: theme.mutedForeground,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                 ),
@@ -618,13 +696,27 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
         child: result,
       );
     }
-    return Semantics(container: true, label: widget.semanticLabel ?? 'Calendar', child: result);
+    return Semantics(
+      container: true,
+      label: widget.semanticLabel ?? 'Calendar',
+      child: result,
+    );
   }
 
-  String _caption(DateTime month) => '${RubberCalendar.monthNames[month.month - 1]} ${month.year}';
+  String _caption(DateTime month) =>
+      '${RubberCalendar.monthNames[month.month - 1]} ${month.year}';
 
-  Widget _buildCaptions(RubberThemeData theme, double monthW, double gap, double clipPad) {
-    final style = theme.textStyle.copyWith(fontSize: 14.5, fontWeight: FontWeight.w600, color: theme.foreground);
+  Widget _buildCaptions(
+    RubberThemeData theme,
+    double monthW,
+    double gap,
+    double clipPad,
+  ) {
+    final style = theme.textStyle.copyWith(
+      fontSize: 14.5,
+      fontWeight: FontWeight.w600,
+      color: theme.foreground,
+    );
     if (_years) {
       return Center(
         child: _CaptionButton(
@@ -636,34 +728,36 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
       );
     }
     Widget row(DateTime first) => Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var m = 0; m < widget.numberOfMonths; m++) ...[
-              if (m > 0) SizedBox(width: gap),
-              SizedBox(
-                width: monthW,
-                child: Center(
-                  child: m == 0 && widget.yearPicker
-                      ? _CaptionButton(
-                          label: _caption(_addMonths(first, m)),
-                          style: style,
-                          open: false,
-                          onPressed: _toggleYears,
-                        )
-                      : Text(
-                          _caption(_addMonths(first, m)),
-                          style: style,
-                          maxLines: 1,
-                          overflow: TextOverflow.fade,
-                          softWrap: false,
-                        ),
-                ),
-              ),
-            ],
-          ],
-        );
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var m = 0; m < widget.numberOfMonths; m++) ...[
+          if (m > 0) SizedBox(width: gap),
+          SizedBox(
+            width: monthW,
+            child: Center(
+              child: m == 0 && widget.yearPicker
+                  ? _CaptionButton(
+                      label: _caption(_addMonths(first, m)),
+                      style: style,
+                      open: false,
+                      onPressed: _toggleYears,
+                    )
+                  : Text(
+                      _caption(_addMonths(first, m)),
+                      style: style,
+                      maxLines: 1,
+                      overflow: TextOverflow.fade,
+                      softWrap: false,
+                    ),
+            ),
+          ),
+        ],
+      ],
+    );
     final live = row(_month);
-    final old = _fromMonth == null ? null : ExcludeSemantics(child: row(_fromMonth!));
+    final old = _fromMonth == null
+        ? null
+        : ExcludeSemantics(child: row(_fromMonth!));
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: clipPad),
       child: AnimatedBuilder(
@@ -675,15 +769,21 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
             alignment: Alignment.center,
             children: [
               if (fading)
-                Opacity(
+                RubberFade(
                   opacity: (1 - t * 1.6).clamp(0.0, 1.0),
-                  child: Transform.translate(offset: Offset(-_dir * 28 * t, 0), child: old),
+                  child: Transform.translate(
+                    offset: Offset(-_dir * 28 * t, 0),
+                    child: old,
+                  ),
                 )
               else
                 const SizedBox.shrink(),
-              Opacity(
+              RubberFade(
                 opacity: fading ? t.clamp(0.0, 1.0) : 1,
-                child: Transform.translate(offset: Offset(fading ? _dir * 28 * (1 - t) : 0, 0), child: live),
+                child: Transform.translate(
+                  offset: Offset(fading ? _dir * 28 * (1 - t) : 0, 0),
+                  child: live,
+                ),
               ),
             ],
           );
@@ -703,18 +803,22 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
   ) {
     final color = theme.resolve(widget.color ?? theme.primary);
     Widget months(DateTime first, bool live) => Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (var m = 0; m < widget.numberOfMonths; m++) ...[
-              if (m > 0) SizedBox(width: gap),
-              _buildMonth(theme, color, _addMonths(first, m), cell, live),
-            ],
-          ],
-        );
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var m = 0; m < widget.numberOfMonths; m++) ...[
+          if (m > 0) SizedBox(width: gap),
+          _buildMonth(theme, color, _addMonths(first, m), cell, live),
+        ],
+      ],
+    );
 
     final live = months(_month, true);
-    final old = _fromMonth == null ? null : IgnorePointer(child: ExcludeSemantics(child: months(_fromMonth!, false)));
+    final old = _fromMonth == null
+        ? null
+        : IgnorePointer(
+            child: ExcludeSemantics(child: months(_fromMonth!, false)),
+          );
     final travel = totalW + 2 * clipPad;
 
     Widget grid = AnimatedBuilder(
@@ -723,11 +827,19 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
         final t = _slide.value;
         final sliding = old != null && _fromMonth != null;
         // Stretch a little along the direction of travel while moving fast.
-        final s = sliding ? (_slide.velocity.abs() * 0.012).clamp(0.0, 0.06) : 0.0;
+        final s = sliding
+            ? (_slide.velocity.abs() * 0.012).clamp(0.0, 0.06)
+            : 0.0;
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            if (sliding) Transform.translate(offset: Offset(-_dir * travel * t, 0), child: old) else const SizedBox.shrink(),
+            if (sliding)
+              Transform.translate(
+                offset: Offset(-_dir * travel * t, 0),
+                child: old,
+              )
+            else
+              const SizedBox.shrink(),
             Transform.translate(
               offset: Offset(sliding ? _dir * travel * (1 - t) : 0, 0),
               child: Transform(
@@ -750,8 +862,10 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
       child: grid,
     );
 
-    grid = ClipRect(child: Padding(padding: EdgeInsets.all(clipPad), child: grid));
-    if (!_canSelect) grid = Opacity(opacity: 0.55, child: grid);
+    grid = ClipRect(
+      child: Padding(padding: EdgeInsets.all(clipPad), child: grid),
+    );
+    if (!_canSelect) grid = RubberFade(opacity: 0.55, child: grid);
 
     return FocusableActionDetector(
       focusNode: _focus,
@@ -763,20 +877,30 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
       },
       onFocusChange: _focusChanged,
       actions: <Type, Action<Intent>>{
-        _CalendarMoveIntent: CallbackAction<_CalendarMoveIntent>(onInvoke: (intent) {
-          _move(intent);
-          return null;
-        }),
-        ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-          _tapDay(_fromDn(_focusDn));
-          return null;
-        }),
+        _CalendarMoveIntent: CallbackAction<_CalendarMoveIntent>(
+          onInvoke: (intent) {
+            _move(intent);
+            return null;
+          },
+        ),
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            _tapDay(_fromDn(_focusDn));
+            return null;
+          },
+        ),
       },
       child: MouseRegion(onExit: (_) => _fx.hovered = null, child: grid),
     );
   }
 
-  Widget _buildMonth(RubberThemeData theme, RubberColor color, DateTime month, double cell, bool live) {
+  Widget _buildMonth(
+    RubberThemeData theme,
+    RubberColor color,
+    DateTime month,
+    double cell,
+    bool live,
+  ) {
     final first = _dn(month);
     final last = first + _daysIn(month.year, month.month) - 1;
     final firstCell = first - (month.weekday - widget.weekStartsOn + 7) % 7;
@@ -784,17 +908,24 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
     final singleDn = _single == null ? null : _dn(_single!);
     final rangeStart = _range == null ? null : _dn(_range!.start);
     final rangeEnd = _range?.end == null ? null : _dn(_range!.end!);
-    final base = theme.textStyle.copyWith(fontSize: 13.5, height: 1.1, fontWeight: FontWeight.w500, color: theme.foreground);
+    final base = theme.textStyle.copyWith(
+      fontSize: 13.5,
+      height: 1.1,
+      fontWeight: FontWeight.w500,
+      color: theme.foreground,
+    );
 
     bool marked(int dn) => switch (widget.mode) {
-          RubberCalendarMode.single => dn == singleDn,
-          RubberCalendarMode.multiple => _fx.discs[dn]?.on ?? false,
-          RubberCalendarMode.range => dn == rangeStart || dn == rangeEnd,
-        };
+      RubberCalendarMode.single => dn == singleDn,
+      RubberCalendarMode.multiple => _fx.discs[dn]?.on ?? false,
+      RubberCalendarMode.range => dn == rangeStart || dn == rangeEnd,
+    };
 
     Widget day(int dn) {
       final inMonth = dn >= first && dn <= last;
-      if (!inMonth && !widget.showOutsideDays) return SizedBox.square(dimension: cell);
+      if (!inMonth && !widget.showOutsideDays) {
+        return SizedBox.square(dimension: cell);
+      }
       final date = _fromDn(dn);
       final disabled = _isDisabled(date);
       final isMarked = inMonth && marked(dn);
@@ -803,9 +934,13 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
       if (isMarked) {
         style = style.copyWith(color: color.on, fontWeight: FontWeight.w700);
       } else if (disabled) {
-        style = style.copyWith(color: theme.mutedForeground.withValues(alpha: 0.45));
+        style = style.copyWith(
+          color: theme.mutedForeground.withValues(alpha: 0.45),
+        );
       } else if (!inMonth) {
-        style = style.copyWith(color: theme.mutedForeground.withValues(alpha: 0.7));
+        style = style.copyWith(
+          color: theme.mutedForeground.withValues(alpha: 0.7),
+        );
       } else if (isToday) {
         style = style.copyWith(fontWeight: FontWeight.w700);
       }
@@ -815,7 +950,9 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
         RubberCalendarMode.range => _range?.contains(date) ?? false,
       };
       final label = StringBuffer()
-        ..write('${RubberCalendar.weekdayNames[date.weekday - 1]}, ${RubberCalendar.formatDate(date)}');
+        ..write(
+          '${RubberCalendar.weekdayNames[date.weekday - 1]}, ${RubberCalendar.formatDate(date)}',
+        );
       if (isToday) label.write(', today');
       Widget w = _DayCell(
         size: cell,
@@ -862,8 +999,12 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
           single: singleDn,
           showOutsideDays: widget.showOutsideDays,
           canHover: (dn) => _canSelect && !_isDisabled(_fromDn(dn)),
-          hoverColor: theme.glow ? const Color(0x1FFFFFFF) : theme.surface.deep.withValues(alpha: 0.09),
-          todayColor: theme.glow ? theme.focusRing : theme.focusRing.withValues(alpha: 0.95),
+          hoverColor: theme.glow
+              ? const Color(0x1FFFFFFF)
+              : theme.surface.deep.withValues(alpha: 0.09),
+          todayColor: theme.glow
+              ? theme.focusRing
+              : theme.focusRing.withValues(alpha: 0.95),
           focusColor: theme.focusRing,
         ),
         child: rows,
@@ -873,9 +1014,15 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
 
   Widget _buildYears(RubberThemeData theme) {
     final color = theme.resolve(widget.color ?? theme.primary);
-    final base = theme.textStyle.copyWith(fontSize: 14, fontWeight: FontWeight.w500, color: theme.foreground);
+    final base = theme.textStyle.copyWith(
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: theme.foreground,
+    );
     Widget year(int y) {
-      final disabled = (widget.minDate != null && y < widget.minDate!.year) || (widget.maxDate != null && y > widget.maxDate!.year);
+      final disabled =
+          (widget.minDate != null && y < widget.minDate!.year) ||
+          (widget.maxDate != null && y > widget.maxDate!.year);
       final current = y == _month.year;
       return Expanded(
         child: RubberIndicatorTarget(
@@ -888,7 +1035,9 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
             excludeSemantics: true,
             onTap: disabled ? null : () => _pickYear(y),
             child: MouseRegion(
-              cursor: disabled ? SystemMouseCursors.basic : SystemMouseCursors.click,
+              cursor: disabled
+                  ? SystemMouseCursors.basic
+                  : SystemMouseCursors.click,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: disabled ? null : () => _pickYear(y),
@@ -896,8 +1045,17 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
                   child: Text(
                     '$y',
                     style: current
-                        ? base.copyWith(color: color.on, fontWeight: FontWeight.w700)
-                        : (disabled ? base.copyWith(color: theme.mutedForeground.withValues(alpha: 0.45)) : base),
+                        ? base.copyWith(
+                            color: color.on,
+                            fontWeight: FontWeight.w700,
+                          )
+                        : (disabled
+                              ? base.copyWith(
+                                  color: theme.mutedForeground.withValues(
+                                    alpha: 0.45,
+                                  ),
+                                )
+                              : base),
                   ),
                 ),
               ),
@@ -918,7 +1076,13 @@ class _RubberCalendarState extends State<RubberCalendar> with TickerProviderStat
         child: Column(
           children: [
             for (var r = 0; r < 3; r++)
-              Expanded(child: Row(children: [for (var c = 0; c < 4; c++) year(_yearPage + r * 4 + c)])),
+              Expanded(
+                child: Row(
+                  children: [
+                    for (var c = 0; c < 4; c++) year(_yearPage + r * 4 + c),
+                  ],
+                ),
+              ),
           ],
         ),
       ),
@@ -964,7 +1128,10 @@ class _DayCell extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: enabled ? onTap : null,
-          child: SizedBox.square(dimension: size, child: Center(child: Text(text, style: style))),
+          child: SizedBox.square(
+            dimension: size,
+            child: Center(child: Text(text, style: style)),
+          ),
         ),
       ),
     );
@@ -973,7 +1140,11 @@ class _DayCell extends StatelessWidget {
 
 /// Small round rubber button for the month navigation.
 class _NavButton extends StatelessWidget {
-  const _NavButton({required this.icon, required this.label, required this.onPressed});
+  const _NavButton({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
 
   final RubberIcons icon;
   final String label;
@@ -997,7 +1168,12 @@ class _NavButton extends StatelessWidget {
 
 /// The month caption as a button that toggles the year grid.
 class _CaptionButton extends StatefulWidget {
-  const _CaptionButton({required this.label, required this.style, required this.open, required this.onPressed});
+  const _CaptionButton({
+    required this.label,
+    required this.style,
+    required this.open,
+    required this.onPressed,
+  });
 
   final String label;
   final TextStyle style;
@@ -1025,10 +1201,12 @@ class _CaptionButtonState extends State<_CaptionButton> {
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) => setState(() => _hovered = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            widget.onPressed();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onPressed();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -1037,20 +1215,31 @@ class _CaptionButtonState extends State<_CaptionButton> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               color: _hovered ? theme.foreground.withValues(alpha: 0.06) : null,
-              border: _focused ? Border.all(color: theme.focusRing, width: 2) : null,
+              border: _focused
+                  ? Border.all(color: theme.focusRing, width: 2)
+                  : null,
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(widget.label, style: widget.style, maxLines: 1, softWrap: false),
+                  Text(
+                    widget.label,
+                    style: widget.style,
+                    maxLines: 1,
+                    softWrap: false,
+                  ),
                   const SizedBox(width: 4),
                   AnimatedRotation(
                     turns: widget.open ? 0.5 : 0,
                     duration: const Duration(milliseconds: 420),
                     curve: Curves.elasticOut,
-                    child: RubberIcon(RubberIcons.chevronDown, size: 14, color: theme.mutedForeground),
+                    child: RubberIcon(
+                      RubberIcons.chevronDown,
+                      size: 14,
+                      color: theme.mutedForeground,
+                    ),
                   ),
                 ],
               ),
@@ -1072,7 +1261,9 @@ class _Pop {
   double t;
 
   double get scale {
-    if (on) return t >= 1 ? 1 : 1 - math.exp(-6 * t) * math.cos(12 * t) * (1 - t);
+    if (on) {
+      return t >= 1 ? 1 : 1 - math.exp(-6 * t) * math.cos(12 * t) * (1 - t);
+    }
     final u = t.clamp(0.0, 1.0);
     return 1 - u * u;
   }
@@ -1231,7 +1422,10 @@ class _CalendarFx extends ChangeNotifier {
         to += _vTo * h;
       }
       final settled =
-          (from - _fromT).abs() < 0.003 && (to - _toT).abs() < 0.003 && _vFrom.abs() < 0.02 && _vTo.abs() < 0.02;
+          (from - _fromT).abs() < 0.003 &&
+          (to - _toT).abs() < 0.003 &&
+          _vFrom.abs() < 0.02 &&
+          _vTo.abs() < 0.02;
       if (settled) {
         from = _fromT;
         to = _toT;
@@ -1290,13 +1484,16 @@ class _MonthPainter extends CustomPainter {
   final Color hoverColor, todayColor, focusColor;
 
   double get _shine => switch (finish) {
-        RubberFinish.glossy => 1.0,
-        RubberFinish.satin => 0.45,
-        RubberFinish.matte => 0.0,
-      };
+    RubberFinish.glossy => 1.0,
+    RubberFinish.satin => 0.45,
+    RubberFinish.matte => 0.0,
+  };
 
   bool _inMonth(int dn) => dn >= first && dn <= last;
-  bool _shown(int dn) => dn >= firstCell && dn < firstCell + 42 && (showOutsideDays || _inMonth(dn));
+  bool _shown(int dn) =>
+      dn >= firstCell &&
+      dn < firstCell + 42 &&
+      (showOutsideDays || _inMonth(dn));
 
   Offset _center(double u) {
     final i = u - firstCell;
@@ -1314,9 +1511,16 @@ class _MonthPainter extends CustomPainter {
       final marked = switch (mode) {
         RubberCalendarMode.single => h == single,
         RubberCalendarMode.multiple => fx.discs[h]?.on ?? false,
-        RubberCalendarMode.range => fx.band && (h == fx.startDn || h == fx.endDn),
+        RubberCalendarMode.range =>
+          fx.band && (h == fx.startDn || h == fx.endDn),
       };
-      if (!marked) canvas.drawCircle(_center(h.toDouble()), r, Paint()..color = hoverColor);
+      if (!marked) {
+        canvas.drawCircle(
+          _center(h.toDouble()),
+          r,
+          Paint()..color = hoverColor,
+        );
+      }
     }
 
     if (mode == RubberCalendarMode.range && fx.band) _paintBand(canvas, r);
@@ -1328,7 +1532,10 @@ class _MonthPainter extends CustomPainter {
         if (rr < 0.5) continue;
         _paintRubber(
           canvas,
-          RRect.fromRectAndRadius(Rect.fromCircle(center: _center(e.key.toDouble()), radius: rr), Radius.circular(rr)),
+          RRect.fromRectAndRadius(
+            Rect.fromCircle(center: _center(e.key.toDouble()), radius: rr),
+            Radius.circular(rr),
+          ),
           color,
           dark: dark,
           shine: _shine,
@@ -1366,7 +1573,8 @@ class _MonthPainter extends CustomPainter {
   void _paintBand(Canvas canvas, double r) {
     final preview = fx.endDn == null;
     final lo = math.min(fx.from, fx.to), hi = math.max(fx.from, fx.to);
-    final a = math.max(lo - 0.5, first - 0.5), b = math.min(hi + 0.5, last + 0.5);
+    final a = math.max(lo - 0.5, first - 0.5),
+        b = math.min(hi + 0.5, last + 0.5);
     if (b - a > 0.02) {
       final bh = cell - 9.0;
       for (var row = 0; row < 6; row++) {
@@ -1378,7 +1586,10 @@ class _MonthPainter extends CustomPainter {
         final cy = (row + 0.5) * cell;
         _paintBandSegment(
           canvas,
-          RRect.fromRectAndRadius(Rect.fromLTRB(x0, cy - bh / 2, x1, cy + bh / 2), Radius.circular(bh / 2)),
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(x0, cy - bh / 2, x1, cy + bh / 2),
+            Radius.circular(bh / 2),
+          ),
           preview ? 0.55 : 1,
         );
       }
@@ -1391,7 +1602,10 @@ class _MonthPainter extends CustomPainter {
       if (rr < 0.5) return;
       _paintRubber(
         canvas,
-        RRect.fromRectAndRadius(Rect.fromCircle(center: _center(u), radius: rr), Radius.circular(rr)),
+        RRect.fromRectAndRadius(
+          Rect.fromCircle(center: _center(u), radius: rr),
+          Radius.circular(rr),
+        ),
         color,
         dark: dark,
         shine: _shine,
@@ -1417,7 +1631,10 @@ class _MonthPainter extends CustomPainter {
         ..color = color.deep.withValues(alpha: (dark ? 0.4 : 0.16) * alpha)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5),
     );
-    final colors = [for (final c in color.colors) c.withValues(alpha: (dark ? 0.45 : 0.55) * alpha)];
+    final colors = [
+      for (final c in color.colors)
+        c.withValues(alpha: (dark ? 0.45 : 0.55) * alpha),
+    ];
     canvas.drawRRect(
       rr,
       Paint()
@@ -1434,11 +1651,18 @@ class _MonthPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.3
-        ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [
-          const Color(0xFFFFFFFF).withValues(alpha: (dark ? 0.3 : 0.8) * alpha * (0.3 + 0.7 * _shine)),
-          const Color(0x00FFFFFF),
-          color.deep.withValues(alpha: 0.2 * alpha),
-        ], const [0.0, 0.5, 1.0]),
+        ..shader = ui.Gradient.linear(
+          rect.topCenter,
+          rect.bottomCenter,
+          [
+            const Color(0xFFFFFFFF).withValues(
+              alpha: (dark ? 0.3 : 0.8) * alpha * (0.3 + 0.7 * _shine),
+            ),
+            const Color(0x00FFFFFF),
+            color.deep.withValues(alpha: 0.2 * alpha),
+          ],
+          const [0.0, 0.5, 1.0],
+        ),
     );
   }
 
@@ -1446,7 +1670,9 @@ class _MonthPainter extends CustomPainter {
   bool shouldRepaint(_MonthPainter old) => true;
 }
 
-List<double> _stops(int n) => [for (var i = 0; i < n; i++) n == 1 ? 0.0 : i / (n - 1)];
+List<double> _stops(int n) => [
+  for (var i = 0; i < n; i++) n == 1 ? 0.0 : i / (n - 1),
+];
 
 /// Paints a small piece of glossy rubber (disc, cap, swatch) cheaply: drop
 /// shadow or glow, holographic gradient body, depth shading, lip, a
@@ -1470,7 +1696,9 @@ void _paintRubber(
       canvas.drawRRect(
         rr,
         Paint()
-          ..color = color.colors.first.withValues(alpha: 0.3 * a * math.min(1.0, elevation))
+          ..color = color.colors.first.withValues(
+            alpha: 0.3 * a * math.min(1.0, elevation),
+          )
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, 4 + 2 * elevation),
       );
     }
@@ -1481,17 +1709,33 @@ void _paintRubber(
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, 1.5 + 1.5 * elevation),
     );
   }
-  final colors = [for (final c in color.colors) c.withValues(alpha: c.a * color.opacity * a)];
-  canvas.drawRRect(rr, Paint()..shader = ui.Gradient.linear(rect.topLeft, rect.bottomRight, colors, _stops(colors.length)));
+  final colors = [
+    for (final c in color.colors) c.withValues(alpha: c.a * color.opacity * a),
+  ];
+  canvas.drawRRect(
+    rr,
+    Paint()
+      ..shader = ui.Gradient.linear(
+        rect.topLeft,
+        rect.bottomRight,
+        colors,
+        _stops(colors.length),
+      ),
+  );
   canvas.save();
   canvas.clipRRect(rr);
   canvas.drawRect(
     rect,
     Paint()
-      ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [
-        const Color(0x00000000),
-        color.deep.withValues(alpha: (dark ? 0.32 : 0.2) * a),
-      ], const [0.45, 1.0]),
+      ..shader = ui.Gradient.linear(
+        rect.topCenter,
+        rect.bottomCenter,
+        [
+          const Color(0x00000000),
+          color.deep.withValues(alpha: (dark ? 0.32 : 0.2) * a),
+        ],
+        const [0.45, 1.0],
+      ),
   );
   canvas.drawRect(
     rect,
@@ -1499,7 +1743,10 @@ void _paintRubber(
       ..shader = ui.Gradient.radial(
         Offset(rect.left + rect.width * 0.4, rect.top + rect.height * 0.35),
         math.max(rect.width, rect.height) * 0.7,
-        [color.rim.withValues(alpha: (dark ? 0.12 : 0.24) * a), color.rim.withValues(alpha: 0)],
+        [
+          color.rim.withValues(alpha: (dark ? 0.12 : 0.24) * a),
+          color.rim.withValues(alpha: 0),
+        ],
       ),
   );
   canvas.restore();
@@ -1509,7 +1756,9 @@ void _paintRubber(
     Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = lip
-      ..color = color.rim.withValues(alpha: (dark ? 0.16 : 0.3) * a * (0.4 + 0.6 * shine)),
+      ..color = color.rim.withValues(
+        alpha: (dark ? 0.16 : 0.3) * a * (0.4 + 0.6 * shine),
+      ),
   );
   if (shine > 0) {
     canvas.drawRRect(
@@ -1521,7 +1770,10 @@ void _paintRubber(
         ..shader = ui.Gradient.radial(
           rect.topLeft + Offset(rect.width * 0.2, rect.height * 0.2),
           math.max(side * 0.8, 6),
-          [white.withValues(alpha: (dark ? 0.6 : 0.9) * a * shine), white.withValues(alpha: 0)],
+          [
+            white.withValues(alpha: (dark ? 0.6 : 0.9) * a * shine),
+            white.withValues(alpha: 0),
+          ],
         ),
     );
     canvas.drawCircle(

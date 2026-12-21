@@ -8,8 +8,10 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_layer.dart';
 import '../foundation/rubber_theme.dart';
 import 'button.dart';
 
@@ -80,12 +82,22 @@ class RubberSidebarLayout extends StatefulWidget {
 }
 
 /// The state of a [RubberSidebarLayout]: read [collapsed], call [toggle].
-class RubberSidebarLayoutState extends State<RubberSidebarLayout> with TickerProviderStateMixin {
-  static final SpringDescription _spring = SpringDescription.withDampingRatio(mass: 1, stiffness: 250, ratio: 0.5);
+class RubberSidebarLayoutState extends State<RubberSidebarLayout>
+    with TickerProviderStateMixin {
+  static final SpringDescription _spring = SpringDescription.withDampingRatio(
+    mass: 1,
+    stiffness: 250,
+    ratio: 0.5,
+  );
 
   late bool _collapsedLocal = widget.defaultCollapsed;
-  late final AnimationController _expand = AnimationController.unbounded(vsync: this, value: collapsed ? 0 : 1);
-  late final AnimationController _overlay = AnimationController.unbounded(vsync: this);
+  late final AnimationController _expand = AnimationController.unbounded(
+    vsync: this,
+    value: collapsed ? 0 : 1,
+  );
+  late final AnimationController _overlay = AnimationController.unbounded(
+    vsync: this,
+  );
   bool _mobile = false;
   bool _mobileOpen = false;
   ModalRoute<Object?>? _route;
@@ -103,10 +115,12 @@ class RubberSidebarLayoutState extends State<RubberSidebarLayout> with TickerPro
   bool get rail => !_mobile && collapsed;
 
   /// 1 when labels are shown, 0 in the rail (overshoots while springing).
-  Animation<double> get labelProgress => _mobile ? kAlwaysCompleteAnimation : _expand;
+  Animation<double> get labelProgress =>
+      _mobile ? kAlwaysCompleteAnimation : _expand;
 
   /// Collapses / expands the sidebar, or opens / closes the overlay.
-  void toggle() => _mobile ? setMobileOpen(!_mobileOpen) : setCollapsed(!collapsed);
+  void toggle() =>
+      _mobile ? setMobileOpen(!_mobileOpen) : setCollapsed(!collapsed);
 
   void setCollapsed(bool value) {
     if (value == collapsed) return;
@@ -128,7 +142,9 @@ class RubberSidebarLayoutState extends State<RubberSidebarLayout> with TickerPro
       c.value = target;
       return;
     }
-    c.animateWith(SpringSimulation(_spring, c.value, target, c.velocity, snapToEnd: true));
+    c.animateWith(
+      SpringSimulation(_spring, c.value, target, c.velocity, snapToEnd: true),
+    );
   }
 
   @override
@@ -159,9 +175,17 @@ class RubberSidebarLayoutState extends State<RubberSidebarLayout> with TickerPro
   }
 
   bool _onKey(KeyEvent event) {
-    if (!widget.enableShortcut || event is! KeyDownEvent || event.logicalKey != LogicalKeyboardKey.keyB) return false;
+    if (!widget.enableShortcut ||
+        event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.keyB) {
+      return false;
+    }
     final keys = HardwareKeyboard.instance;
-    if (!(keys.isControlPressed || keys.isMetaPressed) || keys.isAltPressed || keys.isShiftPressed) return false;
+    if (!(keys.isControlPressed || keys.isMetaPressed) ||
+        keys.isAltPressed ||
+        keys.isShiftPressed) {
+      return false;
+    }
     if (!mounted || !(_route?.isCurrent ?? true)) return false;
     toggle();
     return true;
@@ -186,8 +210,13 @@ class RubberSidebarLayoutState extends State<RubberSidebarLayout> with TickerPro
             animation: _expand,
             child: widget.sidebar,
             builder: (context, child) {
-              final w = widget.railWidth + (widget.width - widget.railWidth) * _expand.value;
-              return SizedBox(width: math.max(widget.railWidth - 6, w), child: child);
+              final w =
+                  widget.railWidth +
+                  (widget.width - widget.railWidth) * _expand.value;
+              return SizedBox(
+                width: math.max(widget.railWidth - 6, w),
+                child: child,
+              );
             },
           );
           body = Row(
@@ -207,7 +236,9 @@ class RubberSidebarLayoutState extends State<RubberSidebarLayout> with TickerPro
                 child: widget.sidebar,
                 builder: (context, child) {
                   final p = _overlay.value;
-                  if (p <= 0.002 && !_mobileOpen) return const SizedBox.shrink();
+                  if (p <= 0.002 && !_mobileOpen) {
+                    return const SizedBox.shrink();
+                  }
                   final shown = p.clamp(0.0, 1.0);
                   final shift = w * (1 - p);
                   return Stack(
@@ -217,7 +248,9 @@ class RubberSidebarLayoutState extends State<RubberSidebarLayout> with TickerPro
                           behavior: HitTestBehavior.opaque,
                           onTap: () => setMobileOpen(false),
                           child: ColoredBox(
-                            color: theme.barrierColor.withValues(alpha: theme.barrierColor.a * shown),
+                            color: theme.barrierColor.withValues(
+                              alpha: theme.barrierColor.a * shown,
+                            ),
                           ),
                         ),
                       ),
@@ -293,7 +326,8 @@ class _RegistryScope extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<_RegistryScope>()?.registry;
 
   @override
-  bool updateShouldNotify(_RegistryScope oldWidget) => oldWidget.registry != registry;
+  bool updateShouldNotify(_RegistryScope oldWidget) =>
+      oldWidget.registry != registry;
 }
 
 class _DepthScope extends InheritedWidget {
@@ -301,7 +335,8 @@ class _DepthScope extends InheritedWidget {
 
   final int depth;
 
-  static int of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_DepthScope>()?.depth ?? 0;
+  static int of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_DepthScope>()?.depth ?? 0;
 
   @override
   bool updateShouldNotify(_DepthScope oldWidget) => oldWidget.depth != depth;
@@ -354,15 +389,20 @@ class _RubberSidebarState extends State<RubberSidebar> {
       child: SingleChildScrollView(
         clipBehavior: Clip.none,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        child: ValueListenableBuilder<Object?>(
-          valueListenable: _registry.owner,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
-          builder: (context, owner, child) => RubberIndicator(
-            active: owner,
-            color: theme.primary,
-            borderRadius: theme.radius * 0.7,
-            elevation: 0.8,
-            child: child!,
+        child: RubberContentLayer(
+          child: ValueListenableBuilder<Object?>(
+            valueListenable: _registry.owner,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: widget.children,
+            ),
+            builder: (context, owner, child) => RubberIndicator(
+              active: owner,
+              color: theme.primary,
+              borderRadius: theme.radius * 0.7,
+              elevation: 0.8,
+              child: child!,
+            ),
           ),
         ),
       ),
@@ -389,13 +429,21 @@ class _RubberSidebarState extends State<RubberSidebar> {
                   if (widget.header != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
-                      child: _MinWidth(minWidth: 200, slack: 8, child: widget.header!),
+                      child: _MinWidth(
+                        minWidth: 200,
+                        slack: 8,
+                        child: widget.header!,
+                      ),
                     ),
                   Expanded(child: ClipRect(child: scroll)),
                   if (widget.footer != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-                      child: _MinWidth(minWidth: 200, slack: 8, child: widget.footer!),
+                      child: _MinWidth(
+                        minWidth: 200,
+                        slack: 8,
+                        child: widget.footer!,
+                      ),
                     ),
                 ],
               ),
@@ -411,7 +459,11 @@ class _RubberSidebarState extends State<RubberSidebar> {
 /// actually has (plus [slack] on each side, so shadows can show), so rows
 /// never squeeze or overflow while the sidebar shrinks to the icon rail.
 class _MinWidth extends StatelessWidget {
-  const _MinWidth({required this.minWidth, required this.child, this.slack = 0});
+  const _MinWidth({
+    required this.minWidth,
+    required this.child,
+    this.slack = 0,
+  });
 
   final double minWidth;
   final double slack;
@@ -445,7 +497,8 @@ class _SideClip extends CustomClipper<Rect> {
   final double slack;
 
   @override
-  Rect getClip(Size size) => Rect.fromLTRB(-slack, -1e4, size.width + slack, size.height + 1e4);
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(-slack, -1e4, size.width + slack, size.height + 1e4);
 
   @override
   bool shouldReclip(_SideClip oldClipper) => oldClipper.slack != slack;
@@ -492,9 +545,13 @@ class RubberSidebarGroup extends StatefulWidget {
   State<RubberSidebarGroup> createState() => _RubberSidebarGroupState();
 }
 
-class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTickerProviderStateMixin {
+class _RubberSidebarGroupState extends State<RubberSidebarGroup>
+    with SingleTickerProviderStateMixin {
   late bool _open = widget.initiallyExpanded || !widget.collapsible;
-  late final AnimationController _anim = AnimationController.unbounded(vsync: this, value: _open ? 1 : 0);
+  late final AnimationController _anim = AnimationController.unbounded(
+    vsync: this,
+    value: _open ? 1 : 0,
+  );
   bool _hover = false;
   bool _focused = false;
 
@@ -515,7 +572,9 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTick
     final theme = RubberTheme.of(context);
     final layout = RubberSidebarLayout.maybeOf(context);
     final progress = layout?.labelProgress ?? kAlwaysCompleteAnimation;
-    final muted = theme.foreground.withValues(alpha: _hover && widget.collapsible ? 0.85 : 0.6);
+    final muted = theme.foreground.withValues(
+      alpha: _hover && widget.collapsible ? 0.85 : 0.6,
+    );
 
     Widget? label;
     if (widget.label != null) {
@@ -531,7 +590,12 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTick
                   widget.label!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.2, color: muted),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.2,
+                    color: muted,
+                  ),
                 ),
               ),
               if (widget.collapsible)
@@ -539,12 +603,19 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTick
                   animation: _anim,
                   builder: (context, _) => Transform.rotate(
                     angle: _anim.value.clamp(0.0, 1.2) * math.pi / 2,
-                    child: RubberIcon(RubberIcons.chevronRight, size: 14, color: muted),
+                    child: RubberIcon(
+                      RubberIcons.chevronRight,
+                      size: 14,
+                      color: muted,
+                    ),
                   ),
                 ),
               if (widget.action != null) ...[
                 const SizedBox(width: 4),
-                IconTheme.merge(data: IconThemeData(size: 15, color: muted), child: widget.action!),
+                IconTheme.merge(
+                  data: IconThemeData(size: 15, color: muted),
+                  child: widget.action!,
+                ),
               ],
               const SizedBox(width: 6),
             ],
@@ -560,10 +631,12 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTick
             onShowHoverHighlight: (v) => setState(() => _hover = v),
             onShowFocusHighlight: (v) => setState(() => _focused = v),
             actions: <Type, Action<Intent>>{
-              ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-                _toggle();
-                return null;
-              }),
+              ActivateIntent: CallbackAction<ActivateIntent>(
+                onInvoke: (_) {
+                  _toggle();
+                  return null;
+                },
+              ),
             },
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -571,7 +644,9 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTick
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(theme.radius * 0.6),
-                  border: _focused ? Border.all(color: theme.focusRing, width: 2) : null,
+                  border: _focused
+                      ? Border.all(color: theme.focusRing, width: 2)
+                      : null,
                 ),
                 child: row,
               ),
@@ -586,17 +661,21 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTick
           final p = progress.value.clamp(0.0, 1.0);
           if (p <= 0.001) return const SizedBox.shrink();
           return ClipRect(
+            clipBehavior: p >= 0.999 ? Clip.none : Clip.hardEdge,
             child: Align(
               alignment: Alignment.bottomLeft,
               heightFactor: p,
-              child: Opacity(opacity: p, child: child),
+              child: RubberFade(opacity: p, child: child),
             ),
           );
         },
       );
     }
 
-    Widget items = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children);
+    Widget items = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: widget.children,
+    );
     if (widget.collapsible) {
       items = AnimatedBuilder(
         animation: Listenable.merge([_anim, progress]),
@@ -608,10 +687,11 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup> with SingleTick
           final f = math.max(0.0, 1 - (1 - _anim.value) * p);
           if (f <= 0.001) return const SizedBox.shrink();
           return ClipRect(
+            clipBehavior: f >= 0.999 && f <= 1.001 ? Clip.none : Clip.hardEdge,
             child: Align(
               alignment: Alignment.topLeft,
               heightFactor: f,
-              child: Opacity(opacity: f.clamp(0.0, 1.0), child: child),
+              child: RubberFade(opacity: f.clamp(0.0, 1.0), child: child),
             ),
           );
         },
@@ -671,15 +751,21 @@ class RubberSidebarItem extends StatefulWidget {
   final RubberSidebarItemSize size;
   final bool enabled;
 
-  bool get _hasActiveChild => items.any((w) => w is RubberSidebarItem && (w.active || w._hasActiveChild));
+  bool get _hasActiveChild => items.any(
+    (w) => w is RubberSidebarItem && (w.active || w._hasActiveChild),
+  );
 
   @override
   State<RubberSidebarItem> createState() => _RubberSidebarItemState();
 }
 
-class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTickerProviderStateMixin {
+class _RubberSidebarItemState extends State<RubberSidebarItem>
+    with SingleTickerProviderStateMixin {
   late bool _open = widget.initiallyOpen || widget._hasActiveChild;
-  late final AnimationController _openAnim = AnimationController.unbounded(vsync: this, value: _open ? 1 : 0);
+  late final AnimationController _openAnim = AnimationController.unbounded(
+    vsync: this,
+    value: _open ? 1 : 0,
+  );
   bool _hover = false;
   bool _focused = false;
   bool _reported = false;
@@ -708,7 +794,8 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
     super.dispose();
   }
 
-  void _post(VoidCallback f) => SchedulerBinding.instance.addPostFrameCallback((_) => f());
+  void _post(VoidCallback f) =>
+      SchedulerBinding.instance.addPostFrameCallback((_) => f());
 
   /// Tells the sidebar (after this frame) whether this item wants the blob.
   void _report(bool claims) {
@@ -747,7 +834,8 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
     final folds = !sub && widget.icon == null && layout != null;
     final claims = sub
         ? (widget.active || (widget._hasActiveChild && !_open)) && !rail
-        : (widget.active || (widget._hasActiveChild && (!_open || rail))) && !(rail && folds);
+        : (widget.active || (widget._hasActiveChild && (!_open || rail))) &&
+              !(rail && folds);
     _report(claims);
 
     final lg = widget.size == RubberSidebarItemSize.lg && !sub;
@@ -783,7 +871,11 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
                   widget.subtitle!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12, height: 1.3, color: fg.withValues(alpha: 0.7)),
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.3,
+                    color: fg.withValues(alpha: 0.7),
+                  ),
                 ),
             ],
           ),
@@ -794,7 +886,10 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
         ],
         if (widget.trailing != null) ...[
           const SizedBox(width: 6),
-          IconTheme.merge(data: IconThemeData(size: 16, color: fg.withValues(alpha: 0.75)), child: widget.trailing!),
+          IconTheme.merge(
+            data: IconThemeData(size: 16, color: fg.withValues(alpha: 0.75)),
+            child: widget.trailing!,
+          ),
         ],
         if (hasItems) ...[
           const SizedBox(width: 6),
@@ -802,7 +897,11 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
             animation: _openAnim,
             builder: (context, _) => Transform.rotate(
               angle: _openAnim.value.clamp(0.0, 1.2) * math.pi / 2,
-              child: RubberIcon(RubberIcons.chevronRight, size: 15, color: fg.withValues(alpha: 0.7)),
+              child: RubberIcon(
+                RubberIcons.chevronRight,
+                size: 15,
+                color: fg.withValues(alpha: 0.7),
+              ),
             ),
           ),
         ],
@@ -814,7 +913,13 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
       child: labelArea,
       builder: (context, child) {
         final p = progress.value.clamp(0.0, 1.0);
-        return Opacity(opacity: p, child: Transform.translate(offset: Offset(-10 * (1 - p), 0), child: child));
+        return RubberFade(
+          opacity: p,
+          child: Transform.translate(
+            offset: Offset(-10 * (1 - p), 0),
+            child: child,
+          ),
+        );
       },
     );
 
@@ -825,13 +930,19 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
           SizedBox.square(
             dimension: iconBox,
             child: Center(
-              child: IconTheme.merge(data: IconThemeData(size: iconBox, color: fg), child: widget.icon!),
+              child: IconTheme.merge(
+                data: IconThemeData(size: iconBox, color: fg),
+                child: widget.icon!,
+              ),
             ),
           ),
         Expanded(child: labelArea),
       ],
     );
-    row = SizedBox(height: height, child: _MinWidth(minWidth: 160, child: row));
+    row = SizedBox(
+      height: height,
+      child: _MinWidth(minWidth: 160, child: row),
+    );
 
     final hoverOn = _hover && !claims && widget.enabled;
     row = TweenAnimationBuilder<double>(
@@ -842,7 +953,9 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
         decoration: BoxDecoration(
           color: base.withValues(alpha: 0.07 * v),
           borderRadius: BorderRadius.circular(theme.radius * 0.7),
-          border: _focused ? Border.all(color: theme.focusRing, width: 2) : null,
+          border: _focused
+              ? Border.all(color: theme.focusRing, width: 2)
+              : null,
         ),
         child: child,
       ),
@@ -855,19 +968,23 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
       enabled: widget.enabled,
       child: FocusableActionDetector(
         enabled: widget.enabled,
-        mouseCursor: widget.enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        mouseCursor: widget.enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.basic,
         onShowHoverHighlight: (v) => setState(() => _hover = v),
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.enabled ? _activate : null,
-          child: Opacity(opacity: widget.enabled ? 1 : 0.5, child: row),
+          child: RubberFade(opacity: widget.enabled ? 1 : 0.5, child: row),
         ),
       ),
     );
@@ -888,7 +1005,10 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
             painter: _GuidePainter(guide),
             child: Padding(
               padding: const EdgeInsets.only(left: 9, top: 2, bottom: 4),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.items),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: widget.items,
+              ),
             ),
           ),
         ),
@@ -898,10 +1018,11 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
         final f = math.max(0.0, _openAnim.value) * p;
         if (f <= 0.001) return const SizedBox.shrink();
         return ClipRect(
+          clipBehavior: f >= 0.999 && f <= 1.001 ? Clip.none : Clip.hardEdge,
           child: Align(
             alignment: Alignment.topLeft,
             heightFactor: f,
-            child: Opacity(opacity: f.clamp(0.0, 1.0), child: child),
+            child: RubberFade(opacity: f.clamp(0.0, 1.0), child: child),
           ),
         );
       },
@@ -928,7 +1049,7 @@ class _RubberSidebarItemState extends State<RubberSidebarItem> with SingleTicker
             child: Align(
               alignment: Alignment.topLeft,
               heightFactor: p,
-              child: Opacity(opacity: p, child: child),
+              child: RubberFade(opacity: p, child: child),
             ),
           );
         },
@@ -952,7 +1073,15 @@ class _Badge extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
-        child: Text(text, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, height: 1.3, color: color)),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            height: 1.3,
+            color: color,
+          ),
+        ),
       ),
     );
   }

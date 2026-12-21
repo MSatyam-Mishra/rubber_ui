@@ -17,7 +17,8 @@ enum RubberAlign { start, center, end }
 /// Convenience for opening and closing anchored overlays.
 extension RubberMenuControllerToggle on MenuController {
   /// Opens the overlay if it is closed, closes it otherwise.
-  void toggle({Offset? position}) => isOpen ? close() : open(position: position);
+  void toggle({Offset? position}) =>
+      isOpen ? close() : open(position: position);
 }
 
 /// Where a floating panel goes next to an anchor.
@@ -63,14 +64,18 @@ class RubberPlacement {
     }
     double x, y;
     if (s == RubberSide.top || s == RubberSide.bottom) {
-      y = s == RubberSide.bottom ? anchor.bottom + gap : anchor.top - gap - panel.height;
+      y = s == RubberSide.bottom
+          ? anchor.bottom + gap
+          : anchor.top - gap - panel.height;
       x = switch (align) {
         RubberAlign.start => anchor.left,
         RubberAlign.center => anchor.center.dx - panel.width / 2,
         RubberAlign.end => anchor.right - panel.width,
       };
     } else {
-      x = s == RubberSide.right ? anchor.right + gap : anchor.left - gap - panel.width;
+      x = s == RubberSide.right
+          ? anchor.right + gap
+          : anchor.left - gap - panel.width;
       y = switch (align) {
         RubberAlign.start => anchor.top,
         RubberAlign.center => anchor.center.dy - panel.height / 2,
@@ -78,13 +83,19 @@ class RubberPlacement {
       };
     }
     x = x.clamp(margin, math.max(margin, overlay.width - margin - panel.width));
-    y = y.clamp(margin, math.max(margin, overlay.height - margin - panel.height));
+    y = y.clamp(
+      margin,
+      math.max(margin, overlay.height - margin - panel.height),
+    );
     return RubberPlacement(Offset(x, y), s);
   }
 }
 
 /// Builds the floating panel of a [RubberAnchor].
-typedef RubberAnchorOverlayBuilder = Widget Function(BuildContext context, MenuController controller);
+typedef RubberAnchorOverlayBuilder = Widget Function(
+  BuildContext context,
+  MenuController controller,
+);
 
 /// Anchors a floating panel (popover, menu, select list, hover card) to a
 /// widget.
@@ -169,7 +180,8 @@ class RubberAnchor extends StatefulWidget {
   State<RubberAnchor> createState() => _RubberAnchorState();
 }
 
-class _RubberAnchorState extends State<RubberAnchor> with SingleTickerProviderStateMixin {
+class _RubberAnchorState extends State<RubberAnchor>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _anim = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),
@@ -177,9 +189,12 @@ class _RubberAnchorState extends State<RubberAnchor> with SingleTickerProviderSt
   );
   MenuController? _internal;
 
-  MenuController get _controller => widget.controller ?? (_internal ??= MenuController());
+  MenuController get _controller =>
+      widget.controller ?? (_internal ??= MenuController());
 
-  bool get _animate => widget.animate && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+  bool get _animate =>
+      widget.animate &&
+      !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
 
   void _openRequested(Offset? position, VoidCallback showOverlay) {
     showOverlay();
@@ -222,7 +237,9 @@ class _RubberAnchorState extends State<RubberAnchor> with SingleTickerProviderSt
       builder: widget.builder,
       overlayBuilder: (context, info) {
         var anchor = info.anchorRect;
-        if (info.position != null) anchor = (anchor.topLeft + info.position!) & Size.zero;
+        if (info.position != null) {
+          anchor = (anchor.topLeft + info.position!) & Size.zero;
+        }
         return Positioned.fill(
           child: Flow(
             delegate: _FloatingDelegate(
@@ -238,13 +255,19 @@ class _RubberAnchorState extends State<RubberAnchor> with SingleTickerProviderSt
             children: [
               TapRegion(
                 groupId: info.tapRegionGroupId,
-                onTapOutside: widget.closeOnOutsideTap ? (_) => _controller.close() : null,
+                onTapOutside: widget.closeOnOutsideTap
+                    ? (_) => _controller.close()
+                    : null,
                 child: Shortcuts(
                   shortcuts: <ShortcutActivator, Intent>{
-                    const SingleActivator(LogicalKeyboardKey.escape): const DismissIntent(),
+                    const SingleActivator(LogicalKeyboardKey.escape):
+                        const DismissIntent(),
                     ...widget.shortcuts,
                   },
-                  child: Builder(builder: (context) => widget.overlayBuilder(context, _controller)),
+                  child: Builder(
+                    builder: (context) =>
+                        widget.overlayBuilder(context, _controller),
+                  ),
                 ),
               ),
             ],
@@ -287,15 +310,27 @@ class _FloatingDelegate extends FlowDelegate {
       maxW = size.width - 2 * margin;
       maxH = flip
           ? math.max(anchor.top, size.height - anchor.bottom) - gap - margin
-          : (side == RubberSide.bottom ? size.height - anchor.bottom : anchor.top) - gap - margin;
+          : (side == RubberSide.bottom
+                    ? size.height - anchor.bottom
+                    : anchor.top) -
+                gap -
+                margin;
     } else {
       maxW = flip
           ? math.max(anchor.left, size.width - anchor.right) - gap - margin
-          : (side == RubberSide.right ? size.width - anchor.right : anchor.left) - gap - margin;
+          : (side == RubberSide.right
+                    ? size.width - anchor.right
+                    : anchor.left) -
+                gap -
+                margin;
       maxH = size.height - 2 * margin;
     }
     final w = math.max(0.0, maxW), h = math.max(0.0, maxH);
-    return BoxConstraints(minWidth: math.min(minWidth, w), maxWidth: w, maxHeight: h);
+    return BoxConstraints(
+      minWidth: math.min(minWidth, w),
+      maxWidth: w,
+      maxHeight: h,
+    );
   }
 
   /// Rubber pop: grows out of the anchor with a damped wobble, different
@@ -319,10 +354,22 @@ class _FloatingDelegate extends FlowDelegate {
     );
     final r = place.offset & childSize;
     final origin = switch (place.side) {
-      RubberSide.bottom => Offset(anchor.center.dx.clamp(r.left, r.right), r.top),
-      RubberSide.top => Offset(anchor.center.dx.clamp(r.left, r.right), r.bottom),
-      RubberSide.right => Offset(r.left, anchor.center.dy.clamp(r.top, r.bottom)),
-      RubberSide.left => Offset(r.right, anchor.center.dy.clamp(r.top, r.bottom)),
+      RubberSide.bottom => Offset(
+        anchor.center.dx.clamp(r.left, r.right),
+        r.top,
+      ),
+      RubberSide.top => Offset(
+        anchor.center.dx.clamp(r.left, r.right),
+        r.bottom,
+      ),
+      RubberSide.right => Offset(
+        r.left,
+        anchor.center.dy.clamp(r.top, r.bottom),
+      ),
+      RubberSide.left => Offset(
+        r.right,
+        anchor.center.dy.clamp(r.top, r.bottom),
+      ),
     };
     final v = animation.value;
     double sx, sy, opacity;
@@ -332,13 +379,18 @@ class _FloatingDelegate extends FlowDelegate {
     } else {
       final along = 0.3 + 0.7 * _elastic(v, 10, 5.5);
       final across = 0.62 + 0.38 * _elastic(v, 8, 4.5);
-      final vertical = place.side == RubberSide.top || place.side == RubberSide.bottom;
+      final vertical =
+          place.side == RubberSide.top || place.side == RubberSide.bottom;
       sx = vertical ? across : along;
       sy = vertical ? along : across;
       opacity = (v * 5).clamp(0.0, 1.0);
     }
     final m = Matrix4.diagonal3Values(sx, sy, 1)
-      ..setTranslationRaw(origin.dx + (r.left - origin.dx) * sx, origin.dy + (r.top - origin.dy) * sy, 0);
+      ..setTranslationRaw(
+        origin.dx + (r.left - origin.dx) * sx,
+        origin.dy + (r.top - origin.dy) * sy,
+        0,
+      );
     context.paintChild(0, transform: m, opacity: opacity);
   }
 
@@ -353,7 +405,9 @@ class _FloatingDelegate extends FlowDelegate {
 
   @override
   bool shouldRepaint(_FloatingDelegate oldDelegate) =>
-      shouldRelayout(oldDelegate) || oldDelegate.align != align || oldDelegate.animation != animation;
+      shouldRelayout(oldDelegate) ||
+      oldDelegate.align != align ||
+      oldDelegate.animation != animation;
 }
 
 /// The rubber container used for floating panels: popovers, menus, select
@@ -398,7 +452,10 @@ class RubberPanel extends StatelessWidget {
       finish: finish,
       squishiness: squishiness,
       entrance: RubberEntrance.jiggle,
-      child: DefaultTextStyle.merge(style: theme.textStyle.copyWith(color: (color ?? theme.surface).on), child: child),
+      child: DefaultTextStyle.merge(
+        style: theme.textStyle.copyWith(color: (color ?? theme.surface).on),
+        child: child,
+      ),
     );
     if (width != null) panel = SizedBox(width: width, child: panel);
     return panel;

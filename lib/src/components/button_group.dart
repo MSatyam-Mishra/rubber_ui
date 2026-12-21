@@ -64,14 +64,16 @@ class RubberButtonGroup extends StatelessWidget {
     var run = <Widget>[];
     void flush() {
       if (run.isEmpty) return;
-      pieces.add(_GroupBar(
-        orientation: orientation,
-        separators: separators,
-        padding: padding,
-        color: color,
-        borderRadius: borderRadius,
-        children: run,
-      ));
+      pieces.add(
+        _GroupBar(
+          orientation: orientation,
+          separators: separators,
+          padding: padding,
+          color: color,
+          borderRadius: borderRadius,
+          children: run,
+        ),
+      );
       run = <Widget>[];
     }
 
@@ -95,13 +97,22 @@ class RubberButtonGroup extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           for (var i = 0; i < pieces.length; i++) ...[
-            if (i > 0) SizedBox(width: orientation == Axis.horizontal ? spacing : 0, height: orientation == Axis.vertical ? spacing : 0),
+            if (i > 0)
+              SizedBox(
+                width: orientation == Axis.horizontal ? spacing : 0,
+                height: orientation == Axis.vertical ? spacing : 0,
+              ),
             pieces[i],
           ],
         ],
       );
     }
-    return Semantics(container: true, explicitChildNodes: true, label: semanticLabel, child: result);
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: semanticLabel,
+      child: result,
+    );
   }
 }
 
@@ -111,7 +122,8 @@ class _ButtonGroupScope extends InheritedWidget {
   final Axis orientation;
 
   @override
-  bool updateShouldNotify(_ButtonGroupScope oldWidget) => oldWidget.orientation != orientation;
+  bool updateShouldNotify(_ButtonGroupScope oldWidget) =>
+      oldWidget.orientation != orientation;
 }
 
 /// One fused rubber bar.
@@ -167,18 +179,31 @@ class _GroupBarState extends State<_GroupBar> {
     for (var i = 0; i < kids.length; i++) {
       final child = kids[i];
       final isSeparator = child is RubberButtonGroupSeparator;
-      if (i > 0 && widget.separators && !isSeparator && kids[i - 1] is! RubberButtonGroupSeparator) {
-        segments.add(_Groove(axis: horizontal ? Axis.vertical : Axis.horizontal));
+      if (i > 0 &&
+          widget.separators &&
+          !isSeparator &&
+          kids[i - 1] is! RubberButtonGroupSeparator) {
+        segments.add(
+          _Groove(axis: horizontal ? Axis.vertical : Axis.horizontal),
+        );
       }
       segments.add(isSeparator ? child : _segment(child));
     }
 
     final Widget content = horizontal
         ? IntrinsicHeight(
-            child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: segments),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: segments,
+            ),
           )
         : IntrinsicWidth(
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: segments),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: segments,
+            ),
           );
 
     return _ButtonGroupScope(
@@ -205,8 +230,14 @@ class RubberButtonGroupSeparator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final orientation = context.dependOnInheritedWidgetOfExactType<_ButtonGroupScope>()?.orientation ?? Axis.horizontal;
-    return _Groove(axis: orientation == Axis.horizontal ? Axis.vertical : Axis.horizontal);
+    final orientation =
+        context
+            .dependOnInheritedWidgetOfExactType<_ButtonGroupScope>()
+            ?.orientation ??
+        Axis.horizontal;
+    return _Groove(
+      axis: orientation == Axis.horizontal ? Axis.vertical : Axis.horizontal,
+    );
   }
 }
 
@@ -235,11 +266,19 @@ class RubberButtonGroupText extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (leading != null) ...[
-                IconTheme.merge(data: IconThemeData(size: 16, color: ink), child: leading!),
+                IconTheme.merge(
+                  data: IconThemeData(size: 16, color: ink),
+                  child: leading!,
+                ),
                 const SizedBox(width: 7),
               ],
               DefaultTextStyle.merge(
-                style: theme.textStyle.copyWith(fontSize: 14, fontWeight: FontWeight.w500, height: 1.2, color: ink),
+                style: theme.textStyle.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  height: 1.2,
+                  color: ink,
+                ),
                 child: child,
               ),
             ],
@@ -264,8 +303,12 @@ class _Groove extends StatelessWidget {
     return CustomPaint(
       painter: _GroovePainter(
         vertical: vertical,
-        shade: theme.glow ? const Color(0xB3000000) : theme.surface.deep.withValues(alpha: 0.3),
-        light: theme.glow ? theme.surface.rim.withValues(alpha: 0.16) : const Color(0xE6FFFFFF),
+        shade: theme.glow
+            ? const Color(0xB3000000)
+            : theme.surface.deep.withValues(alpha: 0.3),
+        light: theme.glow
+            ? theme.surface.rim.withValues(alpha: 0.16)
+            : const Color(0xE6FFFFFF),
       ),
       child: SizedBox(width: vertical ? 9 : 0, height: vertical ? 0 : 9),
     );
@@ -273,7 +316,11 @@ class _Groove extends StatelessWidget {
 }
 
 class _GroovePainter extends CustomPainter {
-  _GroovePainter({required this.vertical, required this.shade, required this.light});
+  _GroovePainter({
+    required this.vertical,
+    required this.shade,
+    required this.light,
+  });
 
   final bool vertical;
   final Color shade;
@@ -285,7 +332,8 @@ class _GroovePainter extends CustomPainter {
     final length = vertical ? size.height : size.width;
     if (length <= inset * 2) return;
     final mid = vertical ? size.width / 2 : size.height / 2;
-    Offset at(double along, double across) => vertical ? Offset(mid + across, along) : Offset(along, mid + across);
+    Offset at(double along, double across) =>
+        vertical ? Offset(mid + across, along) : Offset(along, mid + across);
     final shadePaint = Paint()
       ..strokeWidth = 1.6
       ..strokeCap = StrokeCap.round
@@ -299,5 +347,6 @@ class _GroovePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GroovePainter old) => old.vertical != vertical || old.shade != shade || old.light != light;
+  bool shouldRepaint(_GroovePainter old) =>
+      old.vertical != vertical || old.shade != shade || old.light != light;
 }

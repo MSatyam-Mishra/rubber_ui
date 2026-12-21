@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo switchDemo = Demo(
   name: 'Switch',
   group: 'Forms',
-  description: 'A control that toggles between on and off. The rubber ball springs along its well, stretching as '
+  description:
+      'A control that toggles between on and off. The rubber ball springs along its well, stretching as '
       'it flies and squashing flat against the end, while the well fills with rubber behind it. Drag it, flick it '
       'or tap the label.',
   builder: _build,
@@ -46,7 +47,11 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                 label: const Text('Airplane mode'),
               ),
               const SizedBox(height: 10),
-              DemoCaption(_airplane ? 'Radios are off. Enjoy the flight.' : 'Radios are on.'),
+              DemoCaption(
+                _airplane
+                    ? 'Radios are off. Enjoy the flight.'
+                    : 'Radios are on.',
+              ),
             ],
           ),
         ),
@@ -71,7 +76,9 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                       labelBefore: true,
                       expand: true,
                       label: const Text('Marketing emails'),
-                      description: const Text('Receive emails about new products, features, and more.'),
+                      description: const Text(
+                        'Receive emails about new products, features, and more.',
+                      ),
                     ),
                     const RubberSeparator(margin: 14),
                     const RubberSwitch(
@@ -80,7 +87,9 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                       labelBefore: true,
                       expand: true,
                       label: Text('Security emails'),
-                      description: Text('Receive emails about your account security. Always on.'),
+                      description: Text(
+                        'Receive emails about your account security. Always on.',
+                      ),
                     ),
                     const RubberSeparator(margin: 14),
                     RubberSwitch(
@@ -89,7 +98,9 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                       labelBefore: true,
                       expand: true,
                       label: const Text('Push notifications'),
-                      description: const Text('Get a buzz when someone mentions you.'),
+                      description: const Text(
+                        'Get a buzz when someone mentions you.',
+                      ),
                     ),
                     const RubberSeparator(margin: 14),
                     RubberSwitch(
@@ -98,7 +109,9 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                       labelBefore: true,
                       expand: true,
                       label: const Text('Extra wobble'),
-                      description: const Text('Because everything should jiggle a little.'),
+                      description: const Text(
+                        'Because everything should jiggle a little.',
+                      ),
                     ),
                   ],
                 ),

@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo sidebarDemo = Demo(
   name: 'Sidebar',
   group: 'Navigation',
-  description: 'A composable app sidebar made of rubber. It folds into an icon rail with a jelly spring, '
+  description:
+      'A composable app sidebar made of rubber. It folds into an icon rail with a jelly spring, '
       'sub-menus spring open, and one blob slides to whichever item is active.',
   builder: _build,
 );
@@ -60,16 +61,24 @@ class _SidebarDemoState extends State<_SidebarDemo> {
     });
   }
 
-  RubberSidebarItem _item(String id, String label, RubberIcons icon, {String? badge}) => RubberSidebarItem(
-        label: label,
-        icon: RubberIcon(icon),
-        badge: badge,
-        active: _page == id,
-        onPressed: () => _go(id),
-      );
+  RubberSidebarItem _item(
+    String id,
+    String label,
+    RubberIcons icon, {
+    String? badge,
+  }) => RubberSidebarItem(
+    label: label,
+    icon: RubberIcon(icon),
+    badge: badge,
+    active: _page == id,
+    onPressed: () => _go(id),
+  );
 
-  RubberSidebarItem _sub(String id, String label) =>
-      RubberSidebarItem(label: label, active: _page == id, onPressed: () => _go(id));
+  RubberSidebarItem _sub(String id, String label) => RubberSidebarItem(
+    label: label,
+    active: _page == id,
+    onPressed: () => _go(id),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +87,8 @@ class _SidebarDemoState extends State<_SidebarDemo> {
       children: [
         DemoSection(
           title: 'App shell',
-          description: 'Team switcher, grouped navigation with a nested sub-menu, a collapsible group and a user '
+          description:
+              'Team switcher, grouped navigation with a nested sub-menu, a collapsible group and a user '
               'menu in the footer. Narrow windows turn the sidebar into an overlay.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,7 +98,10 @@ class _SidebarDemoState extends State<_SidebarDemo> {
                 child: RubberSidebarLayout(
                   onCollapsedChanged: (v) => setState(() => _collapsed = v),
                   sidebar: RubberSidebar(
-                    header: _TeamSwitcher(team: _team, onChanged: (i) => setState(() => _team = i)),
+                    header: _TeamSwitcher(
+                      team: _team,
+                      onChanged: (i) => setState(() => _team = i),
+                    ),
                     footer: const _UserMenu(),
                     children: [
                       RubberSidebarGroup(
@@ -104,7 +117,12 @@ class _SidebarDemoState extends State<_SidebarDemo> {
                               _sub('playground-settings', 'Settings'),
                             ],
                           ),
-                          _item('models', 'Models', RubberIcons.sparkles, badge: 'New'),
+                          _item(
+                            'models',
+                            'Models',
+                            RubberIcons.sparkles,
+                            badge: 'New',
+                          ),
                           _item('docs', 'Documentation', RubberIcons.file),
                           _item('settings', 'Settings', RubberIcons.settings),
                         ],
@@ -115,13 +133,24 @@ class _SidebarDemoState extends State<_SidebarDemo> {
                         action: _TinyAction(
                           icon: RubberIcons.plus,
                           semanticLabel: 'Add project',
-                          onPressed: _extraProjects.length >= 3 ? null : _addProject,
+                          onPressed: _extraProjects.length >= 3
+                              ? null
+                              : _addProject,
                         ),
                         children: [
-                          _item('design', 'Design Engineering', RubberIcons.layers),
-                          _item('sales', 'Sales & Marketing', RubberIcons.chart),
+                          _item(
+                            'design',
+                            'Design Engineering',
+                            RubberIcons.layers,
+                          ),
+                          _item(
+                            'sales',
+                            'Sales & Marketing',
+                            RubberIcons.chart,
+                          ),
                           _item('travel', 'Travel', RubberIcons.globe),
-                          for (final p in _extraProjects) _item(p, p, RubberIcons.folder),
+                          for (final p in _extraProjects)
+                            _item(p, p, RubberIcons.folder),
                         ],
                       ),
                     ],
@@ -135,7 +164,9 @@ class _SidebarDemoState extends State<_SidebarDemo> {
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  DemoCaption(_collapsed ? 'Collapsed to the icon rail.' : 'Expanded.'),
+                  DemoCaption(
+                    _collapsed ? 'Collapsed to the icon rail.' : 'Expanded.',
+                  ),
                   const DemoCaption('Toggle with the panel button or'),
                   RubberKbdGroup.keys(const ['Ctrl', 'B']),
                 ],
@@ -145,7 +176,8 @@ class _SidebarDemoState extends State<_SidebarDemo> {
         ),
         DemoSection(
           title: 'Right side, starts as a rail',
-          description: 'side: RubberSidebarSide.right with defaultCollapsed: true. The rail shows icons only; '
+          description:
+              'side: RubberSidebarSide.right with defaultCollapsed: true. The rail shows icons only; '
               'labels and badges slide back in as it expands.',
           child: _Frame(
             height: 320,
@@ -246,7 +278,10 @@ class _Frame extends StatelessWidget {
       child: ClipRRect(
         borderRadius: radius,
         child: ColoredBox(
-          color: Color.alphaBlend(theme.foreground.withValues(alpha: 0.025), theme.background),
+          color: Color.alphaBlend(
+            theme.foreground.withValues(alpha: 0.025),
+            theme.background,
+          ),
           child: SizedBox(height: height, width: double.infinity, child: child),
         ),
       ),
@@ -267,21 +302,26 @@ class _Content extends StatelessWidget {
     final type = theme.typography;
     final muted = type.muted.copyWith(fontSize: 13.5);
     Widget well(String label, String value) => Expanded(
-          child: RubberBody(
-            inset: true,
-            interactive: false,
-            color: theme.surface,
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted.copyWith(fontSize: 12)),
-                const SizedBox(height: 6),
-                Text(value, maxLines: 1, style: type.h4),
-              ],
+      child: RubberBody(
+        inset: true,
+        interactive: false,
+        color: theme.surface,
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: muted.copyWith(fontSize: 12),
             ),
-          ),
-        );
+            const SizedBox(height: 6),
+            Text(value, maxLines: 1, style: type.h4),
+          ],
+        ),
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -291,7 +331,10 @@ class _Content extends StatelessWidget {
             children: [
               const RubberSidebarTrigger(),
               const SizedBox(width: 6),
-              SizedBox(height: 18, child: const RubberSeparator(axis: Axis.vertical)),
+              SizedBox(
+                height: 18,
+                child: const RubberSeparator(axis: Axis.vertical),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Text.rich(
@@ -301,7 +344,13 @@ class _Content extends StatelessWidget {
                         if (i < crumb.length - 1)
                           TextSpan(text: '$part  /  ', style: muted)
                         else
-                          TextSpan(text: part, style: type.body.copyWith(fontSize: 13.5, fontWeight: FontWeight.w600)),
+                          TextSpan(
+                            text: part,
+                            style: type.body.copyWith(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                     ],
                   ),
                   maxLines: 1,
@@ -342,7 +391,11 @@ class _Content extends StatelessWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(crumb.last, textAlign: TextAlign.center, style: type.h3),
+                            Text(
+                              crumb.last,
+                              textAlign: TextAlign.center,
+                              style: type.h3,
+                            ),
                             const SizedBox(height: 6),
                             Text(
                               '$team workspace. Pick another page in the sidebar and watch the blob slide over.',
@@ -381,7 +434,9 @@ class _Logo extends StatelessWidget {
         interactive: false,
         elevation: 0.6,
         borderRadius: size * 0.28,
-        child: Center(child: RubberIcon(team.$3, size: size * 0.5, color: color.on)),
+        child: Center(
+          child: RubberIcon(team.$3, size: size * 0.5, color: color.on),
+        ),
       ),
     );
   }
@@ -416,19 +471,32 @@ class _TeamSwitcher extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 6),
-              child: Text('Teams', style: type.muted.copyWith(fontSize: 12, fontWeight: FontWeight.w600)),
+              child: Text(
+                'Teams',
+                style: type.muted.copyWith(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
             for (final (i, t) in _teams.indexed)
               RubberButton(
-                variant: i == team ? RubberButtonVariant.secondary : RubberButtonVariant.ghost,
+                variant: i == team
+                    ? RubberButtonVariant.secondary
+                    : RubberButtonVariant.ghost,
                 expand: true,
                 leading: _Logo(team: t, size: 22),
-                trailing: i == team ? const RubberIcon(RubberIcons.check) : null,
+                trailing: i == team
+                    ? const RubberIcon(RubberIcons.check)
+                    : null,
                 onPressed: () {
                   controller.close();
                   onChanged(i);
                 },
-                child: Align(alignment: Alignment.centerLeft, child: Text(t.$1)),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(t.$1),
+                ),
               ),
           ],
         );
@@ -457,12 +525,12 @@ class _UserMenu extends StatelessWidget {
       ),
       contentBuilder: (context, controller) {
         Widget entry(RubberIcons icon, String label) => RubberButton(
-              variant: RubberButtonVariant.ghost,
-              expand: true,
-              leading: RubberIcon(icon),
-              onPressed: controller.close,
-              child: Align(alignment: Alignment.centerLeft, child: Text(label)),
-            );
+          variant: RubberButtonVariant.ghost,
+          expand: true,
+          leading: RubberIcon(icon),
+          onPressed: controller.close,
+          child: Align(alignment: Alignment.centerLeft, child: Text(label)),
+        );
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -470,7 +538,10 @@ class _UserMenu extends StatelessWidget {
             entry(RubberIcons.user, 'Account'),
             entry(RubberIcons.creditCard, 'Billing'),
             entry(RubberIcons.bell, 'Notifications'),
-            const Padding(padding: EdgeInsets.symmetric(vertical: 4), child: RubberSeparator()),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 4),
+              child: RubberSeparator(),
+            ),
             entry(RubberIcons.logOut, 'Log out'),
           ],
         );
@@ -481,7 +552,11 @@ class _UserMenu extends StatelessWidget {
 
 /// A tiny icon button for a group label row.
 class _TinyAction extends StatelessWidget {
-  const _TinyAction({required this.icon, required this.semanticLabel, required this.onPressed});
+  const _TinyAction({
+    required this.icon,
+    required this.semanticLabel,
+    required this.onPressed,
+  });
 
   final RubberIcons icon;
   final String semanticLabel;
@@ -501,7 +576,10 @@ class _TinyAction extends StatelessWidget {
           onTap: onPressed,
           child: Opacity(
             opacity: enabled ? 1 : 0.35,
-            child: Padding(padding: const EdgeInsets.all(4), child: RubberIcon(icon)),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: RubberIcon(icon),
+            ),
           ),
         ),
       ),

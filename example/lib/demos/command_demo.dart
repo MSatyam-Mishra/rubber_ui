@@ -132,8 +132,10 @@ class _CommandDemoState extends State<_CommandDemo> {
   Widget build(BuildContext context) {
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
-        const SingleActivator(LogicalKeyboardKey.keyK, control: true): _openPalette,
-        const SingleActivator(LogicalKeyboardKey.keyK, meta: true): _openPalette,
+        const SingleActivator(LogicalKeyboardKey.keyK, control: true):
+            _openPalette,
+        const SingleActivator(LogicalKeyboardKey.keyK, meta: true):
+            _openPalette,
       },
       child: Focus(
         autofocus: true,
@@ -152,9 +154,18 @@ class _CommandDemoState extends State<_CommandDemo> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      RubberCommand(maxHeight: 320, children: _commands((name) => setState(() => _lastInline = name))),
+                      RubberCommand(
+                        maxHeight: 320,
+                        children: _commands(
+                          (name) => setState(() => _lastInline = name),
+                        ),
+                      ),
                       const SizedBox(height: 10),
-                      DemoCaption(_lastInline == null ? 'Run a command...' : 'Ran: $_lastInline'),
+                      DemoCaption(
+                        _lastInline == null
+                            ? 'Run a command...'
+                            : 'Ran: $_lastInline',
+                      ),
                     ],
                   ),
                 ),

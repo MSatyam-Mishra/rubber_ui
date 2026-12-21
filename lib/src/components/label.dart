@@ -54,16 +54,27 @@ class RubberLabel extends StatelessWidget {
         children: [
           Flexible(child: content),
           const SizedBox(width: 3),
-          Text('*', style: TextStyle(color: theme.destructive.deep, fontWeight: FontWeight.w800)),
+          Text(
+            '*',
+            style: TextStyle(
+              color: theme.destructive.deep,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
         ],
       );
     }
     content = DefaultTextStyle.merge(style: base, child: content);
-    final tap = onTap ?? (focusNode != null ? () => focusNode!.requestFocus() : null);
+    final tap =
+        onTap ?? (focusNode != null ? () => focusNode!.requestFocus() : null);
     if (tap == null || disabled) return content;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
-      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: content),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: tap,
+        child: content,
+      ),
     );
   }
 }

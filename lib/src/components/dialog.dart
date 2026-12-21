@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
 import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_layer.dart';
 import '../foundation/rubber_theme.dart';
 import 'alert_dialog.dart';
 import 'button.dart';
@@ -88,20 +89,33 @@ class RubberDialog extends StatelessWidget {
     final closeGap = showCloseButton ? 34.0 : 0.0;
 
     final header = Padding(
-      padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right + closeGap, 0),
+      padding: EdgeInsets.fromLTRB(
+        padding.left,
+        padding.top,
+        padding.right + closeGap,
+        0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           if (title != null)
             DefaultTextStyle.merge(
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, height: 1.3),
+              style: const TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+                height: 1.3,
+              ),
               child: title!,
             ),
           if (description != null) ...[
             if (title != null) const SizedBox(height: 6),
             DefaultTextStyle.merge(
-              style: TextStyle(fontSize: 14, height: 1.55, color: c.on.withValues(alpha: 0.72)),
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.55,
+                color: c.on.withValues(alpha: 0.72),
+              ),
               child: description!,
             ),
           ],
@@ -117,13 +131,23 @@ class RubberDialog extends StatelessWidget {
         if (child != null)
           Flexible(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(padding.left, hasHeader ? 18 : 0, padding.right, 2),
-              child: child,
+              padding: EdgeInsets.fromLTRB(
+                padding.left,
+                hasHeader ? 18 : 0,
+                padding.right,
+                2,
+              ),
+              child: RubberContentLayer(child: child),
             ),
           ),
         if (actions.isNotEmpty)
           Padding(
-            padding: EdgeInsets.fromLTRB(padding.left, 22, padding.right, padding.bottom),
+            padding: EdgeInsets.fromLTRB(
+              padding.left,
+              22,
+              padding.right,
+              padding.bottom,
+            ),
             child: Wrap(
               alignment: WrapAlignment.end,
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -149,7 +173,8 @@ class RubberDialog extends StatelessWidget {
             label: semanticLabel,
             child: CallbackShortcuts(
               bindings: <ShortcutActivator, VoidCallback>{
-                const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).maybePop(),
+                const SingleActivator(LogicalKeyboardKey.escape): () =>
+                    Navigator.of(context).maybePop(),
               },
               child: FocusScope(
                 autofocus: true,

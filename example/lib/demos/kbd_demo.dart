@@ -35,9 +35,15 @@ Widget _build(BuildContext context) {
             style: theme.textStyle,
             children: [
               const TextSpan(text: 'Use '),
-              WidgetSpan(alignment: PlaceholderAlignment.middle, child: RubberKbdGroup.keys(const ['Ctrl', 'B'])),
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: RubberKbdGroup.keys(const ['Ctrl', 'B']),
+              ),
               const TextSpan(text: ' to open the command palette, or '),
-              const WidgetSpan(alignment: PlaceholderAlignment.middle, child: RubberKbd('/')),
+              const WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: RubberKbd('/'),
+              ),
               const TextSpan(text: ' to search.'),
             ],
           ),

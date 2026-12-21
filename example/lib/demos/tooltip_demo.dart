@@ -84,7 +84,11 @@ Widget _build(BuildContext context) {
                       message: '$label (${keys.join('+')})',
                       content: Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: [Text(label), const SizedBox(width: 10), RubberKbdGroup.keys(keys)],
+                        children: [
+                          Text(label),
+                          const SizedBox(width: 10),
+                          RubberKbdGroup.keys(keys),
+                        ],
                       ),
                       child: RubberButton.icon(
                         variant: RubberButtonVariant.ghost,
@@ -123,7 +127,8 @@ Widget _build(BuildContext context) {
       ),
       DemoSection(
         title: 'Disabled button',
-        description: 'A tooltip can still explain why a control is unavailable.',
+        description:
+            'A tooltip can still explain why a control is unavailable.',
         child: const Align(
           alignment: Alignment.centerLeft,
           child: RubberTooltip(
@@ -146,7 +151,11 @@ Widget _build(BuildContext context) {
               children: [
                 RubberIcon(RubberIcons.sparkles),
                 SizedBox(width: 8),
-                Flexible(child: Text('Rubber bubbles: they squash when you poke them and wobble back.')),
+                Flexible(
+                  child: Text(
+                    'Rubber bubbles: they squash when you poke them and wobble back.',
+                  ),
+                ),
               ],
             ),
             child: RubberButton.icon(

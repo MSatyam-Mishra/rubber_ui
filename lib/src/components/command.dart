@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_theme.dart';
@@ -16,7 +17,10 @@ import 'separator.dart';
 
 /// Scores how well [item] matches [query] (already trimmed and lower-cased).
 /// Return 0 to hide the item; higher scores sort first.
-typedef RubberCommandFilter = double Function(RubberCommandItem item, String query);
+typedef RubberCommandFilter = double Function(
+  RubberCommandItem item,
+  String query,
+);
 
 /// An entry of a [RubberCommand]: a [RubberCommandItem], a [RubberCommandGroup]
 /// or a [RubberCommandSeparator].
@@ -208,9 +212,13 @@ class _RubberCommandState extends State<RubberCommand> {
   List<int> _order = const [];
   Map<int, RubberCommandItem> _byId = const {};
 
-  TextEditingController get _text => widget.controller ?? (_ownText ??= TextEditingController());
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode(debugLabel: 'RubberCommand'));
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  TextEditingController get _text =>
+      widget.controller ?? (_ownText ??= TextEditingController());
+  FocusNode get _focus =>
+      widget.focusNode ??
+      (_ownFocus ??= FocusNode(debugLabel: 'RubberCommand'));
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
   void initState() {
@@ -275,7 +283,9 @@ class _RubberCommandState extends State<RubberCommand> {
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
     final key = event.logicalKey;
     if (key == LogicalKeyboardKey.arrowDown) {
       _move(1);
@@ -292,10 +302,14 @@ class _RubberCommandState extends State<RubberCommand> {
     }
     if (key == LogicalKeyboardKey.pageUp && _order.isNotEmpty) {
       setState(() => _active = _order.first);
-      WidgetsBinding.instance.addPostFrameCallback((_) => _reveal(_order.first));
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _reveal(_order.first),
+      );
       return KeyEventResult.handled;
     }
-    if ((key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) && event is KeyDownEvent) {
+    if ((key == LogicalKeyboardKey.enter ||
+            key == LogicalKeyboardKey.numpadEnter) &&
+        event is KeyDownEvent) {
       if (_active != null) _run(_active!);
       return KeyEventResult.handled;
     }
@@ -324,7 +338,11 @@ class _RubberCommandState extends State<RubberCommand> {
     if (_reduceMotion) {
       position.jumpTo(target);
     } else {
-      position.animateTo(target, duration: const Duration(milliseconds: 160), curve: Curves.easeOutCubic);
+      position.animateTo(
+        target,
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
+      );
     }
   }
 
@@ -380,7 +398,9 @@ class _RubberCommandState extends State<RubberCommand> {
     final visible = <_Block>[];
     for (final block in blocks) {
       if (block.separator) {
-        if (q.isEmpty && visible.isNotEmpty && !visible.last.separator) visible.add(block);
+        if (q.isEmpty && visible.isNotEmpty && !visible.last.separator) {
+          visible.add(block);
+        }
       } else if (block.items.isNotEmpty) {
         visible.add(block);
       }
@@ -410,7 +430,9 @@ class _RubberCommandState extends State<RubberCommand> {
     }
     _order = order;
     _byId = byId;
-    if (_active == null || !order.contains(_active)) _active = order.isEmpty ? null : order.first;
+    if (_active == null || !order.contains(_active)) {
+      _active = order.isEmpty ? null : order.first;
+    }
 
     final rows = <Widget>[];
     for (final block in blocks) {
@@ -469,7 +491,10 @@ class _RubberCommandState extends State<RubberCommand> {
             Text(
               widget.emptyText,
               textAlign: TextAlign.center,
-              style: theme.textStyle.copyWith(color: theme.mutedForeground, fontSize: 13.5),
+              style: theme.textStyle.copyWith(
+                color: theme.mutedForeground,
+                fontSize: 13.5,
+              ),
             ),
       );
     } else {
@@ -583,11 +608,23 @@ class _CommandRow extends StatelessWidget {
         child: Row(
           children: [
             if (item.icon != null) ...[
-              IconTheme.merge(data: const IconThemeData(size: 16), child: item.icon!),
+              IconTheme.merge(
+                data: const IconThemeData(size: 16),
+                child: item.icon!,
+              ),
               const SizedBox(width: 10),
             ],
-            Expanded(child: Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis)),
-            if (item.shortcut != null) ...[const SizedBox(width: 12), item.shortcut!],
+            Expanded(
+              child: Text(
+                item.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            if (item.shortcut != null) ...[
+              const SizedBox(width: 12),
+              item.shortcut!,
+            ],
             if (item.checked) ...[
               const SizedBox(width: 10),
               const RubberIcon(RubberIcons.check, size: 15, strokeWidth: 2.4),
@@ -608,7 +645,7 @@ class _CommandRow extends StatelessWidget {
       ),
       child: row,
     );
-    if (!enabled) row = Opacity(opacity: 0.45, child: row);
+    if (!enabled) row = RubberFade(opacity: 0.45, child: row);
 
     return Semantics(
       button: true,
@@ -704,7 +741,8 @@ class _CommandDialog extends StatelessWidget {
             label: 'Command palette',
             child: CallbackShortcuts(
               bindings: <ShortcutActivator, VoidCallback>{
-                const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).maybePop(),
+                const SingleActivator(LogicalKeyboardKey.escape): () =>
+                    Navigator.of(context).maybePop(),
               },
               child: RubberCommand(
                 autofocus: true,

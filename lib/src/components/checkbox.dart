@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -53,7 +54,8 @@ class RubberCheckbox extends StatefulWidget {
   State<RubberCheckbox> createState() => _RubberCheckboxState();
 }
 
-class _RubberCheckboxState extends State<RubberCheckbox> with SingleTickerProviderStateMixin {
+class _RubberCheckboxState extends State<RubberCheckbox>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _pop = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 520),
@@ -143,7 +145,7 @@ class _RubberCheckboxState extends State<RubberCheckbox> with SingleTickerProvid
                 final scale = reversing
                     ? 0.4 + 0.6 * v
                     : 1 - math.exp(-6 * v) * math.cos(11 * v) * (1 - v) * 0.85;
-                return Opacity(
+                return RubberFade(
                   opacity: reversing ? v : (v * 4).clamp(0.0, 1.0),
                   child: Transform.scale(
                     scale: scale,
@@ -157,7 +159,9 @@ class _RubberCheckboxState extends State<RubberCheckbox> with SingleTickerProvid
                         size: Size.square(s),
                         painter: _MarkPainter(
                           indeterminate: _shown == null,
-                          progress: reversing ? 1 : ((v - 0.25) / 0.5).clamp(0.0, 1.0),
+                          progress: reversing
+                              ? 1
+                              : ((v - 0.25) / 0.5).clamp(0.0, 1.0),
                           color: color.on,
                         ),
                       ),
@@ -188,13 +192,20 @@ class _RubberCheckboxState extends State<RubberCheckbox> with SingleTickerProvid
                 children: [
                   if (widget.label != null)
                     DefaultTextStyle.merge(
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, height: 1.35),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        height: 1.35,
+                      ),
                       child: widget.label!,
                     ),
                   if (widget.description != null) ...[
                     const SizedBox(height: 3),
                     DefaultTextStyle.merge(
-                      style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+                      style: theme.typography.small.copyWith(
+                        color: theme.mutedForeground,
+                        fontWeight: FontWeight.w400,
+                      ),
                       child: widget.description!,
                     ),
                   ],
@@ -215,19 +226,23 @@ class _RubberCheckboxState extends State<RubberCheckbox> with SingleTickerProvid
         enabled: _enabled,
         focusNode: widget.focusNode,
         autofocus: widget.autofocus,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.forbidden,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) => setState(() => _hovered = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _toggle();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _toggle();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _enabled ? _toggle : null,
-          child: Opacity(opacity: _enabled ? 1 : 0.5, child: result),
+          child: RubberFade(opacity: _enabled ? 1 : 0.5, child: result),
         ),
       ),
     );
@@ -235,7 +250,11 @@ class _RubberCheckboxState extends State<RubberCheckbox> with SingleTickerProvid
 }
 
 class _MarkPainter extends CustomPainter {
-  _MarkPainter({required this.indeterminate, required this.progress, required this.color});
+  _MarkPainter({
+    required this.indeterminate,
+    required this.progress,
+    required this.color,
+  });
 
   final bool indeterminate;
   final double progress;
@@ -247,12 +266,12 @@ class _MarkPainter extends CustomPainter {
     final w = size.width;
     final path = indeterminate
         ? (Path()
-          ..moveTo(w * 0.28, w * 0.5)
-          ..lineTo(w * 0.72, w * 0.5))
+            ..moveTo(w * 0.28, w * 0.5)
+            ..lineTo(w * 0.72, w * 0.5))
         : (Path()
-          ..moveTo(w * 0.26, w * 0.52)
-          ..lineTo(w * 0.43, w * 0.69)
-          ..lineTo(w * 0.75, w * 0.34));
+            ..moveTo(w * 0.26, w * 0.52)
+            ..lineTo(w * 0.43, w * 0.69)
+            ..lineTo(w * 0.75, w * 0.34));
     final metric = path.computeMetrics().toList();
     final total = metric.fold<double>(0, (a, m) => a + m.length);
     var remaining = total * progress;
@@ -268,7 +287,10 @@ class _MarkPainter extends CustomPainter {
       ..strokeWidth = math.max(2, w * 0.12)
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(drawn.shift(const Offset(0, 0.8)), stroke..color = const Color(0x33000000));
+    canvas.drawPath(
+      drawn.shift(const Offset(0, 0.8)),
+      stroke..color = const Color(0x33000000),
+    );
     canvas.drawPath(drawn, stroke..color = color);
     canvas.drawPath(
       drawn,
@@ -285,5 +307,7 @@ class _MarkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_MarkPainter old) =>
-      old.indeterminate != indeterminate || old.progress != progress || old.color != color;
+      old.indeterminate != indeterminate ||
+      old.progress != progress ||
+      old.color != color;
 }

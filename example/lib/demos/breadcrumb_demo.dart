@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo breadcrumbDemo = Demo(
   name: 'Breadcrumb',
   group: 'Navigation',
-  description: 'Displays the path to the current resource as a hierarchy of links. Underlines twang like a '
+  description:
+      'Displays the path to the current resource as a hierarchy of links. Underlines twang like a '
       'plucked rubber band, chevrons wiggle as you pass them, and long trails collapse into an ellipsis popover.',
   builder: _build,
 );
@@ -23,7 +24,8 @@ class _BreadcrumbDemo extends StatefulWidget {
 class _BreadcrumbDemoState extends State<_BreadcrumbDemo> {
   String _visited = 'Nothing yet';
 
-  RubberBreadcrumbItem _item(String label, {RubberIcons? icon}) => RubberBreadcrumbItem(
+  RubberBreadcrumbItem _item(String label, {RubberIcons? icon}) =>
+      RubberBreadcrumbItem(
         label: Text(label),
         icon: icon == null ? null : RubberIcon(icon),
         onPressed: () => setState(() => _visited = label),
@@ -41,7 +43,13 @@ class _BreadcrumbDemoState extends State<_BreadcrumbDemo> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              RubberBreadcrumb(items: [_item('Home'), _item('Components'), _item('Breadcrumb')]),
+              RubberBreadcrumb(
+                items: [
+                  _item('Home'),
+                  _item('Components'),
+                  _item('Breadcrumb'),
+                ],
+              ),
               const SizedBox(height: 12),
               DemoCaption('Last visited: $_visited'),
             ],
@@ -68,13 +76,24 @@ class _BreadcrumbDemoState extends State<_BreadcrumbDemo> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               RubberBreadcrumb(
-                separator: Text('/', style: TextStyle(fontSize: 15, color: theme.mutedForeground)),
-                items: [_item('Home'), _item('Components'), _item('Breadcrumb')],
+                separator: Text(
+                  '/',
+                  style: TextStyle(fontSize: 15, color: theme.mutedForeground),
+                ),
+                items: [
+                  _item('Home'),
+                  _item('Components'),
+                  _item('Breadcrumb'),
+                ],
               ),
               const SizedBox(height: 14),
               RubberBreadcrumb(
                 separator: const RubberIcon(RubberIcons.dot, size: 14),
-                items: [_item('Settings'), _item('Appearance'), _item('Textures')],
+                items: [
+                  _item('Settings'),
+                  _item('Appearance'),
+                  _item('Textures'),
+                ],
               ),
             ],
           ),

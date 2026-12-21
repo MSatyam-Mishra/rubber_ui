@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo buttonDemo = Demo(
   name: 'Button',
   group: 'Actions',
-  description: 'Displays a button. Rubber buttons squash when pressed, stretch when you drag past their edge and '
+  description:
+      'Displays a button. Rubber buttons squash when pressed, stretch when you drag past their edge and '
       'wobble back. Ghost and outline buttons fill in on hover; links twang like a plucked rubber band.',
   builder: _build,
 );
@@ -45,11 +46,31 @@ class _ButtonDemoState extends State<_ButtonDemo> {
               DemoWrap(
                 children: [
                   RubberButton(onPressed: _tap, child: const Text('Primary')),
-                  RubberButton(variant: RubberButtonVariant.secondary, onPressed: _tap, child: const Text('Secondary')),
-                  RubberButton(variant: RubberButtonVariant.outline, onPressed: _tap, child: const Text('Outline')),
-                  RubberButton(variant: RubberButtonVariant.ghost, onPressed: _tap, child: const Text('Ghost')),
-                  RubberButton(variant: RubberButtonVariant.destructive, onPressed: _tap, child: const Text('Destructive')),
-                  RubberButton(variant: RubberButtonVariant.link, onPressed: _tap, child: const Text('Link')),
+                  RubberButton(
+                    variant: RubberButtonVariant.secondary,
+                    onPressed: _tap,
+                    child: const Text('Secondary'),
+                  ),
+                  RubberButton(
+                    variant: RubberButtonVariant.outline,
+                    onPressed: _tap,
+                    child: const Text('Outline'),
+                  ),
+                  RubberButton(
+                    variant: RubberButtonVariant.ghost,
+                    onPressed: _tap,
+                    child: const Text('Ghost'),
+                  ),
+                  RubberButton(
+                    variant: RubberButtonVariant.destructive,
+                    onPressed: _tap,
+                    child: const Text('Destructive'),
+                  ),
+                  RubberButton(
+                    variant: RubberButtonVariant.link,
+                    onPressed: _tap,
+                    child: const Text('Link'),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -61,9 +82,17 @@ class _ButtonDemoState extends State<_ButtonDemo> {
           title: 'Sizes',
           child: DemoWrap(
             children: [
-              RubberButton(size: RubberButtonSize.sm, onPressed: _tap, child: const Text('Small')),
+              RubberButton(
+                size: RubberButtonSize.sm,
+                onPressed: _tap,
+                child: const Text('Small'),
+              ),
               RubberButton(onPressed: _tap, child: const Text('Default')),
-              RubberButton(size: RubberButtonSize.lg, onPressed: _tap, child: const Text('Large')),
+              RubberButton(
+                size: RubberButtonSize.lg,
+                onPressed: _tap,
+                child: const Text('Large'),
+              ),
               RubberButton.icon(
                 icon: const RubberIcon(RubberIcons.plus),
                 semanticLabel: 'Add',
@@ -114,7 +143,13 @@ class _ButtonDemoState extends State<_ButtonDemo> {
                 ('Ocean', RubberColor.ocean),
                 ('Honey', RubberColor.honey),
                 ('Bubblegum', RubberColor.bubblegum),
-                ('Peach / sky', RubberColor.twoTone(const Color(0xFFFFB199), const Color(0xFF9CC9FF))),
+                (
+                  'Peach / sky',
+                  RubberColor.twoTone(
+                    const Color(0xFFFFB199),
+                    const Color(0xFF9CC9FF),
+                  ),
+                ),
               ])
                 RubberButton(color: color, onPressed: _tap, child: Text(name)),
             ],

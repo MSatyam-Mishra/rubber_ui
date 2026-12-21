@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -171,7 +172,10 @@ class RubberBottomNavAction extends StatelessWidget {
         elevation: 1.8,
         semanticLabel: semanticLabel,
         child: Center(
-          child: IconTheme.merge(data: IconThemeData(size: size * 0.42, color: c.on), child: icon),
+          child: IconTheme.merge(
+            data: IconThemeData(size: size * 0.42, color: c.on),
+            child: icon,
+          ),
         ),
       ),
     );
@@ -219,7 +223,10 @@ class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
   final GlobalKey _barKey = GlobalKey();
   final Map<T, FocusNode> _nodes = {};
 
-  FocusNode _node(T value) => _nodes.putIfAbsent(value, () => FocusNode(debugLabel: 'RubberBottomNavItem($value)'));
+  FocusNode _node(T value) => _nodes.putIfAbsent(
+    value,
+    () => FocusNode(debugLabel: 'RubberBottomNavItem($value)'),
+  );
 
   @override
   void didUpdateWidget(RubberBottomNavBar<T> oldWidget) {
@@ -261,7 +268,9 @@ class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
   int get _focusedIndex {
     final items = widget.items;
     final focused = items.indexWhere((i) => _nodes[i.value]?.hasFocus ?? false);
-    return focused >= 0 ? focused : items.indexWhere((i) => i.value == widget.value);
+    return focused >= 0
+        ? focused
+        : items.indexWhere((i) => i.value == widget.value);
   }
 
   void _step(int delta) {
@@ -294,16 +303,23 @@ class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
     final items = widget.items;
     final docked = widget.style == RubberBottomNavStyle.docked;
     final blobColor = widget.indicatorColor ?? theme.primary;
-    final safe = widget.safeArea ? (MediaQuery.maybePaddingOf(context)?.bottom ?? 0.0) : 0.0;
+    final safe = widget.safeArea
+        ? (MediaQuery.maybePaddingOf(context)?.bottom ?? 0.0)
+        : 0.0;
     final current = items.where((i) => i.value == widget.value).firstOrNull;
     // Roving focus: only the selected item (or the first usable one) is a Tab stop.
-    final roving = current != null && current.enabled ? current.value : items.where((i) => i.enabled).firstOrNull?.value;
+    final roving = current != null && current.enabled
+        ? current.value
+        : items.where((i) => i.enabled).firstOrNull?.value;
     final hasAction = widget.action != null;
     final split = items.length ~/ 2;
     // The label line scales with the user's text size, so the row never clips it.
     final labelHeight = widget.labels == RubberBottomNavLabels.never
         ? 0.0
-        : 3 + (MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling).scale(11.5) * 1.25;
+        : 3 +
+              (MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling)
+                      .scale(11.5) *
+                  1.25;
     final rowHeight = (_pillHeight + labelHeight).ceilToDouble();
     // Corners run parallel to the blob's ends, so the gap stays even all round.
     const radius = _pillHeight / 2 + _gap;
@@ -343,7 +359,11 @@ class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
       }
       if (hasAction && split >= items.length) cells.add(SizedBox(width: slot));
 
-      Widget row = SizedBox(width: rowWidth, height: rowHeight, child: Row(children: cells));
+      Widget row = SizedBox(
+        width: rowWidth,
+        height: rowHeight,
+        child: Row(children: cells),
+      );
       row = RubberIndicator(
         active: current == null ? null : _NavId(current.value),
         controller: _blob,
@@ -361,7 +381,10 @@ class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
         interactive: false,
         squishiness: 0.5,
         elevation: 1.5,
-        padding: EdgeInsets.only(top: _gap, bottom: _gap + (docked ? safe + trim : 0)),
+        padding: EdgeInsets.only(
+          top: _gap,
+          bottom: _gap + (docked ? safe + trim : 0),
+        ),
         child: Center(heightFactor: 1, child: row),
       );
       // Docked: push the rounded bottom corners below the edge and cut them off.
@@ -374,12 +397,18 @@ class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
         bar = Stack(
           clipBehavior: Clip.none,
           children: [
-            Padding(padding: const EdgeInsets.only(top: overhang), child: bar),
+            Padding(
+              padding: const EdgeInsets.only(top: overhang),
+              child: bar,
+            ),
             Positioned(
               left: x - slot / 2,
               width: slot,
               top: 0,
-              child: Align(alignment: Alignment.topCenter, child: widget.action),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: widget.action,
+              ),
             ),
           ],
         );
@@ -389,7 +418,9 @@ class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
 
     Widget bar = LayoutBuilder(
       builder: (context, constraints) => layout(
-        constraints.hasBoundedWidth ? constraints.maxWidth : items.length * _maxCell + (hasAction ? _actionSlot : 0),
+        constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : items.length * _maxCell + (hasAction ? _actionSlot : 0),
       ),
     );
 
@@ -402,20 +433,30 @@ class _RubberBottomNavBarState<T> extends State<RubberBottomNavBar<T>> {
       },
       child: Actions(
         actions: <Type, Action<Intent>>{
-          _NavStepIntent: CallbackAction<_NavStepIntent>(onInvoke: (i) {
-            _step(Directionality.maybeOf(context) == TextDirection.rtl ? -i.delta : i.delta);
-            return null;
-          }),
-          _NavEdgeIntent: CallbackAction<_NavEdgeIntent>(onInvoke: (i) {
-            _edge(i.last);
-            return null;
-          }),
+          _NavStepIntent: CallbackAction<_NavStepIntent>(
+            onInvoke: (i) {
+              _step(
+                Directionality.maybeOf(context) == TextDirection.rtl
+                    ? -i.delta
+                    : i.delta,
+              );
+              return null;
+            },
+          ),
+          _NavEdgeIntent: CallbackAction<_NavEdgeIntent>(
+            onInvoke: (i) {
+              _edge(i.last);
+              return null;
+            },
+          ),
         },
         child: bar,
       ),
     );
 
-    final margin = widget.margin ?? (docked ? EdgeInsets.zero : const EdgeInsets.fromLTRB(14, 0, 14, 12));
+    final margin =
+        widget.margin ??
+        (docked ? EdgeInsets.zero : const EdgeInsets.fromLTRB(14, 0, 14, 12));
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -452,11 +493,16 @@ class _RubberBottomNavCell<T> extends StatefulWidget {
   final ValueChanged<Offset> onTapDown;
 
   @override
-  State<_RubberBottomNavCell<T>> createState() => _RubberBottomNavCellState<T>();
+  State<_RubberBottomNavCell<T>> createState() =>
+      _RubberBottomNavCellState<T>();
 }
 
-class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with TickerProviderStateMixin {
-  late final AnimationController _hop = AnimationController(vsync: this, duration: const Duration(milliseconds: 760));
+class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>>
+    with TickerProviderStateMixin {
+  late final AnimationController _hop = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 760),
+  );
   late final AnimationController _label = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 620),
@@ -516,7 +562,9 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with T
     // Text inside the bar's RubberBody already defaults to the bar rubber's ink.
     final base = DefaultTextStyle.of(context).style.color ?? theme.foreground;
     final muted = base.withValues(alpha: 0.62);
-    final iconInk = selected ? widget.activeInk : (_hovered && enabled ? base : muted);
+    final iconInk = selected
+        ? widget.activeInk
+        : (_hovered && enabled ? base : muted);
     final labelInk = selected ? base : (_hovered && enabled ? base : muted);
 
     Widget icon = IconTheme.merge(
@@ -534,7 +582,12 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with T
         final y = -16 * math.exp(-6 * t) * math.sin(2 * math.pi * 1.6 * t);
         return Transform.translate(
           offset: Offset(0, y),
-          child: Transform.scale(scaleX: 1 + s, scaleY: 1 - s, alignment: Alignment.bottomCenter, child: child),
+          child: Transform.scale(
+            scaleX: 1 + s,
+            scaleY: 1 - s,
+            alignment: Alignment.bottomCenter,
+            child: child,
+          ),
         );
       },
     );
@@ -546,7 +599,12 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with T
         clipBehavior: Clip.none,
         children: [
           Center(child: icon),
-          if (item.badge != null) Positioned(left: widget.pillWidth / 2 + 4, top: 1, child: item.badge!),
+          if (item.badge != null)
+            Positioned(
+              left: widget.pillWidth / 2 + 4,
+              top: 1,
+              child: item.badge!,
+            ),
         ],
       ),
     );
@@ -555,7 +613,12 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with T
       duration: const Duration(milliseconds: 150),
       child: pill,
       builder: (context, hover, child) => CustomPaint(
-        painter: _PillPainter(hover: hover, focused: _focused, ink: base, ring: theme.focusRing),
+        painter: _PillPainter(
+          hover: hover,
+          focused: _focused,
+          ink: base,
+          ring: theme.focusRing,
+        ),
         child: child,
       ),
     );
@@ -592,9 +655,12 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with T
             return Align(
               alignment: Alignment.topCenter,
               heightFactor: v.clamp(0.0, 1.0),
-              child: Opacity(
+              child: RubberFade(
                 opacity: v.clamp(0.0, 1.0),
-                child: Transform.translate(offset: Offset(0, 6 * (1 - v)), child: child),
+                child: Transform.translate(
+                  offset: Offset(0, 6 * (1 - v)),
+                  child: child,
+                ),
               ),
             );
           },
@@ -623,14 +689,18 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with T
         child: FocusableActionDetector(
           focusNode: widget.focusNode,
           enabled: enabled,
-          mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+          mouseCursor: enabled
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.forbidden,
           onShowFocusHighlight: (v) => setState(() => _focused = v),
           onShowHoverHighlight: (v) => setState(() => _hovered = v),
           actions: <Type, Action<Intent>>{
-            ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-              _activate();
-              return null;
-            }),
+            ActivateIntent: CallbackAction<ActivateIntent>(
+              onInvoke: (_) {
+                _activate();
+                return null;
+              },
+            ),
           },
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -643,7 +713,7 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with T
             onTapUp: enabled ? (_) => _setPressed(false) : null,
             onTapCancel: enabled ? () => _setPressed(false) : null,
             onTap: enabled ? _activate : null,
-            child: Opacity(opacity: enabled ? 1 : 0.45, child: cell),
+            child: RubberFade(opacity: enabled ? 1 : 0.45, child: cell),
           ),
         ),
       ),
@@ -653,7 +723,12 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>> with T
 
 /// A faint hover well and the keyboard focus ring around an item's icon.
 class _PillPainter extends CustomPainter {
-  const _PillPainter({required this.hover, required this.focused, required this.ink, required this.ring});
+  const _PillPainter({
+    required this.hover,
+    required this.focused,
+    required this.ink,
+    required this.ring,
+  });
 
   final double hover;
   final bool focused;
@@ -662,8 +737,13 @@ class _PillPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final r = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(size.height / 2));
-    if (hover > 0.001) canvas.drawRRect(r, Paint()..color = ink.withValues(alpha: 0.08 * hover));
+    final r = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(size.height / 2),
+    );
+    if (hover > 0.001) {
+      canvas.drawRRect(r, Paint()..color = ink.withValues(alpha: 0.08 * hover));
+    }
     if (focused) {
       canvas.drawRRect(
         r.inflate(2.5),
@@ -678,7 +758,10 @@ class _PillPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PillPainter old) =>
-      old.hover != hover || old.focused != focused || old.ink != ink || old.ring != ring;
+      old.hover != hover ||
+      old.focused != focused ||
+      old.ink != ink ||
+      old.ring != ring;
 }
 
 /// Lays its child out [trim] taller than itself and cuts off the overflow at
@@ -689,10 +772,14 @@ class _TrimBottom extends SingleChildRenderObjectWidget {
   final double trim;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderTrimBottom(trim);
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderTrimBottom(trim);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderTrimBottom renderObject) => renderObject.trim = trim;
+  void updateRenderObject(
+    BuildContext context,
+    _RenderTrimBottom renderObject,
+  ) => renderObject.trim = trim;
 }
 
 class _RenderTrimBottom extends RenderProxyBox {
@@ -708,11 +795,11 @@ class _RenderTrimBottom extends RenderProxyBox {
   final LayerHandle<ClipRectLayer> _clip = LayerHandle<ClipRectLayer>();
 
   BoxConstraints _inner(BoxConstraints c) => BoxConstraints(
-        minWidth: c.minWidth,
-        maxWidth: c.maxWidth,
-        minHeight: c.minHeight + _trim,
-        maxHeight: c.maxHeight + _trim,
-      );
+    minWidth: c.minWidth,
+    maxWidth: c.maxWidth,
+    minHeight: c.minHeight + _trim,
+    maxHeight: c.maxHeight + _trim,
+  );
 
   @override
   Size computeDryLayout(BoxConstraints constraints) {
@@ -730,14 +817,18 @@ class _RenderTrimBottom extends RenderProxyBox {
       return;
     }
     child.layout(_inner(constraints), parentUsesSize: true);
-    size = constraints.constrain(Size(child.size.width, math.max(0, child.size.height - _trim)));
+    size = constraints.constrain(
+      Size(child.size.width, math.max(0, child.size.height - _trim)),
+    );
   }
 
   @override
-  double computeMinIntrinsicHeight(double width) => math.max(0, super.computeMinIntrinsicHeight(width) - _trim);
+  double computeMinIntrinsicHeight(double width) =>
+      math.max(0, super.computeMinIntrinsicHeight(width) - _trim);
 
   @override
-  double computeMaxIntrinsicHeight(double width) => math.max(0, super.computeMaxIntrinsicHeight(width) - _trim);
+  double computeMaxIntrinsicHeight(double width) =>
+      math.max(0, super.computeMaxIntrinsicHeight(width) - _trim);
 
   @override
   void paint(PaintingContext context, Offset offset) {

@@ -16,26 +16,58 @@ const Demo comboboxDemo = Demo(
 Widget _build(BuildContext context) => const _ComboboxDemo();
 
 const _frameworks = [
-  RubberComboboxItem(value: 'next', label: 'Next.js', keywords: ['react', 'vercel']),
-  RubberComboboxItem(value: 'sveltekit', label: 'SvelteKit', keywords: ['svelte']),
+  RubberComboboxItem(
+    value: 'next',
+    label: 'Next.js',
+    keywords: ['react', 'vercel'],
+  ),
+  RubberComboboxItem(
+    value: 'sveltekit',
+    label: 'SvelteKit',
+    keywords: ['svelte'],
+  ),
   RubberComboboxItem(value: 'nuxt', label: 'Nuxt.js', keywords: ['vue']),
   RubberComboboxItem(value: 'remix', label: 'Remix', keywords: ['react']),
   RubberComboboxItem(value: 'astro', label: 'Astro', keywords: ['islands']),
 ];
 
 const _statuses = [
-  RubberComboboxItem(value: 'backlog', label: 'Backlog', icon: RubberIcon(RubberIcons.info)),
-  RubberComboboxItem(value: 'todo', label: 'Todo', icon: RubberIcon(RubberIcons.circle)),
-  RubberComboboxItem(value: 'in-progress', label: 'In Progress', icon: RubberIcon(RubberIcons.loader)),
-  RubberComboboxItem(value: 'done', label: 'Done', icon: RubberIcon(RubberIcons.circleCheck)),
-  RubberComboboxItem(value: 'canceled', label: 'Canceled', icon: RubberIcon(RubberIcons.close)),
+  RubberComboboxItem(
+    value: 'backlog',
+    label: 'Backlog',
+    icon: RubberIcon(RubberIcons.info),
+  ),
+  RubberComboboxItem(
+    value: 'todo',
+    label: 'Todo',
+    icon: RubberIcon(RubberIcons.circle),
+  ),
+  RubberComboboxItem(
+    value: 'in-progress',
+    label: 'In Progress',
+    icon: RubberIcon(RubberIcons.loader),
+  ),
+  RubberComboboxItem(
+    value: 'done',
+    label: 'Done',
+    icon: RubberIcon(RubberIcons.circleCheck),
+  ),
+  RubberComboboxItem(
+    value: 'canceled',
+    label: 'Canceled',
+    icon: RubberIcon(RubberIcons.close),
+  ),
 ];
 
 const _languages = [
   RubberComboboxItem(value: 'dart', label: 'Dart'),
   RubberComboboxItem(value: 'kotlin', label: 'Kotlin'),
   RubberComboboxItem(value: 'swift', label: 'Swift'),
-  RubberComboboxItem(value: 'typescript', label: 'TypeScript', keywords: ['javascript', 'ts']),
+  RubberComboboxItem(
+    value: 'typescript',
+    label: 'TypeScript',
+    keywords: ['javascript', 'ts'],
+  ),
   RubberComboboxItem(value: 'rust', label: 'Rust'),
   RubberComboboxItem(value: 'go', label: 'Go', keywords: ['golang']),
   RubberComboboxItem(value: 'python', label: 'Python'),
@@ -82,7 +114,9 @@ class _ComboboxDemoState extends State<_ComboboxDemo> {
                 emptyText: 'No framework found.',
                 onChanged: (v) => setState(() => _framework = v),
               ),
-              DemoCaption(_framework == null ? 'No framework' : 'Value: $_framework'),
+              DemoCaption(
+                _framework == null ? 'No framework' : 'Value: $_framework',
+              ),
             ],
           ),
         ),
@@ -145,7 +179,12 @@ class _ComboboxDemoState extends State<_ComboboxDemo> {
                 placeholder: 'Assign an owner',
                 onChanged: (v) => setState(() => _owner = v),
               ),
-              const RubberCombobox<String>(width: 180, enabled: false, items: _frameworks, placeholder: 'Disabled'),
+              const RubberCombobox<String>(
+                width: 180,
+                enabled: false,
+                items: _frameworks,
+                placeholder: 'Disabled',
+              ),
             ],
           ),
         ),

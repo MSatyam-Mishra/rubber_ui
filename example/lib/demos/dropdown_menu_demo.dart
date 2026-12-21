@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo dropdownMenuDemo = Demo(
   name: 'Dropdown Menu',
   group: 'Navigation',
-  description: 'Displays a menu of actions or options, triggered by a button. The rubber panel pops out of its '
+  description:
+      'Displays a menu of actions or options, triggered by a button. The rubber panel pops out of its '
       'trigger, a goo blob slides after the hovered or keyboard-highlighted item, and submenus pop out to the side.',
   builder: _build,
 );
@@ -29,20 +30,25 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
 
   void _pick(String what) => setState(() => _last = what);
 
-  RubberMenuItem _item(String label, RubberIcons icon, {String? shortcut, bool enabled = true}) => RubberMenuItem(
-        leading: RubberIcon(icon),
-        shortcut: shortcut,
-        enabled: enabled,
-        onSelected: () => _pick(label),
-        child: Text(label),
-      );
+  RubberMenuItem _item(
+    String label,
+    RubberIcons icon, {
+    String? shortcut,
+    bool enabled = true,
+  }) => RubberMenuItem(
+    leading: RubberIcon(icon),
+    shortcut: shortcut,
+    enabled: enabled,
+    onSelected: () => _pick(label),
+    child: Text(label),
+  );
 
   Widget _trigger(MenuController controller, String label) => RubberButton(
-        variant: RubberButtonVariant.outline,
-        trailing: const RubberIcon(RubberIcons.chevronDown),
-        onPressed: controller.toggle,
-        child: Text(label),
-      );
+    variant: RubberButtonVariant.outline,
+    trailing: const RubberIcon(RubberIcons.chevronDown),
+    onPressed: controller.toggle,
+    child: Text(label),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +57,8 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
       children: [
         DemoSection(
           title: 'Account menu',
-          description: 'Labels, groups, shortcuts, a submenu and a disabled item. Try ArrowDown on the focused '
+          description:
+              'Labels, groups, shortcuts, a submenu and a disabled item. Try ArrowDown on the focused '
               'button, the arrow keys, typing a letter, Enter and Escape.',
           child: DemoWrap(
             children: [
@@ -64,27 +71,35 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
                 ),
                 children: [
                   const RubberMenuLabel(child: Text('My Account')),
-                  RubberMenuGroup(children: [
-                    _item('Profile', RubberIcons.user, shortcut: '⇧⌘P'),
-                    _item('Billing', RubberIcons.creditCard, shortcut: '⌘B'),
-                    _item('Settings', RubberIcons.settings, shortcut: '⌘S'),
-                    _item('Keyboard shortcuts', RubberIcons.keyboard, shortcut: '⌘K'),
-                  ]),
+                  RubberMenuGroup(
+                    children: [
+                      _item('Profile', RubberIcons.user, shortcut: '⇧⌘P'),
+                      _item('Billing', RubberIcons.creditCard, shortcut: '⌘B'),
+                      _item('Settings', RubberIcons.settings, shortcut: '⌘S'),
+                      _item(
+                        'Keyboard shortcuts',
+                        RubberIcons.keyboard,
+                        shortcut: '⌘K',
+                      ),
+                    ],
+                  ),
                   const RubberMenuSeparator(),
-                  RubberMenuGroup(children: [
-                    _item('Team', RubberIcons.layers),
-                    RubberSubmenu(
-                      leading: const RubberIcon(RubberIcons.plus),
-                      label: const Text('Invite users'),
-                      children: [
-                        _item('Email', RubberIcons.mail),
-                        _item('Message', RubberIcons.inbox),
-                        const RubberMenuSeparator(),
-                        _item('More...', RubberIcons.moreHorizontal),
-                      ],
-                    ),
-                    _item('New Team', RubberIcons.plus, shortcut: '⌘+T'),
-                  ]),
+                  RubberMenuGroup(
+                    children: [
+                      _item('Team', RubberIcons.layers),
+                      RubberSubmenu(
+                        leading: const RubberIcon(RubberIcons.plus),
+                        label: const Text('Invite users'),
+                        children: [
+                          _item('Email', RubberIcons.mail),
+                          _item('Message', RubberIcons.inbox),
+                          const RubberMenuSeparator(),
+                          _item('More...', RubberIcons.moreHorizontal),
+                        ],
+                      ),
+                      _item('New Team', RubberIcons.plus, shortcut: '⌘+T'),
+                    ],
+                  ),
                   const RubberMenuSeparator(),
                   _item('GitHub', RubberIcons.link),
                   _item('Support', RubberIcons.info),
@@ -104,7 +119,8 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
             children: [
               RubberDropdownMenu(
                 width: 220,
-                builder: (context, controller) => _trigger(controller, 'Appearance'),
+                builder: (context, controller) =>
+                    _trigger(controller, 'Appearance'),
                 children: [
                   const RubberMenuLabel(child: Text('Appearance')),
                   const RubberMenuSeparator(),
@@ -113,7 +129,11 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
                     onChanged: (v) => setState(() => _statusBar = v),
                     child: const Text('Status Bar'),
                   ),
-                  const RubberMenuCheckboxItem(value: false, onChanged: null, child: Text('Activity Bar')),
+                  const RubberMenuCheckboxItem(
+                    value: false,
+                    onChanged: null,
+                    child: Text('Activity Bar'),
+                  ),
                   RubberMenuCheckboxItem(
                     value: _panel,
                     onChanged: (v) => setState(() => _panel = v),
@@ -121,7 +141,9 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
                   ),
                 ],
               ),
-              DemoCaption('Status bar ${_statusBar ? 'on' : 'off'}, panel ${_panel ? 'on' : 'off'}.'),
+              DemoCaption(
+                'Status bar ${_statusBar ? 'on' : 'off'}, panel ${_panel ? 'on' : 'off'}.',
+              ),
             ],
           ),
         ),
@@ -132,7 +154,8 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
             children: [
               RubberDropdownMenu(
                 width: 220,
-                builder: (context, controller) => _trigger(controller, 'Panel position'),
+                builder: (context, controller) =>
+                    _trigger(controller, 'Panel position'),
                 children: [
                   const RubberMenuLabel(child: Text('Panel Position')),
                   const RubberMenuSeparator(),
@@ -141,7 +164,10 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
                     onChanged: (v) => setState(() => _position = v),
                     children: const [
                       RubberMenuRadioItem(value: 'top', child: Text('Top')),
-                      RubberMenuRadioItem(value: 'bottom', child: Text('Bottom')),
+                      RubberMenuRadioItem(
+                        value: 'bottom',
+                        child: Text('Bottom'),
+                      ),
                       RubberMenuRadioItem(value: 'right', child: Text('Right')),
                     ],
                   ),
@@ -173,7 +199,8 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
                     RubberMenuItem(
                       leading: RubberIcon(icon),
                       shortcut: keys,
-                      onSelected: () => setState(() => _file = 'Selected: $label'),
+                      onSelected: () =>
+                          setState(() => _file = 'Selected: $label'),
                       child: Text(label),
                     ),
                   RubberSubmenu(
@@ -182,7 +209,8 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
                     children: [
                       for (final target in ['Email link', 'Messages', 'Notes'])
                         RubberMenuItem(
-                          onSelected: () => setState(() => _file = 'Shared via $target'),
+                          onSelected: () =>
+                              setState(() => _file = 'Shared via $target'),
                           child: Text(target),
                         ),
                     ],
@@ -192,7 +220,8 @@ class _DropdownMenuDemoState extends State<_DropdownMenuDemo> {
                     leading: const RubberIcon(RubberIcons.trash),
                     shortcut: 'Ctrl+Del',
                     destructive: true,
-                    onSelected: () => setState(() => _file = 'Deleted (not really)'),
+                    onSelected: () =>
+                        setState(() => _file = 'Deleted (not really)'),
                     child: const Text('Delete'),
                   ),
                 ],

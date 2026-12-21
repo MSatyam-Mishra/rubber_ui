@@ -22,9 +22,12 @@ import 'package:rubber_ui/src/foundation/rubber_indicator.dart';
 import 'package:rubber_ui/src/foundation/rubber_theme.dart';
 
 Widget app(Widget child) => RubberApp(
-      theme: RubberThemeData.light(alive: false),
-      home: Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.all(40), child: child)),
-    );
+  theme: RubberThemeData.light(alive: false),
+  home: Align(
+    alignment: Alignment.topLeft,
+    child: Padding(padding: const EdgeInsets.all(40), child: child),
+  ),
+);
 
 Future<void> frames(WidgetTester t, [int n = 20]) async {
   for (var i = 0; i < n; i++) {
@@ -35,38 +38,54 @@ Future<void> frames(WidgetTester t, [int n = 20]) async {
 /// Horizontal translation of the shake transform of the [RubberField] that
 /// contains [text].
 double shakeOffset(WidgetTester tester, String text) {
-  final field = find.ancestor(of: find.text(text), matching: find.byType(RubberField)).first;
-  final transform = tester.widget<Transform>(find.descendant(of: field, matching: find.byType(Transform)).first);
+  final field = find
+      .ancestor(of: find.text(text), matching: find.byType(RubberField))
+      .first;
+  final transform = tester.widget<Transform>(
+    find.descendant(of: field, matching: find.byType(Transform)).first,
+  );
   return transform.transform.getTranslation().x;
 }
 
 void main() {
   group('RubberField', () {
-    testWidgets('shows label and description, drops in the error and shakes', (tester) async {
+    testWidgets('shows label and description, drops in the error and shakes', (
+      tester,
+    ) async {
       String? error;
       late StateSetter set;
       final focus = FocusNode();
       addTearDown(focus.dispose);
-      await tester.pumpWidget(app(SizedBox(
-        width: 320,
-        child: StatefulBuilder(builder: (context, setState) {
-          set = setState;
-          return RubberField(
-            label: const Text('Email'),
-            description: const Text('We never share it.'),
-            error: error,
-            focusNode: focus,
-            child: RubberInput(focusNode: focus),
-          );
-        }),
-      )));
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 320,
+            child: StatefulBuilder(
+              builder: (context, setState) {
+                set = setState;
+                return RubberField(
+                  label: const Text('Email'),
+                  description: const Text('We never share it.'),
+                  error: error,
+                  focusNode: focus,
+                  child: RubberInput(focusNode: focus),
+                );
+              },
+            ),
+          ),
+        ),
+      );
       expect(find.text('Email'), findsOneWidget);
       expect(find.text('We never share it.'), findsOneWidget);
       expect(shakeOffset(tester, 'Email'), 0);
 
       await tester.tap(find.text('Email'));
       await tester.pump();
-      expect(focus.hasFocus, isTrue, reason: 'tapping the label focuses the control');
+      expect(
+        focus.hasFocus,
+        isTrue,
+        reason: 'tapping the label focuses the control',
+      );
 
       set(() => error = 'Enter a valid email.');
       await tester.pump();
@@ -75,10 +94,20 @@ void main() {
       var moved = 0.0;
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 16));
-        moved = moved > shakeOffset(tester, 'Email').abs() ? moved : shakeOffset(tester, 'Email').abs();
+        moved = moved > shakeOffset(tester, 'Email').abs()
+            ? moved
+            : shakeOffset(tester, 'Email').abs();
       }
-      expect(moved, greaterThan(1), reason: 'the field shakes when the error appears');
-      expect(focus.hasFocus, isTrue, reason: 'the shake keeps the control state');
+      expect(
+        moved,
+        greaterThan(1),
+        reason: 'the field shakes when the error appears',
+      );
+      expect(
+        focus.hasFocus,
+        isTrue,
+        reason: 'the shake keeps the control state',
+      );
       await frames(tester);
       expect(shakeOffset(tester, 'Email'), 0);
 
@@ -87,75 +116,94 @@ void main() {
       expect(find.text('Enter a valid email.'), findsNothing);
     });
 
-    testWidgets('horizontal field, field set and group lay out', (tester) async {
+    testWidgets('horizontal field, field set and group lay out', (
+      tester,
+    ) async {
       var checked = false;
-      await tester.pumpWidget(app(SizedBox(
-        width: 400,
-        child: StatefulBuilder(
-          builder: (context, setState) => RubberFieldSet(
-            legend: const Text('Notifications'),
-            description: const Text('Pick what we send you.'),
-            children: [
-              RubberField(
-                orientation: RubberFieldOrientation.horizontal,
-                label: const Text('Weekly digest'),
-                onLabelTap: () => setState(() => checked = !checked),
-                child: RubberCheckbox(value: checked, onChanged: (v) => setState(() => checked = v ?? false)),
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 400,
+            child: StatefulBuilder(
+              builder: (context, setState) => RubberFieldSet(
+                legend: const Text('Notifications'),
+                description: const Text('Pick what we send you.'),
+                children: [
+                  RubberField(
+                    orientation: RubberFieldOrientation.horizontal,
+                    label: const Text('Weekly digest'),
+                    onLabelTap: () => setState(() => checked = !checked),
+                    child: RubberCheckbox(
+                      value: checked,
+                      onChanged: (v) => setState(() => checked = v ?? false),
+                    ),
+                  ),
+                  const RubberField(
+                    orientation: RubberFieldOrientation.horizontal,
+                    trailingControl: true,
+                    labelWidth: 100,
+                    label: Text('Name'),
+                    child: RubberInput(),
+                  ),
+                ],
               ),
-              const RubberField(
-                orientation: RubberFieldOrientation.horizontal,
-                trailingControl: true,
-                labelWidth: 100,
-                label: Text('Name'),
-                child: RubberInput(),
-              ),
-            ],
+            ),
           ),
         ),
-      )));
+      );
       expect(find.text('Notifications'), findsOneWidget);
       await tester.tap(find.text('Weekly digest'));
       await tester.pump(const Duration(milliseconds: 600));
       expect(checked, isTrue);
-      expect(tester.getTopLeft(find.text('Name')).dx, lessThan(tester.getTopLeft(find.byType(RubberInput)).dx));
+      expect(
+        tester.getTopLeft(find.text('Name')).dx,
+        lessThan(tester.getTopLeft(find.byType(RubberInput)).dx),
+      );
       expect(tester.takeException(), isNull);
     });
   });
 
   group('RubberForm', () {
-    testWidgets('failed submit shows errors and shakes, valid submit saves', (tester) async {
+    testWidgets('failed submit shows errors and shakes, valid submit saves', (
+      tester,
+    ) async {
       final key = GlobalKey<RubberFormState>();
       var submitted = 0;
       String? savedName;
       bool? savedTerms;
-      await tester.pumpWidget(app(SizedBox(
-        width: 360,
-        child: RubberForm(
-          key: key,
-          onSubmit: () => submitted++,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RubberTextFormField(
-                label: const Text('Username'),
-                validator: (v) => (v ?? '').length < 2 ? 'Too short.' : null,
-                onSaved: (v) => savedName = v,
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 360,
+            child: RubberForm(
+              key: key,
+              onSubmit: () => submitted++,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  RubberTextFormField(
+                    label: const Text('Username'),
+                    validator: (v) =>
+                        (v ?? '').length < 2 ? 'Too short.' : null,
+                    onSaved: (v) => savedName = v,
+                  ),
+                  RubberFormField<bool>(
+                    initialValue: false,
+                    validator: (v) => v == true ? null : 'Accept the terms.',
+                    onSaved: (v) => savedTerms = v,
+                    builder: (field) => RubberCheckbox(
+                      value: field.value ?? false,
+                      invalid: field.hasError,
+                      label: const Text('Terms'),
+                      onChanged: field.didChange,
+                    ),
+                  ),
+                ],
               ),
-              RubberFormField<bool>(
-                initialValue: false,
-                validator: (v) => v == true ? null : 'Accept the terms.',
-                onSaved: (v) => savedTerms = v,
-                builder: (field) => RubberCheckbox(
-                  value: field.value ?? false,
-                  invalid: field.hasError,
-                  label: const Text('Terms'),
-                  onChanged: field.didChange,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
-      )));
+      );
 
       expect(key.currentState!.submit(), isFalse);
       await tester.pump();
@@ -163,7 +211,11 @@ void main() {
       expect(find.text('Too short.'), findsOneWidget);
       expect(find.text('Accept the terms.'), findsOneWidget);
       expect(submitted, 0);
-      expect(shakeOffset(tester, 'Username').abs() + shakeOffset(tester, 'Terms').abs(), greaterThan(0.5));
+      expect(
+        shakeOffset(tester, 'Username').abs() +
+            shakeOffset(tester, 'Terms').abs(),
+        greaterThan(0.5),
+      );
       await frames(tester);
 
       // Same errors again: the fields still shake.
@@ -172,7 +224,9 @@ void main() {
       var moved = 0.0;
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(milliseconds: 16));
-        moved = moved > shakeOffset(tester, 'Username').abs() ? moved : shakeOffset(tester, 'Username').abs();
+        moved = moved > shakeOffset(tester, 'Username').abs()
+            ? moved
+            : shakeOffset(tester, 'Username').abs();
       }
       expect(moved, greaterThan(1));
       await frames(tester);
@@ -192,27 +246,37 @@ void main() {
       expect(find.text('duck'), findsNothing);
     });
 
-    testWidgets('autovalidate on user interaction and RubberForm.of', (tester) async {
+    testWidgets('autovalidate on user interaction and RubberForm.of', (
+      tester,
+    ) async {
       var submitted = false;
-      await tester.pumpWidget(app(SizedBox(
-        width: 360,
-        child: RubberForm(
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          onSubmit: () => submitted = true,
-          child: Builder(
-            builder: (context) => Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                RubberTextFormField(
-                  initialValue: 'ok',
-                  validator: (v) => (v ?? '').contains('@') ? null : 'Needs an @.',
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 360,
+            child: RubberForm(
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              onSubmit: () => submitted = true,
+              child: Builder(
+                builder: (context) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    RubberTextFormField(
+                      initialValue: 'ok',
+                      validator: (v) =>
+                          (v ?? '').contains('@') ? null : 'Needs an @.',
+                    ),
+                    RubberButton(
+                      onPressed: () => RubberForm.of(context).submit(),
+                      child: const Text('Send'),
+                    ),
+                  ],
                 ),
-                RubberButton(onPressed: () => RubberForm.of(context).submit(), child: const Text('Send')),
-              ],
+              ),
             ),
           ),
         ),
-      )));
+      );
       expect(find.text('Needs an @.'), findsNothing);
       await tester.enterText(find.byType(EditableText), 'nope');
       await frames(tester, 4);
@@ -228,15 +292,36 @@ void main() {
 
   group('RubberTabs', () {
     List<RubberTabsItem<String>> items() => const [
-          RubberTabsItem(value: 'account', label: Text('Account'), content: Text('Account content')),
-          RubberTabsItem(value: 'password', label: Text('Password'), content: Text('Password content')),
-          RubberTabsItem(value: 'billing', label: Text('Billing'), enabled: false, content: Text('Billing content')),
-          RubberTabsItem(value: 'team', label: Text('Team'), content: Text('Team content')),
-        ];
+      RubberTabsItem(
+        value: 'account',
+        label: Text('Account'),
+        content: Text('Account content'),
+      ),
+      RubberTabsItem(
+        value: 'password',
+        label: Text('Password'),
+        content: Text('Password content'),
+      ),
+      RubberTabsItem(
+        value: 'billing',
+        label: Text('Billing'),
+        enabled: false,
+        content: Text('Billing content'),
+      ),
+      RubberTabsItem(
+        value: 'team',
+        label: Text('Team'),
+        content: Text('Team content'),
+      ),
+    ];
 
-    testWidgets('tap switches content, disabled tabs do nothing', (tester) async {
+    testWidgets('tap switches content, disabled tabs do nothing', (
+      tester,
+    ) async {
       final changes = <String>[];
-      await tester.pumpWidget(app(RubberTabs<String>(items: items(), onChanged: changes.add)));
+      await tester.pumpWidget(
+        app(RubberTabs<String>(items: items(), onChanged: changes.add)),
+      );
       await tester.pump();
       expect(find.text('Account content'), findsOneWidget);
       await tester.tap(find.text('Password'));
@@ -250,20 +335,37 @@ void main() {
       expect(changes, ['password']);
 
       // The blob sits on the active tab.
-      final blob = find.descendant(of: find.byType(RubberIndicator), matching: find.byType(RubberBody)).last;
-      final tab = find.ancestor(of: find.text('Password'), matching: find.byType(RubberIndicatorTarget));
-      expect(tester.getRect(blob).center.dx, moreOrLessEquals(tester.getRect(tab).center.dx, epsilon: 1));
+      final blob = find
+          .descendant(
+            of: find.byType(RubberIndicator),
+            matching: find.byType(RubberBody),
+          )
+          .last;
+      final tab = find.ancestor(
+        of: find.text('Password'),
+        matching: find.byType(RubberIndicatorTarget),
+      );
+      expect(
+        tester.getRect(blob).center.dx,
+        moreOrLessEquals(tester.getRect(tab).center.dx, epsilon: 1),
+      );
     });
 
-    testWidgets('arrow keys, Home and End move between enabled tabs', (tester) async {
+    testWidgets('arrow keys, Home and End move between enabled tabs', (
+      tester,
+    ) async {
       String? value = 'account';
-      await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => RubberTabs<String>(
-          items: items(),
-          value: value,
-          onChanged: (v) => setState(() => value = v),
+      await tester.pumpWidget(
+        app(
+          StatefulBuilder(
+            builder: (context, setState) => RubberTabs<String>(
+              items: items(),
+              value: value,
+              onChanged: (v) => setState(() => value = v),
+            ),
+          ),
         ),
-      )));
+      );
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
@@ -290,20 +392,32 @@ void main() {
 
     testWidgets('line variant and semantics', (tester) async {
       final semantics = tester.ensureSemantics();
-      await tester.pumpWidget(app(RubberTabs<int>(
-        variant: RubberTabsVariant.line,
-        initialValue: 2,
-        items: const [
-          RubberTabsItem(value: 1, label: Text('One')),
-          RubberTabsItem(value: 2, label: Text('Two')),
-        ],
-      )));
+      await tester.pumpWidget(
+        app(
+          RubberTabs<int>(
+            variant: RubberTabsVariant.line,
+            initialValue: 2,
+            items: const [
+              RubberTabsItem(value: 1, label: Text('One')),
+              RubberTabsItem(value: 2, label: Text('Two')),
+            ],
+          ),
+        ),
+      );
       await frames(tester, 4);
       expect(
         tester.getSemantics(find.text('Two')),
-        isSemantics(role: SemanticsRole.tab, isSelected: true, label: 'Two', hasTapAction: true),
+        isSemantics(
+          role: SemanticsRole.tab,
+          isSelected: true,
+          label: 'Two',
+          hasTapAction: true,
+        ),
       );
-      expect(tester.getSemantics(find.text('One')), isSemantics(role: SemanticsRole.tab, isSelected: false, label: 'One'));
+      expect(
+        tester.getSemantics(find.text('One')),
+        isSemantics(role: SemanticsRole.tab, isSelected: false, label: 'One'),
+      );
       await tester.tap(find.text('One'));
       await frames(tester);
       expect(tester.takeException(), isNull);
@@ -315,26 +429,43 @@ void main() {
     testWidgets('shows the thumb while scrolling and drags it', (tester) async {
       final controller = ScrollController();
       addTearDown(controller.dispose);
-      await tester.pumpWidget(app(SizedBox(
-        width: 240,
-        height: 200,
-        child: RubberScrollArea(
-          controller: controller,
-          child: Column(children: [for (var i = 0; i < 40; i++) SizedBox(height: 30, child: Text('Tag $i'))]),
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 240,
+            height: 200,
+            child: RubberScrollArea(
+              controller: controller,
+              child: Column(
+                children: [
+                  for (var i = 0; i < 40; i++)
+                    SizedBox(height: 30, child: Text('Tag $i')),
+                ],
+              ),
+            ),
+          ),
         ),
-      )));
+      );
       await tester.pump();
-      final fade = find.descendant(of: find.byType(RubberScrollArea), matching: find.byType(FadeTransition));
+      final fade = find.descendant(
+        of: find.byType(RubberScrollArea),
+        matching: find.byType(FadeTransition),
+      );
       expect(fade, findsOneWidget);
       expect(tester.widget<FadeTransition>(fade).opacity.value, 0);
 
       controller.jumpTo(300);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
-      expect(tester.widget<FadeTransition>(fade).opacity.value, greaterThan(0.9));
+      expect(
+        tester.widget<FadeTransition>(fade).opacity.value,
+        greaterThan(0.9),
+      );
 
       // Drag the thumb down: the content follows.
-      final thumb = find.descendant(of: fade, matching: find.byType(RubberBody)).last;
+      final thumb = find
+          .descendant(of: fade, matching: find.byType(RubberBody))
+          .last;
       final before = controller.offset;
       await tester.drag(thumb, const Offset(0, 40));
       await frames(tester);
@@ -351,19 +482,24 @@ void main() {
     });
 
     testWidgets('builder mode, horizontal, mouse wheel', (tester) async {
-      await tester.pumpWidget(app(SizedBox(
-        width: 300,
-        height: 120,
-        child: RubberScrollArea.builder(
-          scrollDirection: Axis.horizontal,
-          builder: (context, controller) => ListView.builder(
-            controller: controller,
-            scrollDirection: Axis.horizontal,
-            itemCount: 30,
-            itemBuilder: (context, i) => SizedBox(width: 80, child: Text('Art $i')),
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 300,
+            height: 120,
+            child: RubberScrollArea.builder(
+              scrollDirection: Axis.horizontal,
+              builder: (context, controller) => ListView.builder(
+                controller: controller,
+                scrollDirection: Axis.horizontal,
+                itemCount: 30,
+                itemBuilder: (context, i) =>
+                    SizedBox(width: 80, child: Text('Art $i')),
+              ),
+            ),
           ),
         ),
-      )));
+      );
       await tester.pump();
       final pointer = TestPointer(1, PointerDeviceKind.mouse);
       pointer.hover(tester.getCenter(find.byType(ListView)));
@@ -382,24 +518,42 @@ void main() {
   });
 
   group('RubberResizable', () {
-    Widget group({ValueChanged<List<double>>? onLayout, Axis direction = Axis.horizontal}) => SizedBox(
-          width: 414,
-          height: 300,
-          child: RubberResizablePanelGroup(
-            direction: direction,
-            onLayout: onLayout,
-            children: const [
-              RubberResizablePanel(defaultSize: 0.5, minSize: 0.25, child: Text('Left')),
-              RubberResizableHandle(withHandle: true),
-              RubberResizablePanel(defaultSize: 0.5, minSize: 0.2, child: Text('Right')),
-            ],
+    Widget group({
+      ValueChanged<List<double>>? onLayout,
+      Axis direction = Axis.horizontal,
+    }) => SizedBox(
+      width: 414,
+      height: 300,
+      child: RubberResizablePanelGroup(
+        direction: direction,
+        onLayout: onLayout,
+        children: const [
+          RubberResizablePanel(
+            defaultSize: 0.5,
+            minSize: 0.25,
+            child: Text('Left'),
           ),
-        );
+          RubberResizableHandle(withHandle: true),
+          RubberResizablePanel(
+            defaultSize: 0.5,
+            minSize: 0.2,
+            child: Text('Right'),
+          ),
+        ],
+      ),
+    );
 
-    double leftWidth(WidgetTester tester) =>
-        tester.getSize(find.ancestor(of: find.text('Left'), matching: find.byType(ClipRect)).first).width;
+    double leftWidth(WidgetTester tester) => tester
+        .getSize(
+          find
+              .ancestor(of: find.text('Left'), matching: find.byType(ClipRect))
+              .first,
+        )
+        .width;
 
-    testWidgets('drags, resists past the limit and springs back', (tester) async {
+    testWidgets('drags, resists past the limit and springs back', (
+      tester,
+    ) async {
       List<double>? layout;
       await tester.pumpWidget(app(group(onLayout: (v) => layout = v)));
       await tester.pump();
@@ -418,7 +572,11 @@ void main() {
       await tester.pump();
       final stretched = leftWidth(tester);
       expect(stretched, lessThan(100), reason: 'went past the 25% limit');
-      expect(stretched, greaterThan(400 * 0.25 - 400 * 0.13), reason: 'but resisted');
+      expect(
+        stretched,
+        greaterThan(400 * 0.25 - 400 * 0.13),
+        reason: 'but resisted',
+      );
       await gesture.up();
       await frames(tester, 30);
       expect(leftWidth(tester), moreOrLessEquals(100, epsilon: 0.5));
@@ -442,35 +600,58 @@ void main() {
     });
 
     testWidgets('nested vertical group', (tester) async {
-      await tester.pumpWidget(app(const SizedBox(
-        width: 414,
-        height: 300,
-        child: RubberResizablePanelGroup(
-          children: [
-            RubberResizablePanel(child: Text('One')),
-            RubberResizableHandle(),
-            RubberResizablePanel(
-              child: RubberResizablePanelGroup(
-                direction: Axis.vertical,
-                children: [
-                  RubberResizablePanel(defaultSize: 0.25, child: Text('Two')),
-                  RubberResizableHandle(),
-                  RubberResizablePanel(defaultSize: 0.75, child: Text('Three')),
-                ],
-              ),
+      await tester.pumpWidget(
+        app(
+          const SizedBox(
+            width: 414,
+            height: 300,
+            child: RubberResizablePanelGroup(
+              children: [
+                RubberResizablePanel(child: Text('One')),
+                RubberResizableHandle(),
+                RubberResizablePanel(
+                  child: RubberResizablePanelGroup(
+                    direction: Axis.vertical,
+                    children: [
+                      RubberResizablePanel(
+                        defaultSize: 0.25,
+                        child: Text('Two'),
+                      ),
+                      RubberResizableHandle(),
+                      RubberResizablePanel(
+                        defaultSize: 0.75,
+                        child: Text('Three'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-      )));
+      );
       await tester.pump();
-      final top = tester.getSize(find.ancestor(of: find.text('Two'), matching: find.byType(ClipRect)).first);
+      final top = tester.getSize(
+        find
+            .ancestor(of: find.text('Two'), matching: find.byType(ClipRect))
+            .first,
+      );
       expect(top.width, moreOrLessEquals(200, epsilon: 0.5));
       expect(top.height, moreOrLessEquals(71.5, epsilon: 0.5));
       final inner = find.byType(RubberResizableHandle).last;
       await tester.drag(inner, const Offset(0, 50));
       await frames(tester);
       expect(
-        tester.getSize(find.ancestor(of: find.text('Two'), matching: find.byType(ClipRect)).first).height,
+        tester
+            .getSize(
+              find
+                  .ancestor(
+                    of: find.text('Two'),
+                    matching: find.byType(ClipRect),
+                  )
+                  .first,
+            )
+            .height,
         moreOrLessEquals(121.5, epsilon: 1),
       );
     });
@@ -479,45 +660,97 @@ void main() {
   group('RubberButtonGroup', () {
     testWidgets('fuses segments into one bar and presses them', (tester) async {
       final pressed = <String>[];
-      await tester.pumpWidget(app(SizedBox(
-        width: 600,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            RubberButtonGroup(
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 600,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                RubberButtonGroup(children: [
-                  RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('back'), child: const Text('Back')),
-                ]),
-                RubberButtonGroup(children: [
-                  RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('archive'), child: const Text('Archive')),
-                  RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('report'), child: const Text('Report')),
-                  const RubberButtonGroupText(child: Text('or')),
-                  const RubberButton(variant: RubberButtonVariant.ghost, onPressed: null, child: Text('Off')),
-                ]),
+                RubberButtonGroup(
+                  children: [
+                    RubberButtonGroup(
+                      children: [
+                        RubberButton(
+                          variant: RubberButtonVariant.ghost,
+                          onPressed: () => pressed.add('back'),
+                          child: const Text('Back'),
+                        ),
+                      ],
+                    ),
+                    RubberButtonGroup(
+                      children: [
+                        RubberButton(
+                          variant: RubberButtonVariant.ghost,
+                          onPressed: () => pressed.add('archive'),
+                          child: const Text('Archive'),
+                        ),
+                        RubberButton(
+                          variant: RubberButtonVariant.ghost,
+                          onPressed: () => pressed.add('report'),
+                          child: const Text('Report'),
+                        ),
+                        const RubberButtonGroupText(child: Text('or')),
+                        const RubberButton(
+                          variant: RubberButtonVariant.ghost,
+                          onPressed: null,
+                          child: Text('Off'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: 300,
+                  child: RubberButtonGroup(
+                    children: [
+                      const RubberButtonGroupText(child: Text('https://')),
+                      const Expanded(
+                        child: RubberInput(placeholder: 'example.com'),
+                      ),
+                      RubberButton(
+                        variant: RubberButtonVariant.ghost,
+                        onPressed: () => pressed.add('go'),
+                        child: const Text('Go'),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                RubberButtonGroup(
+                  orientation: Axis.vertical,
+                  separators: false,
+                  children: [
+                    RubberButton(
+                      variant: RubberButtonVariant.ghost,
+                      onPressed: () => pressed.add('up'),
+                      child: const Text('Up'),
+                    ),
+                    const RubberButtonGroupSeparator(),
+                    RubberButton(
+                      variant: RubberButtonVariant.ghost,
+                      onPressed: () => pressed.add('down'),
+                      child: const Text('Down long'),
+                    ),
+                  ],
+                ),
               ],
             ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: 300,
-              child: RubberButtonGroup(children: [
-                const RubberButtonGroupText(child: Text('https://')),
-                const Expanded(child: RubberInput(placeholder: 'example.com')),
-                RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('go'), child: const Text('Go')),
-              ]),
-            ),
-            const SizedBox(height: 20),
-            RubberButtonGroup(orientation: Axis.vertical, separators: false, children: [
-              RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('up'), child: const Text('Up')),
-              const RubberButtonGroupSeparator(),
-              RubberButton(variant: RubberButtonVariant.ghost, onPressed: () => pressed.add('down'), child: const Text('Down long')),
-            ]),
-          ],
+          ),
         ),
-      )));
+      );
       await tester.pump();
-      for (final label in ['Back', 'Archive', 'Report', 'Off', 'Go', 'Up', 'Down long']) {
+      for (final label in [
+        'Back',
+        'Archive',
+        'Report',
+        'Off',
+        'Go',
+        'Up',
+        'Down long',
+      ]) {
         await tester.tap(find.text(label));
         await tester.pump(const Duration(milliseconds: 100));
       }
@@ -525,13 +758,30 @@ void main() {
       expect(pressed, ['back', 'archive', 'report', 'go', 'up', 'down']);
 
       // Two separate bars for the nested groups; segments of a bar share its height.
-      final archive = tester.getRect(find.ancestor(of: find.text('Archive'), matching: find.byType(RubberButton)));
-      final report = tester.getRect(find.ancestor(of: find.text('Report'), matching: find.byType(RubberButton)));
+      final archive = tester.getRect(
+        find.ancestor(
+          of: find.text('Archive'),
+          matching: find.byType(RubberButton),
+        ),
+      );
+      final report = tester.getRect(
+        find.ancestor(
+          of: find.text('Report'),
+          matching: find.byType(RubberButton),
+        ),
+      );
       expect(archive.height, report.height);
       expect(report.left, greaterThan(archive.right));
       // Vertical segments share the widest width.
-      final up = tester.getRect(find.ancestor(of: find.text('Up'), matching: find.byType(RubberButton)));
-      final down = tester.getRect(find.ancestor(of: find.text('Down long'), matching: find.byType(RubberButton)));
+      final up = tester.getRect(
+        find.ancestor(of: find.text('Up'), matching: find.byType(RubberButton)),
+      );
+      final down = tester.getRect(
+        find.ancestor(
+          of: find.text('Down long'),
+          matching: find.byType(RubberButton),
+        ),
+      );
       expect(up.width, down.width);
       expect(find.byType(RubberInput), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -539,13 +789,30 @@ void main() {
   });
 
   group('RubberBreadcrumb', () {
-    testWidgets('links work, the last item is the current page', (tester) async {
+    testWidgets('links work, the last item is the current page', (
+      tester,
+    ) async {
       final visited = <String>[];
-      await tester.pumpWidget(app(RubberBreadcrumb(items: [
-        RubberBreadcrumbItem(label: const Text('Home'), onPressed: () => visited.add('home')),
-        RubberBreadcrumbItem(label: const Text('Components'), onPressed: () => visited.add('components')),
-        RubberBreadcrumbItem(label: const Text('Breadcrumb'), onPressed: () => visited.add('current')),
-      ])));
+      await tester.pumpWidget(
+        app(
+          RubberBreadcrumb(
+            items: [
+              RubberBreadcrumbItem(
+                label: const Text('Home'),
+                onPressed: () => visited.add('home'),
+              ),
+              RubberBreadcrumbItem(
+                label: const Text('Components'),
+                onPressed: () => visited.add('components'),
+              ),
+              RubberBreadcrumbItem(
+                label: const Text('Breadcrumb'),
+                onPressed: () => visited.add('current'),
+              ),
+            ],
+          ),
+        ),
+      );
       await tester.tap(find.text('Home'));
       await tester.tap(find.text('Components'));
       await tester.tap(find.text('Breadcrumb'));
@@ -562,13 +829,29 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('collapses the middle into an ellipsis popover', (tester) async {
+    testWidgets('collapses the middle into an ellipsis popover', (
+      tester,
+    ) async {
       final visited = <String>[];
-      RubberBreadcrumbItem item(String name) => RubberBreadcrumbItem(label: Text(name), onPressed: () => visited.add(name));
-      await tester.pumpWidget(app(RubberBreadcrumb(
-        maxItems: 4,
-        items: [item('Home'), item('Docs'), item('Guides'), item('Forms'), item('Fields'), item('Field')],
-      )));
+      RubberBreadcrumbItem item(String name) => RubberBreadcrumbItem(
+        label: Text(name),
+        onPressed: () => visited.add(name),
+      );
+      await tester.pumpWidget(
+        app(
+          RubberBreadcrumb(
+            maxItems: 4,
+            items: [
+              item('Home'),
+              item('Docs'),
+              item('Guides'),
+              item('Forms'),
+              item('Fields'),
+              item('Field'),
+            ],
+          ),
+        ),
+      );
       expect(find.text('Home'), findsOneWidget);
       expect(find.text('Docs'), findsNothing);
       expect(find.text('Guides'), findsNothing);
@@ -576,7 +859,11 @@ void main() {
       expect(find.text('Fields'), findsOneWidget);
       expect(find.text('Field'), findsOneWidget);
 
-      await tester.tap(find.byWidgetPredicate((w) => w is RubberIcon && w.icon == RubberIcons.moreHorizontal));
+      await tester.tap(
+        find.byWidgetPredicate(
+          (w) => w is RubberIcon && w.icon == RubberIcons.moreHorizontal,
+        ),
+      );
       await tester.pump();
       await frames(tester);
       expect(find.text('Docs'), findsOneWidget);
@@ -590,16 +877,70 @@ void main() {
 
   group('RubberPagination', () {
     test('page items with ellipses', () {
-      expect(RubberPagination.pageItems(page: 1, pageCount: 5), [1, 2, 3, 4, 5]);
-      expect(RubberPagination.pageItems(page: 1, pageCount: 10), [1, 2, 3, 4, 5, null, 10]);
-      expect(RubberPagination.pageItems(page: 5, pageCount: 10), [1, null, 4, 5, 6, null, 10]);
-      expect(RubberPagination.pageItems(page: 10, pageCount: 10), [1, null, 6, 7, 8, 9, 10]);
-      expect(RubberPagination.pageItems(page: 4, pageCount: 10), [1, 2, 3, 4, 5, null, 10]);
-      expect(RubberPagination.pageItems(page: 10, pageCount: 20, siblingCount: 2, boundaryCount: 2), [1, 2, null, 8, 9, 10, 11, 12, null, 19, 20]);
+      expect(RubberPagination.pageItems(page: 1, pageCount: 5), [
+        1,
+        2,
+        3,
+        4,
+        5,
+      ]);
+      expect(RubberPagination.pageItems(page: 1, pageCount: 10), [
+        1,
+        2,
+        3,
+        4,
+        5,
+        null,
+        10,
+      ]);
+      expect(RubberPagination.pageItems(page: 5, pageCount: 10), [
+        1,
+        null,
+        4,
+        5,
+        6,
+        null,
+        10,
+      ]);
+      expect(RubberPagination.pageItems(page: 10, pageCount: 10), [
+        1,
+        null,
+        6,
+        7,
+        8,
+        9,
+        10,
+      ]);
+      expect(RubberPagination.pageItems(page: 4, pageCount: 10), [
+        1,
+        2,
+        3,
+        4,
+        5,
+        null,
+        10,
+      ]);
+      expect(
+        RubberPagination.pageItems(
+          page: 10,
+          pageCount: 20,
+          siblingCount: 2,
+          boundaryCount: 2,
+        ),
+        [1, 2, null, 8, 9, 10, 11, 12, null, 19, 20],
+      );
       expect(RubberPagination.pageItems(page: 1, pageCount: 1), [1]);
       expect(RubberPagination.pageItems(page: 2, pageCount: 2), [1, 2]);
       expect(RubberPagination.pageItems(page: 1, pageCount: 0), isEmpty);
-      expect(RubberPagination.pageItems(page: 3, pageCount: 7, siblingCount: 0, boundaryCount: 0), [null, 3, null]);
+      expect(
+        RubberPagination.pageItems(
+          page: 3,
+          pageCount: 7,
+          siblingCount: 0,
+          boundaryCount: 0,
+        ),
+        [null, 3, null],
+      );
 
       // Exhaustive sanity: the current page and both ends are always shown,
       // numbers ascend, and every gap (and only a gap) is an ellipsis.
@@ -607,8 +948,14 @@ void main() {
         for (var page = 1; page <= count; page++) {
           for (var siblings = 0; siblings <= 2; siblings++) {
             for (var boundary = 1; boundary <= 2; boundary++) {
-              final items = RubberPagination.pageItems(page: page, pageCount: count, siblingCount: siblings, boundaryCount: boundary);
-              final reason = 'page $page of $count, siblings $siblings, boundary $boundary: $items';
+              final items = RubberPagination.pageItems(
+                page: page,
+                pageCount: count,
+                siblingCount: siblings,
+                boundaryCount: boundary,
+              );
+              final reason =
+                  'page $page of $count, siblings $siblings, boundary $boundary: $items';
               expect(items, contains(page), reason: reason);
               expect(items.first, 1, reason: reason);
               expect(items.last, count, reason: reason);
@@ -617,28 +964,42 @@ void main() {
                 if (a != null && b != null) expect(b, a + 1, reason: reason);
                 if (b == null) {
                   expect(a, isNotNull, reason: reason);
-                  expect(items[i + 1]! - a!, greaterThan(2), reason: 'an ellipsis hides at least two pages: $reason');
+                  expect(
+                    items[i + 1]! - a!,
+                    greaterThan(2),
+                    reason: 'an ellipsis hides at least two pages: $reason',
+                  );
                 }
               }
-              expect(items.length, lessThanOrEqualTo(2 * boundary + 2 * siblings + 3), reason: reason);
+              expect(
+                items.length,
+                lessThanOrEqualTo(2 * boundary + 2 * siblings + 3),
+                reason: reason,
+              );
             }
           }
         }
       }
     });
 
-    testWidgets('numbers, previous / next and the sliding blob', (tester) async {
+    testWidgets('numbers, previous / next and the sliding blob', (
+      tester,
+    ) async {
       var page = 1;
-      await tester.pumpWidget(app(SizedBox(
-        width: 700,
-        child: StatefulBuilder(
-          builder: (context, setState) => RubberPagination(
-            page: page,
-            pageCount: 10,
-            onChanged: (p) => setState(() => page = p),
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 700,
+            child: StatefulBuilder(
+              builder: (context, setState) => RubberPagination(
+                page: page,
+                pageCount: 10,
+                onChanged: (p) => setState(() => page = p),
+              ),
+            ),
           ),
         ),
-      )));
+      );
       await tester.pump();
       await tester.tap(find.text('Previous'));
       await tester.pump();
@@ -646,8 +1007,16 @@ void main() {
       await tester.tap(find.text('3'));
       await frames(tester);
       expect(page, 3);
-      final blob = find.descendant(of: find.byType(RubberIndicator), matching: find.byType(RubberBody)).last;
-      expect(tester.getRect(blob).center.dx, moreOrLessEquals(tester.getCenter(find.text('3')).dx, epsilon: 1));
+      final blob = find
+          .descendant(
+            of: find.byType(RubberIndicator),
+            matching: find.byType(RubberBody),
+          )
+          .last;
+      expect(
+        tester.getRect(blob).center.dx,
+        moreOrLessEquals(tester.getCenter(find.text('3')).dx, epsilon: 1),
+      );
       await tester.tap(find.text('Next'));
       await frames(tester);
       expect(page, 4);
@@ -663,14 +1032,18 @@ void main() {
 
     testWidgets('keyboard activation and disabled state', (tester) async {
       var page = 2;
-      await tester.pumpWidget(app(StatefulBuilder(
-        builder: (context, setState) => RubberPagination(
-          page: page,
-          pageCount: 3,
-          showPreviousNext: false,
-          onChanged: (p) => setState(() => page = p),
+      await tester.pumpWidget(
+        app(
+          StatefulBuilder(
+            builder: (context, setState) => RubberPagination(
+              page: page,
+              pageCount: 3,
+              showPreviousNext: false,
+              onChanged: (p) => setState(() => page = p),
+            ),
+          ),
         ),
-      )));
+      );
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
@@ -678,7 +1051,9 @@ void main() {
       await frames(tester);
       expect(page, 1);
 
-      await tester.pumpWidget(app(const RubberPagination(page: 2, pageCount: 3)));
+      await tester.pumpWidget(
+        app(const RubberPagination(page: 2, pageCount: 3)),
+      );
       await tester.tap(find.text('3'));
       await frames(tester);
       expect(tester.takeException(), isNull);

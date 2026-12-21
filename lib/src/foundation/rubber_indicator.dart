@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import 'rubber_body.dart';
 import 'rubber_color.dart';
+import 'rubber_layer.dart';
 import 'rubber_surface.dart';
 import 'rubber_theme.dart';
 
@@ -81,7 +82,11 @@ class RubberIndicator extends StatefulWidget {
 
 /// Marks a widget that a [RubberIndicator] can slide to.
 class RubberIndicatorTarget extends StatefulWidget {
-  const RubberIndicatorTarget({super.key, required this.id, required this.child});
+  const RubberIndicatorTarget({
+    super.key,
+    required this.id,
+    required this.child,
+  });
 
   final Object id;
   final Widget child;
@@ -96,7 +101,8 @@ class _IndicatorScope extends InheritedWidget {
   final _RubberIndicatorState state;
 
   @override
-  bool updateShouldNotify(_IndicatorScope oldWidget) => oldWidget.state != state;
+  bool updateShouldNotify(_IndicatorScope oldWidget) =>
+      oldWidget.state != state;
 }
 
 class _RubberIndicatorTargetState extends State<RubberIndicatorTarget> {
@@ -105,7 +111,9 @@ class _RubberIndicatorTargetState extends State<RubberIndicatorTarget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final scope = context.dependOnInheritedWidgetOfExactType<_IndicatorScope>()?.state;
+    final scope = context
+        .dependOnInheritedWidgetOfExactType<_IndicatorScope>()
+        ?.state;
     if (scope != _scope) {
       _scope?._unregister(widget.id, this);
       _scope = scope;
@@ -130,7 +138,10 @@ class _RubberIndicatorTargetState extends State<RubberIndicatorTarget> {
 
   @override
   Widget build(BuildContext context) {
-    return _PaintReporter(onPaint: () => _scope?._scheduleMeasure(), child: widget.child);
+    return _PaintReporter(
+      onPaint: () => _scope?._scheduleMeasure(),
+      child: widget.child,
+    );
   }
 }
 
@@ -141,10 +152,14 @@ class _PaintReporter extends SingleChildRenderObjectWidget {
   final VoidCallback onPaint;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderPaintReporter(onPaint);
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderPaintReporter(onPaint);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderPaintReporter renderObject) => renderObject.onPaint = onPaint;
+  void updateRenderObject(
+    BuildContext context,
+    _RenderPaintReporter renderObject,
+  ) => renderObject.onPaint = onPaint;
 }
 
 class _RenderPaintReporter extends RenderProxyBox {
@@ -177,7 +192,8 @@ class _Edge {
   }
 }
 
-class _RubberIndicatorState extends State<RubberIndicator> with SingleTickerProviderStateMixin {
+class _RubberIndicatorState extends State<RubberIndicator>
+    with SingleTickerProviderStateMixin {
   final GlobalKey _stackKey = GlobalKey();
   final Map<Object, _RubberIndicatorTargetState> _targets = {};
   final ValueNotifier<Rect> _rect = ValueNotifier(Rect.zero);
@@ -220,12 +236,22 @@ class _RubberIndicatorState extends State<RubberIndicator> with SingleTickerProv
     final stack = _stackKey.currentContext?.findRenderObject();
     final box = target?.context.findRenderObject();
     if (target == null || stack is! RenderBox || box is! RenderBox) return null;
-    if (!stack.attached || !box.attached || !stack.hasSize || !box.hasSize) return null;
+    if (!stack.attached || !box.attached || !stack.hasSize || !box.hasSize) {
+      return null;
+    }
     // Measure in the stack's own coordinates so ancestor transforms (a panel
     // popping open, a dialog scaling in) don't skew the result.
-    final r = MatrixUtils.transformRect(box.getTransformTo(stack), Offset.zero & box.size);
+    final r = MatrixUtils.transformRect(
+      box.getTransformTo(stack),
+      Offset.zero & box.size,
+    );
     final i = widget.inflate;
-    return Rect.fromLTRB(r.left - i.left, r.top - i.top, r.right + i.right, r.bottom + i.bottom);
+    return Rect.fromLTRB(
+      r.left - i.left,
+      r.top - i.top,
+      r.right + i.right,
+      r.bottom + i.bottom,
+    );
   }
 
   void _measure() {
@@ -257,7 +283,10 @@ class _RubberIndicatorState extends State<RubberIndicator> with SingleTickerProv
     }
     var changed = _presence.target != 1;
     _presence.target = 1;
-    if (_l.target != rect.left || _t.target != rect.top || _r.target != rect.right || _b.target != rect.bottom) {
+    if (_l.target != rect.left ||
+        _t.target != rect.top ||
+        _r.target != rect.right ||
+        _b.target != rect.bottom) {
       _l.target = rect.left;
       _t.target = rect.top;
       _r.target = rect.right;
@@ -295,14 +324,23 @@ class _RubberIndicatorState extends State<RubberIndicator> with SingleTickerProv
       edge(_r, _r.target > _r.x);
       edge(_t, _t.target < _t.x);
       edge(_b, _b.target > _b.x);
-      _presence.step(h, 420, 2 * math.sqrt(420) * (_presence.target > 0.5 ? 0.62 : 1.0));
+      _presence.step(
+        h,
+        420,
+        2 * math.sqrt(420) * (_presence.target > 0.5 ? 0.62 : 1.0),
+      );
     }
     if (_presence.target == 0 && _presence.x < 0.01) {
       _presence.snap(0);
       _hasRect = false;
     }
     _publish();
-    final settled = _l.settled && _t.settled && _r.settled && _b.settled && _presence.settled;
+    final settled =
+        _l.settled &&
+        _t.settled &&
+        _r.settled &&
+        _b.settled &&
+        _presence.settled;
     if (settled) {
       _l.snap(_l.target);
       _t.snap(_t.target);
@@ -312,7 +350,8 @@ class _RubberIndicatorState extends State<RubberIndicator> with SingleTickerProv
       _publish();
       _ticker.stop();
     }
-    if ((_presence.x - _shownPresence).abs() > 0.004 || (settled && _presence.x != _shownPresence)) {
+    if ((_presence.x - _shownPresence).abs() > 0.004 ||
+        (settled && _presence.x != _shownPresence)) {
       setState(() {});
     }
   }
@@ -360,7 +399,10 @@ class _RubberIndicatorState extends State<RubberIndicator> with SingleTickerProv
               circle: widget.circle,
               elevation: widget.elevation,
               inset: widget.inset,
-              surfaceOpacity: (widget.surfaceOpacity * _presence.x).clamp(0.0, 1.0),
+              surfaceOpacity: (widget.surfaceOpacity * _presence.x).clamp(
+                0.0,
+                1.0,
+              ),
             ),
           ),
         ),
@@ -373,7 +415,12 @@ class _RubberIndicatorState extends State<RubberIndicator> with SingleTickerProv
         clipBehavior: Clip.none,
         children: [
           if (blob != null && !widget.foreground) blob,
-          _PaintReporter(onPaint: _scheduleMeasureIfActive, child: widget.child),
+          RubberContentLayer(
+            child: _PaintReporter(
+              onPaint: _scheduleMeasureIfActive,
+              child: widget.child,
+            ),
+          ),
           if (blob != null && widget.foreground) blob,
         ],
       ),
@@ -393,7 +440,9 @@ class _RectLayout extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final r = rect.value;
-    return BoxConstraints.tight(Size(math.max(0, r.width), math.max(0, r.height)));
+    return BoxConstraints.tight(
+      Size(math.max(0, r.width), math.max(0, r.height)),
+    );
   }
 
   @override

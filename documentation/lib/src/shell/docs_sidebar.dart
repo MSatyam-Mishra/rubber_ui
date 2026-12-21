@@ -6,7 +6,7 @@ import '../registry.dart';
 import 'docs_nav.dart';
 
 /// Version of the documented package (keep in step with ../pubspec.yaml).
-const String rubberUiVersion = '0.0.1';
+const String rubberUiVersion = '0.1.1';
 
 /// The site navigation: collapsible groups of pages; every page opens a
 /// sub-menu of its sections, and the active section follows the scroll.
@@ -76,26 +76,32 @@ class _DocsSidebarState extends State<DocsSidebar> {
   @override
   Widget build(BuildContext context) {
     final nav = DocsNav.of(context);
-    final activeSection = widget.activeSection;
     final rail = RubberSidebarLayout.maybeOf(context)?.rail ?? false;
-    return ValueListenableBuilder<String?>(
-      valueListenable: activeSection,
-      builder: (context, active, _) {
-        return RubberSidebar(
-          semanticLabel: 'Documentation',
-          header: const _Brand(),
-          footer: const _Footer(),
-          children: [
-            for (final (group, pages) in docGroups)
-              RubberSidebarGroup(
-                key: ValueKey(group.id),
-                label: group.label,
-                collapsible: true,
-                children: [for (final p in pages) _item(nav, p, active, rail)],
-              ),
-          ],
-        );
-      },
+    return RubberSidebar(
+      semanticLabel: 'Documentation',
+      header: const _Brand(),
+      footer: const _Footer(),
+      children: [
+        for (final (group, pages) in docGroups)
+          RubberSidebarGroup(
+            key: ValueKey(group.id),
+            label: group.label,
+            collapsible: true,
+            children: [
+              for (final p in pages)
+                // Only the current page follows the scroll, so that a new
+                // section doesn't rebuild the whole sidebar.
+                if (p.slug == page.slug)
+                  ValueListenableBuilder<String?>(
+                    key: ValueKey('${p.slug}|current'),
+                    valueListenable: widget.activeSection,
+                    builder: (context, active, _) => _item(nav, p, active, rail),
+                  )
+                else
+                  _item(nav, p, null, rail),
+            ],
+          ),
+      ],
     );
   }
 

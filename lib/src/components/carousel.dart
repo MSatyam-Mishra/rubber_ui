@@ -136,7 +136,8 @@ class _CarouselFx extends ChangeNotifier {
   }
 }
 
-class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProviderStateMixin {
+class _RubberCarouselState extends State<RubberCarousel>
+    with SingleTickerProviderStateMixin {
   static const _loopBase = 10000;
 
   late PageController _pages;
@@ -169,12 +170,15 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
 
   bool get _canPrev => _n > 1 && (widget.loop || _index > 0);
   bool get _canNext => _n > 1 && (widget.loop || _index < _snapCount - 1);
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
   void initState() {
     super.initState();
-    _index = _n == 0 ? 0 : widget.initialPage.clamp(0, math.max(0, _snapCount - 1));
+    _index = _n == 0
+        ? 0
+        : widget.initialPage.clamp(0, math.max(0, _snapCount - 1));
     _pages = _createPages(_index);
     widget.controller?._state = this;
     widget.controller?._setPage(_index);
@@ -182,15 +186,17 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
   }
 
   PageController _createPages(int index) => PageController(
-        viewportFraction: widget.viewportFraction,
-        initialPage: widget.loop ? _loopBase * math.max<int>(1, _n) + index : index,
-      );
+    viewportFraction: widget.viewportFraction,
+    initialPage: widget.loop ? _loopBase * math.max<int>(1, _n) + index : index,
+  );
 
   @override
   void didUpdateWidget(RubberCarousel oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      if (oldWidget.controller?._state == this) oldWidget.controller?._state = null;
+      if (oldWidget.controller?._state == this) {
+        oldWidget.controller?._state = null;
+      }
       widget.controller?._state = this;
       widget.controller?._setPage(_index);
     }
@@ -217,14 +223,19 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
 
   // ---------------------------------------------------------- navigation
 
-  int get _currentPage => _pages.hasClients ? (_pages.page ?? 0).round() : _pages.initialPage;
+  int get _currentPage =>
+      _pages.hasClients ? (_pages.page ?? 0).round() : _pages.initialPage;
 
   void _goToPage(int page) {
     if (!_pages.hasClients) return;
     if (_reduceMotion) {
       _pages.jumpToPage(page);
     } else {
-      _pages.animateToPage(page, duration: const Duration(milliseconds: 560), curve: Curves.easeOutBack);
+      _pages.animateToPage(
+        page,
+        duration: const Duration(milliseconds: 560),
+        curve: Curves.easeOutBack,
+      );
     }
   }
 
@@ -261,7 +272,9 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
   void _jumpTo(int index) {
     if (_n == 0 || !_pages.hasClients) return;
     final target = index.clamp(0, _snapCount - 1);
-    _pages.jumpToPage(widget.loop ? _currentPage - _currentPage % _n + target : target);
+    _pages.jumpToPage(
+      widget.loop ? _currentPage - _currentPage % _n + target : target,
+    );
   }
 
   void _pageChanged(int page) {
@@ -305,7 +318,9 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
     } else if (n is ScrollUpdateNotification) {
       if (n.dragDetails != null) _dragging = true;
       final delta = n.scrollDelta ?? 0;
-      if (_holding && _stretch > 0 && ((_stretchAtEnd && delta < 0) || (!_stretchAtEnd && delta > 0))) {
+      if (_holding &&
+          _stretch > 0 &&
+          ((_stretchAtEnd && delta < 0) || (!_stretchAtEnd && delta > 0))) {
         _stretch = math.max(0, _stretch - delta.abs());
       }
       _wake();
@@ -328,7 +343,10 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
     if (n.dragDetails != null) {
       _holding = true;
       final resist = (1 - _stretch / math.max(1, maxStretch)).clamp(0.0, 1.0);
-      _stretch = (_stretch + n.overscroll.abs() * 0.6 * resist).clamp(0.0, maxStretch);
+      _stretch = (_stretch + n.overscroll.abs() * 0.6 * resist).clamp(
+        0.0,
+        maxStretch,
+      );
       _stretchV = 0;
     } else {
       _stretchV += n.overscroll.abs() * 30 + n.velocity.abs() * 0.12;
@@ -356,11 +374,15 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
     dt = math.min(dt, 1 / 30);
     if (_pages.hasClients && _pages.positions.length == 1) {
       final p = _pages.position.pixels;
-      if (_lastPixels != null) _vel = _vel * 0.45 + (p - _lastPixels!) / dt * 0.55;
+      if (_lastPixels != null) {
+        _vel = _vel * 0.45 + (p - _lastPixels!) / dt * 0.55;
+      }
       _lastPixels = p;
     }
     final reduce = _reduceMotion;
-    final target = reduce ? 0.0 : (-_vel / 2200).clamp(-1.0, 1.0) * widget.squishiness;
+    final target = reduce
+        ? 0.0
+        : (-_vel / 2200).clamp(-1.0, 1.0) * widget.squishiness;
     const k = 260.0, ks = 300.0;
     final c = 2 * math.sqrt(k) * 0.28;
     final cs = 2 * math.sqrt(ks) * 0.3;
@@ -375,7 +397,8 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
       }
     }
     if (reduce) _stretch = _stretchV = 0;
-    final settled = !_scrolling &&
+    final settled =
+        !_scrolling &&
         !_holding &&
         target.abs() < 0.002 &&
         _tilt.abs() < 0.002 &&
@@ -396,176 +419,214 @@ class _RubberCarouselState extends State<RubberCarousel> with SingleTickerProvid
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final horizontal = widget.axis == Axis.horizontal;
-    return LayoutBuilder(builder: (context, constraints) {
-      const arrow = 40.0, arrowGap = 10.0, crossPad = 10.0;
-      final arrows = widget.showArrows && _n > 1;
-      final double viewW, viewH;
-      if (horizontal) {
-        final maxW = constraints.maxWidth.isFinite ? constraints.maxWidth : 600.0;
-        viewW = math.max(40.0, maxW - (arrows ? 2 * (arrow + arrowGap) : 0));
-        final slide = viewW * widget.viewportFraction - widget.spacing;
-        viewH = widget.height ?? (math.max(20.0, slide) / widget.itemAspectRatio + 2 * crossPad);
-      } else {
-        final maxW = constraints.maxWidth.isFinite ? constraints.maxWidth : 400.0;
-        viewW = math.max(40.0, maxW - (widget.showDots ? 30 : 0));
-        viewH = widget.height ?? 260;
-      }
-      _fx.extent = horizontal ? viewW : viewH;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const arrow = 40.0, arrowGap = 10.0, crossPad = 10.0;
+        final arrows = widget.showArrows && _n > 1;
+        final double viewW, viewH;
+        if (horizontal) {
+          final maxW = constraints.maxWidth.isFinite
+              ? constraints.maxWidth
+              : 600.0;
+          viewW = math.max(40.0, maxW - (arrows ? 2 * (arrow + arrowGap) : 0));
+          final slide = viewW * widget.viewportFraction - widget.spacing;
+          viewH =
+              widget.height ??
+              (math.max(20.0, slide) / widget.itemAspectRatio + 2 * crossPad);
+        } else {
+          final maxW = constraints.maxWidth.isFinite
+              ? constraints.maxWidth
+              : 400.0;
+          viewW = math.max(40.0, maxW - (widget.showDots ? 30 : 0));
+          viewH = widget.height ?? 260;
+        }
+        _fx.extent = horizontal ? viewW : viewH;
 
-      final slidePadding = horizontal
-          ? EdgeInsets.symmetric(horizontal: widget.spacing / 2, vertical: crossPad)
-          : EdgeInsets.symmetric(vertical: widget.spacing / 2, horizontal: crossPad);
+        final slidePadding = horizontal
+            ? EdgeInsets.symmetric(
+                horizontal: widget.spacing / 2,
+                vertical: crossPad,
+              )
+            : EdgeInsets.symmetric(
+                vertical: widget.spacing / 2,
+                horizontal: crossPad,
+              );
 
-      Widget pages = PageView.builder(
-        controller: _pages,
-        scrollDirection: widget.axis,
-        padEnds: widget.viewportFraction >= 0.999,
-        physics: const ClampingScrollPhysics(),
-        onPageChanged: _n == 0 ? null : _pageChanged,
-        itemCount: widget.loop ? null : _n,
-        itemBuilder: (context, i) {
-          if (_n == 0) return const SizedBox.shrink();
-          final real = widget.loop ? i % _n : i;
-          return _CarouselSlide(
-            fx: _fx,
-            axis: widget.axis,
-            padding: slidePadding,
-            semanticLabel: 'Slide ${real + 1} of $_n',
-            child: widget.items[real],
-          );
-        },
-      );
-      pages = ScrollConfiguration(
-        behavior: ScrollConfiguration.of(context).copyWith(
-          dragDevices: PointerDeviceKind.values.toSet(),
-          scrollbars: false,
-          overscroll: false,
-        ),
-        child: NotificationListener<ScrollNotification>(onNotification: _onScroll, child: pages),
-      );
-      pages = Listener(
-        onPointerUp: (_) => _release(),
-        onPointerCancel: (_) => _release(),
-        child: pages,
-      );
-      // Overscroll stretches everything away from the edge being pulled.
-      pages = ClipRect(
-        child: AnimatedBuilder(
-          animation: _fx,
-          builder: (context, child) {
-            // Always a Transform (identity at rest) so the PageView is never
-            // re-parented, which would drop an ongoing drag.
-            final s = _fx.stretch / math.max(1, _fx.extent);
-            final along = 1 + s, across = 1 - s * 0.3;
-            final alignment = horizontal
-                ? (_fx.stretchAtEnd ? Alignment.centerRight : Alignment.centerLeft)
-                : (_fx.stretchAtEnd ? Alignment.bottomCenter : Alignment.topCenter);
-            return Transform(
-              alignment: alignment,
-              transform: Matrix4.diagonal3Values(horizontal ? along : across, horizontal ? across : along, 1),
-              child: child,
+        Widget pages = PageView.builder(
+          controller: _pages,
+          scrollDirection: widget.axis,
+          padEnds: widget.viewportFraction >= 0.999,
+          physics: const ClampingScrollPhysics(),
+          onPageChanged: _n == 0 ? null : _pageChanged,
+          itemCount: widget.loop ? null : _n,
+          itemBuilder: (context, i) {
+            if (_n == 0) return const SizedBox.shrink();
+            final real = widget.loop ? i % _n : i;
+            return _CarouselSlide(
+              fx: _fx,
+              axis: widget.axis,
+              padding: slidePadding,
+              semanticLabel: 'Slide ${real + 1} of $_n',
+              child: widget.items[real],
             );
           },
-          child: pages,
-        ),
-      );
-      pages = SizedBox(width: viewW, height: viewH, child: pages);
-      if (_focused) {
-        pages = DecoratedBox(
-          position: DecorationPosition.foreground,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(theme.radius),
-            border: Border.all(color: theme.focusRing.withValues(alpha: 0.8), width: 2),
+        );
+        pages = ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            dragDevices: PointerDeviceKind.values.toSet(),
+            scrollbars: false,
+            overscroll: false,
           ),
+          child: NotificationListener<ScrollNotification>(
+            onNotification: _onScroll,
+            child: pages,
+          ),
+        );
+        pages = Listener(
+          onPointerUp: (_) => _release(),
+          onPointerCancel: (_) => _release(),
           child: pages,
         );
-      }
-
-      pages = FocusableActionDetector(
-        onShowFocusHighlight: (v) => setState(() => _focused = v),
-        shortcuts: horizontal
-            ? const <ShortcutActivator, Intent>{
-                SingleActivator(LogicalKeyboardKey.arrowLeft): _CarouselStepIntent(-1),
-                SingleActivator(LogicalKeyboardKey.arrowRight): _CarouselStepIntent(1),
-              }
-            : const <ShortcutActivator, Intent>{
-                SingleActivator(LogicalKeyboardKey.arrowUp): _CarouselStepIntent(-1),
-                SingleActivator(LogicalKeyboardKey.arrowDown): _CarouselStepIntent(1),
-              },
-        actions: <Type, Action<Intent>>{
-          _CarouselStepIntent: CallbackAction<_CarouselStepIntent>(onInvoke: (intent) {
-            _step(intent.delta);
-            return null;
-          }),
-        },
-        child: pages,
-      );
-
-      Widget button(int delta) => RubberButton.icon(
-            variant: RubberButtonVariant.outline,
-            pill: true,
-            semanticLabel: delta < 0 ? 'Previous slide' : 'Next slide',
-            onPressed: (delta < 0 ? _canPrev : _canNext) ? () => _step(delta) : null,
-            icon: RubberIcon(
-              horizontal
-                  ? (delta < 0 ? RubberIcons.chevronLeft : RubberIcons.chevronRight)
-                  : (delta < 0 ? RubberIcons.chevronUp : RubberIcons.chevronDown),
+        // Overscroll stretches everything away from the edge being pulled.
+        pages = ClipRect(
+          child: AnimatedBuilder(
+            animation: _fx,
+            builder: (context, child) {
+              // Always a Transform (identity at rest) so the PageView is never
+              // re-parented, which would drop an ongoing drag.
+              final s = _fx.stretch / math.max(1, _fx.extent);
+              final along = 1 + s, across = 1 - s * 0.3;
+              final alignment = horizontal
+                  ? (_fx.stretchAtEnd
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft)
+                  : (_fx.stretchAtEnd
+                        ? Alignment.bottomCenter
+                        : Alignment.topCenter);
+              return Transform(
+                alignment: alignment,
+                transform: Matrix4.diagonal3Values(
+                  horizontal ? along : across,
+                  horizontal ? across : along,
+                  1,
+                ),
+                child: child,
+              );
+            },
+            child: pages,
+          ),
+        );
+        pages = SizedBox(width: viewW, height: viewH, child: pages);
+        if (_focused) {
+          pages = DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(theme.radius),
+              border: Border.all(
+                color: theme.focusRing.withValues(alpha: 0.8),
+                width: 2,
+              ),
             ),
+            child: pages,
           );
+        }
 
-      final dots = widget.showDots && _snapCount > 1
-          ? _CarouselDots(
-              count: _snapCount,
-              active: _index,
-              axis: widget.axis,
-              onTap: _animateTo,
-            )
-          : null;
-
-      Widget result;
-      if (horizontal) {
-        result = Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (arrows) ...[button(-1), const SizedBox(width: arrowGap)],
-                pages,
-                if (arrows) ...[const SizedBox(width: arrowGap), button(1)],
-              ],
+        pages = FocusableActionDetector(
+          onShowFocusHighlight: (v) => setState(() => _focused = v),
+          shortcuts: horizontal
+              ? const <ShortcutActivator, Intent>{
+                  SingleActivator(LogicalKeyboardKey.arrowLeft):
+                      _CarouselStepIntent(-1),
+                  SingleActivator(LogicalKeyboardKey.arrowRight):
+                      _CarouselStepIntent(1),
+                }
+              : const <ShortcutActivator, Intent>{
+                  SingleActivator(LogicalKeyboardKey.arrowUp):
+                      _CarouselStepIntent(-1),
+                  SingleActivator(LogicalKeyboardKey.arrowDown):
+                      _CarouselStepIntent(1),
+                },
+          actions: <Type, Action<Intent>>{
+            _CarouselStepIntent: CallbackAction<_CarouselStepIntent>(
+              onInvoke: (intent) {
+                _step(intent.delta);
+                return null;
+              },
             ),
-            if (dots != null) ...[const SizedBox(height: 10), dots],
-          ],
+          },
+          child: pages,
         );
-      } else {
-        result = Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (arrows) ...[button(-1), const SizedBox(height: 6)],
-                pages,
-                if (arrows) ...[const SizedBox(height: 6), button(1)],
-              ],
-            ),
-            if (dots != null) ...[const SizedBox(width: 8), dots],
-          ],
-        );
-      }
 
-      return Semantics(
-        container: true,
-        label: widget.semanticLabel ?? 'Carousel',
-        value: _n == 0 ? null : 'Slide ${_index + 1} of $_snapCount',
-        child: MouseRegion(
-          onEnter: (_) => _hovering = true,
-          onExit: (_) => _hovering = false,
-          child: result,
-        ),
-      );
-    });
+        Widget button(int delta) => RubberButton.icon(
+          variant: RubberButtonVariant.outline,
+          pill: true,
+          semanticLabel: delta < 0 ? 'Previous slide' : 'Next slide',
+          onPressed: (delta < 0 ? _canPrev : _canNext)
+              ? () => _step(delta)
+              : null,
+          icon: RubberIcon(
+            horizontal
+                ? (delta < 0
+                      ? RubberIcons.chevronLeft
+                      : RubberIcons.chevronRight)
+                : (delta < 0 ? RubberIcons.chevronUp : RubberIcons.chevronDown),
+          ),
+        );
+
+        final dots = widget.showDots && _snapCount > 1
+            ? _CarouselDots(
+                count: _snapCount,
+                active: _index,
+                axis: widget.axis,
+                onTap: _animateTo,
+              )
+            : null;
+
+        Widget result;
+        if (horizontal) {
+          result = Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (arrows) ...[button(-1), const SizedBox(width: arrowGap)],
+                  pages,
+                  if (arrows) ...[const SizedBox(width: arrowGap), button(1)],
+                ],
+              ),
+              if (dots != null) ...[const SizedBox(height: 10), dots],
+            ],
+          );
+        } else {
+          result = Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (arrows) ...[button(-1), const SizedBox(height: 6)],
+                  pages,
+                  if (arrows) ...[const SizedBox(height: 6), button(1)],
+                ],
+              ),
+              if (dots != null) ...[const SizedBox(width: 8), dots],
+            ],
+          );
+        }
+
+        return Semantics(
+          container: true,
+          label: widget.semanticLabel ?? 'Carousel',
+          value: _n == 0 ? null : 'Slide ${_index + 1} of $_snapCount',
+          child: MouseRegion(
+            onEnter: (_) => _hovering = true,
+            onExit: (_) => _hovering = false,
+            child: result,
+          ),
+        );
+      },
+    );
   }
 }
 
@@ -606,7 +667,11 @@ class _CarouselSlide extends StatelessWidget {
           } else {
             m.setEntry(1, 0, t * 0.09);
           }
-          return Transform(alignment: Alignment.center, transform: m, child: child);
+          return Transform(
+            alignment: Alignment.center,
+            transform: m,
+            child: child,
+          );
         },
         child: Padding(padding: padding, child: child),
       ),
@@ -616,7 +681,12 @@ class _CarouselSlide extends StatelessWidget {
 
 /// Dots pressed into the page; one rubber blob slides between them.
 class _CarouselDots extends StatelessWidget {
-  const _CarouselDots({required this.count, required this.active, required this.axis, required this.onTap});
+  const _CarouselDots({
+    required this.count,
+    required this.active,
+    required this.axis,
+    required this.onTap,
+  });
 
   final int count;
   final int active;
@@ -648,8 +718,12 @@ class _CarouselDots extends StatelessWidget {
                     size: const Size.square(8),
                     painter: _DotPainter(
                       // Dark pages need a lifted floor, or the wells vanish.
-                      fill: theme.glow ? theme.surface.rim.withValues(alpha: 0.2) : theme.surface.deep.withValues(alpha: 0.16),
-                      light: theme.glow ? theme.surface.rim.withValues(alpha: 0.45) : const Color(0xF2FFFFFF),
+                      fill: theme.glow
+                          ? theme.surface.rim.withValues(alpha: 0.2)
+                          : theme.surface.deep.withValues(alpha: 0.16),
+                      light: theme.glow
+                          ? theme.surface.rim.withValues(alpha: 0.45)
+                          : const Color(0xF2FFFFFF),
                     ),
                   ),
                 ),

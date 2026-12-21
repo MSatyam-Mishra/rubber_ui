@@ -1,7 +1,28 @@
 name: rubber_ui
 description: "Squishy, wobbly, holographic-rubber UI components for Flutter. No Material, no Cupertino: every surface is a soft body with real spring physics."
-version: 0.0.1
-homepage:
+version: 0.1.1
+homepage: https://rubberui.space
+repository: https://github.com/MSatyam-Mishra/rubber_ui
+issue_tracker: https://github.com/MSatyam-Mishra/rubber_ui/issues
+documentation: https://rubberui.space
+
+screenshots:
+  - description: Rubber buttons, a sign-in form, switches, a slider, a pricing card and texture swatches in the dark theme.
+    path: screenshots/hero-dark.webp
+  - description: A game pause menu with stars, buttons, a quest list and sound settings, in the Ember color scheme.
+    path: screenshots/game-menu.webp
+  - description: Bottom navigation in two phone apps, a floating bar with badges and a docked bar with a center action.
+    path: screenshots/bottom-navigation.webp
+  - description: One card in eight color schemes, light and dark.
+    path: screenshots/color-schemes.webp
+  - description: The components in the light theme with the Cobalt color scheme.
+    path: screenshots/hero-light.webp
+  - description: A rubber line chart and donut chart.
+    path: screenshots/charts.webp
+  - description: A calendar picking a date range across two months.
+    path: screenshots/calendar.webp
+  - description: A data table with filtering, sorting, selection and pagination.
+    path: screenshots/data-table.webp
 
 environment:
   sdk: ^3.14.0

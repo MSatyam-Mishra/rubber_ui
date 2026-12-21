@@ -12,9 +12,9 @@ bool run(RubberSim sim, double seconds) {
 }
 
 Widget app(Widget child, {RubberThemeData? theme}) => RubberApp(
-      theme: theme ?? RubberThemeData.light(alive: false),
-      home: Center(child: SizedBox(width: 500, child: child)),
-    );
+  theme: theme ?? RubberThemeData.light(alive: false),
+  home: Center(child: SizedBox(width: 500, child: child)),
+);
 
 void main() {
   group('RubberSim', () {
@@ -74,7 +74,10 @@ void main() {
 
   group('RubberColor', () {
     test('twoTone keeps both ends', () {
-      final c = RubberColor.twoTone(const Color(0xFFFF0000), const Color(0xFF0000FF));
+      final c = RubberColor.twoTone(
+        const Color(0xFFFF0000),
+        const Color(0xFF0000FF),
+      );
       expect(c.colors.first, const Color(0xFFFF0000));
       expect(c.colors.last, const Color(0xFF0000FF));
     });
@@ -85,12 +88,24 @@ void main() {
   });
 
   testWidgets('accordion toggles in single mode', (tester) async {
-    await tester.pumpWidget(app(const RubberAccordion(
-      items: [
-        RubberAccordionItem(value: 'a', title: Text('A'), content: Text('Content A')),
-        RubberAccordionItem(value: 'b', title: Text('B'), content: Text('Content B')),
-      ],
-    )));
+    await tester.pumpWidget(
+      app(
+        const RubberAccordion(
+          items: [
+            RubberAccordionItem(
+              value: 'a',
+              title: Text('A'),
+              content: Text('Content A'),
+            ),
+            RubberAccordionItem(
+              value: 'b',
+              title: Text('B'),
+              content: Text('Content B'),
+            ),
+          ],
+        ),
+      ),
+    );
     expect(find.text('Content A'), findsNothing);
     await tester.tap(find.text('A'));
     await tester.pumpAndSettle();
@@ -103,23 +118,27 @@ void main() {
 
   testWidgets('alert dialog returns the chosen action', (tester) async {
     bool? result;
-    await tester.pumpWidget(app(Builder(
-      builder: (context) => RubberPressable(
-        onPressed: () async {
-          result = await showRubberAlertDialog<bool>(
-            context: context,
-            builder: (_) => const RubberAlertDialog(
-              title: Text('Sure?'),
-              actions: [
-                RubberAlertDialogCancel(child: Text('Cancel')),
-                RubberAlertDialogAction(child: Text('Continue')),
-              ],
-            ),
-          );
-        },
-        child: const Text('Open'),
+    await tester.pumpWidget(
+      app(
+        Builder(
+          builder: (context) => RubberPressable(
+            onPressed: () async {
+              result = await showRubberAlertDialog<bool>(
+                context: context,
+                builder: (_) => const RubberAlertDialog(
+                  title: Text('Sure?'),
+                  actions: [
+                    RubberAlertDialogCancel(child: Text('Cancel')),
+                    RubberAlertDialogAction(child: Text('Continue')),
+                  ],
+                ),
+              );
+            },
+            child: const Text('Open'),
+          ),
+        ),
       ),
-    )));
+    );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(find.text('Sure?'), findsOneWidget);
@@ -129,28 +148,51 @@ void main() {
     expect(result, isTrue);
   });
 
-  testWidgets('aspect ratio sizes its child and springs to a new ratio', (tester) async {
-    Widget build(double r) => app(RubberAspectRatio(ratio: r, child: const SizedBox()));
+  testWidgets('aspect ratio sizes its child and springs to a new ratio', (
+    tester,
+  ) async {
+    Widget build(double r) =>
+        app(RubberAspectRatio(ratio: r, child: const SizedBox()));
     await tester.pumpWidget(build(2));
-    expect(tester.getSize(find.byType(RubberAspectRatio)), const Size(500, 250));
+    expect(
+      tester.getSize(find.byType(RubberAspectRatio)),
+      const Size(500, 250),
+    );
     await tester.pumpWidget(build(1));
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byType(RubberAspectRatio)), const Size(500, 500));
+    expect(
+      tester.getSize(find.byType(RubberAspectRatio)),
+      const Size(500, 500),
+    );
   });
 
-  testWidgets('avatar shows initials and the group caps with +N', (tester) async {
+  testWidgets('avatar shows initials and the group caps with +N', (
+    tester,
+  ) async {
     expect(RubberAvatar.initialsOf('Ada Lovelace'), 'AL');
     expect(RubberAvatar.initialsOf('plato'), 'PL');
-    await tester.pumpWidget(app(const RubberAvatarGroup(
-      max: 2,
-      children: [RubberAvatar(name: 'Ada Lovelace'), RubberAvatar(name: 'Bo Kim'), RubberAvatar(name: 'Cy Li')],
-    )));
+    await tester.pumpWidget(
+      app(
+        const RubberAvatarGroup(
+          max: 2,
+          children: [
+            RubberAvatar(name: 'Ada Lovelace'),
+            RubberAvatar(name: 'Bo Kim'),
+            RubberAvatar(name: 'Cy Li'),
+          ],
+        ),
+      ),
+    );
     expect(find.text('AL'), findsOneWidget);
     expect(find.text('+1'), findsOneWidget);
   });
 
-  testWidgets('every texture paints in every finish, light and dark', (tester) async {
-    final custom = RubberTexture.custom((canvas, ctx) => canvas.drawCircle(Offset.zero, 3, Paint()));
+  testWidgets('every texture paints in every finish, light and dark', (
+    tester,
+  ) async {
+    final custom = RubberTexture.custom(
+      (canvas, ctx) => canvas.drawCircle(Offset.zero, 3, Paint()),
+    );
     final textures = [
       for (final (_, t) in RubberTexture.builtIns) t,
       custom,
@@ -159,14 +201,22 @@ void main() {
     for (final dark in [false, true]) {
       for (final finish in RubberFinish.values) {
         final base = dark ? RubberThemeData.dark() : RubberThemeData.light();
-        await tester.pumpWidget(app(
-          Wrap(children: [
-            for (final t in textures)
-              SizedBox(width: 120, height: 70, child: RubberBody(texture: t, finish: finish)),
-            const RubberAvatar(name: 'Ada Lovelace'),
-          ]),
-          theme: base.copyWith(finish: finish),
-        ));
+        await tester.pumpWidget(
+          app(
+            Wrap(
+              children: [
+                for (final t in textures)
+                  SizedBox(
+                    width: 120,
+                    height: 70,
+                    child: RubberBody(texture: t, finish: finish),
+                  ),
+                const RubberAvatar(name: 'Ada Lovelace'),
+              ],
+            ),
+            theme: base.copyWith(finish: finish),
+          ),
+        );
         await tester.pump(const Duration(milliseconds: 300));
         expect(tester.takeException(), isNull);
       }
@@ -175,16 +225,23 @@ void main() {
 
   test('wobble presets are ordered from firm to jelly', () {
     expect(RubberWobble.firm.damping, greaterThan(RubberWobble.rubber.damping));
-    expect(RubberWobble.rubber.damping, greaterThan(RubberWobble.jelly.damping));
+    expect(
+      RubberWobble.rubber.damping,
+      greaterThan(RubberWobble.jelly.damping),
+    );
     expect(RubberWobble.jelly.idle, greaterThan(RubberWobble.rubber.idle));
   });
 
   testWidgets('alert renders title and description', (tester) async {
-    await tester.pumpWidget(app(const RubberAlert(
-      variant: RubberAlertVariant.destructive,
-      title: Text('Error'),
-      description: Text('Something broke'),
-    )));
+    await tester.pumpWidget(
+      app(
+        const RubberAlert(
+          variant: RubberAlertVariant.destructive,
+          title: Text('Error'),
+          description: Text('Something broke'),
+        ),
+      ),
+    );
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Error'), findsOneWidget);
     expect(find.text('Something broke'), findsOneWidget);

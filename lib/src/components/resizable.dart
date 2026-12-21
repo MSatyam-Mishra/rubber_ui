@@ -21,8 +21,8 @@ class RubberResizablePanel extends StatelessWidget {
     this.defaultSize,
     this.minSize = 0,
     this.maxSize = 1,
-  })  : assert(minSize >= 0 && maxSize <= 1 && minSize <= maxSize),
-        assert(defaultSize == null || (defaultSize >= 0 && defaultSize <= 1));
+  }) : assert(minSize >= 0 && maxSize <= 1 && minSize <= maxSize),
+       assert(defaultSize == null || (defaultSize >= 0 && defaultSize <= 1));
 
   final Widget child;
 
@@ -46,7 +46,11 @@ class RubberResizablePanel extends StatelessWidget {
 /// from one neighbour to the other. Past a panel's limit it resists like a
 /// rubber band and springs back with a wobble when released.
 class RubberResizableHandle extends StatelessWidget {
-  const RubberResizableHandle({super.key, this.withHandle = false, this.semanticLabel});
+  const RubberResizableHandle({
+    super.key,
+    this.withHandle = false,
+    this.semanticLabel,
+  });
 
   /// Show a rubber grip pill in the middle; it stretches while dragged.
   final bool withHandle;
@@ -58,7 +62,11 @@ class RubberResizableHandle extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<_HandleScope>();
     if (scope == null) return const SizedBox.shrink();
-    return _HandleView(scope: scope, withHandle: withHandle, semanticLabel: semanticLabel);
+    return _HandleView(
+      scope: scope,
+      withHandle: withHandle,
+      semanticLabel: semanticLabel,
+    );
   }
 }
 
@@ -97,23 +105,30 @@ class RubberResizablePanelGroup extends StatefulWidget {
   final ValueChanged<List<double>>? onLayout;
 
   @override
-  State<RubberResizablePanelGroup> createState() => _RubberResizablePanelGroupState();
+  State<RubberResizablePanelGroup> createState() =>
+      _RubberResizablePanelGroupState();
 }
 
 class _Pulse extends ChangeNotifier {
   void ping() => notifyListeners();
 }
 
-class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> with SingleTickerProviderStateMixin {
+class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup>
+    with SingleTickerProviderStateMixin {
   static const double _handleExtent = 14;
-  static const SpringDescription _spring = SpringDescription(mass: 1, stiffness: 420, damping: 15);
+  static const SpringDescription _spring = SpringDescription(
+    mass: 1,
+    stiffness: 420,
+    damping: 15,
+  );
 
   final _Pulse _pulse = _Pulse();
-  late final AnimationController _anim = AnimationController.unbounded(vsync: this)
-    ..addListener(_springTick)
-    ..addStatusListener((s) {
-      if (s == AnimationStatus.completed) _settled();
-    });
+  late final AnimationController _anim =
+      AnimationController.unbounded(vsync: this)
+        ..addListener(_springTick)
+        ..addStatusListener((s) {
+          if (s == AnimationStatus.completed) _settled();
+        });
 
   List<double> _sizes = const [];
   double _available = 0;
@@ -129,7 +144,8 @@ class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> w
   double _dragStart = 0;
   double _dragAccum = 0;
 
-  List<RubberResizablePanel> get _panels => widget.children.whereType<RubberResizablePanel>().toList();
+  List<RubberResizablePanel> get _panels =>
+      widget.children.whereType<RubberResizablePanel>().toList();
 
   @override
   void initState() {
@@ -140,7 +156,8 @@ class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> w
   @override
   void didUpdateWidget(RubberResizablePanelGroup oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.children.whereType<RubberResizablePanel>().length != _panels.length) {
+    if (oldWidget.children.whereType<RubberResizablePanel>().length !=
+        _panels.length) {
       _anim.stop();
       _springHandle = null;
       _dragHandle = null;
@@ -165,7 +182,10 @@ class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> w
     var total = sizes.fold<double>(0, (a, b) => a + b);
     if (total <= 0) sizes = List.filled(panels.length, 1 / panels.length);
     total = sizes.fold<double>(0, (a, b) => a + b);
-    sizes = [for (var i = 0; i < sizes.length; i++) (sizes[i] / total).clamp(panels[i].minSize, panels[i].maxSize)];
+    sizes = [
+      for (var i = 0; i < sizes.length; i++)
+        (sizes[i] / total).clamp(panels[i].minSize, panels[i].maxSize),
+    ];
     total = sizes.fold<double>(0, (a, b) => a + b);
     return [for (final s in sizes) s / total];
   }
@@ -179,7 +199,8 @@ class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> w
     return lo <= hi ? (lo, hi) : ((lo + hi) / 2, (lo + hi) / 2);
   }
 
-  static double _rubber(double x, double dim) => (1 - 1 / (x * 0.55 / dim + 1)) * dim;
+  static double _rubber(double x, double dim) =>
+      (1 - 1 / (x * 0.55 / dim + 1)) * dim;
 
   void _setFirst(int handle, double pair, double value) {
     final (a, b) = _pairs[handle];
@@ -206,7 +227,9 @@ class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> w
     _springPair = _sizes[a] + _sizes[b];
     _springTarget = target;
     _anim.value = _sizes[a];
-    _anim.animateWith(SpringSimulation(_spring, _sizes[a], target, velocity, snapToEnd: true));
+    _anim.animateWith(
+      SpringSimulation(_spring, _sizes[a], target, velocity, snapToEnd: true),
+    );
   }
 
   void _springTick() {
@@ -257,7 +280,9 @@ class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> w
     if (handle >= _pairs.length) return;
     final (a, b) = _pairs[handle];
     final pair = _springHandle == handle ? _springPair : _sizes[a] + _sizes[b];
-    final base = _springHandle == handle && _anim.isAnimating ? _springTarget : _sizes[a];
+    final base = _springHandle == handle && _anim.isAnimating
+        ? _springTarget
+        : _sizes[a];
     final (lo, hi) = _limits(handle, pair);
     final target = (base + delta).clamp(lo, hi);
     // At a limit the push still bulges the panel a little before it springs back.
@@ -275,7 +300,9 @@ class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> w
   @override
   Widget build(BuildContext context) {
     assert(
-      widget.children.every((c) => c is RubberResizablePanel || c is RubberResizableHandle),
+      widget.children.every(
+        (c) => c is RubberResizablePanel || c is RubberResizableHandle,
+      ),
       'RubberResizablePanelGroup children must be RubberResizablePanel or RubberResizableHandle widgets.',
     );
     final panels = _panels;
@@ -289,7 +316,12 @@ class _RubberResizablePanelGroupState extends State<RubberResizablePanelGroup> w
       if (child is RubberResizablePanel) {
         final id = _PanelId(panelIndex);
         order.add(id);
-        children.add(LayoutId(id: id, child: ClipRect(clipper: const _PanelClip(), child: child)));
+        children.add(
+          LayoutId(
+            id: id,
+            child: ClipRect(clipper: const _PanelClip(), child: child),
+          ),
+        );
         panelIndex++;
       } else if (child is RubberResizableHandle) {
         final id = _HandleId(pairs.length);
@@ -383,9 +415,9 @@ class _GroupLayout extends MultiChildLayoutDelegate {
 
   @override
   Size getSize(BoxConstraints constraints) => Size(
-        constraints.hasBoundedWidth ? constraints.maxWidth : 400,
-        constraints.hasBoundedHeight ? constraints.maxHeight : 240,
-      );
+    constraints.hasBoundedWidth ? constraints.maxWidth : 400,
+    constraints.hasBoundedHeight ? constraints.maxHeight : 240,
+  );
 
   @override
   void performLayout(Size size) {
@@ -397,8 +429,15 @@ class _GroupLayout extends MultiChildLayoutDelegate {
     final s = sizes();
     var pos = 0.0;
     for (final id in order) {
-      final extent = id is _PanelId ? math.max(0.0, (id.index < s.length ? s[id.index] : 0) * available) : handleExtent;
-      layoutChild(id, BoxConstraints.tight(_horizontal ? Size(extent, cross) : Size(cross, extent)));
+      final extent = id is _PanelId
+          ? math.max(0.0, (id.index < s.length ? s[id.index] : 0) * available)
+          : handleExtent;
+      layoutChild(
+        id,
+        BoxConstraints.tight(
+          _horizontal ? Size(extent, cross) : Size(cross, extent),
+        ),
+      );
       positionChild(id, _horizontal ? Offset(pos, 0) : Offset(0, pos));
       pos += extent;
     }
@@ -406,7 +445,9 @@ class _GroupLayout extends MultiChildLayoutDelegate {
 
   @override
   bool shouldRelayout(_GroupLayout oldDelegate) =>
-      oldDelegate.axis != axis || oldDelegate.handleExtent != handleExtent || oldDelegate.order.length != order.length;
+      oldDelegate.axis != axis ||
+      oldDelegate.handleExtent != handleExtent ||
+      oldDelegate.order.length != order.length;
 }
 
 class _HandleScope extends InheritedWidget {
@@ -429,7 +470,10 @@ class _HandleScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(_HandleScope oldWidget) =>
-      oldWidget.group != group || oldWidget.axis != axis || oldWidget.index != index || oldWidget.value != value;
+      oldWidget.group != group ||
+      oldWidget.axis != axis ||
+      oldWidget.index != index ||
+      oldWidget.value != value;
 }
 
 class _NudgeIntent extends Intent {
@@ -443,7 +487,11 @@ class _EdgeIntent extends Intent {
 }
 
 class _HandleView extends StatefulWidget {
-  const _HandleView({required this.scope, required this.withHandle, this.semanticLabel});
+  const _HandleView({
+    required this.scope,
+    required this.withHandle,
+    this.semanticLabel,
+  });
 
   final _HandleScope scope;
   final bool withHandle;
@@ -493,8 +541,12 @@ class _HandleViewState extends State<_HandleView> {
       painter: _HandleGroovePainter(
         horizontal: horizontal,
         active: active,
-        shade: theme.glow ? const Color(0xB3000000) : theme.surface.deep.withValues(alpha: 0.3),
-        light: theme.glow ? theme.surface.rim.withValues(alpha: 0.14) : const Color(0xE6FFFFFF),
+        shade: theme.glow
+            ? const Color(0xB3000000)
+            : theme.surface.deep.withValues(alpha: 0.3),
+        light: theme.glow
+            ? theme.surface.rim.withValues(alpha: 0.14)
+            : const Color(0xE6FFFFFF),
         glow: theme.focusRing,
       ),
       child: const SizedBox.expand(),
@@ -525,7 +577,9 @@ class _HandleViewState extends State<_HandleView> {
           squishiness: 0.8,
           child: Center(
             child: RubberIcon(
-              horizontal ? RubberIcons.gripVertical : RubberIcons.gripHorizontal,
+              horizontal
+                  ? RubberIcons.gripVertical
+                  : RubberIcons.gripHorizontal,
               size: 9,
               strokeWidth: 1.7,
             ),
@@ -535,7 +589,10 @@ class _HandleViewState extends State<_HandleView> {
       visual = Stack(
         clipBehavior: Clip.none,
         alignment: Alignment.center,
-        children: [Positioned.fill(child: visual), OverflowBox(maxWidth: 60, maxHeight: 60, child: pill)],
+        children: [
+          Positioned.fill(child: visual),
+          OverflowBox(maxWidth: 60, maxHeight: 60, child: pill),
+        ],
       );
     }
 
@@ -552,37 +609,69 @@ class _HandleViewState extends State<_HandleView> {
       child: FocusableActionDetector(
         enabled: _enabled,
         mouseCursor: _enabled
-            ? (horizontal ? SystemMouseCursors.resizeColumn : SystemMouseCursors.resizeRow)
+            ? (horizontal
+                  ? SystemMouseCursors.resizeColumn
+                  : SystemMouseCursors.resizeRow)
             : SystemMouseCursors.basic,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) => setState(() => _hovered = v),
         shortcuts: <ShortcutActivator, Intent>{
-          SingleActivator(horizontal ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowUp): const _NudgeIntent(-_step),
-          SingleActivator(horizontal ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowDown): const _NudgeIntent(_step),
-          const SingleActivator(LogicalKeyboardKey.home): const _EdgeIntent(max: false),
-          const SingleActivator(LogicalKeyboardKey.end): const _EdgeIntent(max: true),
+          SingleActivator(
+            horizontal
+                ? LogicalKeyboardKey.arrowLeft
+                : LogicalKeyboardKey.arrowUp,
+          ): const _NudgeIntent(
+            -_step,
+          ),
+          SingleActivator(
+            horizontal
+                ? LogicalKeyboardKey.arrowRight
+                : LogicalKeyboardKey.arrowDown,
+          ): const _NudgeIntent(
+            _step,
+          ),
+          const SingleActivator(LogicalKeyboardKey.home): const _EdgeIntent(
+            max: false,
+          ),
+          const SingleActivator(LogicalKeyboardKey.end): const _EdgeIntent(
+            max: true,
+          ),
         },
         actions: <Type, Action<Intent>>{
-          _NudgeIntent: CallbackAction<_NudgeIntent>(onInvoke: (i) {
-            _nudge(i.delta);
-            return null;
-          }),
-          _EdgeIntent: CallbackAction<_EdgeIntent>(onInvoke: (i) {
-            _group._edge(_index, i.max);
-            _pill.jiggle(0.4);
-            return null;
-          }),
+          _NudgeIntent: CallbackAction<_NudgeIntent>(
+            onInvoke: (i) {
+              _nudge(i.delta);
+              return null;
+            },
+          ),
+          _EdgeIntent: CallbackAction<_EdgeIntent>(
+            onInvoke: (i) {
+              _group._edge(_index, i.max);
+              _pill.jiggle(0.4);
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           dragStartBehavior: DragStartBehavior.down,
-          onHorizontalDragStart: horizontal && _enabled ? (_) => _start() : null,
-          onHorizontalDragUpdate: horizontal && _enabled ? (d) => _update(d.primaryDelta ?? 0) : null,
-          onHorizontalDragEnd: horizontal && _enabled ? (d) => _end(d.primaryVelocity ?? 0) : null,
+          onHorizontalDragStart: horizontal && _enabled
+              ? (_) => _start()
+              : null,
+          onHorizontalDragUpdate: horizontal && _enabled
+              ? (d) => _update(d.primaryDelta ?? 0)
+              : null,
+          onHorizontalDragEnd: horizontal && _enabled
+              ? (d) => _end(d.primaryVelocity ?? 0)
+              : null,
           onHorizontalDragCancel: horizontal && _enabled ? () => _end(0) : null,
           onVerticalDragStart: !horizontal && _enabled ? (_) => _start() : null,
-          onVerticalDragUpdate: !horizontal && _enabled ? (d) => _update(d.primaryDelta ?? 0) : null,
-          onVerticalDragEnd: !horizontal && _enabled ? (d) => _end(d.primaryVelocity ?? 0) : null,
+          onVerticalDragUpdate: !horizontal && _enabled
+              ? (d) => _update(d.primaryDelta ?? 0)
+              : null,
+          onVerticalDragEnd: !horizontal && _enabled
+              ? (d) => _end(d.primaryVelocity ?? 0)
+              : null,
           onVerticalDragCancel: !horizontal && _enabled ? () => _end(0) : null,
           child: visual,
         ),
@@ -611,7 +700,8 @@ class _HandleGroovePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final mid = horizontal ? size.width / 2 : size.height / 2;
     final length = horizontal ? size.height : size.width;
-    Offset at(double along, double across) => horizontal ? Offset(mid + across, along) : Offset(along, mid + across);
+    Offset at(double along, double across) =>
+        horizontal ? Offset(mid + across, along) : Offset(along, mid + across);
     if (active) {
       canvas.drawLine(
         at(0, 0.4),
@@ -641,5 +731,9 @@ class _HandleGroovePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HandleGroovePainter old) =>
-      old.horizontal != horizontal || old.active != active || old.shade != shade || old.light != light || old.glow != glow;
+      old.horizontal != horizontal ||
+      old.active != active ||
+      old.shade != shade ||
+      old.light != light ||
+      old.glow != glow;
 }

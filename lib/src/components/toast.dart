@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_theme.dart';
 import 'button.dart';
@@ -47,7 +48,10 @@ abstract final class RubberToast {
     Duration duration = const Duration(seconds: 5),
     RubberToastPosition position = RubberToastPosition.bottomRight,
   }) {
-    assert(title != null || description != null, 'A toast needs a title or a description.');
+    assert(
+      title != null || description != null,
+      'A toast needs a title or a description.',
+    );
     final previous = _current;
     if (previous != null) RubberSonner.dismiss(previous);
     final theme = RubberTheme.of(context);
@@ -57,7 +61,9 @@ abstract final class RubberToast {
       width: 420,
       duration: duration,
       color: destructive ? theme.destructive : theme.surface,
-      position: position == RubberToastPosition.topRight ? RubberSonnerPosition.topRight : RubberSonnerPosition.bottomRight,
+      position: position == RubberToastPosition.topRight
+          ? RubberSonnerPosition.topRight
+          : RubberSonnerPosition.bottomRight,
       builder: (context, dismiss) => _LegacyToast(
         title: title,
         description: description,
@@ -120,12 +126,23 @@ class _LegacyToastState extends State<_LegacyToast> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (widget.title != null)
-                        Text(widget.title!, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, height: 1.35)),
+                        Text(
+                          widget.title!,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            height: 1.35,
+                          ),
+                        ),
                       if (widget.description != null) ...[
                         if (widget.title != null) const SizedBox(height: 3),
                         Text(
                           widget.description!,
-                          style: TextStyle(fontSize: 13.5, height: 1.45, color: on.withValues(alpha: 0.85)),
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            height: 1.45,
+                            color: on.withValues(alpha: 0.85),
+                          ),
                         ),
                       ],
                     ],
@@ -150,7 +167,7 @@ class _LegacyToastState extends State<_LegacyToast> {
           Positioned(
             top: 8,
             right: 8,
-            child: AnimatedOpacity(
+            child: RubberAnimatedFade(
               opacity: _hover ? 1 : 0.35,
               duration: const Duration(milliseconds: 160),
               child: Semantics(
@@ -163,7 +180,11 @@ class _LegacyToastState extends State<_LegacyToast> {
                     onTap: widget.dismiss,
                     child: Padding(
                       padding: const EdgeInsets.all(5),
-                      child: RubberIcon(RubberIcons.close, size: 14, color: on.withValues(alpha: 0.8)),
+                      child: RubberIcon(
+                        RubberIcons.close,
+                        size: 14,
+                        color: on.withValues(alpha: 0.8),
+                      ),
                     ),
                   ),
                 ),

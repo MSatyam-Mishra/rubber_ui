@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_layer.dart';
 import '../foundation/rubber_overlay.dart';
 import '../foundation/rubber_theme.dart';
 import 'sheet.dart';
@@ -99,17 +100,25 @@ class RubberDrawer extends StatelessWidget {
     final theme = RubberTheme.of(context);
     final on = DefaultTextStyle.of(context).style.color ?? theme.foreground;
     final hasHeader = title != null || description != null;
-    final align = centerHeader ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final align = centerHeader
+        ? CrossAxisAlignment.center
+        : CrossAxisAlignment.start;
     final textAlign = centerHeader ? TextAlign.center : TextAlign.start;
 
     final column = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showHandle) const RubberSheetHandle(padding: EdgeInsets.only(top: 12, bottom: 6)),
+        if (showHandle)
+          const RubberSheetHandle(padding: EdgeInsets.only(top: 12, bottom: 6)),
         if (hasHeader)
           Padding(
-            padding: EdgeInsets.fromLTRB(padding.left, padding.top + 6, padding.right, 0),
+            padding: EdgeInsets.fromLTRB(
+              padding.left,
+              padding.top + 6,
+              padding.right,
+              0,
+            ),
             child: Column(
               crossAxisAlignment: align,
               mainAxisSize: MainAxisSize.min,
@@ -117,14 +126,22 @@ class RubberDrawer extends StatelessWidget {
                 if (title != null)
                   DefaultTextStyle.merge(
                     textAlign: textAlign,
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.3),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      height: 1.3,
+                    ),
                     child: title!,
                   ),
                 if (description != null) ...[
                   if (title != null) const SizedBox(height: 4),
                   DefaultTextStyle.merge(
                     textAlign: textAlign,
-                    style: TextStyle(fontSize: 13.5, height: 1.5, color: on.withValues(alpha: 0.72)),
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      height: 1.5,
+                      color: on.withValues(alpha: 0.72),
+                    ),
                     child: description!,
                   ),
                 ],
@@ -136,12 +153,22 @@ class RubberDrawer extends StatelessWidget {
         if (child != null)
           Flexible(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(padding.left, hasHeader ? 16 : 0, padding.right, 4),
-              child: child,
+              padding: EdgeInsets.fromLTRB(
+                padding.left,
+                hasHeader ? 16 : 0,
+                padding.right,
+                4,
+              ),
+              child: RubberContentLayer(child: child),
             ),
           ),
         Padding(
-          padding: EdgeInsets.fromLTRB(padding.left, actions.isEmpty ? 0 : 16, padding.right, padding.bottom),
+          padding: EdgeInsets.fromLTRB(
+            padding.left,
+            actions.isEmpty ? 0 : 16,
+            padding.right,
+            padding.bottom,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

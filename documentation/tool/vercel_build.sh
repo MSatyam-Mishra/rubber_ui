@@ -41,7 +41,9 @@ install_flutter() {
 build_web() {
   cd "$DOCS"
   "$FLUTTER" pub get
-  "$FLUTTER" build web --release
+  # WebAssembly where the browser can run it, JavaScript everywhere else. With
+  # the headers in ../vercel.json it also draws on a second thread.
+  "$FLUTTER" build web --release --wasm
 }
 
 case "${1:-}" in

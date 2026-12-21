@@ -13,7 +13,12 @@ import 'popover.dart';
 /// One step of a [RubberBreadcrumb].
 @immutable
 class RubberBreadcrumbItem {
-  const RubberBreadcrumbItem({required this.label, this.icon, this.onPressed, this.semanticLabel});
+  const RubberBreadcrumbItem({
+    required this.label,
+    this.icon,
+    this.onPressed,
+    this.semanticLabel,
+  });
 
   /// Usually a [Text].
   final Widget label;
@@ -42,8 +47,11 @@ class RubberBreadcrumb extends StatefulWidget {
     this.itemsBeforeCollapse = 1,
     this.itemsAfterCollapse = 2,
     this.semanticLabel = 'Breadcrumb',
-  })  : assert(itemsBeforeCollapse >= 0 && itemsAfterCollapse >= 1),
-        assert(maxItems == null || maxItems >= itemsBeforeCollapse + itemsAfterCollapse);
+  }) : assert(itemsBeforeCollapse >= 0 && itemsAfterCollapse >= 1),
+       assert(
+         maxItems == null ||
+             maxItems >= itemsBeforeCollapse + itemsAfterCollapse,
+       );
 
   final List<RubberBreadcrumbItem> items;
 
@@ -79,7 +87,10 @@ class _RubberBreadcrumbState extends State<RubberBreadcrumb> {
     final theme = RubberTheme.of(context);
     final items = widget.items;
     final max = widget.maxItems;
-    final collapse = max != null && items.length > max && items.length > widget.itemsBeforeCollapse + widget.itemsAfterCollapse;
+    final collapse =
+        max != null &&
+        items.length > max &&
+        items.length > widget.itemsBeforeCollapse + widget.itemsAfterCollapse;
 
     // Segments: an item index, or -1 for the ellipsis.
     final segments = <int>[];
@@ -89,7 +100,9 @@ class _RubberBreadcrumbState extends State<RubberBreadcrumb> {
       final after = widget.itemsAfterCollapse;
       segments.addAll([for (var i = 0; i < before; i++) i]);
       segments.add(-1);
-      segments.addAll([for (var i = items.length - after; i < items.length; i++) i]);
+      segments.addAll([
+        for (var i = items.length - after; i < items.length; i++) i,
+      ]);
       hidden = items.sublist(before, items.length - after);
     } else {
       segments.addAll([for (var i = 0; i < items.length; i++) i]);
@@ -124,7 +137,13 @@ class _RubberBreadcrumbState extends State<RubberBreadcrumb> {
       }
       children.add(segment);
       if (s < segments.length - 1) {
-        children.add(_Separator(wiggle: _wiggles[s], onHover: () => _poke(s), child: widget.separator));
+        children.add(
+          _Separator(
+            wiggle: _wiggles[s],
+            onHover: () => _poke(s),
+            child: widget.separator,
+          ),
+        );
       }
     }
 
@@ -133,7 +152,11 @@ class _RubberBreadcrumbState extends State<RubberBreadcrumb> {
       label: widget.semanticLabel,
       explicitChildNodes: true,
       child: DefaultTextStyle.merge(
-        style: theme.textStyle.copyWith(fontSize: 14, height: 1.3, color: theme.mutedForeground),
+        style: theme.textStyle.copyWith(
+          fontSize: 14,
+          height: 1.3,
+          color: theme.mutedForeground,
+        ),
         child: Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           runSpacing: 6,
@@ -155,8 +178,12 @@ class _BreadcrumbLink extends StatefulWidget {
   State<_BreadcrumbLink> createState() => _BreadcrumbLinkState();
 }
 
-class _BreadcrumbLinkState extends State<_BreadcrumbLink> with SingleTickerProviderStateMixin {
-  late final AnimationController _twang = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+class _BreadcrumbLinkState extends State<_BreadcrumbLink>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _twang = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
   bool _hovered = false;
   bool _focused = false;
 
@@ -181,14 +208,22 @@ class _BreadcrumbLinkState extends State<_BreadcrumbLink> with SingleTickerProvi
     final item = widget.item;
     Widget label = AnimatedDefaultTextStyle(
       duration: const Duration(milliseconds: 160),
-      style: theme.textStyle.copyWith(fontSize: 14, height: 1.3, fontWeight: FontWeight.w500, color: ink),
+      style: theme.textStyle.copyWith(
+        fontSize: 14,
+        height: 1.3,
+        fontWeight: FontWeight.w500,
+        color: ink,
+      ),
       child: item.label,
     );
     if (item.icon != null) {
       label = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconTheme.merge(data: IconThemeData(size: 15, color: ink), child: item.icon!),
+          IconTheme.merge(
+            data: IconThemeData(size: 15, color: ink),
+            child: item.icon!,
+          ),
           const SizedBox(width: 6),
           label,
         ],
@@ -201,7 +236,10 @@ class _BreadcrumbLinkState extends State<_BreadcrumbLink> with SingleTickerProvi
         visible: _hovered && _enabled,
         focusColor: _focused ? theme.focusRing : null,
       ),
-      child: Padding(padding: const EdgeInsets.fromLTRB(2, 3, 2, 6), child: label),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(2, 3, 2, 6),
+        child: label,
+      ),
     );
 
     return Semantics(
@@ -210,7 +248,9 @@ class _BreadcrumbLinkState extends State<_BreadcrumbLink> with SingleTickerProvi
       label: item.semanticLabel,
       child: FocusableActionDetector(
         enabled: _enabled,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.basic,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) {
           setState(() => _hovered = v);
@@ -220,10 +260,12 @@ class _BreadcrumbLinkState extends State<_BreadcrumbLink> with SingleTickerProvi
           }
         },
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -237,7 +279,12 @@ class _BreadcrumbLinkState extends State<_BreadcrumbLink> with SingleTickerProvi
 
 /// Paints the plucked rubber-band underline (and a focus ring).
 class _TwangPainter extends CustomPainter {
-  _TwangPainter({required this.anim, required this.color, required this.visible, this.focusColor}) : super(repaint: anim);
+  _TwangPainter({
+    required this.anim,
+    required this.color,
+    required this.visible,
+    this.focusColor,
+  }) : super(repaint: anim);
 
   final Animation<double> anim;
   final Color color;
@@ -248,7 +295,10 @@ class _TwangPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (focusColor != null) {
       canvas.drawRRect(
-        RRect.fromRectAndRadius((Offset.zero & size).inflate(2), const Radius.circular(6)),
+        RRect.fromRectAndRadius(
+          (Offset.zero & size).inflate(2),
+          const Radius.circular(6),
+        ),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.6
@@ -278,7 +328,10 @@ class _TwangPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_TwangPainter old) => old.color != color || old.visible != visible || old.focusColor != focusColor;
+  bool shouldRepaint(_TwangPainter old) =>
+      old.color != color ||
+      old.visible != visible ||
+      old.focusColor != focusColor;
 }
 
 class _CurrentPage extends StatelessWidget {
@@ -297,7 +350,10 @@ class _CurrentPage extends StatelessWidget {
       label = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconTheme.merge(data: IconThemeData(size: 15, color: theme.foreground), child: item.icon!),
+          IconTheme.merge(
+            data: IconThemeData(size: 15, color: theme.foreground),
+            child: item.icon!,
+          ),
           const SizedBox(width: 6),
           label,
         ],
@@ -306,7 +362,10 @@ class _CurrentPage extends StatelessWidget {
     return Semantics(
       label: item.semanticLabel,
       hint: 'Current page',
-      child: Padding(padding: const EdgeInsets.fromLTRB(2, 3, 2, 6), child: label),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(2, 3, 2, 6),
+        child: label,
+      ),
     );
   }
 }
@@ -324,8 +383,12 @@ class _Separator extends StatefulWidget {
   State<_Separator> createState() => _SeparatorState();
 }
 
-class _SeparatorState extends State<_Separator> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
+class _SeparatorState extends State<_Separator>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
 
   @override
   void didUpdateWidget(_Separator oldWidget) {
@@ -367,8 +430,13 @@ class _SeparatorState extends State<_Separator> with SingleTickerProviderStateMi
               );
             },
             child: IconTheme.merge(
-              data: IconThemeData(size: 15, color: theme.mutedForeground.withValues(alpha: 0.85)),
-              child: widget.child ?? const RubberIcon(RubberIcons.chevronRight, size: 15),
+              data: IconThemeData(
+                size: 15,
+                color: theme.mutedForeground.withValues(alpha: 0.85),
+              ),
+              child:
+                  widget.child ??
+                  const RubberIcon(RubberIcons.chevronRight, size: 15),
             ),
           ),
         ),
@@ -380,7 +448,11 @@ class _SeparatorState extends State<_Separator> with SingleTickerProviderStateMi
 /// The collapsed middle of a long breadcrumb: an ellipsis that opens a
 /// popover listing the hidden items.
 class _Ellipsis extends StatefulWidget {
-  const _Ellipsis({required this.controller, required this.items, required this.onHover});
+  const _Ellipsis({
+    required this.controller,
+    required this.items,
+    required this.onHover,
+  });
 
   final MenuController controller;
   final List<RubberBreadcrumbItem> items;
@@ -404,7 +476,9 @@ class _EllipsisState extends State<_Ellipsis> {
       padding: const EdgeInsets.all(6),
       gap: 6,
       builder: (context, controller) {
-        final ink = _hovered || controller.isOpen ? theme.foreground : theme.mutedForeground;
+        final ink = _hovered || controller.isOpen
+            ? theme.foreground
+            : theme.mutedForeground;
         return Semantics(
           button: true,
           label: 'Show ${widget.items.length} more',
@@ -416,10 +490,12 @@ class _EllipsisState extends State<_Ellipsis> {
               if (v) widget.onHover();
             },
             actions: <Type, Action<Intent>>{
-              ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-                controller.toggle();
-                return null;
-              }),
+              ActivateIntent: CallbackAction<ActivateIntent>(
+                onInvoke: (_) {
+                  controller.toggle();
+                  return null;
+                },
+              ),
             },
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -429,10 +505,20 @@ class _EllipsisState extends State<_Ellipsis> {
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: _hovered || controller.isOpen ? theme.secondary.base.withValues(alpha: theme.glow ? 0.55 : 0.6) : null,
-                  border: _focused ? Border.all(color: theme.focusRing, width: 1.6) : null,
+                  color: _hovered || controller.isOpen
+                      ? theme.secondary.base.withValues(
+                          alpha: theme.glow ? 0.55 : 0.6,
+                        )
+                      : null,
+                  border: _focused
+                      ? Border.all(color: theme.focusRing, width: 1.6)
+                      : null,
                 ),
-                child: RubberIcon(RubberIcons.moreHorizontal, size: 16, color: ink),
+                child: RubberIcon(
+                  RubberIcons.moreHorizontal,
+                  size: 16,
+                  color: ink,
+                ),
               ),
             ),
           ),
@@ -509,7 +595,12 @@ class _CollapsedListState extends State<_CollapsedList> {
 }
 
 class _CollapsedRow extends StatelessWidget {
-  const _CollapsedRow({required this.item, required this.highlighted, required this.onHighlight, required this.onSelect});
+  const _CollapsedRow({
+    required this.item,
+    required this.highlighted,
+    required this.onHighlight,
+    required this.onSelect,
+  });
 
   final RubberBreadcrumbItem item;
   final bool highlighted;
@@ -528,10 +619,12 @@ class _CollapsedRow extends StatelessWidget {
         onShowFocusHighlight: onHighlight,
         onShowHoverHighlight: onHighlight,
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            onSelect();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              onSelect();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -542,11 +635,19 @@ class _CollapsedRow extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (item.icon != null) ...[
-                  IconTheme.merge(data: IconThemeData(size: 15, color: ink), child: item.icon!),
+                  IconTheme.merge(
+                    data: IconThemeData(size: 15, color: ink),
+                    child: item.icon!,
+                  ),
                   const SizedBox(width: 8),
                 ],
                 DefaultTextStyle.merge(
-                  style: theme.textStyle.copyWith(fontSize: 14, height: 1.3, fontWeight: FontWeight.w500, color: ink),
+                  style: theme.textStyle.copyWith(
+                    fontSize: 14,
+                    height: 1.3,
+                    fontWeight: FontWeight.w500,
+                    color: ink,
+                  ),
                   child: item.label,
                 ),
               ],

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
@@ -109,12 +110,13 @@ class _RadioMoveIntent extends Intent {
 }
 
 class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
-  static const Map<ShortcutActivator, Intent> _shortcuts = <ShortcutActivator, Intent>{
-    SingleActivator(LogicalKeyboardKey.arrowDown): _RadioMoveIntent(1),
-    SingleActivator(LogicalKeyboardKey.arrowRight): _RadioMoveIntent(1),
-    SingleActivator(LogicalKeyboardKey.arrowUp): _RadioMoveIntent(-1),
-    SingleActivator(LogicalKeyboardKey.arrowLeft): _RadioMoveIntent(-1),
-  };
+  static const Map<ShortcutActivator, Intent> _shortcuts =
+      <ShortcutActivator, Intent>{
+        SingleActivator(LogicalKeyboardKey.arrowDown): _RadioMoveIntent(1),
+        SingleActivator(LogicalKeyboardKey.arrowRight): _RadioMoveIntent(1),
+        SingleActivator(LogicalKeyboardKey.arrowUp): _RadioMoveIntent(-1),
+        SingleActivator(LogicalKeyboardKey.arrowLeft): _RadioMoveIntent(-1),
+      };
 
   final RubberController _ball = RubberController();
   final List<RubberController> _wells = [];
@@ -161,7 +163,9 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
     while (_wells.length < widget.items.length) {
       _wells.add(RubberController());
     }
-    if (_wells.length > widget.items.length) _wells.removeRange(widget.items.length, _wells.length);
+    if (_wells.length > widget.items.length) {
+      _wells.removeRange(widget.items.length, _wells.length);
+    }
   }
 
   void _select(int i) {
@@ -201,17 +205,29 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
               focused: _focusVisible && i == _cursor,
               ringColor: widget.invalid
                   ? theme.destructive.colors.first
-                  : (_hovered == i && enabled ? theme.focusRing.withValues(alpha: 0.4) : null),
+                  : (_hovered == i && enabled
+                        ? theme.focusRing.withValues(alpha: 0.4)
+                        : null),
               ringWidth: widget.invalid ? 1.5 : 1,
             ),
           ),
-          Center(child: RubberIndicatorTarget(id: i, child: SizedBox.square(dimension: s * 0.58))),
+          Center(
+            child: RubberIndicatorTarget(
+              id: i,
+              child: SizedBox.square(dimension: s * 0.58),
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildItem(BuildContext context, RubberThemeData theme, int i, bool selected) {
+  Widget _buildItem(
+    BuildContext context,
+    RubberThemeData theme,
+    int i,
+    bool selected,
+  ) {
     final item = widget.items[i];
     final enabled = _groupEnabled && item.enabled;
     final radio = _buildRadio(theme, i, enabled);
@@ -229,20 +245,29 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
           const SizedBox(width: 10),
           Flexible(
             child: Padding(
-              padding: EdgeInsets.only(top: math.max(0, (widget.size - 19) / 2)),
+              padding: EdgeInsets.only(
+                top: math.max(0, (widget.size - 19) / 2),
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (item.label != null)
                     DefaultTextStyle.merge(
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, height: 1.35),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        height: 1.35,
+                      ),
                       child: item.label!,
                     ),
                   if (item.description != null) ...[
                     const SizedBox(height: 3),
                     DefaultTextStyle.merge(
-                      style: theme.typography.small.copyWith(color: theme.mutedForeground, fontWeight: FontWeight.w400),
+                      style: theme.typography.small.copyWith(
+                        color: theme.mutedForeground,
+                        fontWeight: FontWeight.w400,
+                      ),
                       child: item.description!,
                     ),
                   ],
@@ -260,7 +285,9 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
         enabled: enabled,
         label: item.semanticLabel,
         child: MouseRegion(
-          cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+          cursor: enabled
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.forbidden,
           onEnter: (_) => setState(() => _hovered = i),
           onExit: (_) {
             if (_hovered == i) setState(() => _hovered = null);
@@ -268,7 +295,7 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: enabled ? () => _select(i) : null,
-            child: Opacity(opacity: item.enabled ? 1 : 0.5, child: content),
+            child: RubberFade(opacity: item.enabled ? 1 : 0.5, child: content),
           ),
         ),
       ),
@@ -280,7 +307,8 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
     final theme = RubberTheme.of(context);
     final selected = _selected;
     final children = <Widget>[
-      for (var i = 0; i < widget.items.length; i++) _buildItem(context, theme, i, i == selected),
+      for (var i = 0; i < widget.items.length; i++)
+        _buildItem(context, theme, i, i == selected),
     ];
 
     Widget layout;
@@ -327,17 +355,21 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
         onShowFocusHighlight: (v) => setState(() => _focusVisible = v),
         shortcuts: _shortcuts,
         actions: <Type, Action<Intent>>{
-          _RadioMoveIntent: CallbackAction<_RadioMoveIntent>(onInvoke: (intent) {
-            _move(intent.delta);
-            return null;
-          }),
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            final c = _cursor;
-            if (c != null) _select(c);
-            return null;
-          }),
+          _RadioMoveIntent: CallbackAction<_RadioMoveIntent>(
+            onInvoke: (intent) {
+              _move(intent.delta);
+              return null;
+            },
+          ),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              final c = _cursor;
+              if (c != null) _select(c);
+              return null;
+            },
+          ),
         },
-        child: Opacity(opacity: _groupEnabled ? 1 : 0.5, child: layout),
+        child: RubberFade(opacity: _groupEnabled ? 1 : 0.5, child: layout),
       ),
     );
   }

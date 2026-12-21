@@ -7,12 +7,16 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_layer.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
 /// Builds the scrollable of a [RubberScrollArea.builder]; give [controller]
 /// to it.
-typedef RubberScrollAreaBuilder = Widget Function(BuildContext context, ScrollController controller);
+typedef RubberScrollAreaBuilder = Widget Function(
+  BuildContext context,
+  ScrollController controller,
+);
 
 /// A scrollable region with rubber scrollbars.
 ///
@@ -48,9 +52,9 @@ class RubberScrollArea extends StatefulWidget {
     this.thickness = 10,
     this.alwaysShowScrollbar = false,
     this.thumbColor,
-  })  : child = null,
-        padding = null,
-        physics = null;
+  }) : child = null,
+       padding = null,
+       physics = null;
 
   /// Content to scroll (default constructor).
   final Widget? child;
@@ -86,7 +90,8 @@ class _Pulse extends ChangeNotifier {
   void ping() => notifyListeners();
 }
 
-class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProviderStateMixin {
+class _RubberScrollAreaState extends State<RubberScrollArea>
+    with TickerProviderStateMixin {
   ScrollController? _ownController;
   late final AnimationController _fade = AnimationController(
     vsync: this,
@@ -117,17 +122,21 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
   double _dragStartPixels = 0;
   double _dragAccum = 0;
 
-  ScrollController get _controller => widget.controller ?? (_ownController ??= ScrollController());
+  ScrollController get _controller =>
+      widget.controller ?? (_ownController ??= ScrollController());
 
   bool get _vertical => widget.scrollDirection == Axis.vertical;
 
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   ScrollPosition? get _position {
     final c = _controller;
     if (!c.hasClients || c.positions.length != 1) return null;
     final p = c.position;
-    if (!p.hasContentDimensions || !p.hasPixels || !p.hasViewportDimension) return null;
+    if (!p.hasContentDimensions || !p.hasPixels || !p.hasViewportDimension) {
+      return null;
+    }
     return p;
   }
 
@@ -141,8 +150,12 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
   @override
   void didUpdateWidget(RubberScrollArea oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.alwaysShowScrollbar && !oldWidget.alwaysShowScrollbar) _fade.forward();
-    if (!widget.alwaysShowScrollbar && oldWidget.alwaysShowScrollbar) _scheduleHide();
+    if (widget.alwaysShowScrollbar && !oldWidget.alwaysShowScrollbar) {
+      _fade.forward();
+    }
+    if (!widget.alwaysShowScrollbar && oldWidget.alwaysShowScrollbar) {
+      _scheduleHide();
+    }
     SchedulerBinding.instance.addPostFrameCallback((_) => _syncMetrics());
   }
 
@@ -158,7 +171,8 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
 
   void _safeSetState(VoidCallback fn) {
     if (!mounted) return;
-    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (mounted) setState(fn);
       });
@@ -179,14 +193,18 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
 
   void _show() {
     _hideTimer?.cancel();
-    if (_fade.status != AnimationStatus.forward && _fade.value < 1) _fade.forward();
+    if (_fade.status != AnimationStatus.forward && _fade.value < 1) {
+      _fade.forward();
+    }
   }
 
   void _scheduleHide() {
     _hideTimer?.cancel();
     if (widget.alwaysShowScrollbar) return;
     _hideTimer = Timer(const Duration(milliseconds: 900), () {
-      if (!mounted || _hoverArea || _dragging || widget.alwaysShowScrollbar) return;
+      if (!mounted || _hoverArea || _dragging || widget.alwaysShowScrollbar) {
+        return;
+      }
       _fade.reverse();
     });
   }
@@ -218,7 +236,8 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
     return 0;
   }
 
-  static double _rubber(double x, double dim) => (1 - 1 / (x * 0.55 / dim + 1)) * dim;
+  static double _rubber(double x, double dim) =>
+      (1 - 1 / (x * 0.55 / dim + 1)) * dim;
 
   void _tick(Duration elapsed) {
     var dt = (elapsed - _last).inMicroseconds / 1e6;
@@ -235,7 +254,9 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
 
     final reduce = _reduceMotion;
     final viewport = p?.viewportDimension ?? 300;
-    final stretchTarget = reduce ? 0.0 : (_velocity.abs() / (viewport * 7)).clamp(0.0, 0.5);
+    final stretchTarget = reduce
+        ? 0.0
+        : (_velocity.abs() / (viewport * 7)).clamp(0.0, 0.5);
 
     var squashTarget = 0.0;
     if (!reduce && p != null) {
@@ -254,14 +275,21 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
     final h = dt / steps;
     for (var i = 0; i < steps; i++) {
       const ks = 260.0, kq = 520.0;
-      _stretchV += (-ks * (_stretch - stretchTarget) - 2 * math.sqrt(ks) * 0.55 * _stretchV) * h;
+      _stretchV +=
+          (-ks * (_stretch - stretchTarget) -
+              2 * math.sqrt(ks) * 0.55 * _stretchV) *
+          h;
       _stretch += _stretchV * h;
-      _squashV += (-kq * (_squash - squashTarget) - 2 * math.sqrt(kq) * 0.3 * _squashV) * h;
+      _squashV +=
+          (-kq * (_squash - squashTarget) -
+              2 * math.sqrt(kq) * 0.3 * _squashV) *
+          h;
       _squash += _squashV * h;
     }
     _pulse.ping();
 
-    final settled = _velocity.abs() < 4 &&
+    final settled =
+        _velocity.abs() < 4 &&
         (_stretch - stretchTarget).abs() < 0.002 &&
         _stretchV.abs() < 0.01 &&
         (_squash - squashTarget).abs() < 0.05 &&
@@ -286,7 +314,9 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
     final avail = math.max(0.0, along - 2 * pad);
     final extent = p.maxScrollExtent - p.minScrollExtent;
     final content = extent + p.viewportDimension;
-    final ratio = content <= 0 ? 1.0 : (p.viewportDimension / content).clamp(0.0, 1.0);
+    final ratio = content <= 0
+        ? 1.0
+        : (p.viewportDimension / content).clamp(0.0, 1.0);
     final length = math.min(avail, math.max(28.0, avail * ratio));
     return (avail: avail, length: length);
   }
@@ -300,7 +330,9 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
     var len = b.length;
     if (avail <= 0 || len <= 0) return Rect.zero;
     final extent = p.maxScrollExtent - p.minScrollExtent;
-    final frac = extent <= 0 ? 0.0 : ((p.pixels - p.minScrollExtent) / extent).clamp(0.0, 1.0);
+    final frac = extent <= 0
+        ? 0.0
+        : ((p.pixels - p.minScrollExtent) / extent).clamp(0.0, 1.0);
     var start = frac * (avail - len);
     var end = start + len;
     final cross = _vertical ? track.width : track.height;
@@ -362,7 +394,9 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
       final b = _base(size, p);
       final travel = math.max(1.0, b.avail - b.length);
       final frac = ((along - 2 - b.length / 2) / travel).clamp(0.0, 1.0);
-      p.jumpTo(p.minScrollExtent + frac * (p.maxScrollExtent - p.minScrollExtent));
+      p.jumpTo(
+        p.minScrollExtent + frac * (p.maxScrollExtent - p.minScrollExtent),
+      );
     } else {
       p.jumpTo(p.pixels.clamp(p.minScrollExtent, p.maxScrollExtent));
     }
@@ -409,11 +443,16 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
     final before = along < (_vertical ? rect.top : rect.left);
     final after = along > (_vertical ? rect.bottom : rect.right);
     if (!before && !after) return;
-    final target = (p.pixels + (after ? 1 : -1) * p.viewportDimension * 0.9).clamp(p.minScrollExtent, p.maxScrollExtent);
+    final target = (p.pixels + (after ? 1 : -1) * p.viewportDimension * 0.9)
+        .clamp(p.minScrollExtent, p.maxScrollExtent);
     if (_reduceMotion) {
       p.jumpTo(target);
     } else {
-      p.animateTo(target, duration: const Duration(milliseconds: 360), curve: Curves.easeOutCubic);
+      p.animateTo(
+        target,
+        duration: const Duration(milliseconds: 360),
+        curve: Curves.easeOutCubic,
+      );
     }
     _activity();
   }
@@ -424,7 +463,9 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
     final p = _position;
     if (p == null) return;
     GestureBinding.instance.pointerSignalResolver.register(event, (e) {
-      final d = e is PointerScrollEvent ? (_vertical ? e.scrollDelta.dy : e.scrollDelta.dx) : 0.0;
+      final d = e is PointerScrollEvent
+          ? (_vertical ? e.scrollDelta.dy : e.scrollDelta.dx)
+          : 0.0;
       if (d != 0) p.pointerScroll(d);
     });
   }
@@ -436,7 +477,8 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
     if (p == null) return;
     final delta = _vertical ? event.scrollDelta.dy : event.scrollDelta.dx;
     if (delta == 0) return;
-    if ((delta < 0 && p.pixels <= p.minScrollExtent) || (delta > 0 && p.pixels >= p.maxScrollExtent)) {
+    if ((delta < 0 && p.pixels <= p.minScrollExtent) ||
+        (delta > 0 && p.pixels >= p.maxScrollExtent)) {
       _kick(delta, delta > 0);
     }
     _activity();
@@ -475,14 +517,21 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
             controller: _controller,
             scrollDirection: widget.scrollDirection,
             padding: widget.padding,
-            physics: widget.physics ?? const BouncingScrollPhysics(parent: RangeMaintainingScrollPhysics()),
-            child: widget.child,
+            physics:
+                widget.physics ??
+                const BouncingScrollPhysics(
+                  parent: RangeMaintainingScrollPhysics(),
+                ),
+            child: RubberContentLayer(child: widget.child),
           );
     scrollable = ScrollConfiguration(
       behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
       child: NotificationListener<ScrollMetricsNotification>(
         onNotification: _onMetrics,
-        child: NotificationListener<ScrollNotification>(onNotification: _onScroll, child: scrollable),
+        child: NotificationListener<ScrollNotification>(
+          onNotification: _onScroll,
+          child: scrollable,
+        ),
       ),
     );
 
@@ -531,12 +580,20 @@ class _RubberScrollAreaState extends State<RubberScrollArea> with TickerProvider
             behavior: HitTestBehavior.opaque,
             dragStartBehavior: DragStartBehavior.down,
             onTapUp: (d) => _trackTap(d.localPosition),
-            onVerticalDragStart: _vertical ? (d) => _dragStart(d.localPosition) : null,
-            onVerticalDragUpdate: _vertical ? (d) => _dragUpdate(d.primaryDelta ?? 0) : null,
+            onVerticalDragStart: _vertical
+                ? (d) => _dragStart(d.localPosition)
+                : null,
+            onVerticalDragUpdate: _vertical
+                ? (d) => _dragUpdate(d.primaryDelta ?? 0)
+                : null,
             onVerticalDragEnd: _vertical ? (_) => _dragEnd() : null,
             onVerticalDragCancel: _vertical ? _dragEnd : null,
-            onHorizontalDragStart: _vertical ? null : (d) => _dragStart(d.localPosition),
-            onHorizontalDragUpdate: _vertical ? null : (d) => _dragUpdate(d.primaryDelta ?? 0),
+            onHorizontalDragStart: _vertical
+                ? null
+                : (d) => _dragStart(d.localPosition),
+            onHorizontalDragUpdate: _vertical
+                ? null
+                : (d) => _dragUpdate(d.primaryDelta ?? 0),
             onHorizontalDragEnd: _vertical ? null : (_) => _dragEnd(),
             onHorizontalDragCancel: _vertical ? null : _dragEnd,
             child: bar,
@@ -578,7 +635,9 @@ class _ThumbLayout extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final r = rect(constraints.biggest);
-    return BoxConstraints.tight(Size(math.max(0, r.width), math.max(0, r.height)));
+    return BoxConstraints.tight(
+      Size(math.max(0, r.width), math.max(0, r.height)),
+    );
   }
 
   @override

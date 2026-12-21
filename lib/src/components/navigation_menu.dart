@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_overlay.dart';
@@ -18,7 +19,8 @@ class _JellyCurve extends Curve {
   const _JellyCurve();
 
   @override
-  double transformInternal(double t) => 1 - math.exp(-6.5 * t) * math.cos(12 * t) * (1 - t);
+  double transformInternal(double t) =>
+      1 - math.exp(-6.5 * t) * math.cos(12 * t) * (1 - t);
 }
 
 final Set<LogicalKeyboardKey> _modifiers = <LogicalKeyboardKey>{
@@ -32,7 +34,9 @@ final Set<LogicalKeyboardKey> _modifiers = <LogicalKeyboardKey>{
   LogicalKeyboardKey.metaRight,
 };
 
-bool _fromKeyboard() => HardwareKeyboard.instance.logicalKeysPressed.any((k) => !_modifiers.contains(k));
+bool _fromKeyboard() => HardwareKeyboard.instance.logicalKeysPressed.any(
+  (k) => !_modifiers.contains(k),
+);
 
 /// Site navigation: a row of triggers whose rich content opens in ONE
 /// rubber panel below them.
@@ -85,7 +89,8 @@ class RubberNavigationMenu extends StatefulWidget {
   /// Closes the navigation menu around [context], e.g. from a custom card
   /// placed in an item's content.
   static void close(BuildContext context) {
-    final nav = context.getInheritedWidgetOfExactType<_NavContentScope>()?.nav ??
+    final nav =
+        context.getInheritedWidgetOfExactType<_NavContentScope>()?.nav ??
         context.getInheritedWidgetOfExactType<_NavSlot>()?.nav;
     nav?._close(focusTrigger: true);
   }
@@ -131,7 +136,9 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
 
   void _sync() {
     while (_nodes.length < widget.children.length) {
-      _nodes.add(FocusNode(debugLabel: 'RubberNavigationMenu trigger ${_nodes.length}'));
+      _nodes.add(
+        FocusNode(debugLabel: 'RubberNavigationMenu trigger ${_nodes.length}'),
+      );
     }
     while (_nodes.length > widget.children.length) {
       _nodes.removeLast().dispose();
@@ -168,19 +175,28 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
     final previous = _active;
     if (!_controller.isOpen || _closing) _controller.open();
     setState(() {
-      _direction = wasOpen && previous != null && previous != i ? (i > previous ? 1 : -1) : 0;
+      _direction = wasOpen && previous != null && previous != i
+          ? (i > previous ? 1 : -1)
+          : 0;
       _active = i;
       _closing = false;
       _contentHover = null;
     });
     if (wasOpen && previous != i) _panel.jiggle(0.35);
-    if (focusContent) SchedulerBinding.instance.addPostFrameCallback((_) => _focusFirstInContent());
+    if (focusContent) {
+      SchedulerBinding.instance.addPostFrameCallback(
+        (_) => _focusFirstInContent(),
+      );
+    }
   }
 
   void _close({bool focusTrigger = false}) {
     _cancelTimers();
     final active = _active;
-    if (focusTrigger && active != null && active < _nodes.length && _contentNode.hasFocus) {
+    if (focusTrigger &&
+        active != null &&
+        active < _nodes.length &&
+        _contentNode.hasFocus) {
       _nodes[active].requestFocus();
     }
     if (_controller.isOpen && !_closing) {
@@ -275,7 +291,9 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
     if (nodes.isEmpty) return;
     Offset pos(FocusNode n) {
       final box = n.context!.findRenderObject();
-      return box is RenderBox && box.attached && box.hasSize ? box.localToGlobal(Offset.zero) : Offset.infinite;
+      return box is RenderBox && box.attached && box.hasSize
+          ? box.localToGlobal(Offset.zero)
+          : Offset.infinite;
     }
 
     nodes.sort((a, b) {
@@ -287,23 +305,31 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
   }
 
   int? _neighbour(int from, int delta) {
-    for (var j = from + delta; j >= 0 && j < widget.children.length; j += delta) {
+    for (
+      var j = from + delta;
+      j >= 0 && j < widget.children.length;
+      j += delta
+    ) {
       if (_nodes[j].canRequestFocus) return j;
     }
     return null;
   }
 
   KeyEventResult _triggerKey(int i, KeyEvent event, VoidCallback? activate) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
     if (!_keyboard) setState(() => _keyboard = true);
     final key = event.logicalKey;
-    if (key == LogicalKeyboardKey.arrowRight || key == LogicalKeyboardKey.arrowLeft) {
+    if (key == LogicalKeyboardKey.arrowRight ||
+        key == LogicalKeyboardKey.arrowLeft) {
       final j = _neighbour(i, key == LogicalKeyboardKey.arrowRight ? 1 : -1);
       if (j != null) {
         _nodes[j].requestFocus();
         if (_shownOpen && _item(j) != null) _open(j);
       }
-    } else if (key == LogicalKeyboardKey.home || key == LogicalKeyboardKey.end) {
+    } else if (key == LogicalKeyboardKey.home ||
+        key == LogicalKeyboardKey.end) {
       final first = key == LogicalKeyboardKey.home;
       final j = _neighbour(first ? -1 : widget.children.length, first ? 1 : -1);
       if (j != null) _nodes[j].requestFocus();
@@ -322,7 +348,8 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
   }
 
   KeyEventResult _contentKey(FocusNode node, KeyEvent event) {
-    if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.escape) {
+    if (event is KeyDownEvent &&
+        event.logicalKey == LogicalKeyboardKey.escape) {
       _close(focusTrigger: true);
       return KeyEventResult.handled;
     }
@@ -331,7 +358,10 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
 
   Widget _buildBar(BuildContext context) {
     final theme = RubberTheme.of(context);
-    final blob = _hover ?? (_shownOpen ? _active : null) ?? (_keyboard ? _focused : null);
+    final blob =
+        _hover ??
+        (_shownOpen ? _active : null) ??
+        (_keyboard ? _focused : null);
     // A Wrap is a plain row while everything fits, and wraps the triggers
     // instead of overflowing on narrow screens.
     Widget row = Wrap(
@@ -370,7 +400,12 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
       },
       child: row,
     );
-    return Semantics(container: true, explicitChildNodes: true, label: widget.semanticLabel, child: row);
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: widget.semanticLabel,
+      child: row,
+    );
   }
 
   Widget _buildPanel(BuildContext context) {
@@ -382,10 +417,14 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
     Widget body = _NavSwitcher(
       contentKey: i,
       direction: _direction,
-      child: item == null ? const SizedBox.shrink() : KeyedSubtree(key: ValueKey<int>(i!), child: item.content),
+      child: item == null
+          ? const SizedBox.shrink()
+          : KeyedSubtree(key: ValueKey<int>(i!), child: item.content),
     );
     body = AnimatedSize(
-      duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 700),
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 700),
       curve: const _JellyCurve(),
       alignment: Alignment.topLeft,
       child: body,
@@ -394,7 +433,10 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
     body = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_SettlePing(key: ValueKey<int?>(i)), body],
+      children: [
+        _SettlePing(key: ValueKey<int?>(i)),
+        body,
+      ],
     );
     body = RubberIndicator(
       active: _contentHover,
@@ -411,10 +453,21 @@ class _RubberNavigationMenuState extends State<RubberNavigationMenu> {
       elevation: 2,
       squishiness: 0.6,
       entrance: RubberEntrance.jiggle,
-      child: DefaultTextStyle.merge(style: theme.textStyle.copyWith(color: color.on), child: body),
+      child: DefaultTextStyle.merge(
+        style: theme.textStyle.copyWith(color: color.on),
+        child: body,
+      ),
     );
-    panel = Focus(focusNode: _contentNode, onKeyEvent: _contentKey, child: FocusTraversalGroup(child: panel));
-    panel = MouseRegion(onEnter: (_) => _cancelClose(), onExit: (_) => _scheduleClose(), child: panel);
+    panel = Focus(
+      focusNode: _contentNode,
+      onKeyEvent: _contentKey,
+      child: FocusTraversalGroup(child: panel),
+    );
+    panel = MouseRegion(
+      onEnter: (_) => _cancelClose(),
+      onExit: (_) => _scheduleClose(),
+      child: panel,
+    );
     return _NavContentScope(
       nav: this,
       child: Semantics(container: true, explicitChildNodes: true, child: panel),
@@ -445,9 +498,12 @@ class _SettlePing extends StatefulWidget {
   State<_SettlePing> createState() => _SettlePingState();
 }
 
-class _SettlePingState extends State<_SettlePing> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 750))
-    ..forward();
+class _SettlePingState extends State<_SettlePing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 750),
+  )..forward();
 
   @override
   void dispose() {
@@ -506,7 +562,11 @@ class _NavContentScope extends InheritedWidget {
 /// Cross-slides between the contents of two items, from the side the
 /// pointer came from.
 class _NavSwitcher extends StatefulWidget {
-  const _NavSwitcher({required this.contentKey, required this.direction, required this.child});
+  const _NavSwitcher({
+    required this.contentKey,
+    required this.direction,
+    required this.child,
+  });
 
   final Object? contentKey;
   final int direction;
@@ -516,7 +576,8 @@ class _NavSwitcher extends StatefulWidget {
   State<_NavSwitcher> createState() => _NavSwitcherState();
 }
 
-class _NavSwitcherState extends State<_NavSwitcher> with SingleTickerProviderStateMixin {
+class _NavSwitcherState extends State<_NavSwitcher>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 340),
@@ -528,7 +589,11 @@ class _NavSwitcherState extends State<_NavSwitcher> with SingleTickerProviderSta
   @override
   void didUpdateWidget(_NavSwitcher oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.contentKey == widget.contentKey || oldWidget.contentKey == null || widget.contentKey == null) return;
+    if (oldWidget.contentKey == widget.contentKey ||
+        oldWidget.contentKey == null ||
+        widget.contentKey == null) {
+      return;
+    }
     if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
       _previous = null;
       _c.value = 1;
@@ -566,12 +631,14 @@ class _NavSwitcherState extends State<_NavSwitcher> with SingleTickerProviderSta
                   top: 0,
                   child: IgnorePointer(
                     child: ExcludeFocus(
-                      child: Opacity(
+                      child: RubberFade(
                         opacity: (1 - t * 1.5).clamp(0.0, 1.0),
                         child: Transform.translate(
                           offset: Offset(-_dir * shift * t, 0),
                           child: ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+                            constraints: BoxConstraints(
+                              maxWidth: constraints.maxWidth,
+                            ),
                             child: previous,
                           ),
                         ),
@@ -581,10 +648,13 @@ class _NavSwitcherState extends State<_NavSwitcher> with SingleTickerProviderSta
                 ),
               KeyedSubtree(
                 key: const ValueKey<String>('current'),
-                child: Opacity(
+                child: RubberFade(
                   opacity: previous != null ? t : 1,
                   child: Transform.translate(
-                    offset: Offset(previous != null ? _dir * shift * (1 - t) : 0, 0),
+                    offset: Offset(
+                      previous != null ? _dir * shift * (1 - t) : 0,
+                      0,
+                    ),
                     child: widget.child,
                   ),
                 ),
@@ -624,15 +694,26 @@ class _NavTrigger extends StatelessWidget {
     Widget content = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: DefaultTextStyle.merge(
-        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, height: 1.35, color: ink),
-        child: IconTheme.merge(data: IconThemeData(size: 15, color: ink), child: child),
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          height: 1.35,
+          color: ink,
+        ),
+        child: IconTheme.merge(
+          data: IconThemeData(size: 15, color: ink),
+          child: child,
+        ),
       ),
     );
     content = DecoratedBox(
       position: DecorationPosition.foreground,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(theme.radius * 0.6),
-        border: Border.all(color: slot.focusVisible ? theme.focusRing : const Color(0x00000000), width: 1.6),
+        border: Border.all(
+          color: slot.focusVisible ? theme.focusRing : const Color(0x00000000),
+          width: 1.6,
+        ),
       ),
       child: content,
     );
@@ -645,7 +726,8 @@ class _NavTrigger extends StatelessWidget {
       child: Focus(
         focusNode: nav._nodes[i],
         canRequestFocus: enabled,
-        onKeyEvent: (node, event) => nav._triggerKey(i, event, enabled ? onActivate : null),
+        onKeyEvent: (node, event) =>
+            nav._triggerKey(i, event, enabled ? onActivate : null),
         onFocusChange: (f) => nav._focusChanged(i, f),
         child: MouseRegion(
           cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
@@ -655,7 +737,10 @@ class _NavTrigger extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
             onTap: enabled ? onActivate : null,
-            child: RubberIndicatorTarget(id: i, child: Opacity(opacity: enabled ? 1 : 0.5, child: content)),
+            child: RubberIndicatorTarget(
+              id: i,
+              child: RubberFade(opacity: enabled ? 1 : 0.5, child: content),
+            ),
           ),
         ),
       ),
@@ -673,7 +758,9 @@ class _NavChevron extends StatelessWidget {
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return AnimatedRotation(
       turns: open ? 0.5 : 0,
-      duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 560),
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 560),
       curve: const _JellyCurve(),
       child: const RubberIcon(RubberIcons.chevronDown, size: 14),
     );
@@ -683,7 +770,12 @@ class _NavChevron extends StatelessWidget {
 /// A trigger of a [RubberNavigationMenu] whose [content] opens in the
 /// shared rubber panel below the menu.
 class RubberNavigationMenuItem extends StatelessWidget {
-  const RubberNavigationMenuItem({super.key, required this.label, required this.content, this.enabled = true});
+  const RubberNavigationMenuItem({
+    super.key,
+    required this.label,
+    required this.content,
+    this.enabled = true,
+  });
 
   final Widget label;
 
@@ -695,14 +787,24 @@ class RubberNavigationMenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final slot = context.dependOnInheritedWidgetOfExactType<_NavSlot>();
-    assert(slot != null, 'RubberNavigationMenuItem must be a child of a RubberNavigationMenu.');
+    assert(
+      slot != null,
+      'RubberNavigationMenuItem must be a child of a RubberNavigationMenu.',
+    );
     if (slot == null) return label;
     return _NavTrigger(
       slot: slot,
       enabled: enabled,
       expanded: slot.open,
       onActivate: () => slot.nav._toggle(slot.index),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [label, const SizedBox(width: 5), _NavChevron(open: slot.open)]),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          label,
+          const SizedBox(width: 5),
+          _NavChevron(open: slot.open),
+        ],
+      ),
     );
   }
 }
@@ -741,7 +843,8 @@ class RubberNavigationMenuLink extends StatefulWidget {
   final bool closeOnPressed;
 
   @override
-  State<RubberNavigationMenuLink> createState() => _RubberNavigationMenuLinkState();
+  State<RubberNavigationMenuLink> createState() =>
+      _RubberNavigationMenuLinkState();
 }
 
 class _RubberNavigationMenuLinkState extends State<RubberNavigationMenuLink> {
@@ -766,17 +869,26 @@ class _RubberNavigationMenuLinkState extends State<RubberNavigationMenuLink> {
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final enabled = widget.onPressed != null;
-    final activeInk = theme.glow ? theme.primary.colors.first : theme.primary.deep;
+    final activeInk = theme.glow
+        ? theme.primary.colors.first
+        : theme.primary.deep;
     Widget title = widget.child;
     if (widget.leading != null) {
       title = Row(
         mainAxisSize: MainAxisSize.min,
-        children: [widget.leading!, const SizedBox(width: 8), Flexible(child: title)],
+        children: [
+          widget.leading!,
+          const SizedBox(width: 8),
+          Flexible(child: title),
+        ],
       );
     }
     title = DefaultTextStyle.merge(
       style: TextStyle(color: widget.active ? activeInk : null),
-      child: IconTheme.merge(data: IconThemeData(color: widget.active ? activeInk : null), child: title),
+      child: IconTheme.merge(
+        data: IconThemeData(color: widget.active ? activeInk : null),
+        child: title,
+      ),
     );
 
     final content = context.getInheritedWidgetOfExactType<_NavContentScope>();
@@ -802,13 +914,24 @@ class _RubberNavigationMenuLinkState extends State<RubberNavigationMenuLink> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DefaultTextStyle.merge(
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, height: 1.3),
-          child: IconTheme.merge(data: const IconThemeData(size: 16), child: title),
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            height: 1.3,
+          ),
+          child: IconTheme.merge(
+            data: const IconThemeData(size: 16),
+            child: title,
+          ),
         ),
         if (widget.description != null) ...[
           const SizedBox(height: 4),
           DefaultTextStyle.merge(
-            style: TextStyle(fontSize: 13, height: 1.4, color: theme.mutedForeground),
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.4,
+              color: theme.mutedForeground,
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             child: widget.description!,
@@ -816,7 +939,10 @@ class _RubberNavigationMenuLinkState extends State<RubberNavigationMenuLink> {
         ],
       ],
     );
-    body = Padding(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10), child: body);
+    body = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      child: body,
+    );
     if (nav != null) body = RubberIndicatorTarget(id: this, child: body);
     return Semantics(
       link: true,
@@ -824,16 +950,20 @@ class _RubberNavigationMenuLinkState extends State<RubberNavigationMenuLink> {
       onTap: enabled ? () => _press(nav) : null,
       child: FocusableActionDetector(
         enabled: enabled,
-        mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        mouseCursor: enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.basic,
         onShowFocusHighlight: (v) {
           _focused = v;
           if (nav != null) _sync(nav);
         },
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _press(nav);
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _press(nav);
+              return null;
+            },
+          ),
         },
         child: MouseRegion(
           onEnter: (_) {
@@ -848,7 +978,7 @@ class _RubberNavigationMenuLinkState extends State<RubberNavigationMenuLink> {
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
             onTap: enabled ? () => _press(nav) : null,
-            child: Opacity(opacity: enabled ? 1 : 0.5, child: body),
+            child: RubberFade(opacity: enabled ? 1 : 0.5, child: body),
           ),
         ),
       ),

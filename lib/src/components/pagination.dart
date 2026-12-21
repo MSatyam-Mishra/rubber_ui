@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_theme.dart';
@@ -32,8 +33,8 @@ class RubberPagination extends StatefulWidget {
     this.nextLabel = 'Next',
     this.color,
     this.semanticLabel = 'Pagination',
-  })  : assert(pageCount >= 0),
-        assert(siblingCount >= 0 && boundaryCount >= 0);
+  }) : assert(pageCount >= 0),
+       assert(siblingCount >= 0 && boundaryCount >= 0);
 
   /// The current page (1-based).
   final int page;
@@ -75,9 +76,15 @@ class RubberPagination extends StatefulWidget {
     List<int> range(int a, int b) => [for (var i = a; i <= b; i++) i];
 
     final startPages = range(1, math.min(boundaryCount, count));
-    final endPages = range(math.max(count - boundaryCount + 1, boundaryCount + 1), count);
+    final endPages = range(
+      math.max(count - boundaryCount + 1, boundaryCount + 1),
+      count,
+    );
     final siblingsStart = math.max(
-      math.min(current - siblingCount, count - boundaryCount - siblingCount * 2 - 1),
+      math.min(
+        current - siblingCount,
+        count - boundaryCount - siblingCount * 2 - 1,
+      ),
       boundaryCount + 2,
     );
     final siblingsEnd = math.min(
@@ -153,25 +160,46 @@ class _RubberPaginationState extends State<RubberPagination> {
         // Measure the row; drop the labels when it would not fit, and scale
         // it down as a last resort.
         final scaler = MediaQuery.textScalerOf(context);
-        final numberStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.2, fontWeight: FontWeight.w700);
-        final labelStyle = theme.textStyle.copyWith(fontSize: 14, height: 1.2, fontWeight: FontWeight.w600);
+        final numberStyle = theme.textStyle.copyWith(
+          fontSize: 14,
+          height: 1.2,
+          fontWeight: FontWeight.w700,
+        );
+        final labelStyle = theme.textStyle.copyWith(
+          fontSize: 14,
+          height: 1.2,
+          fontWeight: FontWeight.w600,
+        );
         var numbersWidth = 0.0;
         for (var i = 0; i < items.length; i++) {
           final n = items[i];
-          numbersWidth += (i > 0 ? 4 : 0) + (n == null ? 34 : math.max(38, _textWidth('$n', numberStyle, scaler) + 21));
+          numbersWidth +=
+              (i > 0 ? 4 : 0) +
+              (n == null
+                  ? 34
+                  : math.max(38, _textWidth('$n', numberStyle, scaler) + 21));
         }
         final labelled = widget.showPreviousNext
-            ? 2 * (36 + 16 + 8 + 6) + _textWidth(widget.previousLabel, labelStyle, scaler) + _textWidth(widget.nextLabel, labelStyle, scaler) + 2
+            ? 2 * (36 + 16 + 8 + 6) +
+                  _textWidth(widget.previousLabel, labelStyle, scaler) +
+                  _textWidth(widget.nextLabel, labelStyle, scaler) +
+                  2
             : 0.0;
         final compact = widget.showPreviousNext ? 2 * (40 + 6) : 0.0;
         final bounded = constraints.hasBoundedWidth;
-        final labels = widget.showLabels && (!bounded || numbersWidth + labelled <= constraints.maxWidth);
-        final tooWide = bounded && numbersWidth + (labels ? labelled : compact) > constraints.maxWidth;
+        final labels =
+            widget.showLabels &&
+            (!bounded || numbersWidth + labelled <= constraints.maxWidth);
+        final tooWide =
+            bounded &&
+            numbersWidth + (labels ? labelled : compact) > constraints.maxWidth;
 
         Widget arrow({required bool next}) {
           final enabled = next ? canNext : canPrev;
           final label = next ? widget.nextLabel : widget.previousLabel;
-          final icon = RubberIcon(next ? RubberIcons.chevronRight : RubberIcons.chevronLeft);
+          final icon = RubberIcon(
+            next ? RubberIcons.chevronRight : RubberIcons.chevronLeft,
+          );
           void go() => _go(next ? page + 1 : page - 1);
           if (!labels) {
             return RubberButton.icon(
@@ -215,8 +243,11 @@ class _RubberPaginationState extends State<RubberPagination> {
         final row = Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (widget.showPreviousNext) ...[arrow(next: false), const SizedBox(width: 6)],
-            Opacity(
+            if (widget.showPreviousNext) ...[
+              arrow(next: false),
+              const SizedBox(width: 6),
+            ],
+            RubberFade(
               opacity: _enabled ? 1 : 0.5,
               child: RubberIndicator(
                 active: page >= 1 && page <= count ? page : null,
@@ -227,7 +258,10 @@ class _RubberPaginationState extends State<RubberPagination> {
                 child: Row(mainAxisSize: MainAxisSize.min, children: numbers),
               ),
             ),
-            if (widget.showPreviousNext) ...[const SizedBox(width: 6), arrow(next: true)],
+            if (widget.showPreviousNext) ...[
+              const SizedBox(width: 6),
+              arrow(next: true),
+            ],
           ],
         );
 
@@ -235,7 +269,13 @@ class _RubberPaginationState extends State<RubberPagination> {
           container: true,
           explicitChildNodes: true,
           label: widget.semanticLabel,
-          child: tooWide ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: row) : row,
+          child: tooWide
+              ? FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: row,
+                )
+              : row,
         );
       },
     );
@@ -257,7 +297,12 @@ double _textWidth(String text, TextStyle style, TextScaler scaler) {
 /// A page number: highlighted by the shared blob when current, a soft
 /// painted wash on hover, squashes when pressed.
 class _PageNumber extends StatefulWidget {
-  const _PageNumber({required this.page, required this.selected, required this.activeInk, required this.onPressed});
+  const _PageNumber({
+    required this.page,
+    required this.selected,
+    required this.activeInk,
+    required this.onPressed,
+  });
 
   final int page;
   final bool selected;
@@ -279,7 +324,11 @@ class _PageNumberState extends State<_PageNumber> {
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final radius = math.max(6.0, theme.radius * 0.7);
-    final ink = widget.selected ? widget.activeInk : (_hovered && _enabled ? theme.foreground : theme.foreground.withValues(alpha: 0.8));
+    final ink = widget.selected
+        ? widget.activeInk
+        : (_hovered && _enabled
+              ? theme.foreground
+              : theme.foreground.withValues(alpha: 0.8));
     final wash = _hovered && _enabled && !widget.selected;
 
     Widget number = AnimatedContainer(
@@ -289,8 +338,12 @@ class _PageNumberState extends State<_PageNumber> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
-        color: wash ? theme.secondary.base.withValues(alpha: theme.glow ? 0.5 : 0.65) : const Color(0x00000000),
-        border: _focused ? Border.all(color: theme.focusRing, width: 1.8) : null,
+        color: wash
+            ? theme.secondary.base.withValues(alpha: theme.glow ? 0.5 : 0.65)
+            : const Color(0x00000000),
+        border: _focused
+            ? Border.all(color: theme.focusRing, width: 1.8)
+            : null,
       ),
       child: AnimatedDefaultTextStyle(
         duration: const Duration(milliseconds: 160),
@@ -322,19 +375,25 @@ class _PageNumberState extends State<_PageNumber> {
       button: true,
       selected: widget.selected,
       enabled: _enabled,
-      label: widget.selected ? 'Page ${widget.page}, current page' : 'Page ${widget.page}',
+      label: widget.selected
+          ? 'Page ${widget.page}, current page'
+          : 'Page ${widget.page}',
       excludeSemantics: true,
       onTap: widget.onPressed,
       child: FocusableActionDetector(
         enabled: _enabled,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.basic,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) => setState(() => _hovered = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            widget.onPressed?.call();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onPressed?.call();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -360,7 +419,13 @@ class _PaginationEllipsis extends StatelessWidget {
       child: SizedBox(
         width: 34,
         height: 38,
-        child: Center(child: RubberIcon(RubberIcons.moreHorizontal, size: 16, color: theme.mutedForeground)),
+        child: Center(
+          child: RubberIcon(
+            RubberIcons.moreHorizontal,
+            size: 16,
+            color: theme.mutedForeground,
+          ),
+        ),
       ),
     );
   }

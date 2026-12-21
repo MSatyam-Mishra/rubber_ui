@@ -51,8 +51,12 @@ class RubberEmpty extends StatefulWidget {
   State<RubberEmpty> createState() => _RubberEmptyState();
 }
 
-class _RubberEmptyState extends State<RubberEmpty> with SingleTickerProviderStateMixin {
-  late final AnimationController _bob = AnimationController(vsync: this, duration: const Duration(milliseconds: 3600));
+class _RubberEmptyState extends State<RubberEmpty>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _bob = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3600),
+  );
   final RubberController _blob = RubberController();
 
   @override
@@ -96,7 +100,10 @@ class _RubberEmptyState extends State<RubberEmpty> with SingleTickerProviderStat
             elevation: 1.1,
             entrance: RubberEntrance.splat,
             child: Center(
-              child: IconTheme.merge(data: IconThemeData(size: iconSize), child: widget.media!),
+              child: IconTheme.merge(
+                data: IconThemeData(size: iconSize),
+                child: widget.media!,
+              ),
             ),
           ),
         ),
@@ -119,7 +126,10 @@ class _RubberEmptyState extends State<RubberEmpty> with SingleTickerProviderStat
           );
         },
       );
-      blob = Padding(padding: EdgeInsets.only(top: compact ? 4 : 6), child: blob);
+      blob = Padding(
+        padding: EdgeInsets.only(top: compact ? 4 : 6),
+        child: blob,
+      );
     }
 
     final children = <Widget>[
@@ -128,7 +138,11 @@ class _RubberEmptyState extends State<RubberEmpty> with SingleTickerProviderStat
         SizedBox(height: blob == null ? 0 : (compact ? 14 : 22)),
         DefaultTextStyle.merge(
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: compact ? 15 : 18, fontWeight: FontWeight.w700, height: 1.3),
+          style: TextStyle(
+            fontSize: compact ? 15 : 18,
+            fontWeight: FontWeight.w700,
+            height: 1.3,
+          ),
           child: Semantics(header: true, child: widget.title!),
         ),
       ],
@@ -138,7 +152,11 @@ class _RubberEmptyState extends State<RubberEmpty> with SingleTickerProviderStat
           constraints: const BoxConstraints(maxWidth: 380),
           child: DefaultTextStyle.merge(
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: compact ? 13 : 14, height: 1.5, color: theme.mutedForeground),
+            style: TextStyle(
+              fontSize: compact ? 13 : 14,
+              height: 1.5,
+              color: theme.mutedForeground,
+            ),
             child: widget.description!,
           ),
         ),
@@ -160,11 +178,10 @@ class _RubberEmptyState extends State<RubberEmpty> with SingleTickerProviderStat
     ];
 
     Widget result = Padding(
-      padding: compact ? const EdgeInsets.all(16) : const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: children,
-      ),
+      padding: compact
+          ? const EdgeInsets.all(16)
+          : const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+      child: Column(mainAxisSize: MainAxisSize.min, children: children),
     );
     if (widget.outlined) {
       result = RubberBody(

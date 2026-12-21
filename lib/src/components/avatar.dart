@@ -32,6 +32,7 @@ class RubberAvatar extends StatelessWidget {
   final double size;
   final RubberColor? color;
   final bool interactive;
+
   /// Pattern inside the disc (defaults to the theme's texture).
   final RubberTexture? texture;
   final RubberFinish? finish;
@@ -39,10 +40,17 @@ class RubberAvatar extends StatelessWidget {
 
   /// "Ada Lovelace" -> "AL", "plato" -> "PL".
   static String initialsOf(String name) {
-    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    final parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return '?';
-    if (parts.length == 1) return parts.first.characters.take(2).toString().toUpperCase();
-    return (parts.first.characters.first + parts.last.characters.first).toUpperCase();
+    if (parts.length == 1) {
+      return parts.first.characters.take(2).toString().toUpperCase();
+    }
+    return (parts.first.characters.first + parts.last.characters.first)
+        .toUpperCase();
   }
 
   @override
@@ -74,7 +82,8 @@ class RubberAvatar extends StatelessWidget {
             width: size,
             height: size,
             gaplessPlayback: true,
-            frameBuilder: (context, child, frame, wasSync) => (frame == null && !wasSync) ? fallbackWidget : child,
+            frameBuilder: (context, child, frame, wasSync) =>
+                (frame == null && !wasSync) ? fallbackWidget : child,
             errorBuilder: (context, error, stack) => fallbackWidget,
           );
 
@@ -131,12 +140,27 @@ class RubberAvatarGroup extends StatefulWidget {
   State<RubberAvatarGroup> createState() => _RubberAvatarGroupState();
 }
 
-class _RubberAvatarGroupState extends State<RubberAvatarGroup> with SingleTickerProviderStateMixin {
-  static const _spring = SpringDescription(mass: 1, stiffness: 260, damping: 11);
-  late final AnimationController _spread = AnimationController.unbounded(vsync: this);
+class _RubberAvatarGroupState extends State<RubberAvatarGroup>
+    with SingleTickerProviderStateMixin {
+  static const _spring = SpringDescription(
+    mass: 1,
+    stiffness: 260,
+    damping: 11,
+  );
+  late final AnimationController _spread = AnimationController.unbounded(
+    vsync: this,
+  );
 
   void _to(double target) {
-    _spread.animateWith(SpringSimulation(_spring, _spread.value, target, _spread.velocity, snapToEnd: true));
+    _spread.animateWith(
+      SpringSimulation(
+        _spring,
+        _spread.value,
+        target,
+        _spread.velocity,
+        snapToEnd: true,
+      ),
+    );
   }
 
   @override
@@ -155,7 +179,12 @@ class _RubberAvatarGroupState extends State<RubberAvatarGroup> with SingleTicker
       final rest = items.length - max;
       items = [
         ...items.take(max),
-        RubberAvatar(fallback: '+$rest', size: size, color: theme.secondary, texture: RubberTexture.none),
+        RubberAvatar(
+          fallback: '+$rest',
+          size: size,
+          color: theme.secondary,
+          texture: RubberTexture.none,
+        ),
       ];
     }
     final n = items.length;
@@ -178,7 +207,13 @@ class _RubberAvatarGroupState extends State<RubberAvatarGroup> with SingleTicker
                 clipBehavior: Clip.none,
                 children: [
                   for (var i = 0; i < n; i++)
-                    Positioned(left: i * step, top: 0, width: size, height: size, child: items[i]),
+                    Positioned(
+                      left: i * step,
+                      top: 0,
+                      width: size,
+                      height: size,
+                      child: items[i],
+                    ),
                 ],
               ),
             );
@@ -190,7 +225,10 @@ class _RubberAvatarGroupState extends State<RubberAvatarGroup> with SingleTicker
 }
 
 class _RubberAvatarGroupScope extends InheritedWidget {
-  const _RubberAvatarGroupScope({required this.ringColor, required super.child});
+  const _RubberAvatarGroupScope({
+    required this.ringColor,
+    required super.child,
+  });
 
   final Color ringColor;
 
@@ -198,5 +236,6 @@ class _RubberAvatarGroupScope extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<_RubberAvatarGroupScope>();
 
   @override
-  bool updateShouldNotify(_RubberAvatarGroupScope oldWidget) => ringColor != oldWidget.ringColor;
+  bool updateShouldNotify(_RubberAvatarGroupScope oldWidget) =>
+      ringColor != oldWidget.ringColor;
 }

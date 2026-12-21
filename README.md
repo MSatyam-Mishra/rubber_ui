@@ -1,6 +1,13 @@
 # rubber_ui
 
-Squishy, wobbly, **holographic rubber** components for Flutter.
+**A Flutter UI library for games and apps.** Every button, card, menu and dialog is a soft body of glossy rubber: it squashes when you press it, stretches when you pull it, and wobbles back into shape.
+
+- **For games:** main menus, pause and settings screens, shops, level select, pop-ups and toasts with the bounce and personality a game needs, without drawing every button yourself.
+- **For apps:** 61 components, from forms and date pickers to data tables, charts and navigation, with light and dark themes, color schemes, keyboard focus and screen-reader labels.
+
+**[Documentation and live demos: rubberui.space](https://rubberui.space)**: every component to poke at, with its code and API reference, and a theme customizer.
+
+![Rubber buttons, a sign-in form, switches, a slider, a pricing card and texture swatches in the dark Royal theme](https://raw.githubusercontent.com/MSatyam-Mishra/rubber_ui/v0.1.1/screenshots/hero-dark.webp)
 
 - **No Material, no Cupertino.** Built on `package:flutter/widgets.dart` only.
 - **Rubber look:** iridescent or two-tone gradient, a swappable texture inside (glitter, bubbles, sprinkles, polka, stripes, marble, grain, none, or your own), and a finish (glossy, satin or matte). Colored shadow in the light theme, neon glow in the dark theme.
@@ -10,6 +17,22 @@ Squishy, wobbly, **holographic rubber** components for Flutter.
   - **Press:** the surface squashes.
   - **Drag past an edge:** the rubber stretches after the pointer, and snaps back when you let go (or pull too far).
   - **Resize:** far edges trail behind and wobble into place.
+
+## Screenshots
+
+| A game pause menu | A phone app with bottom navigation |
+| --- | --- |
+| ![A game pause menu with stars, Resume and Restart buttons, a quest list and sound settings, in the Ember scheme](https://raw.githubusercontent.com/MSatyam-Mishra/rubber_ui/v0.1.1/screenshots/game-menu.webp) | ![Two phones: a floating bottom bar with badges, and a docked bar with a round add button](https://raw.githubusercontent.com/MSatyam-Mishra/rubber_ui/v0.1.1/screenshots/bottom-navigation.webp) |
+
+| Color schemes, light and dark | The light theme |
+| --- | --- |
+| ![One card in eight color schemes: Royal, Ember, Emerald, Raspberry, Deep Sea, Citrus, Amethyst and Graphite](https://raw.githubusercontent.com/MSatyam-Mishra/rubber_ui/v0.1.1/screenshots/color-schemes.webp) | ![The same components in the light theme with the Cobalt scheme](https://raw.githubusercontent.com/MSatyam-Mishra/rubber_ui/v0.1.1/screenshots/hero-light.webp) |
+
+| Charts | Date range |
+| --- | --- |
+| ![A rubber line chart and a donut chart in the light Emerald scheme](https://raw.githubusercontent.com/MSatyam-Mishra/rubber_ui/v0.1.1/screenshots/charts.webp) | ![A two-month calendar with a stretched rubber band over the picked range](https://raw.githubusercontent.com/MSatyam-Mishra/rubber_ui/v0.1.1/screenshots/calendar.webp) |
+
+![A data table of payments with filtering, sorting, row checkboxes and pagination](https://raw.githubusercontent.com/MSatyam-Mishra/rubber_ui/v0.1.1/screenshots/data-table.webp)
 
 ## Components
 
@@ -92,10 +115,15 @@ Menus (dropdown, context menu, menubar) share `RubberMenuItem`, `RubberMenuCheck
 
 ## Quick start
 
+```sh
+flutter pub add rubber_ui
+```
+
+or add it to `pubspec.yaml` yourself:
+
 ```yaml
 dependencies:
-  rubber_ui:
-    path: ../rubber_ui
+  rubber_ui: ^0.1.0
 ```
 
 ```dart
@@ -205,9 +233,16 @@ RubberThemeData.light(alive: false)               // stop the ambient twinkle/sh
 
 Wrap anything in a `RubberBody` to make it rubber. Use a `RubberController` to trigger `jiggle()`, `splat()` or `poke()` yourself. When the platform asks for reduced motion, the ambient animation turns off.
 
+## Performance
+
+Surfaces are drawn once and then bent, so a page full of rubber keeps up with the screen. Two things help further:
+
+- **On the web, build with WebAssembly:** `flutter build web --wasm`. Browsers that can't run it get the JavaScript build. Serve the site with the headers `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`, and it also draws on a second thread.
+- **Judge speed in a release build** (`flutter run --release`). Debug builds are many times slower.
+
 ## Example
 
-The example is a gallery with a page per component, plus switches for theme, wobble, texture and finish that re-skin every page.
+The example is a gallery with a page per component, plus switches for theme, wobble, texture and finish that re-skin every page. The same demos run live on [rubberui.space](https://rubberui.space).
 
 ```sh
 cd example
@@ -225,4 +260,4 @@ cd documentation
 flutter run -d chrome
 ```
 
-See [documentation/README.md](documentation/README.md) for building, serving and regenerating the code snippets and API data.
+See [documentation/README.md](https://github.com/MSatyam-Mishra/rubber_ui/blob/main/documentation/README.md) for building, serving and regenerating the code snippets and API data.

@@ -1,12 +1,17 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
+import 'rubber_clock.dart';
 import 'rubber_color.dart';
+import 'rubber_layer.dart';
+import 'rubber_fade.dart';
 import 'rubber_painter.dart';
 import 'rubber_physics.dart';
+import 'rubber_skin.dart';
 import 'rubber_surface.dart';
 import 'rubber_theme.dart';
 
@@ -29,7 +34,8 @@ class RubberController {
 
   void jiggle([double strength = 1]) => _state?._sim.jiggle(strength);
   void splat([double strength = 1]) => _state?._sim.splat(strength);
-  void poke(Offset localPosition, [double strength = 1]) => _state?._sim.poke(localPosition, strength);
+  void poke(Offset localPosition, [double strength = 1]) =>
+      _state?._sim.poke(localPosition, strength);
 }
 
 /// The building block of Rubber UI: a wobbly, glossy rubber surface.
@@ -125,13 +131,16 @@ class RubberBody extends StatefulWidget {
   State<RubberBody> createState() => _RubberBodyState();
 }
 
-class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateMixin {
+class _RubberBodyState extends State<RubberBody>
+    with SingleTickerProviderStateMixin
+    implements RubberIdler {
   static int _seedCounter = 1;
 
   late final RubberSim _sim;
   late final Ticker _ticker;
   Duration _last = Duration.zero;
   bool _alive = false;
+  bool _tickersEnabled = true;
   Timer? _entranceTimer;
   int? _pointerId;
 
@@ -168,6 +177,7 @@ class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateM
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _tickersEnabled = TickerMode.valuesOf(context).enabled;
     _syncConfig();
   }
 
@@ -175,7 +185,9 @@ class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateM
   void didUpdateWidget(RubberBody oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      if (oldWidget.controller?._state == this) oldWidget.controller?._state = null;
+      if (oldWidget.controller?._state == this) {
+        oldWidget.controller?._state = null;
+      }
       widget.controller?._state = this;
     }
     if (!widget.interactive && oldWidget.interactive) {
@@ -193,30 +205,52 @@ class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateM
     _sim.squishiness = widget.squishiness;
     _alive = !reduceMotion && (widget.alive ?? theme.alive);
     _sim.ambient = _alive ? _sim.wobble.idle : 0;
-    if (_alive) _wake();
+    _syncIdle();
   }
+
+  // The springs run on this surface's own ticker, and only while something
+  // moves. At rest, the shared clock takes over the idle wobble and twinkle.
 
   void _tick(Duration elapsed) {
     final dt = (elapsed - _last).inMicroseconds / 1e6;
     _last = elapsed;
-    final moving = _sim.step(dt);
-    if (!moving && !_alive) {
-      _ticker.stop();
-      _last = Duration.zero;
-    }
+    if (_sim.step(dt)) return;
+    _ticker.stop();
+    _last = Duration.zero;
+    _syncIdle();
   }
 
   void _wake() {
     if (!mounted || _ticker.isActive) return;
     _last = Duration.zero;
     _ticker.start();
+    _syncIdle();
   }
+
+  /// Whether there is any rubber to see.
+  bool get _visible => widget.surfaceOpacity > 0.002;
+
+  void _syncIdle() {
+    if (_alive && _visible && _tickersEnabled && !_ticker.isActive) {
+      RubberClock.add(this);
+    } else {
+      RubberClock.remove(this);
+    }
+  }
+
+  @override
+  RenderObject? get idleRenderObject => context.findRenderObject();
+
+  @override
+  void idle(double dt) => _sim.idle(dt);
 
   @override
   void dispose() {
     _entranceTimer?.cancel();
     if (widget.controller?._state == this) widget.controller?._state = null;
+    RubberClock.remove(this);
     _ticker.dispose();
+    RubberSkins.release(_sim);
     _sim.dispose();
     super.dispose();
   }
@@ -225,49 +259,65 @@ class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     final theme = RubberTheme.of(context);
     final color = theme.resolve(widget.color ?? theme.surface);
-    final radius = widget.circle ? double.infinity : (widget.borderRadius ?? theme.radius);
+    final radius = widget.circle
+        ? double.infinity
+        : (widget.borderRadius ?? theme.radius);
     final texture = widget.texture ?? theme.texture;
     final finish = widget.finish ?? theme.finish;
 
-    Widget content = widget.child ?? const SizedBox.shrink();
-    if (widget.padding != null) content = Padding(padding: widget.padding!, child: content);
-    content = IconTheme.merge(
-      data: IconThemeData(color: color.on),
-      child: DefaultTextStyle.merge(style: TextStyle(color: color.on), child: content),
-    );
-    content = RepaintBoundary(child: content);
-    if (widget.clipChild) content = ClipPath(clipper: RubberClipper(_sim), child: content);
+    Widget? content = widget.child;
+    if (widget.padding != null) {
+      content = Padding(padding: widget.padding!, child: content);
+    }
+    if (content != null) {
+      content = IconTheme.merge(
+        data: IconThemeData(color: color.on),
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: color.on),
+          child: content,
+        ),
+      );
+      content = RubberContentLayer(enabled: _visible, child: content);
+      if (widget.clipChild) {
+        content = ClipPath(clipper: RubberClipper(_sim), child: content);
+      }
+    }
 
+    // Glints shine over the content. Every layer costs time on every frame
+    // though, so when the content stays clear of them they share the back one.
+    final padding = widget.padding?.resolve(
+      Directionality.maybeOf(context) ?? TextDirection.ltr,
+    );
+    final glintsBehind =
+        !widget.clipChild &&
+        (widget.child == null ||
+            padding != null && math.max(padding.left, padding.top) >= 14);
+    final glints = !widget.inset && finish != RubberFinish.matte;
+    final front =
+        !widget.inset && widget.clipChild || (glints && !glintsBehind);
+
+    RubberPainter painter(RubberLayer layer) => RubberPainter(
+      sim: _sim,
+      color: color,
+      layer: layer,
+      glow: theme.glow,
+      elevation: widget.elevation,
+      texture: texture,
+      finish: finish,
+      alive: _alive,
+      overlay: widget.clipChild,
+      focus: widget.focused,
+      focusColor: theme.focusRing,
+      ringColor: widget.ringColor,
+      ringWidth: widget.ringWidth,
+      inset: widget.inset,
+      surfaceOpacity: widget.surfaceOpacity,
+      glintsBehind: glintsBehind,
+      pixelRatio: MediaQuery.maybeDevicePixelRatioOf(context),
+    );
     Widget body = CustomPaint(
-      painter: RubberPainter(
-        sim: _sim,
-        color: color,
-        layer: RubberLayer.back,
-        glow: theme.glow,
-        elevation: widget.elevation,
-        texture: texture,
-        finish: finish,
-        alive: _alive,
-        overlay: widget.clipChild,
-        focus: widget.focused,
-        focusColor: theme.focusRing,
-        ringColor: widget.ringColor,
-        ringWidth: widget.ringWidth,
-        inset: widget.inset,
-        surfaceOpacity: widget.surfaceOpacity,
-      ),
-      foregroundPainter: RubberPainter(
-        sim: _sim,
-        color: color,
-        layer: RubberLayer.front,
-        glow: theme.glow,
-        texture: texture,
-        finish: finish,
-        alive: _alive,
-        overlay: widget.clipChild,
-        inset: widget.inset,
-        surfaceOpacity: widget.surfaceOpacity,
-      ),
+      painter: _visible ? painter(RubberLayer.back) : null,
+      foregroundPainter: _visible && front ? painter(RubberLayer.front) : null,
       child: content,
     );
     body = _SquashBox(sim: _sim, child: body);
@@ -301,30 +351,50 @@ class _RubberBodyState extends State<RubberBody> with SingleTickerProviderStateM
       );
     }
 
-    return RepaintBoundary(child: _RubberLayout(sim: _sim, radius: radius, child: body));
+    return _RubberLayout(
+      sim: _sim,
+      radius: radius,
+      isolated: _visible,
+      child: body,
+    );
   }
 }
 
-/// Reports the laid-out size to the simulation.
+/// Reports the laid-out size to the simulation, and keeps the surface's
+/// repaints to itself.
 class _RubberLayout extends SingleChildRenderObjectWidget {
-  const _RubberLayout({required this.sim, required this.radius, super.child});
+  const _RubberLayout({
+    required this.sim,
+    required this.radius,
+    required this.isolated,
+    super.child,
+  });
 
   final RubberSim sim;
   final double radius;
 
-  @override
-  RenderObject createRenderObject(BuildContext context) => _RenderRubberLayout(sim, radius);
+  /// Whether to paint into a layer of its own. An invisible surface never
+  /// repaints, so it can do without.
+  final bool isolated;
 
   @override
-  void updateRenderObject(BuildContext context, _RenderRubberLayout renderObject) {
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderRubberLayout(sim, radius, isolated);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderRubberLayout renderObject,
+  ) {
     renderObject
       ..sim = sim
-      ..radius = radius;
+      ..radius = radius
+      ..isolated = isolated;
   }
 }
 
 class _RenderRubberLayout extends RenderProxyBox {
-  _RenderRubberLayout(this._sim, this._radius);
+  _RenderRubberLayout(this._sim, this._radius, this._isolated);
 
   RubberSim _sim;
   set sim(RubberSim value) {
@@ -339,6 +409,19 @@ class _RenderRubberLayout extends RenderProxyBox {
     _radius = value;
     markNeedsLayout();
   }
+
+  bool _isolated;
+  set isolated(bool value) {
+    if (value == _isolated) return;
+    _isolated = value;
+    markNeedsCompositingBitsUpdate();
+    markNeedsPaint();
+  }
+
+  // Not without a child: a new render object must not start out as one, or it
+  // couldn't change its mind before it is first painted.
+  @override
+  bool get isRepaintBoundary => child != null && _isolated;
 
   @override
   void performLayout() {
@@ -357,7 +440,8 @@ class _SquashBox extends SingleChildRenderObjectWidget {
   RenderObject createRenderObject(BuildContext context) => _RenderSquash(sim);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderSquash renderObject) => renderObject.sim = sim;
+  void updateRenderObject(BuildContext context, _RenderSquash renderObject) =>
+      renderObject.sim = sim;
 }
 
 class _RenderSquash extends RenderProxyBox {
@@ -387,12 +471,15 @@ class _RenderSquash extends RenderProxyBox {
   }
 
   void _changed() {
-    if ((_sim.scaleX - _sx).abs() > 1e-4 || (_sim.scaleY - _sy).abs() > 1e-4) markNeedsPaint();
+    if ((_sim.scaleX - _sx).abs() > 1e-4 || (_sim.scaleY - _sy).abs() > 1e-4) {
+      markNeedsPaint();
+    }
   }
 
   Matrix4 get _matrix {
     final cx = size.width / 2, cy = size.height / 2;
-    return Matrix4.diagonal3Values(_sx, _sy, 1)..setTranslationRaw(cx - _sx * cx, cy - _sy * cy, 0);
+    return Matrix4.diagonal3Values(_sx, _sy, 1)
+      ..setTranslationRaw(cx - _sx * cx, cy - _sy * cy, 0);
   }
 
   @override
@@ -482,18 +569,22 @@ class _RubberPressableState extends State<RubberPressable> {
         enabled: _enabled,
         focusNode: widget.focusNode,
         autofocus: widget.autofocus,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.basic,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _enabled ? widget.onPressed : null,
-          child: Opacity(
+          child: RubberFade(
             opacity: _enabled ? 1 : 0.5,
             child: RubberBody(
               controller: _controller,
@@ -508,7 +599,10 @@ class _RubberPressableState extends State<RubberPressable> {
               interactive: _enabled,
               focused: _focused,
               child: DefaultTextStyle.merge(
-                style: const TextStyle(fontWeight: FontWeight.w600, height: 1.2),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  height: 1.2,
+                ),
                 child: widget.child,
               ),
             ),

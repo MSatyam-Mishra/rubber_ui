@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 import 'spinner.dart';
@@ -72,11 +73,11 @@ class RubberButton extends StatefulWidget {
     this.autofocus = false,
     required String this.semanticLabel,
     this.tooltip,
-  })  : child = icon,
-        size = RubberButtonSize.icon,
-        leading = null,
-        trailing = null,
-        expand = false;
+  }) : child = icon,
+       size = RubberButtonSize.icon,
+       leading = null,
+       trailing = null,
+       expand = false;
 
   final Widget child;
 
@@ -119,7 +120,9 @@ class _RubberButtonState extends State<RubberButton> {
   bool _hovered = false;
   bool _focused = false;
 
-  bool get _enabled => (widget.onPressed != null || widget.onLongPress != null) && !widget.loading;
+  bool get _enabled =>
+      (widget.onPressed != null || widget.onLongPress != null) &&
+      !widget.loading;
 
   void _activate() {
     if (widget.onPressed == null || widget.loading) return;
@@ -130,16 +133,41 @@ class _RubberButtonState extends State<RubberButton> {
 
   VoidCallback? _twang;
 
-  ({EdgeInsets padding, double font, double icon, double gap, double minHeight}) get _metrics {
+  ({EdgeInsets padding, double font, double icon, double gap, double minHeight})
+  get _metrics {
     switch (widget.size) {
       case RubberButtonSize.sm:
-        return (padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7), font: 13, icon: 15, gap: 6, minHeight: 32);
+        return (
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+          font: 13,
+          icon: 15,
+          gap: 6,
+          minHeight: 32,
+        );
       case RubberButtonSize.md:
-        return (padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10), font: 14, icon: 16, gap: 8, minHeight: 40);
+        return (
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          font: 14,
+          icon: 16,
+          gap: 8,
+          minHeight: 40,
+        );
       case RubberButtonSize.lg:
-        return (padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 13), font: 15.5, icon: 18, gap: 10, minHeight: 48);
+        return (
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 13),
+          font: 15.5,
+          icon: 18,
+          gap: 10,
+          minHeight: 48,
+        );
       case RubberButtonSize.icon:
-        return (padding: const EdgeInsets.all(10), font: 14, icon: 18, gap: 0, minHeight: 40);
+        return (
+          padding: const EdgeInsets.all(10),
+          font: 14,
+          icon: 18,
+          gap: 0,
+          minHeight: 40,
+        );
     }
   }
 
@@ -149,34 +177,61 @@ class _RubberButtonState extends State<RubberButton> {
     final m = _metrics;
     final variant = widget.variant;
 
-    final RubberColor color = widget.color ??
+    final RubberColor color =
+        widget.color ??
         switch (variant) {
-          RubberButtonVariant.primary || RubberButtonVariant.link => theme.primary,
-          RubberButtonVariant.secondary || RubberButtonVariant.ghost => theme.secondary,
+          RubberButtonVariant.primary ||
+          RubberButtonVariant.link => theme.primary,
+          RubberButtonVariant.secondary ||
+          RubberButtonVariant.ghost => theme.secondary,
           RubberButtonVariant.outline => theme.surface,
           RubberButtonVariant.destructive => theme.destructive,
         };
 
     final leading = widget.loading
-        ? RubberSpinner(size: m.icon, color: variant == RubberButtonVariant.primary ? RubberColor.frost : theme.primary)
+        ? RubberSpinner(
+            size: m.icon,
+            color: variant == RubberButtonVariant.primary
+                ? RubberColor.frost
+                : theme.primary,
+          )
         : widget.leading;
 
     Widget label = DefaultTextStyle.merge(
-      style: TextStyle(fontSize: m.font, fontWeight: FontWeight.w600, height: 1.2),
-      child: IconTheme.merge(data: IconThemeData(size: m.icon), child: widget.child),
+      style: TextStyle(
+        fontSize: m.font,
+        fontWeight: FontWeight.w600,
+        height: 1.2,
+      ),
+      child: IconTheme.merge(
+        data: IconThemeData(size: m.icon),
+        child: widget.child,
+      ),
     );
     if (widget.size == RubberButtonSize.icon) {
-      label = SizedBox.square(dimension: m.icon, child: Center(child: widget.loading ? leading : label));
+      label = SizedBox.square(
+        dimension: m.icon,
+        child: Center(child: widget.loading ? leading : label),
+      );
     } else if (leading != null || widget.trailing != null) {
       label = Row(
         mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (leading != null) ...[IconTheme.merge(data: IconThemeData(size: m.icon), child: leading), SizedBox(width: m.gap)],
+          if (leading != null) ...[
+            IconTheme.merge(
+              data: IconThemeData(size: m.icon),
+              child: leading,
+            ),
+            SizedBox(width: m.gap),
+          ],
           Flexible(child: label),
           if (widget.trailing != null) ...[
             SizedBox(width: m.gap),
-            IconTheme.merge(data: IconThemeData(size: m.icon), child: widget.trailing!),
+            IconTheme.merge(
+              data: IconThemeData(size: m.icon),
+              child: widget.trailing!,
+            ),
           ],
         ],
       );
@@ -193,7 +248,10 @@ class _RubberButtonState extends State<RubberButton> {
           register: (f) => _twang = f,
           child: DefaultTextStyle.merge(
             style: TextStyle(color: ink),
-            child: IconTheme.merge(data: IconThemeData(color: ink), child: label),
+            child: IconTheme.merge(
+              data: IconThemeData(color: ink),
+              child: label,
+            ),
           ),
         ),
       );
@@ -202,7 +260,8 @@ class _RubberButtonState extends State<RubberButton> {
       final outline = variant == RubberButtonVariant.outline;
       final rest = ghost ? 0.0 : (outline ? 0.55 : 1.0);
       final target = _hovered && _enabled && (ghost || outline) ? 1.0 : rest;
-      final quiet = variant == RubberButtonVariant.secondary || ghost || outline;
+      final quiet =
+          variant == RubberButtonVariant.secondary || ghost || outline;
       visual = TweenAnimationBuilder<double>(
         tween: Tween(end: target),
         duration: const Duration(milliseconds: 170),
@@ -211,7 +270,9 @@ class _RubberButtonState extends State<RubberButton> {
           color: color,
           padding: m.padding,
           circle: widget.pill,
-          borderRadius: widget.size == RubberButtonSize.sm ? theme.radius * 0.75 : null,
+          borderRadius: widget.size == RubberButtonSize.sm
+              ? theme.radius * 0.75
+              : null,
           texture: widget.texture ?? (quiet ? RubberTexture.none : null),
           finish: widget.finish,
           elevation: ghost ? opacity : (outline ? 0.6 : 1),
@@ -221,7 +282,9 @@ class _RubberButtonState extends State<RubberButton> {
           child: child,
         ),
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: math.max(0, m.minHeight - m.padding.vertical)),
+          constraints: BoxConstraints(
+            minHeight: math.max(0, m.minHeight - m.padding.vertical),
+          ),
           child: Center(
             widthFactor: widget.expand ? null : 1,
             heightFactor: 1,
@@ -234,20 +297,26 @@ class _RubberButtonState extends State<RubberButton> {
     return Semantics(
       button: true,
       enabled: _enabled,
-      label: widget.semanticLabel ?? (widget.size == RubberButtonSize.icon ? widget.tooltip : null),
+      label:
+          widget.semanticLabel ??
+          (widget.size == RubberButtonSize.icon ? widget.tooltip : null),
       hint: widget.size == RubberButtonSize.icon ? null : widget.tooltip,
       child: FocusableActionDetector(
         enabled: _enabled,
         focusNode: widget.focusNode,
         autofocus: widget.autofocus,
-        mouseCursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+        mouseCursor: _enabled
+            ? SystemMouseCursors.click
+            : SystemMouseCursors.forbidden,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         onShowHoverHighlight: (v) => setState(() => _hovered = v),
         actions: <Type, Action<Intent>>{
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _activate();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _activate();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -258,7 +327,7 @@ class _RubberButtonState extends State<RubberButton> {
                 }
               : null,
           onLongPress: _enabled ? widget.onLongPress : null,
-          child: AnimatedOpacity(
+          child: RubberAnimatedFade(
             opacity: _enabled || widget.loading ? 1 : 0.5,
             duration: const Duration(milliseconds: 150),
             child: visual,
@@ -272,7 +341,12 @@ class _RubberButtonState extends State<RubberButton> {
 /// An underline that behaves like a plucked rubber band: it twangs when
 /// hovered or pressed and rings down to straight.
 class _TwangUnderline extends StatefulWidget {
-  const _TwangUnderline({required this.child, required this.color, required this.hovered, required this.register});
+  const _TwangUnderline({
+    required this.child,
+    required this.color,
+    required this.hovered,
+    required this.register,
+  });
 
   final Widget child;
   final Color color;
@@ -283,8 +357,12 @@ class _TwangUnderline extends StatefulWidget {
   State<_TwangUnderline> createState() => _TwangUnderlineState();
 }
 
-class _TwangUnderlineState extends State<_TwangUnderline> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+class _TwangUnderlineState extends State<_TwangUnderline>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
 
   @override
   void initState() {
@@ -311,7 +389,10 @@ class _TwangUnderlineState extends State<_TwangUnderline> with SingleTickerProvi
   Widget build(BuildContext context) {
     return CustomPaint(
       foregroundPainter: _UnderlinePainter(_c, widget.color, widget.hovered),
-      child: Padding(padding: const EdgeInsets.only(bottom: 5), child: widget.child),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 5),
+        child: widget.child,
+      ),
     );
   }
 }
@@ -347,5 +428,6 @@ class _UnderlinePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_UnderlinePainter old) => old.color != color || old.visible != visible;
+  bool shouldRepaint(_UnderlinePainter old) =>
+      old.color != color || old.visible != visible;
 }

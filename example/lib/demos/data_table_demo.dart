@@ -6,7 +6,8 @@ import '../gallery.dart';
 const Demo dataTableDemo = Demo(
   name: 'Data Table',
   group: 'Display',
-  description: 'A rubber table with filtering, sorting, row selection, column visibility, pagination and row '
+  description:
+      'A rubber table with filtering, sorting, row selection, column visibility, pagination and row '
       'actions. Sort chevrons flip on a spring, checkboxes pop and the row menu wobbles open.',
   builder: _build,
 );
@@ -70,7 +71,8 @@ class _DataTableDemoState extends State<_DataTableDemo> {
       children: [
         DemoSection(
           title: 'Payments',
-          description: 'Filter by email, sort by email or amount, select rows, hide columns, page through the '
+          description:
+              'Filter by email, sort by email or amount, select rows, hide columns, page through the '
               'results and run row actions.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -87,21 +89,29 @@ class _DataTableDemoState extends State<_DataTableDemo> {
                   RubberDataTableColumn(
                     id: 'status',
                     label: 'Status',
-                    cell: (context, p) => Text(p.status[0].toUpperCase() + p.status.substring(1)),
+                    cell: (context, p) =>
+                        Text(p.status[0].toUpperCase() + p.status.substring(1)),
                   ),
                   RubberDataTableColumn(
                     id: 'email',
                     label: 'Email',
                     flex: 2,
                     sortValue: (p) => p.email.toLowerCase(),
-                    cell: (context, p) => Text(p.email.toLowerCase(), overflow: TextOverflow.ellipsis, maxLines: 1),
+                    cell: (context, p) => Text(
+                      p.email.toLowerCase(),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
                   ),
                   RubberDataTableColumn(
                     id: 'amount',
                     label: 'Amount',
                     alignment: AlignmentDirectional.centerEnd,
                     sortValue: (p) => p.amount,
-                    cell: (context, p) => Text(_usd(p.amount), style: const TextStyle(fontWeight: FontWeight.w600)),
+                    cell: (context, p) => Text(
+                      _usd(p.amount),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
                   ),
                 ],
                 actions: [
@@ -119,14 +129,18 @@ class _DataTableDemoState extends State<_DataTableDemo> {
                   RubberDataTableAction(
                     label: 'View payment details',
                     icon: RubberIcons.creditCard,
-                    onSelected: (p) => _say('Payment ${p.id}: ${_usd(p.amount)}, ${p.status}.'),
+                    onSelected: (p) => _say(
+                      'Payment ${p.id}: ${_usd(p.amount)}, ${p.status}.',
+                    ),
                   ),
                   RubberDataTableAction(
                     label: 'Refund',
                     icon: RubberIcons.refresh,
                     destructive: true,
                     separatorBefore: true,
-                    onSelected: (p) => _say('Refund of ${_usd(p.amount)} requested for ${p.id}.'),
+                    onSelected: (p) => _say(
+                      'Refund of ${_usd(p.amount)} requested for ${p.id}.',
+                    ),
                   ),
                 ],
               ),
@@ -154,12 +168,20 @@ class _DataTableDemoState extends State<_DataTableDemo> {
             initialSortAscending: false,
             minWidth: 420,
             columns: [
-              RubberDataTableColumn(id: 'id', label: 'Payment', hideable: false, cell: (context, p) => Text(p.id)),
+              RubberDataTableColumn(
+                id: 'id',
+                label: 'Payment',
+                hideable: false,
+                cell: (context, p) => Text(p.id),
+              ),
               RubberDataTableColumn(
                 id: 'status',
                 label: 'Status',
                 sortValue: (p) => p.status,
-                cell: (context, p) => Text(p.status, style: TextStyle(color: theme.mutedForeground)),
+                cell: (context, p) => Text(
+                  p.status,
+                  style: TextStyle(color: theme.mutedForeground),
+                ),
               ),
               RubberDataTableColumn(
                 id: 'amount',

@@ -36,8 +36,12 @@ class RubberSeparator extends StatefulWidget {
   State<RubberSeparator> createState() => _RubberSeparatorState();
 }
 
-class _RubberSeparatorState extends State<RubberSeparator> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+class _RubberSeparatorState extends State<RubberSeparator>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
   double _pluckAt = 0.5;
   double _direction = 1;
 
@@ -50,7 +54,9 @@ class _RubberSeparatorState extends State<RubberSeparator> with SingleTickerProv
   void _pluck(Offset local, Size size, Offset delta) {
     if (_c.isAnimating && _c.value < 0.25) return;
     final horizontal = widget.axis == Axis.horizontal;
-    _pluckAt = horizontal ? local.dx / math.max(1, size.width) : local.dy / math.max(1, size.height);
+    _pluckAt = horizontal
+        ? local.dx / math.max(1, size.width)
+        : local.dy / math.max(1, size.height);
     final d = horizontal ? delta.dy : delta.dx;
     _direction = d == 0 ? 1 : d.sign;
     _c.forward(from: 0);
@@ -66,10 +72,18 @@ class _RubberSeparatorState extends State<RubberSeparator> with SingleTickerProv
         axis: widget.axis,
         pluckAt: () => _pluckAt,
         direction: () => _direction,
-        shade: widget.color ?? (theme.glow ? const Color(0xB3000000) : theme.surface.deep.withValues(alpha: 0.3)),
-        light: theme.glow ? theme.surface.rim.withValues(alpha: 0.14) : const Color(0xE6FFFFFF),
+        shade:
+            widget.color ??
+            (theme.glow
+                ? const Color(0xB3000000)
+                : theme.surface.deep.withValues(alpha: 0.3)),
+        light: theme.glow
+            ? theme.surface.rim.withValues(alpha: 0.14)
+            : const Color(0xE6FFFFFF),
       ),
-      child: horizontal ? const SizedBox(height: 10, width: double.infinity) : const SizedBox(width: 10, height: double.infinity),
+      child: horizontal
+          ? const SizedBox(height: 10, width: double.infinity)
+          : const SizedBox(width: 10, height: double.infinity),
     );
     if (widget.interactive) {
       final line = groove;
@@ -78,7 +92,9 @@ class _RubberSeparatorState extends State<RubberSeparator> with SingleTickerProv
         builder: (context) => MouseRegion(
           onEnter: (e) {
             final box = context.findRenderObject();
-            if (box is RenderBox && box.hasSize) _pluck(e.localPosition, box.size, e.delta);
+            if (box is RenderBox && box.hasSize) {
+              _pluck(e.localPosition, box.size, e.delta);
+            }
           },
           child: line,
         ),
@@ -91,7 +107,10 @@ class _RubberSeparatorState extends State<RubberSeparator> with SingleTickerProv
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: DefaultTextStyle.merge(
-              style: theme.typography.small.copyWith(color: theme.mutedForeground, letterSpacing: 0.6),
+              style: theme.typography.small.copyWith(
+                color: theme.mutedForeground,
+                letterSpacing: 0.6,
+              ),
               child: widget.label!,
             ),
           ),
@@ -103,7 +122,9 @@ class _RubberSeparatorState extends State<RubberSeparator> with SingleTickerProv
     return Semantics(
       container: true,
       child: Padding(
-        padding: horizontal ? EdgeInsets.symmetric(vertical: pad) : EdgeInsets.symmetric(horizontal: pad),
+        padding: horizontal
+            ? EdgeInsets.symmetric(vertical: pad)
+            : EdgeInsets.symmetric(horizontal: pad),
         child: groove,
       ),
     );
@@ -135,7 +156,9 @@ class _GroovePainter extends CustomPainter {
     if (length <= 0) return;
     final t = anim.value;
     final ringing = anim.isAnimating;
-    final amp = ringing ? 3.2 * direction() * math.exp(-4.5 * t) * math.cos(t * 30) * (1 - t) : 0.0;
+    final amp = ringing
+        ? 3.2 * direction() * math.exp(-4.5 * t) * math.cos(t * 30) * (1 - t)
+        : 0.0;
     final at = pluckAt() * length;
     final sigma = math.min(90.0, length * 0.3);
 
@@ -171,5 +194,6 @@ class _GroovePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GroovePainter old) => old.shade != shade || old.light != light || old.axis != axis;
+  bool shouldRepaint(_GroovePainter old) =>
+      old.shade != shade || old.light != light || old.axis != axis;
 }
