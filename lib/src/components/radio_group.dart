@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
@@ -294,7 +295,7 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: enabled ? () => _select(i) : null,
-            child: Opacity(opacity: item.enabled ? 1 : 0.5, child: content),
+            child: RubberFade(opacity: item.enabled ? 1 : 0.5, child: content),
           ),
         ),
       ),
@@ -368,7 +369,7 @@ class _RubberRadioGroupState<T> extends State<RubberRadioGroup<T>> {
             },
           ),
         },
-        child: Opacity(opacity: _groupEnabled ? 1 : 0.5, child: layout),
+        child: RubberFade(opacity: _groupEnabled ? 1 : 0.5, child: layout),
       ),
     );
   }

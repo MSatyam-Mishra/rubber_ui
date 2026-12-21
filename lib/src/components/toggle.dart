@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -245,7 +246,7 @@ class _RubberToggleState extends State<RubberToggle>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _enabled ? _toggle : null,
-          child: AnimatedOpacity(
+          child: RubberAnimatedFade(
             opacity: _enabled ? 1 : 0.5,
             duration: const Duration(milliseconds: 150),
             child: visual,

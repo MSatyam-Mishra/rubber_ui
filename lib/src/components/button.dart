@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 import 'spinner.dart';
@@ -326,7 +327,7 @@ class _RubberButtonState extends State<RubberButton> {
                 }
               : null,
           onLongPress: _enabled ? widget.onLongPress : null,
-          child: AnimatedOpacity(
+          child: RubberAnimatedFade(
             opacity: _enabled || widget.loading ? 1 : 0.5,
             duration: const Duration(milliseconds: 150),
             child: visual,

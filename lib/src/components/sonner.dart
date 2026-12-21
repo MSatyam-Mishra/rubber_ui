@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_theme.dart';
 import 'button.dart';
@@ -971,7 +972,7 @@ class _SonnerHostState extends State<_SonnerHost>
         child: card,
       ),
     );
-    card = Opacity(opacity: opacity, child: card);
+    card = RubberFade(opacity: opacity, child: card);
 
     card = GestureDetector(
       onHorizontalDragStart: t.dismissible ? (_) => _swipeStart(t) : null,
@@ -1057,7 +1058,7 @@ class _SonnerCard extends StatelessWidget {
     content = ValueListenableBuilder<double>(
       valueListenable: t.contentOpacity,
       child: content,
-      builder: (context, v, child) => Opacity(opacity: v, child: child),
+      builder: (context, v, child) => RubberFade(opacity: v, child: child),
     );
 
     return Semantics(

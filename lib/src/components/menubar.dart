@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_overlay.dart';
 import '../foundation/rubber_surface.dart';
@@ -424,7 +425,7 @@ class _MenubarTrigger extends StatelessWidget {
             onTap: enabled ? () => bar._toggle(i) : null,
             child: RubberIndicatorTarget(
               id: i,
-              child: Opacity(opacity: enabled ? 1 : 0.5, child: content),
+              child: RubberFade(opacity: enabled ? 1 : 0.5, child: content),
             ),
           ),
         ),

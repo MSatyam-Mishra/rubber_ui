@@ -393,13 +393,14 @@ class RubberColor {
 
   @override
   bool operator ==(Object other) =>
+      identical(this, other) ||
       other is RubberColor &&
-      listEquals(other.colors, colors) &&
-      other.rim == rim &&
-      other.deep == deep &&
-      other.on == on &&
-      other.glitter == glitter &&
-      other.opacity == opacity;
+          listEquals(other.colors, colors) &&
+          other.rim == rim &&
+          other.deep == deep &&
+          other.on == on &&
+          other.glitter == glitter &&
+          other.opacity == opacity;
 
   @override
   int get hashCode =>

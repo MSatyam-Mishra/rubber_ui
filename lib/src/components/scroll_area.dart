@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_layer.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -521,7 +522,7 @@ class _RubberScrollAreaState extends State<RubberScrollArea>
                 const BouncingScrollPhysics(
                   parent: RangeMaintainingScrollPhysics(),
                 ),
-            child: widget.child,
+            child: RubberContentLayer(child: widget.child),
           );
     scrollable = ScrollConfiguration(
       behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),

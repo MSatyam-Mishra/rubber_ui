@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -654,7 +655,7 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>>
             return Align(
               alignment: Alignment.topCenter,
               heightFactor: v.clamp(0.0, 1.0),
-              child: Opacity(
+              child: RubberFade(
                 opacity: v.clamp(0.0, 1.0),
                 child: Transform.translate(
                   offset: Offset(0, 6 * (1 - v)),
@@ -712,7 +713,7 @@ class _RubberBottomNavCellState<T> extends State<_RubberBottomNavCell<T>>
             onTapUp: enabled ? (_) => _setPressed(false) : null,
             onTapCancel: enabled ? () => _setPressed(false) : null,
             onTap: enabled ? _activate : null,
-            child: Opacity(opacity: enabled ? 1 : 0.45, child: cell),
+            child: RubberFade(opacity: enabled ? 1 : 0.45, child: cell),
           ),
         ),
       ),

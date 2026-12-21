@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -144,7 +145,7 @@ class _RubberCheckboxState extends State<RubberCheckbox>
                 final scale = reversing
                     ? 0.4 + 0.6 * v
                     : 1 - math.exp(-6 * v) * math.cos(11 * v) * (1 - v) * 0.85;
-                return Opacity(
+                return RubberFade(
                   opacity: reversing ? v : (v * 4).clamp(0.0, 1.0),
                   child: Transform.scale(
                     scale: scale,
@@ -241,7 +242,7 @@ class _RubberCheckboxState extends State<RubberCheckbox>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _enabled ? _toggle : null,
-          child: Opacity(opacity: _enabled ? 1 : 0.5, child: result),
+          child: RubberFade(opacity: _enabled ? 1 : 0.5, child: result),
         ),
       ),
     );

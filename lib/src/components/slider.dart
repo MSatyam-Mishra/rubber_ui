@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -817,7 +818,7 @@ class _SliderCoreState extends State<_SliderCore>
             : (constraints.hasBoundedHeight ? constraints.maxHeight : 200.0);
         _box = _horizontal ? Size(main, cross) : Size(cross, main);
         _length = math.max(1.0, main - widget.thumbSize);
-        return Opacity(
+        return RubberFade(
           opacity: _enabled ? 1 : 0.5,
           child: MouseRegion(
             cursor: _enabled

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_theme.dart';
 import 'label.dart';
 
@@ -360,7 +361,7 @@ class _RubberFieldMessageState extends State<_RubberFieldMessage>
           child: Align(
             alignment: Alignment.topLeft,
             heightFactor: height.clamp(0.0, 1.0),
-            child: Opacity(
+            child: RubberFade(
               opacity: opacity.clamp(0.0, 1.0),
               child: Transform(
                 alignment: Alignment.bottomLeft,
@@ -429,7 +430,7 @@ class RubberFieldSet extends StatelessWidget {
     Widget body = RubberFieldGroup(spacing: spacing, children: children);
     if (disabled) {
       body = ExcludeFocus(
-        child: IgnorePointer(child: Opacity(opacity: 0.55, child: body)),
+        child: IgnorePointer(child: RubberFade(opacity: 0.55, child: body)),
       );
     }
     return Semantics(

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_theme.dart';
 import 'button.dart';
@@ -166,7 +167,7 @@ class _LegacyToastState extends State<_LegacyToast> {
           Positioned(
             top: 8,
             right: 8,
-            child: AnimatedOpacity(
+            child: RubberAnimatedFade(
               opacity: _hover ? 1 : 0.35,
               duration: const Duration(milliseconds: 160),
               child: Semantics(

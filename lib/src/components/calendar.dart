@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_surface.dart';
@@ -768,7 +769,7 @@ class _RubberCalendarState extends State<RubberCalendar>
             alignment: Alignment.center,
             children: [
               if (fading)
-                Opacity(
+                RubberFade(
                   opacity: (1 - t * 1.6).clamp(0.0, 1.0),
                   child: Transform.translate(
                     offset: Offset(-_dir * 28 * t, 0),
@@ -777,7 +778,7 @@ class _RubberCalendarState extends State<RubberCalendar>
                 )
               else
                 const SizedBox.shrink(),
-              Opacity(
+              RubberFade(
                 opacity: fading ? t.clamp(0.0, 1.0) : 1,
                 child: Transform.translate(
                   offset: Offset(fading ? _dir * 28 * (1 - t) : 0, 0),
@@ -864,7 +865,7 @@ class _RubberCalendarState extends State<RubberCalendar>
     grid = ClipRect(
       child: Padding(padding: EdgeInsets.all(clipPad), child: grid),
     );
-    if (!_canSelect) grid = Opacity(opacity: 0.55, child: grid);
+    if (!_canSelect) grid = RubberFade(opacity: 0.55, child: grid);
 
     return FocusableActionDetector(
       focusNode: _focus,

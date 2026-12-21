@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_overlay.dart';
@@ -526,7 +527,7 @@ class _RubberSelectState<T> extends State<RubberSelect<T>> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _enabled ? _toggle : null,
-            child: AnimatedOpacity(
+            child: RubberAnimatedFade(
               opacity: _enabled ? 1 : 0.55,
               duration: const Duration(milliseconds: 150),
               child: body,
@@ -718,7 +719,7 @@ class _SelectRow<T> extends StatelessWidget {
       ),
       child: row,
     );
-    if (!enabled) row = Opacity(opacity: 0.45, child: row);
+    if (!enabled) row = RubberFade(opacity: 0.45, child: row);
 
     return Semantics(
       button: true,

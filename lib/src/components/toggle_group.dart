@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
@@ -415,7 +416,7 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: enabled ? () => _activate(i) : null,
-          child: Opacity(opacity: item.enabled ? 1 : 0.45, child: content),
+          child: RubberFade(opacity: item.enabled ? 1 : 0.45, child: content),
         ),
       ),
     );
@@ -455,7 +456,7 @@ class _RubberToggleGroupState<T> extends State<RubberToggleGroup<T>> {
       container: true,
       explicitChildNodes: true,
       label: widget.semanticLabel,
-      child: AnimatedOpacity(
+      child: RubberAnimatedFade(
         opacity: _enabled ? 1 : 0.5,
         duration: const Duration(milliseconds: 150),
         child: RubberBody(
@@ -544,7 +545,7 @@ class _PopFillState extends State<_PopFill>
                 final scale = reversing
                     ? 0.55 + 0.45 * v
                     : 1 - math.exp(-6 * v) * math.cos(11 * v) * (1 - v) * 0.8;
-                return Opacity(
+                return RubberFade(
                   opacity: reversing ? v : (v * 4).clamp(0.0, 1.0),
                   child: Transform.scale(
                     scale: scale,

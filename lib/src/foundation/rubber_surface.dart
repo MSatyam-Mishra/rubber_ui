@@ -6,6 +6,7 @@ import 'package:flutter/painting.dart';
 
 import 'rubber_color.dart';
 import 'rubber_physics.dart';
+import 'rubber_skin.dart';
 
 /// How shiny the rubber is.
 enum RubberFinish {
@@ -29,6 +30,7 @@ class RubberTextureContext {
     required this.alive,
     required this.dark,
     required this.strength,
+    this.pixelRatio = 1,
   });
 
   final RubberSim _sim;
@@ -43,6 +45,9 @@ class RubberTextureContext {
 
   /// 0..1 multiplier for opacity (lower when drawn on top of an image).
   final double strength;
+
+  /// Device pixels per logical pixel, for textures that draw images.
+  final double pixelRatio;
 
   /// Whether the rubber itself is dark (e.g. nebula), so light patterns
   /// should be subtler. Most presets are light pastels.
@@ -147,59 +152,52 @@ class RubberGlitterTexture extends RubberTexture {
     final g = ctx.memo(this, () => _GlitterLayout(ctx.seed, size, density));
     final w = size.width, h = size.height, t = ctx.time, tilt = ctx.tilt;
     final pdx = tilt.dx * 1.5, pdy = tilt.dy * 1.5;
-    final counts = g.counts..fillRange(0, 6, 0);
+    final batch = RubberSpriteBatch.begin(
+      canvas,
+      pixelRatio: ctx.pixelRatio,
+      capacity: g.dotCount + g.starCount * 2,
+    );
+    int glitter(double alpha) =>
+        ctx.color.glitter.withValues(alpha: alpha * ctx.strength).toARGB32();
+    final dim = glitter(0.16), lit = glitter(0.42), bright = glitter(0.85);
     final dots = g.dots;
     for (var i = 0; i < g.dotCount; i++) {
       final o = i * 5;
       final tw = 0.5 + 0.5 * math.sin(t * dots[o + 4] + dots[o + 3]);
-      final level = tw < 0.45 ? 0 : (tw < 0.85 ? 1 : 2);
-      final b = level * 2 + (dots[o + 2] > 0.5 ? 1 : 0);
-      final buf = g.buffers[b];
-      final c = counts[b]++;
-      buf[c * 2] = dots[o] * w + pdx;
-      buf[c * 2 + 1] = dots[o + 1] * h + pdy;
-    }
-    const levelAlpha = [0.16, 0.42, 0.85];
-    final paint = Paint()..strokeCap = StrokeCap.round;
-    for (var b = 0; b < 6; b++) {
-      final c = counts[b];
-      if (c == 0) continue;
-      paint
-        ..color = ctx.color.glitter.withValues(
-          alpha: levelAlpha[b ~/ 2] * ctx.strength,
-        )
-        ..strokeWidth = b.isOdd ? 2.0 : 1.2;
-      canvas.drawRawPoints(
-        ui.PointMode.points,
-        Float32List.sublistView(g.buffers[b], 0, c * 2),
-        paint,
+      batch.dot(
+        dots[o] * w + pdx,
+        dots[o + 1] * h + pdy,
+        dots[o + 2],
+        tw < 0.45 ? dim : (tw < 0.85 ? lit : bright),
       );
     }
-    if (!stars) return;
-    final st = g.stars;
-    final glowPaint = Paint();
-    final starPaint = Paint();
-    for (var i = 0; i < g.starCount; i++) {
-      final o = i * 6;
-      final raw = ctx.alive
-          ? 0.5 + 0.5 * math.sin(t * st[o + 4] + st[o + 3])
-          : 0.7;
-      final tw = raw * raw * raw;
-      final r = st[o + 2] * (0.45 + 0.75 * tw);
-      final a = (0.3 + 0.7 * tw) * ctx.strength;
-      final c = Offset(st[o] * w + tilt.dx * 3, st[o + 1] * h + tilt.dy * 3);
-      final tint = Color.lerp(
-        ctx.color.colors.first,
-        ctx.color.colors.last,
-        st[o + 5],
-      )!;
-      glowPaint
-        ..color = Color.lerp(tint, _white, 0.3)!.withValues(alpha: 0.55 * a)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.7);
-      canvas.drawCircle(c, r * 0.9, glowPaint);
-      starPaint.color = ctx.color.glitter.withValues(alpha: a);
-      canvas.drawPath(starPath(c, r), starPaint);
+    if (stars) {
+      final st = g.stars;
+      for (var i = 0; i < g.starCount; i++) {
+        final o = i * 6;
+        final raw = ctx.alive
+            ? 0.5 + 0.5 * math.sin(t * st[o + 4] + st[o + 3])
+            : 0.7;
+        final tw = raw * raw * raw;
+        final r = st[o + 2] * (0.45 + 0.75 * tw);
+        final a = 0.3 + 0.7 * tw;
+        final x = st[o] * w + tilt.dx * 3, y = st[o + 1] * h + tilt.dy * 3;
+        final tint = Color.lerp(
+          ctx.color.colors.first,
+          ctx.color.colors.last,
+          st[o + 5],
+        )!;
+        final halo = Color.lerp(
+          tint,
+          _white,
+          0.3,
+        )!.withValues(alpha: 0.55 * a * ctx.strength);
+        batch
+          ..halo(x, y, r, halo.toARGB32())
+          ..star(x, y, r, glitter(a));
+      }
     }
+    batch.end();
   }
 
   /// A concave four-point sparkle.
@@ -226,7 +224,7 @@ class _GlitterLayout {
       final o = i * 5;
       dots[o] = r.nextDouble();
       dots[o + 1] = r.nextDouble();
-      dots[o + 2] = r.nextDouble() < 0.25 ? 1 : 0;
+      dots[o + 2] = r.nextDouble() < 0.25 ? 1 : 0.6; // radius
       dots[o + 3] = r.nextDouble() * math.pi * 2;
       dots[o + 4] = 0.8 + r.nextDouble() * 3.2;
     }
@@ -241,13 +239,10 @@ class _GlitterLayout {
       stars[o + 4] = 0.6 + r.nextDouble() * 1.8;
       stars[o + 5] = r.nextDouble();
     }
-    buffers = List.generate(6, (_) => Float32List(dotCount * 2));
   }
 
   late final Float32List dots;
   late final Float32List stars;
-  late final List<Float32List> buffers;
-  final Int32List counts = Int32List(6);
   int get dotCount => dots.length ~/ 5;
   int get starCount => stars.length ~/ 6;
 }
@@ -350,19 +345,27 @@ class RubberSprinklesTexture extends RubberTexture {
       ]);
     });
     final scale = (size.shortestSide / 60).clamp(0.6, 1.2);
-    final p = Paint()
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 2.6 * scale;
     final px = ctx.tilt.dx * 2.5, py = ctx.tilt.dy * 2.5;
+    final palette = [
+      for (final c in colors)
+        c.withValues(alpha: 0.9 * ctx.strength).toARGB32(),
+    ];
+    final batch = RubberSpriteBatch.begin(
+      canvas,
+      pixelRatio: ctx.pixelRatio,
+      capacity: s.length ~/ 5,
+    );
     for (var o = 0; o < s.length; o += 5) {
-      final a =
-          s[o + 2] + (ctx.alive ? math.sin(ctx.time * 0.7 + o) * 0.12 : 0);
-      final half = s[o + 3] * scale / 2;
-      final d = Offset(math.cos(a) * half, math.sin(a) * half);
-      final c = Offset(s[o] * w + px, s[o + 1] * h + py);
-      p.color = colors[s[o + 4].toInt()].withValues(alpha: 0.9 * ctx.strength);
-      canvas.drawLine(c - d, c + d, p);
+      batch.capsule(
+        s[o] * w + px,
+        s[o + 1] * h + py,
+        1.3 * scale,
+        s[o + 3] * scale / 2,
+        s[o + 2] + (ctx.alive ? math.sin(ctx.time * 0.7 + o) * 0.12 : 0),
+        palette[s[o + 4].toInt()],
+      );
     }
+    batch.end();
   }
 }
 
@@ -388,26 +391,22 @@ class RubberPolkaTexture extends RubberTexture {
     final w = ctx.size.width, h = ctx.size.height;
     final row = spacing * 0.866;
     final shift = drift ? (ctx.time * 6) % (spacing * 2) : 0.0;
-    final pts = <double>[];
+    final argb = (color ?? ctx.color.rim)
+        .withValues(alpha: (ctx.darkRubber ? 0.2 : 0.5) * ctx.strength)
+        .toARGB32();
+    final batch = RubberSpriteBatch.begin(
+      canvas,
+      pixelRatio: ctx.pixelRatio,
+      capacity: ((h / row).ceil() + 4) * ((w / spacing).ceil() + 4),
+    );
     var ri = 0;
     for (var y = -row + (shift * 0.866) % row; y < h + row; y += row, ri++) {
       final xo = (ri.isOdd ? spacing / 2 : 0) + shift % spacing - spacing;
       for (var x = xo; x < w + spacing; x += spacing) {
-        pts
-          ..add(x + ctx.tilt.dx * 2)
-          ..add(y + ctx.tilt.dy * 2);
+        batch.dot(x + ctx.tilt.dx * 2, y + ctx.tilt.dy * 2, radius, argb);
       }
     }
-    canvas.drawRawPoints(
-      ui.PointMode.points,
-      Float32List.fromList(pts),
-      Paint()
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = radius * 2
-        ..color = (color ?? ctx.color.rim).withValues(
-          alpha: (ctx.darkRubber ? 0.2 : 0.5) * ctx.strength,
-        ),
-    );
+    batch.end();
   }
 }
 
@@ -477,39 +476,112 @@ class RubberMarbleTexture extends RubberTexture {
         ],
       ]);
     });
-    final light = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2);
-    final dark = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = ctx.color.deep.withValues(alpha: 0.14 * ctx.strength);
+    // One soft ribbon mesh for all the veins: the blur is in the vertex
+    // colors, which is far cheaper than blurring lines.
+    if (veins <= 0) return;
+    final columns = math.min(
+      (w / 6).ceil() + 5,
+      65535 ~/ (veins * 2 * _RibbonMesh.rows),
+    );
+    final step = (w + 24) / (columns - 1);
+    final mesh = _RibbonMesh(veins * 2, columns);
+    final light = _white.withValues(
+      alpha: (ctx.darkRubber ? 0.22 : 0.5) * ctx.strength,
+    );
+    final dark = ctx.color.deep.withValues(alpha: 0.14 * ctx.strength);
+    final xs = Float32List(columns), ys = Float32List(columns);
     for (var o = 0; o < v.length; o += 6) {
-      final path = Path();
-      for (var x = -10.0; x <= w + 10; x += 5) {
+      for (var i = 0; i < columns; i++) {
+        final x = i * step - 12;
         final u = x / w * math.pi * 2 * v[o + 2];
-        final y =
+        xs[i] = x;
+        ys[i] =
             v[o] * h +
             math.sin(u + v[o + 3] + t * v[o + 5]) * v[o + 1] * h +
             math.sin(u * 2.3 + v[o + 3] * 1.7 - t * v[o + 5] * 0.6) *
                 v[o + 1] *
                 h *
                 0.35;
-        if (x == -10.0) {
-          path.moveTo(x, y);
-        } else {
-          path.lineTo(x, y);
-        }
       }
-      light
-        ..strokeWidth = v[o + 4]
-        ..color = _white.withValues(
-          alpha: (ctx.darkRubber ? 0.22 : 0.5) * ctx.strength,
-        );
-      canvas.drawPath(path, light);
-      canvas.drawPath(path.shift(Offset(0, v[o + 4] * 0.9 + 0.8)), dark);
+      mesh
+        ..add(xs, ys, 0, v[o + 4], 1.2, light)
+        ..add(xs, ys, v[o + 4] * 0.9 + 0.8, 1, 0.35, dark);
     }
+    mesh.draw(canvas);
+  }
+}
+
+/// Soft lines, drawn together as one mesh.
+class _RibbonMesh {
+  _RibbonMesh(this.ribbons, this.columns)
+    : _positions = Float32List(ribbons * columns * rows * 2),
+      _colors = Int32List(ribbons * columns * rows),
+      _indices = Uint16List(ribbons * (columns - 1) * (rows - 1) * 6);
+
+  /// Points across a ribbon.
+  static const int rows = 7;
+
+  final int ribbons, columns;
+  final Float32List _positions;
+  final Int32List _colors;
+  final Uint16List _indices;
+  int _vertex = 0, _index = 0;
+
+  /// A line through the points, [shift] lower, [width] wide and blurred by
+  /// [sigma].
+  void add(
+    Float32List xs,
+    Float32List ys,
+    double shift,
+    double width,
+    double sigma,
+    Color color,
+  ) {
+    final reach = width / 2 + sigma * 2.2;
+    final offsets = Float64List(rows);
+    final shades = Int32List(rows);
+    // Coverage across a blurred line: a box smoothed by a (logistic) bell.
+    double edge(double d) => 1 / (1 + math.exp(-1.7 * d / sigma));
+    for (var r = 0; r < rows; r++) {
+      final d = offsets[r] = (r / (rows - 1) * 2 - 1) * reach;
+      final cover = r == 0 || r == rows - 1
+          ? 0.0
+          : edge(d + width / 2) - edge(d - width / 2);
+      shades[r] = color.withValues(alpha: color.a * cover).toARGB32();
+    }
+    for (var i = 0; i < columns; i++) {
+      final a = math.max(0, i - 1), b = math.min(columns - 1, i + 1);
+      final dx = xs[b] - xs[a], dy = ys[b] - ys[a];
+      final length = math.sqrt(dx * dx + dy * dy);
+      final nx = -dy / length, ny = dx / length;
+      for (var r = 0; r < rows; r++) {
+        final at = _vertex + r;
+        _positions[at * 2] = xs[i] + nx * offsets[r];
+        _positions[at * 2 + 1] = ys[i] + shift + ny * offsets[r];
+        _colors[at] = shades[r];
+        if (i == columns - 1 || r == rows - 1) continue;
+        _indices
+          ..[_index] = at
+          ..[_index + 1] = at + 1
+          ..[_index + 2] = at + rows
+          ..[_index + 3] = at + 1
+          ..[_index + 4] = at + rows + 1
+          ..[_index + 5] = at + rows;
+        _index += 6;
+      }
+      _vertex += rows;
+    }
+  }
+
+  void draw(Canvas canvas) {
+    final vertices = ui.Vertices.raw(
+      ui.VertexMode.triangles,
+      _positions,
+      colors: _colors,
+      indices: _indices,
+    );
+    canvas.drawVertices(vertices, BlendMode.dst, Paint());
+    vertices.dispose();
   }
 }
 
@@ -522,31 +594,29 @@ class RubberGrainTexture extends RubberTexture {
 
   @override
   void paint(Canvas canvas, RubberTextureContext ctx) {
-    final w = ctx.size.width, h = ctx.size.height;
-    final g = ctx.memo(this, () {
+    final area = ctx.size.width * ctx.size.height;
+    if (area <= 0 || density <= 0) return;
+    // Specks per pixel, thinning out on very large surfaces.
+    final specks = math.min(density / 22, 2600 / area);
+    // Its own patch of the grain for every surface.
+    final shift = ctx.memo(this, () {
       final r = math.Random(ctx.seed + 51);
-      final count = (w * h / 22 * density).round().clamp(30, 2600);
-      return [
-        Float32List.fromList([
-          for (var i = 0; i < count; i++) ...[
-            r.nextDouble() * w,
-            r.nextDouble() * h,
-          ],
-        ]),
-        Float32List.fromList([
-          for (var i = 0; i < count; i++) ...[
-            r.nextDouble() * w,
-            r.nextDouble() * h,
-          ],
-        ]),
-      ];
+      return Offset(r.nextDouble(), r.nextDouble()) * RubberGrain.size;
     });
-    final p = Paint()
-      ..strokeWidth = 1.1
-      ..strokeCap = StrokeCap.round;
-    p.color = _white.withValues(alpha: 0.16 * ctx.strength);
-    canvas.drawRawPoints(ui.PointMode.points, g[0], p);
-    p.color = ctx.color.deep.withValues(alpha: 0.14 * ctx.strength);
-    canvas.drawRawPoints(ui.PointMode.points, g[1], p);
+    final rect = (Offset.zero & ctx.size).inflate(48);
+    RubberGrain.paint(
+      canvas,
+      rect,
+      specks: specks,
+      color: _white.withValues(alpha: 0.16 * ctx.strength),
+      shift: shift,
+    );
+    RubberGrain.paint(
+      canvas,
+      rect,
+      specks: specks,
+      color: ctx.color.deep.withValues(alpha: 0.14 * ctx.strength),
+      shift: shift + const Offset(71, 37),
+    );
   }
 }

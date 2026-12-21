@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_overlay.dart';
 import '../foundation/rubber_surface.dart';
@@ -463,7 +464,7 @@ class _RubberComboboxState<T> extends State<RubberCombobox<T>> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: enabled ? _toggle : null,
-            child: AnimatedOpacity(
+            child: RubberAnimatedFade(
               opacity: enabled ? 1 : 0.5,
               duration: const Duration(milliseconds: 150),
               child: body,

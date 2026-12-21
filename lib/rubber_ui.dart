@@ -74,6 +74,6 @@ export 'src/foundation/rubber_indicator.dart';
 export 'src/foundation/rubber_overlay.dart';
 export 'src/foundation/rubber_painter.dart'
     show RubberClipper, RubberLayer, RubberPainter;
-export 'src/foundation/rubber_physics.dart';
+export 'src/foundation/rubber_physics.dart' show RubberSim, RubberWobble;
 export 'src/foundation/rubber_surface.dart';
 export 'src/foundation/rubber_theme.dart';

@@ -233,6 +233,13 @@ RubberThemeData.light(alive: false)               // stop the ambient twinkle/sh
 
 Wrap anything in a `RubberBody` to make it rubber. Use a `RubberController` to trigger `jiggle()`, `splat()` or `poke()` yourself. When the platform asks for reduced motion, the ambient animation turns off.
 
+## Performance
+
+Surfaces are drawn once and then bent, so a page full of rubber keeps up with the screen. Two things help further:
+
+- **On the web, build with WebAssembly:** `flutter build web --wasm`. Browsers that can't run it get the JavaScript build. Serve the site with the headers `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`, and it also draws on a second thread.
+- **Judge speed in a release build** (`flutter run --release`). Debug builds are many times slower.
+
 ## Example
 
 The example is a gallery with a page per component, plus switches for theme, wobble, texture and finish that re-skin every page. The same demos run live on [rubberui.space](https://rubberui.space).

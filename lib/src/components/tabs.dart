@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
@@ -487,7 +488,7 @@ class _RubberTabState<T> extends State<_RubberTab<T>> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: enabled ? widget.onSelect : null,
-            child: Opacity(opacity: enabled ? 1 : 0.45, child: tab),
+            child: RubberFade(opacity: enabled ? 1 : 0.45, child: tab),
           ),
         ),
       ),
@@ -620,7 +621,7 @@ class _RubberTabsPanelState extends State<_RubberTabsPanel>
           final sx = 1 + 0.025 * ring;
           final sy = 1 - 0.055 * ring;
           final dy = 6 * (1 - Curves.easeOutCubic.transform(t));
-          return Opacity(
+          return RubberFade(
             opacity: math.min(1, t * 4),
             child: Transform(
               alignment: Alignment.topCenter,

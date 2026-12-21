@@ -643,7 +643,10 @@ void main() {
       double opacityOf(String text) => tester
           .widget<Opacity>(
             find
-                .ancestor(of: find.text(text), matching: find.byType(Opacity))
+                .ancestor(
+                  of: find.text(text),
+                  matching: find.byWidgetPredicate((w) => w is Opacity),
+                )
                 .last,
           )
           .opacity;

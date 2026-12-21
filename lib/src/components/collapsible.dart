@@ -1,6 +1,8 @@
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 
+import '../foundation/rubber_fade.dart';
+
 /// Builds the always-visible part of a [RubberCollapsible]. Call [toggle]
 /// from a button to open or close the content.
 typedef RubberCollapsibleBuilder = Widget Function(
@@ -132,7 +134,7 @@ class _RubberCollapsibleState extends State<RubberCollapsible>
             child: Container(
               width: double.infinity,
               padding: EdgeInsets.only(top: widget.gap),
-              child: Opacity(
+              child: RubberFade(
                 opacity: v.clamp(0.0, 1.0),
                 child: Transform(
                   alignment: Alignment.topCenter,

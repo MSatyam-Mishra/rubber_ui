@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -406,7 +407,7 @@ class _ChartTooltip extends StatelessWidget {
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 380),
       curve: Curves.easeOutBack,
-      builder: (context, v, child) => Opacity(
+      builder: (context, v, child) => RubberFade(
         opacity: (v * 3).clamp(0.0, 1.0),
         child: Transform.scale(scale: 0.7 + 0.3 * v, child: child),
       ),

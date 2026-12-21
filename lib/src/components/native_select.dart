@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_overlay.dart';
@@ -376,7 +377,7 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: o.enabled ? () => _choose(i) : null,
-            child: Opacity(
+            child: RubberFade(
               opacity: o.enabled ? 1 : 0.45,
               child: RubberIndicatorTarget(id: i, child: row),
             ),
@@ -473,7 +474,7 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
           children: [
             for (final o in flat)
               ExcludeSemantics(
-                child: Opacity(
+                child: RubberFade(
                   opacity: 0,
                   child: Text(
                     o.label,
@@ -485,7 +486,7 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
               ),
             if (widget.placeholder != null)
               ExcludeSemantics(
-                child: Opacity(
+                child: RubberFade(
                   opacity: 0,
                   child: Text(
                     widget.placeholder!,
@@ -581,7 +582,7 @@ class _RubberNativeSelectState<T> extends State<RubberNativeSelect<T>> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _enabled ? _togglePanel : null,
-              child: AnimatedOpacity(
+              child: RubberAnimatedFade(
                 opacity: _enabled ? 1 : 0.5,
                 duration: const Duration(milliseconds: 150),
                 child: _buildTrigger(theme),

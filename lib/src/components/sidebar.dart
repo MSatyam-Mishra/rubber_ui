@@ -8,8 +8,10 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
+import '../foundation/rubber_layer.dart';
 import '../foundation/rubber_theme.dart';
 import 'button.dart';
 
@@ -387,18 +389,20 @@ class _RubberSidebarState extends State<RubberSidebar> {
       child: SingleChildScrollView(
         clipBehavior: Clip.none,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        child: ValueListenableBuilder<Object?>(
-          valueListenable: _registry.owner,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: widget.children,
-          ),
-          builder: (context, owner, child) => RubberIndicator(
-            active: owner,
-            color: theme.primary,
-            borderRadius: theme.radius * 0.7,
-            elevation: 0.8,
-            child: child!,
+        child: RubberContentLayer(
+          child: ValueListenableBuilder<Object?>(
+            valueListenable: _registry.owner,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: widget.children,
+            ),
+            builder: (context, owner, child) => RubberIndicator(
+              active: owner,
+              color: theme.primary,
+              borderRadius: theme.radius * 0.7,
+              elevation: 0.8,
+              child: child!,
+            ),
           ),
         ),
       ),
@@ -657,10 +661,11 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup>
           final p = progress.value.clamp(0.0, 1.0);
           if (p <= 0.001) return const SizedBox.shrink();
           return ClipRect(
+            clipBehavior: p >= 0.999 ? Clip.none : Clip.hardEdge,
             child: Align(
               alignment: Alignment.bottomLeft,
               heightFactor: p,
-              child: Opacity(opacity: p, child: child),
+              child: RubberFade(opacity: p, child: child),
             ),
           );
         },
@@ -682,10 +687,11 @@ class _RubberSidebarGroupState extends State<RubberSidebarGroup>
           final f = math.max(0.0, 1 - (1 - _anim.value) * p);
           if (f <= 0.001) return const SizedBox.shrink();
           return ClipRect(
+            clipBehavior: f >= 0.999 && f <= 1.001 ? Clip.none : Clip.hardEdge,
             child: Align(
               alignment: Alignment.topLeft,
               heightFactor: f,
-              child: Opacity(opacity: f.clamp(0.0, 1.0), child: child),
+              child: RubberFade(opacity: f.clamp(0.0, 1.0), child: child),
             ),
           );
         },
@@ -907,7 +913,7 @@ class _RubberSidebarItemState extends State<RubberSidebarItem>
       child: labelArea,
       builder: (context, child) {
         final p = progress.value.clamp(0.0, 1.0);
-        return Opacity(
+        return RubberFade(
           opacity: p,
           child: Transform.translate(
             offset: Offset(-10 * (1 - p), 0),
@@ -978,7 +984,7 @@ class _RubberSidebarItemState extends State<RubberSidebarItem>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.enabled ? _activate : null,
-          child: Opacity(opacity: widget.enabled ? 1 : 0.5, child: row),
+          child: RubberFade(opacity: widget.enabled ? 1 : 0.5, child: row),
         ),
       ),
     );
@@ -1012,10 +1018,11 @@ class _RubberSidebarItemState extends State<RubberSidebarItem>
         final f = math.max(0.0, _openAnim.value) * p;
         if (f <= 0.001) return const SizedBox.shrink();
         return ClipRect(
+          clipBehavior: f >= 0.999 && f <= 1.001 ? Clip.none : Clip.hardEdge,
           child: Align(
             alignment: Alignment.topLeft,
             heightFactor: f,
-            child: Opacity(opacity: f.clamp(0.0, 1.0), child: child),
+            child: RubberFade(opacity: f.clamp(0.0, 1.0), child: child),
           ),
         );
       },
@@ -1042,7 +1049,7 @@ class _RubberSidebarItemState extends State<RubberSidebarItem>
             child: Align(
               alignment: Alignment.topLeft,
               heightFactor: p,
-              child: Opacity(opacity: p, child: child),
+              child: RubberFade(opacity: p, child: child),
             ),
           );
         },

@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_theme.dart';
@@ -644,7 +645,7 @@ class _CommandRow extends StatelessWidget {
       ),
       child: row,
     );
-    if (!enabled) row = Opacity(opacity: 0.45, child: row);
+    if (!enabled) row = RubberFade(opacity: 0.45, child: row);
 
     return Semantics(
       button: true,

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -302,7 +303,7 @@ class _RubberInputOtpState extends State<RubberInputOtp>
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _tap,
-            child: AnimatedOpacity(
+            child: RubberAnimatedFade(
               opacity: widget.enabled ? 1 : 0.55,
               duration: const Duration(milliseconds: 150),
               child: Stack(
@@ -526,11 +527,11 @@ class _OtpSlotState extends State<_OtpSlot>
         builder: (context, child) {
           if (!_pop.isAnimating) return child!;
           final v = _drop;
-          if (v <= 0) return Opacity(opacity: 0, child: child);
+          if (v <= 0) return RubberFade(opacity: 0, child: child);
           // Drops in from above, lands with an elastic squash.
           final scale = 1 - math.exp(-6 * v) * math.cos(12 * v) * (1 - v) * 0.7;
           final dy = -s.height * 0.25 * math.exp(-9 * v);
-          return Opacity(
+          return RubberFade(
             opacity: (v * 5).clamp(0.0, 1.0),
             child: Transform.translate(
               offset: Offset(0, dy),

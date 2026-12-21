@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_overlay.dart';
@@ -520,7 +521,7 @@ class _DateTriggerState extends State<_DateTrigger> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _enabled ? _press : null,
-          child: Opacity(opacity: _enabled ? 1 : 0.5, child: body),
+          child: RubberFade(opacity: _enabled ? 1 : 0.5, child: body),
         ),
       ),
     );

@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_overlay.dart';
@@ -829,7 +830,7 @@ class _MenuItemFrame extends StatelessWidget {
     );
     row = RubberIndicatorTarget(
       id: entry,
-      child: Opacity(opacity: enabled ? 1 : 0.5, child: row),
+      child: RubberFade(opacity: enabled ? 1 : 0.5, child: row),
     );
 
     void tap() {

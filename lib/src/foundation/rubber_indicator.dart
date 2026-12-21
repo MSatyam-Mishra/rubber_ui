@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import 'rubber_body.dart';
 import 'rubber_color.dart';
+import 'rubber_layer.dart';
 import 'rubber_surface.dart';
 import 'rubber_theme.dart';
 
@@ -414,9 +415,11 @@ class _RubberIndicatorState extends State<RubberIndicator>
         clipBehavior: Clip.none,
         children: [
           if (blob != null && !widget.foreground) blob,
-          _PaintReporter(
-            onPaint: _scheduleMeasureIfActive,
-            child: widget.child,
+          RubberContentLayer(
+            child: _PaintReporter(
+              onPaint: _scheduleMeasureIfActive,
+              child: widget.child,
+            ),
           ),
           if (blob != null && widget.foreground) blob,
         ],

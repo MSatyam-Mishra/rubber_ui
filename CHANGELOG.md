@@ -1,3 +1,11 @@
+## Unreleased
+
+* Much faster, above all on the web, with the same look. Shadows, lips, grooves and reflections are drawn once per look into an image that bends with the rubber, instead of from scratch on every frame.
+* The idle wobble and twinkle of all surfaces share one clock. Surfaces that are scrolled away or hidden stand still, and a slow device gets a slower clock.
+* Glitter, sprinkles, polka dots, marble and grain draw in one go instead of piece by piece.
+* Components only take a compositing layer when they need one: a page takes about a quarter of the layers it did.
+* `RubberTextureContext.pixelRatio`: the screen's pixel density, for textures that draw images.
+
 ## 0.1.1
 
 * README: opens with what rubber_ui is for (games and apps) and shows screenshots.

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -318,7 +319,7 @@ class _RubberInputState extends State<RubberInput>
             : SystemMouseCursors.forbidden,
         onEnter: (_) => setState(() => _hovered = true),
         onExit: (_) => setState(() => _hovered = false),
-        child: AnimatedOpacity(
+        child: RubberAnimatedFade(
           opacity: widget.enabled ? 1 : 0.55,
           duration: const Duration(milliseconds: 150),
           child: IgnorePointer(ignoring: !widget.enabled, child: body),

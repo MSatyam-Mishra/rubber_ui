@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_overlay.dart';
@@ -630,7 +631,7 @@ class _NavSwitcherState extends State<_NavSwitcher>
                   top: 0,
                   child: IgnorePointer(
                     child: ExcludeFocus(
-                      child: Opacity(
+                      child: RubberFade(
                         opacity: (1 - t * 1.5).clamp(0.0, 1.0),
                         child: Transform.translate(
                           offset: Offset(-_dir * shift * t, 0),
@@ -647,7 +648,7 @@ class _NavSwitcherState extends State<_NavSwitcher>
                 ),
               KeyedSubtree(
                 key: const ValueKey<String>('current'),
-                child: Opacity(
+                child: RubberFade(
                   opacity: previous != null ? t : 1,
                   child: Transform.translate(
                     offset: Offset(
@@ -738,7 +739,7 @@ class _NavTrigger extends StatelessWidget {
             onTap: enabled ? onActivate : null,
             child: RubberIndicatorTarget(
               id: i,
-              child: Opacity(opacity: enabled ? 1 : 0.5, child: content),
+              child: RubberFade(opacity: enabled ? 1 : 0.5, child: content),
             ),
           ),
         ),
@@ -977,7 +978,7 @@ class _RubberNavigationMenuLinkState extends State<RubberNavigationMenuLink> {
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
             onTap: enabled ? () => _press(nav) : null,
-            child: Opacity(opacity: enabled ? 1 : 0.5, child: body),
+            child: RubberFade(opacity: enabled ? 1 : 0.5, child: body),
           ),
         ),
       ),

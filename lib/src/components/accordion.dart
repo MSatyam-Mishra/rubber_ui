@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -236,12 +237,13 @@ class _RubberAccordionTileState extends State<_RubberAccordionTile>
         final v = _expand.value;
         if (v <= 0.002) return const SizedBox.shrink();
         return ClipRect(
+          clipBehavior: v >= 0.999 && v <= 1.001 ? Clip.none : Clip.hardEdge,
           child: Align(
             alignment: Alignment.topCenter,
             heightFactor: v,
             child: SizedBox(
               width: double.infinity,
-              child: Opacity(opacity: v.clamp(0.0, 1.0), child: child),
+              child: RubberFade(opacity: v.clamp(0.0, 1.0), child: child),
             ),
           ),
         );
@@ -258,7 +260,7 @@ class _RubberAccordionTileState extends State<_RubberAccordionTile>
       ),
     );
 
-    return Opacity(
+    return RubberFade(
       opacity: item.enabled ? 1 : 0.55,
       child: RubberBody(
         controller: _rubber,

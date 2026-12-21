@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_layer.dart';
 import '../foundation/rubber_overlay.dart';
 import '../foundation/rubber_theme.dart';
 import 'sheet.dart';
@@ -158,7 +159,7 @@ class RubberDrawer extends StatelessWidget {
                 padding.right,
                 4,
               ),
-              child: child,
+              child: RubberContentLayer(child: child),
             ),
           ),
         Padding(

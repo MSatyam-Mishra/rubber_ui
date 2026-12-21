@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart';
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
 import '../foundation/rubber_icons.dart';
+import '../foundation/rubber_layer.dart';
 import '../foundation/rubber_overlay.dart';
 import '../foundation/rubber_theme.dart';
 import 'button.dart';
@@ -783,7 +784,7 @@ class RubberSheet extends StatelessWidget {
               padding.right,
               4,
             ),
-            child: child,
+            child: RubberContentLayer(child: child),
           );
 
     final footer = actions.isEmpty

@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_surface.dart';
 import '../foundation/rubber_theme.dart';
 
@@ -441,7 +442,7 @@ class _RubberSwitchState extends State<RubberSwitch>
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _enabled ? _toggle : null,
-            child: Opacity(opacity: _enabled ? 1 : 0.5, child: result),
+            child: RubberFade(opacity: _enabled ? 1 : 0.5, child: result),
           ),
         ),
       ),

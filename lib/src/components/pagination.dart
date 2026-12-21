@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/rubber_body.dart';
 import '../foundation/rubber_color.dart';
+import '../foundation/rubber_fade.dart';
 import '../foundation/rubber_icons.dart';
 import '../foundation/rubber_indicator.dart';
 import '../foundation/rubber_theme.dart';
@@ -246,7 +247,7 @@ class _RubberPaginationState extends State<RubberPagination> {
               arrow(next: false),
               const SizedBox(width: 6),
             ],
-            Opacity(
+            RubberFade(
               opacity: _enabled ? 1 : 0.5,
               child: RubberIndicator(
                 active: page >= 1 && page <= count ? page : null,

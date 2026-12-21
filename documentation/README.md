@@ -29,14 +29,16 @@ flutter run -d chrome
 Build and serve the release site:
 
 ```sh
-flutter build web --release
+flutter build web --release --wasm
 python tool/serve.py 8099        # http://localhost:8099
 ```
 
 `tool/serve.py` serves `build/web` with caching off, so a rebuild shows up on
-the next reload. Any static host works for deploying `build/web`; pages use
-hash URLs (`#/components/button`), so no rewrite rules are needed. A query
-after the page opens it with those theme settings:
+the next reload. It also sends the two `Cross-Origin-*` headers from
+`vercel.json`, which let the WebAssembly build draw on a second thread. Any
+static host works for deploying `build/web`; without those headers the site
+draws on one thread. Pages use hash URLs (`#/components/button`), so no rewrite
+rules are needed. A query after the page opens it with those theme settings:
 `#/components/button?dark&scheme=ocean&texture=bubbles` (also `light` and
 `solid`).
 
