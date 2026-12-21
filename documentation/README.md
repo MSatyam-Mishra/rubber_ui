@@ -39,8 +39,9 @@ the next reload. It also sends the two `Cross-Origin-*` headers from
 static host works for deploying `build/web`; without those headers the site
 draws on one thread. Pages use hash URLs (`#/components/button`), so no rewrite
 rules are needed. A query after the page opens it with those theme settings:
-`#/components/button?dark&scheme=ocean&texture=bubbles` (also `light` and
-`solid`).
+`#/components/button?light&scheme=cobalt&texture=bubbles` (also `dark` and
+`solid`). Without a query it opens in dark mode with the Steel scheme, glitter,
+the matte finish and the jelly wobble (`DocsSettings` in `lib/src/settings.dart`).
 
 ### Deploy on Vercel
 
